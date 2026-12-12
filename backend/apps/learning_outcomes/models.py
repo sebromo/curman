@@ -47,6 +47,15 @@ class LearningOutcome(models.Model):
         related_name="outcomes",
     )
     is_active = models.BooleanField(default=True)
+    target = models.DecimalField(
+        max_digits=6,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text=_(
+            "Expected achievement on the same scale as assessment results; set by the program."
+        ),
+    )
 
     class Meta:
         ordering = ["curriculum_version", "kind", "code"]
@@ -111,6 +120,8 @@ class OutcomeAssessment(models.Model):
     period = models.CharField(max_length=40)
     method = models.CharField(max_length=200)
     result = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True)
+    students_assessed = models.PositiveIntegerField(null=True, blank=True)
+    students_achieved = models.PositiveIntegerField(null=True, blank=True)
     observations = models.TextField(blank=True)
     assessed_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
@@ -119,3 +130,42 @@ class OutcomeAssessment(models.Model):
 
     class Meta:
         ordering = ["-assessed_at"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(students_achieved__isnull=True)
+                | models.Q(students_assessed__isnull=False)
+                & models.Q(students_achieved__lte=models.F("students_assessed")),
+                name="assessment_achieved_within_assessed",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(result__isnull=True) | models.Q(result__gte=0),
+                name="assessment_result_not_negative",
+            ),
+        ]
+
+
+class OutcomeAlignment(models.Model):
+    """Declared relation between an outcome and a regulatory framework node (e.g. a CNA
+    characteristic). Part of the curriculum design: editable only while the version is a draft.
+    """
+
+    outcome = models.ForeignKey(
+        LearningOutcome, on_delete=models.PROTECT, related_name="alignments"
+    )
+    framework_node = models.ForeignKey(
+        "regulatory_framework.FrameworkNode", on_delete=models.PROTECT, related_name="+"
+    )
+    rationale = models.TextField(blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["outcome", "framework_node"], name="outcome_alignment_unique"
+            )
+        ]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        from apps.curriculum.models import CurriculumVersion
+
+        ensure_parent_editable(CurriculumVersion, self.outcome.curriculum_version_id)
+        super().save(*args, **kwargs)

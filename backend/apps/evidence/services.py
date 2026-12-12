@@ -16,7 +16,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from apps.access_control.services import has_permission, require
+from apps.access_control.services import has_permission, require, require_institution_scope
 from apps.audit import services as audit
 from apps.identity.models import User
 
@@ -165,6 +165,8 @@ def verify_version(
 
 
 def resolve_target(target_type: str, target_id: int) -> tuple[ContentType, Any]:
+    if target_type not in settings.EVIDENCE_LINK_TARGETS:
+        raise ValidationError(_("Evidence cannot be linked to this type of record."))
     try:
         model = django_apps.get_model(target_type)
     except (LookupError, ValueError) as exc:
@@ -184,7 +186,16 @@ def link_evidence(
     if not can_access_version(actor, version):
         raise PermissionDenied
     content_type, target = resolve_target(target_type, target_id)
-    require(actor, f"{content_type.app_label}.change_{content_type.model}")
+    perm = f"{content_type.app_label}.change_{content_type.model}"
+    path = settings.EVIDENCE_LINK_TARGETS[target_type]
+    if path is None:
+        require_institution_scope(actor, perm)
+    else:
+        unit = target
+        if path != "self":
+            for part in path.split("__"):
+                unit = getattr(unit, part)
+        require(actor, perm, unit)
     link, created = EvidenceLink.objects.get_or_create(
         version=version,
         target_type=content_type,

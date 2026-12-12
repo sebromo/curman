@@ -158,3 +158,52 @@ class TestCategoriesAndReuse:
         rows = c.get(f"/api/v1/evidence/items/{item.pk}/usages/").json()
         assert rows[0]["target_type"] == "organization.organizationalunit"
         assert rows[0]["purpose"] == "Soporte"
+
+
+class TestLinkScope:
+    def test_link_requires_change_permission_within_the_target_unit(
+        self,
+        admin: User,
+        item: EvidenceItem,
+        faculty: OrganizationalUnit,
+        dept: OrganizationalUnit,
+        make_user: Callable[..., User],
+        grant: Callable[..., Any],
+    ) -> None:
+        version = upload(admin, item, "acta.pdf", PDF)
+        user = make_user("scoped")
+        grant(
+            user,
+            ["organization.change_organizationalunit", "evidence.view_evidenceitem"],
+            dept,
+        )
+        item.responsible_unit = dept
+        item.save()
+        services.link_evidence(
+            version_id=version.pk,
+            target_type="organization.organizationalunit",
+            target_id=dept.pk,
+            purpose="",
+            actor=user,
+        )
+        from django.core.exceptions import PermissionDenied
+
+        with pytest.raises(PermissionDenied):  # the parent faculty is outside the user's scope
+            services.link_evidence(
+                version_id=version.pk,
+                target_type="organization.organizationalunit",
+                target_id=faculty.pk,
+                purpose="",
+                actor=user,
+            )
+
+    def test_unlisted_record_types_cannot_be_targets(self, admin: User, item: EvidenceItem) -> None:
+        version = upload(admin, item, "acta.pdf", PDF)
+        with pytest.raises(ValidationError):
+            services.link_evidence(
+                version_id=version.pk,
+                target_type="identity.user",
+                target_id=admin.pk,
+                purpose="",
+                actor=admin,
+            )

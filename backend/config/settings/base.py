@@ -122,6 +122,25 @@ EVIDENCE_MAX_UNZIPPED_BYTES = env.int(
     "CURMAN_EVIDENCE_MAX_UNZIPPED_BYTES", default=200 * 1024 * 1024
 )
 EVIDENCE_MAX_ZIP_ENTRIES = env.int("CURMAN_EVIDENCE_MAX_ZIP_ENTRIES", default=2000)
+# Records evidence can be linked to, with the path from the record to its organizational unit
+# ("self" for units; None for institution-level records, which need institution-wide authority).
+# Linking requires `change` permission on the target *within that unit*. Types not listed here
+# cannot be evidence targets.
+EVIDENCE_LINK_TARGETS: dict[str, str | None] = {
+    "organization.organizationalunit": "self",
+    "organization.person": None,
+    "curriculum.curriculumversion": "program__unit",
+    "curriculum.course": "version__program__unit",
+    "learning_outcomes.learningoutcome": "curriculum_version__program__unit",
+    "learning_outcomes.outcomeassessment": "outcome__curriculum_version__program__unit",
+    "evaluation_engine.evaluation": "subject_unit",
+    "evaluation_engine.evaluationscore": "evaluation__subject_unit",
+    "improvement_plans.improvementplan": "responsible_unit",
+    "improvement_plans.improvementaction": "plan__responsible_unit",
+    "quality_processes.qualityprocess": "responsible_unit",
+    "quality_processes.requirement": "process__responsible_unit",
+    "quality_processes.finding": "process__responsible_unit",
+}
 # Separation of duties: whoever uploaded a version cannot verify it (institutional decision).
 EVIDENCE_SEPARATE_VERIFIER = env.bool("CURMAN_EVIDENCE_SEPARATE_VERIFIER", default=True)
 PRIVATE_STORAGE_ROOT = Path(env("CURMAN_PRIVATE_STORAGE_ROOT", default=str(REPO_ROOT / "private")))
