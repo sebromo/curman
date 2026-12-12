@@ -6,7 +6,9 @@
     "modules": "Módulos",
     "roles": "Roles",
     "audit": "Auditoría",
-    "users": "Usuarios"
+    "users": "Usuarios",
+    "institution": "Institución",
+    "periods": "Periodos académicos"
   },
   "columns": {
     "module": "Módulo",
@@ -24,17 +26,43 @@
     "email": "Correo",
     "firstName": "Nombres",
     "lastName": "Apellidos",
-    "initialPassword": "Contraseña inicial (opcional)"
+    "initialPassword": "Contraseña inicial (opcional)",
+    "dates": "Vigencia",
+    "kind": "Tipo",
+    "startDate": "Inicio",
+    "endDate": "Fin"
   },
   "state": {
     "foundational": "Fundamental",
     "enabled": "Activo",
-    "disabled": "Desactivado"
+    "disabled": "Desactivado",
+    "current": "Actual"
   },
   "actions": {
     "enable": "Activar",
     "disable": "Desactivar",
     "activate": "Reactivar",
-    "deactivate": "Desactivar cuenta"
+    "deactivate": "Desactivar cuenta",
+    "makeCurrent": "Marcar como actual"
+  },
+  "institution": {
+    "saved": "Datos institucionales guardados.",
+    "logoSaved": "Logo actualizado.",
+    "notConfigured": "La institución aún no está configurada.",
+    "save": "Guardar",
+    "logo": "Logo (PNG o JPEG, máx. 512 KB)",
+    "logoAlt": "Logo institucional",
+    "uploadLogo": "Subir logo",
+    "fields": {
+      "name": "Nombre oficial",
+      "short_name": "Nombre corto",
+      "legal_character": "Carácter institucional",
+      "snies_code": "Código SNIES",
+      "tax_id": "NIT",
+      "city": "Ciudad",
+      "website": "Sitio web",
+      "primary_color": "Color primario",
+      "secondary_color": "Color secundario"
+    }
   }
 }

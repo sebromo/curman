@@ -254,3 +254,72 @@ class UserPersonLink(models.Model):
                 name="org_link_one_active_per_person",
             ),
         ]
+
+
+class InstitutionProfile(Timestamped):
+    """Institutional identity and branding. A single row (enforced by a constraint)."""
+
+    singleton = models.BooleanField(default=True, editable=False)
+    name = models.CharField(_("name"), max_length=300)
+    short_name = models.CharField(_("short name"), max_length=60, blank=True)
+    legal_character = models.CharField(
+        _("institutional character"),
+        max_length=120,
+        blank=True,
+        help_text=_("As stated in the official record, e.g. 'Institución Universitaria'."),
+    )
+    snies_code = models.CharField(_("SNIES code"), max_length=20, blank=True)
+    tax_id = models.CharField(_("tax identification (NIT)"), max_length=30, blank=True)
+    city = models.CharField(_("city"), max_length=120, blank=True)
+    website = models.URLField(_("website"), blank=True)
+    primary_color = models.CharField(_("primary color"), max_length=7, default="#0B5D3B")
+    secondary_color = models.CharField(_("secondary color"), max_length=7, default="#F2A900")
+    logo = models.BinaryField(_("logo"), null=True, blank=True, editable=False)
+    logo_content_type = models.CharField(max_length=40, blank=True, editable=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["singleton"], name="organization_single_profile"),
+            models.CheckConstraint(
+                condition=models.Q(singleton=True), name="organization_profile_singleton_true"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(primary_color__regex=r"^#[0-9A-Fa-f]{6}$")
+                & models.Q(secondary_color__regex=r"^#[0-9A-Fa-f]{6}$"),
+                name="organization_profile_colors_hex",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class AcademicPeriod(Timestamped):
+    """An academic term (semester, year…) as the institution defines it. At most one current."""
+
+    code = models.CharField(_("code"), max_length=20, unique=True)
+    name = models.CharField(_("name"), max_length=120)
+    kind = models.CharField(
+        _("kind"), max_length=40, blank=True, help_text=_("e.g. semestre, año, trimestre")
+    )
+    start_date = models.DateField(_("start date"))
+    end_date = models.DateField(_("end date"))
+    is_current = models.BooleanField(_("current"), default=False)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["-start_date"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(end_date__gt=models.F("start_date")),
+                name="organization_period_dates_ordered",
+            ),
+            models.UniqueConstraint(
+                fields=["is_current"],
+                condition=models.Q(is_current=True),
+                name="organization_single_current_period",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.code

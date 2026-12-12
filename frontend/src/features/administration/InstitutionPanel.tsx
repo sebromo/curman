@@ -1,0 +1,205 @@
+import { useEffect, useState } from "react";
+import type { SubmitEvent } from "react";
+import { useTranslation } from "react-i18next";
+
+import { useAccess } from "@/app/AccessContext";
+import { ApiError, apiRequest } from "@/shared/api/client";
+import ResourceList, { display } from "@/shared/components/ResourceList";
+import type { Row } from "@/shared/components/ResourceList";
+import { useFormatters } from "@/shared/i18n/format";
+import { INSTITUTION_ENDPOINT, LOGO_ENDPOINT, getInstitution } from "@/shared/institution/api";
+import type { InstitutionProfile } from "@/shared/institution/api";
+
+const TEXT_FIELDS = [
+  "name",
+  "short_name",
+  "legal_character",
+  "snies_code",
+  "tax_id",
+  "city",
+  "website",
+] as const;
+const COLOR_FIELDS = ["primary_color", "secondary_color"] as const;
+
+function formText(form: FormData, name: string): string {
+  const value = form.get(name);
+  return typeof value === "string" ? value.trim() : "";
+}
+
+export function InstitutionProfileForm() {
+  const { t } = useTranslation("administration");
+  const [profile, setProfile] = useState<InstitutionProfile | null>(null);
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [logoVersion, setLogoVersion] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    getInstitution()
+      .then((p) => {
+        if (!cancelled) {
+          setProfile(p);
+          setState("ready");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setState("error");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function save(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const body: Record<string, string> = {};
+    for (const name of [...TEXT_FIELDS, ...COLOR_FIELDS]) body[name] = formText(form, name);
+    setError(null);
+    setMessage(null);
+    try {
+      setProfile(
+        await apiRequest<InstitutionProfile>(INSTITUTION_ENDPOINT, { method: "PUT", body }),
+      );
+      setMessage(t("institution.saved"));
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.message : t("loadFailed"));
+    }
+  }
+
+  async function uploadLogo(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setMessage(null);
+    try {
+      setProfile(
+        await apiRequest<InstitutionProfile>(LOGO_ENDPOINT, {
+          method: "PUT",
+          body: new FormData(event.currentTarget),
+        }),
+      );
+      setLogoVersion((v) => v + 1);
+      setMessage(t("institution.logoSaved"));
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.message : t("loadFailed"));
+    }
+  }
+
+  if (state === "loading") return <p role="status">{t("common:status.loading")}</p>;
+  if (state === "error") {
+    return (
+      <p className="error" role="alert">
+        {t("loadFailed")}
+      </p>
+    );
+  }
+
+  return (
+    <section className="card" aria-labelledby="institution-title">
+      <h2 id="institution-title">{t("sections.institution")}</h2>
+      {!profile && <p className="muted">{t("institution.notConfigured")}</p>}
+      <form className="inline-form" onSubmit={(event) => void save(event)}>
+        {TEXT_FIELDS.map((name) => (
+          <div className="field" key={name}>
+            <label htmlFor={`inst-${name}`}>{t(`institution.fields.${name}`)}</label>
+            <input
+              id={`inst-${name}`}
+              name={name}
+              type={name === "website" ? "url" : "text"}
+              required={name === "name"}
+              defaultValue={profile?.[name] ?? ""}
+            />
+          </div>
+        ))}
+        {COLOR_FIELDS.map((name) => (
+          <div className="field" key={name}>
+            <label htmlFor={`inst-${name}`}>{t(`institution.fields.${name}`)}</label>
+            <input
+              id={`inst-${name}`}
+              name={name}
+              type="color"
+              defaultValue={profile?.[name] ?? "#0b5d3b"}
+            />
+          </div>
+        ))}
+        <div className="form-actions">
+          <button type="submit">{t("institution.save")}</button>
+        </div>
+      </form>
+      {profile && (
+        <form className="inline-form" onSubmit={(event) => void uploadLogo(event)}>
+          {profile.has_logo && (
+            <img
+              className="logo-preview"
+              src={`${LOGO_ENDPOINT}?v=${String(logoVersion)}`}
+              alt={t("institution.logoAlt")}
+            />
+          )}
+          <div className="field">
+            <label htmlFor="inst-logo">{t("institution.logo")}</label>
+            <input id="inst-logo" name="file" type="file" accept="image/png,image/jpeg" required />
+          </div>
+          <div className="form-actions">
+            <button type="submit">{t("institution.uploadLogo")}</button>
+          </div>
+        </form>
+      )}
+      {message && <p role="status">{message}</p>}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
+export function PeriodsPanel() {
+  const { t } = useTranslation("administration");
+  const { can } = useAccess();
+  const format = useFormatters();
+  return (
+    <ResourceList
+      title={t("sections.periods")}
+      endpoint="/api/v1/organization/periods/"
+      createPermission="organization.add_academicperiod"
+      columns={[
+        { key: "code", label: t("columns.code") },
+        { key: "name", label: t("columns.name") },
+        {
+          key: "start_date",
+          label: t("columns.dates"),
+          render: (row) =>
+            `${format.day(display(row.start_date))} – ${format.day(display(row.end_date))}`,
+        },
+        {
+          key: "is_current",
+          label: t("columns.state"),
+          render: (row) => (row.is_current ? t("state.current") : ""),
+        },
+      ]}
+      fields={[
+        { name: "code", label: t("columns.code"), type: "text", required: true },
+        { name: "name", label: t("columns.name"), type: "text", required: true },
+        { name: "kind", label: t("columns.kind"), type: "text" },
+        { name: "start_date", label: t("columns.startDate"), type: "date", required: true },
+        { name: "end_date", label: t("columns.endDate"), type: "date", required: true },
+      ]}
+      rowActions={
+        can("organization.change_academicperiod")
+          ? [
+              {
+                label: t("actions.makeCurrent"),
+                visible: (row: Row) => row.is_current !== true,
+                run: (row: Row) =>
+                  apiRequest(`/api/v1/organization/periods/${display(row.id)}/make-current/`, {
+                    method: "POST",
+                  }),
+              },
+            ]
+          : undefined
+      }
+    />
+  );
+}

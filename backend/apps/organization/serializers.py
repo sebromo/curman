@@ -6,9 +6,11 @@ from rest_framework import serializers
 from apps.identity.models import User
 
 from .models import (
+    AcademicPeriod,
     Appointment,
     Committee,
     CommitteeMembership,
+    InstitutionProfile,
     OrganizationalUnit,
     Person,
     UnitReorganization,
@@ -123,3 +125,47 @@ class UserPersonLinkSerializer(serializers.ModelSerializer[UserPersonLink]):
         model = UserPersonLink
         fields = ["id", "user", "person", "linked_by", "linked_at", "ended_at"]
         read_only_fields = ["linked_by", "linked_at", "ended_at"]
+
+
+class InstitutionProfileSerializer(serializers.ModelSerializer[InstitutionProfile]):
+    has_logo = serializers.SerializerMethodField()
+
+    class Meta:
+        model = InstitutionProfile
+        fields = [
+            "name",
+            "short_name",
+            "legal_character",
+            "snies_code",
+            "tax_id",
+            "city",
+            "website",
+            "primary_color",
+            "secondary_color",
+            "has_logo",
+            "updated_at",
+        ]
+        read_only_fields = ["updated_at"]
+
+    def get_has_logo(self, obj: InstitutionProfile) -> bool:
+        return bool(obj.logo_content_type)
+
+
+class LogoUploadSerializer(serializers.Serializer[None]):
+    file = serializers.FileField()
+
+
+class AcademicPeriodSerializer(serializers.ModelSerializer[AcademicPeriod]):
+    class Meta:
+        model = AcademicPeriod
+        fields = ["id", "code", "name", "kind", "start_date", "end_date", "is_current", "is_active"]
+        read_only_fields = ["is_current"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        start = attrs.get("start_date", getattr(self.instance, "start_date", None))
+        end = attrs.get("end_date", getattr(self.instance, "end_date", None))
+        if start and end and end <= start:
+            raise serializers.ValidationError(
+                {"end_date": _("The end date must be after the start date.")}
+            )
+        return attrs

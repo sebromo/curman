@@ -1,16 +1,26 @@
+from collections.abc import Sequence
 from typing import Any
 
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.http import HttpResponse
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
+from rest_framework.parsers import MultiPartParser
+from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet
+from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet, convert_errors
 from apps.access_control.services import has_institution_scope, has_permission, scope_q
+from apps.identity.models import User
 
 from . import selectors, services
 from .models import (
+    AcademicPeriod,
     Appointment,
     Committee,
     CommitteeMembership,
@@ -21,9 +31,12 @@ from .models import (
     UserPersonLink,
 )
 from .serializers import (
+    AcademicPeriodSerializer,
     AppointmentSerializer,
     CommitteeMembershipSerializer,
     CommitteeSerializer,
+    InstitutionProfileSerializer,
+    LogoUploadSerializer,
     OrganizationalUnitSerializer,
     PersonSerializer,
     ReassignSerializer,
@@ -164,3 +177,118 @@ class UserPersonLinkViewSet(ScopedViewSet):
         link = self.get_object()
         done = services.unlink_user_from_person(link_id=link.pk, actor=self.actor)
         return Response(self.get_serializer(done).data)
+
+
+class InstitutionProfileView(APIView):
+    """Institution identity and branding. Readable without signing in (login page branding);
+    changes need `organization.change_institutionprofile` institution-wide."""
+
+    def get_permissions(self) -> Sequence[Any]:
+        if self.request.method in ("GET", "HEAD", "OPTIONS"):
+            return [AllowAny()]
+        return super().get_permissions()
+
+    def _require_change(self, request: Request) -> None:
+        if not has_institution_scope(request.user, "organization.change_institutionprofile"):
+            raise PermissionDenied
+
+    @extend_schema(responses=InstitutionProfileSerializer)
+    def get(self, request: Request) -> Response:
+        profile = services.current_profile()
+        if profile is None:
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        return Response(InstitutionProfileSerializer(profile).data)
+
+    @extend_schema(request=InstitutionProfileSerializer, responses=InstitutionProfileSerializer)
+    def put(self, request: Request) -> Response:
+        self._require_change(request)
+        serializer = InstitutionProfileSerializer(
+            services.current_profile(), data=request.data, partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        user = request.user
+        assert isinstance(user, User)  # noqa: S101
+        try:
+            profile = services.save_institution_profile(
+                data=dict(serializer.validated_data), actor=user
+            )
+        except DjangoValidationError as exc:
+            raise convert_errors(exc) from exc
+        return Response(InstitutionProfileSerializer(profile).data)
+
+
+class InstitutionLogoView(APIView):
+    parser_classes = [MultiPartParser]
+
+    def get_permissions(self) -> Sequence[Any]:
+        if self.request.method in ("GET", "HEAD", "OPTIONS"):
+            return [AllowAny()]
+        return super().get_permissions()
+
+    @extend_schema(responses={(200, "image/png"): OpenApiTypes.BINARY, 404: None})
+    def get(self, request: Request) -> HttpResponse:
+        profile = services.current_profile()
+        if profile is None or not profile.logo_content_type or profile.logo is None:
+            return HttpResponse(status=404)
+        response = HttpResponse(bytes(profile.logo), content_type=profile.logo_content_type)
+        response["Cache-Control"] = "public, max-age=300"
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
+
+    @extend_schema(request=LogoUploadSerializer, responses=InstitutionProfileSerializer)
+    def put(self, request: Request) -> Response:
+        if not has_institution_scope(request.user, "organization.change_institutionprofile"):
+            raise PermissionDenied
+        serializer = LogoUploadSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        upload = serializer.validated_data["file"]
+        user = request.user
+        assert isinstance(user, User)  # noqa: S101
+        content = upload.read(services.LOGO_MAX_BYTES + 1)
+        try:
+            profile = services.set_institution_logo(content=content, actor=user)
+        except DjangoValidationError as exc:
+            raise convert_errors(exc) from exc
+        return Response(InstitutionProfileSerializer(profile).data)
+
+    @extend_schema(responses={204: None})
+    def delete(self, request: Request) -> Response:
+        if not has_institution_scope(request.user, "organization.change_institutionprofile"):
+            raise PermissionDenied
+        user = request.user
+        assert isinstance(user, User)  # noqa: S101
+        try:
+            services.set_institution_logo(content=None, actor=user)
+        except DjangoValidationError as exc:
+            raise convert_errors(exc) from exc
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class AcademicPeriodViewSet(ScopedViewSet):
+    module_code = MODULE
+    queryset = AcademicPeriod.objects.all()
+    serializer_class = AcademicPeriodSerializer
+    search_fields = ("code", "name")
+    filter_fields = ("is_active", "is_current")
+    action_permissions = {"make_current": "organization.change_academicperiod"}
+
+    def perform_create(self, serializer: Any) -> None:
+        if not has_institution_scope(self.actor, "organization.add_academicperiod"):
+            raise PermissionDenied
+        super().perform_create(serializer)
+
+    def perform_update(self, serializer: Any) -> None:
+        if not has_institution_scope(self.actor, "organization.change_academicperiod"):
+            raise PermissionDenied
+        super().perform_update(serializer)
+
+    @extend_schema(request=None, responses=AcademicPeriodSerializer)
+    @action(detail=True, methods=["post"], url_path="make-current")
+    def make_current(self, request: Request, pk: str | None = None) -> Response:
+        if not has_institution_scope(self.actor, "organization.change_academicperiod"):
+            raise PermissionDenied
+        try:
+            period = services.set_current_period(period_id=self.get_object().pk, actor=self.actor)
+        except DjangoValidationError as exc:
+            raise convert_errors(exc) from exc
+        return Response(AcademicPeriodSerializer(period).data)

@@ -1373,6 +1373,46 @@ export interface paths {
         patch: operations["v1_organization_committees_partial_update"];
         trace?: never;
     };
+    "/api/v1/organization/institution/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Institution identity and branding. Readable without signing in (login page branding);
+         *     changes need `organization.change_institutionprofile` institution-wide.
+         */
+        get: operations["v1_organization_institution_retrieve"];
+        /**
+         * @description Institution identity and branding. Readable without signing in (login page branding);
+         *     changes need `organization.change_institutionprofile` institution-wide.
+         */
+        put: operations["v1_organization_institution_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organization/institution/logo/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_organization_institution_logo_retrieve"];
+        put: operations["v1_organization_institution_logo_update"];
+        post?: never;
+        delete: operations["v1_organization_institution_logo_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organization/memberships/": {
         parameters: {
             query?: never;
@@ -1445,6 +1485,60 @@ export interface paths {
         head?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         patch: operations["v1_organization_people_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organization/periods/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_organization_periods_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_organization_periods_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organization/periods/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_organization_periods_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_organization_periods_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_organization_periods_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/organization/periods/{id}/make-current/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_organization_periods_make_current_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/organization/reorganizations/": {
@@ -2219,6 +2313,53 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcademicPeriod: {
+            readonly id: number;
+            /** Código */
+            code: string;
+            /** Nombre */
+            name: string;
+            /**
+             * Tipo
+             * @description p. ej. semestre, año, trimestre
+             */
+            kind?: string;
+            /**
+             * Fecha de inicio
+             * Format: date
+             */
+            start_date: string;
+            /**
+             * Fecha de fin
+             * Format: date
+             */
+            end_date: string;
+            /** Actual */
+            readonly is_current: boolean;
+            is_active?: boolean;
+        };
+        AcademicPeriodRequest: {
+            /** Código */
+            code: string;
+            /** Nombre */
+            name: string;
+            /**
+             * Tipo
+             * @description p. ej. semestre, año, trimestre
+             */
+            kind?: string;
+            /**
+             * Fecha de inicio
+             * Format: date
+             */
+            start_date: string;
+            /**
+             * Fecha de fin
+             * Format: date
+             */
+            end_date: string;
+            is_active?: boolean;
+        };
         /**
          * @description * `official_publisher` - Publicación oficial (autoridad emisora)
          *     * `official_compilation` - Compilación normativa oficial
@@ -2857,6 +2998,55 @@ export interface components {
          * @enum {string}
          */
         ImprovementPlanStatusEnum: "draft" | "active" | "closed" | "cancelled";
+        InstitutionProfile: {
+            /** Nombre */
+            name: string;
+            /** Nombre corto */
+            short_name?: string;
+            /**
+             * Carácter institucional
+             * @description Tal como figura en el registro oficial, p. ej. 'Institución Universitaria'.
+             */
+            legal_character?: string;
+            /** Código SNIES */
+            snies_code?: string;
+            /** Identificación tributaria (NIT) */
+            tax_id?: string;
+            /** Ciudad */
+            city?: string;
+            /** Sitio web */
+            website?: string;
+            /** Color primario */
+            primary_color?: string;
+            /** Color secundario */
+            secondary_color?: string;
+            readonly has_logo: boolean;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        InstitutionProfileRequest: {
+            /** Nombre */
+            name: string;
+            /** Nombre corto */
+            short_name?: string;
+            /**
+             * Carácter institucional
+             * @description Tal como figura en el registro oficial, p. ej. 'Institución Universitaria'.
+             */
+            legal_character?: string;
+            /** Código SNIES */
+            snies_code?: string;
+            /** Identificación tributaria (NIT) */
+            tax_id?: string;
+            /** Ciudad */
+            city?: string;
+            /** Sitio web */
+            website?: string;
+            /** Color primario */
+            primary_color?: string;
+            /** Color secundario */
+            secondary_color?: string;
+        };
         InstrumentRelation: {
             readonly id: number;
             source: number;
@@ -2923,6 +3113,10 @@ export interface components {
         LoginRequest: {
             username: string;
             password: string;
+        };
+        LogoUploadRequest: {
+            /** Format: binary */
+            file: string;
         };
         Mapping: {
             readonly id: number;
@@ -3032,6 +3226,21 @@ export interface components {
             description_en?: string;
             course?: number | null;
             is_active?: boolean;
+        };
+        PaginatedAcademicPeriodList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["AcademicPeriod"][];
         };
         PaginatedAccountList: {
             /** @example 123 */
@@ -3647,6 +3856,28 @@ export interface components {
         };
         PasswordSetRequest: {
             new_password: string;
+        };
+        PatchedAcademicPeriodRequest: {
+            /** Código */
+            code?: string;
+            /** Nombre */
+            name?: string;
+            /**
+             * Tipo
+             * @description p. ej. semestre, año, trimestre
+             */
+            kind?: string;
+            /**
+             * Fecha de inicio
+             * Format: date
+             */
+            start_date?: string;
+            /**
+             * Fecha de fin
+             * Format: date
+             */
+            end_date?: string;
+            is_active?: boolean;
         };
         /** @description User administration. Superuser/staff flags are operator-only and never writable here. */
         PatchedAccountRequest: {
@@ -7352,6 +7583,115 @@ export interface operations {
             };
         };
     };
+    v1_organization_institution_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstitutionProfile"];
+                };
+            };
+        };
+    };
+    v1_organization_institution_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstitutionProfileRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstitutionProfile"];
+                };
+            };
+        };
+    };
+    v1_organization_institution_logo_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                };
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_organization_institution_logo_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["LogoUploadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstitutionProfile"];
+                };
+            };
+        };
+    };
+    v1_organization_institution_logo_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     v1_organization_memberships_list: {
         parameters: {
             query?: {
@@ -7590,6 +7930,149 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Person"];
+                };
+            };
+        };
+    };
+    v1_organization_periods_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAcademicPeriodList"];
+                };
+            };
+        };
+    };
+    v1_organization_periods_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcademicPeriodRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicPeriod"];
+                };
+            };
+        };
+    };
+    v1_organization_periods_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic period. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicPeriod"];
+                };
+            };
+        };
+    };
+    v1_organization_periods_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic period. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcademicPeriodRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicPeriod"];
+                };
+            };
+        };
+    };
+    v1_organization_periods_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic period. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAcademicPeriodRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicPeriod"];
+                };
+            };
+        };
+    };
+    v1_organization_periods_make_current_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic period. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicPeriod"];
                 };
             };
         };

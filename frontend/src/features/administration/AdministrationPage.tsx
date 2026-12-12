@@ -8,6 +8,8 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { Row } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
 
+import { InstitutionProfileForm, PeriodsPanel } from "./InstitutionPanel";
+
 export function ModulesPanel() {
   const { t, i18n } = useTranslation("administration");
   const { can, reload } = useAccess();
@@ -155,6 +157,8 @@ export default function AdministrationPage() {
     <>
       <h1>{t("title")}</h1>
       <ModulesPanel />
+      {can("organization.change_institutionprofile") && <InstitutionProfileForm />}
+      {can("organization.view_academicperiod") && <PeriodsPanel />}
       {can("identity.view_user") && <UsersPanel />}
       {can("access_control.view_role") && (
         <ResourceList

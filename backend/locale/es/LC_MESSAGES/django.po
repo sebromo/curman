@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:56-0500\n"
+"POT-Creation-Date: 2026-12-12 13:04-0500\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -28,7 +28,8 @@ msgstr "La contraseña actual es incorrecta."
 
 #: apps/access_control/accounts.py:90
 msgid "Password reset by e-mail is not enabled."
-msgstr "El restablecimiento de contraseña por correo electrónico no está habilitado."
+msgstr ""
+"El restablecimiento de contraseña por correo electrónico no está habilitado."
 
 #: apps/access_control/accounts.py:98
 msgid "CurMan password reset"
@@ -475,38 +476,131 @@ msgstr "Secretaría"
 msgid "Advisor"
 msgstr "Asesor"
 
-#: apps/organization/serializers.py:47
+#: apps/organization/models.py:263 apps/organization/models.py:301
+#: apps/regulatory_framework/models.py:276
+#: apps/regulatory_framework/models.py:526
+msgid "name"
+msgstr "nombre"
+
+#: apps/organization/models.py:264
+msgid "short name"
+msgstr "nombre corto"
+
+#: apps/organization/models.py:266
+msgid "institutional character"
+msgstr "carácter institucional"
+
+#: apps/organization/models.py:269
+msgid "As stated in the official record, e.g. 'Institución Universitaria'."
+msgstr ""
+"Tal como figura en el registro oficial, p. ej. 'Institución Universitaria'."
+
+#: apps/organization/models.py:271
+msgid "SNIES code"
+msgstr "código SNIES"
+
+#: apps/organization/models.py:272
+msgid "tax identification (NIT)"
+msgstr "identificación tributaria (NIT)"
+
+#: apps/organization/models.py:273
+msgid "city"
+msgstr "ciudad"
+
+#: apps/organization/models.py:274
+msgid "website"
+msgstr "sitio web"
+
+#: apps/organization/models.py:275
+msgid "primary color"
+msgstr "color primario"
+
+#: apps/organization/models.py:276
+msgid "secondary color"
+msgstr "color secundario"
+
+#: apps/organization/models.py:277
+msgid "logo"
+msgstr "logo"
+
+#: apps/organization/models.py:300 apps/regulatory_framework/models.py:274
+#: apps/regulatory_framework/models.py:524
+#: apps/regulatory_framework/models.py:561
+msgid "code"
+msgstr "código"
+
+#: apps/organization/models.py:303
+msgid "kind"
+msgstr "tipo"
+
+#: apps/organization/models.py:303
+msgid "e.g. semestre, año, trimestre"
+msgstr "p. ej. semestre, año, trimestre"
+
+#: apps/organization/models.py:305
+msgid "start date"
+msgstr "fecha de inicio"
+
+#: apps/organization/models.py:306
+msgid "end date"
+msgstr "fecha de fin"
+
+#: apps/organization/models.py:307
+msgid "current"
+msgstr "actual"
+
+#: apps/organization/serializers.py:49
 msgid "Use the reassign action to move a unit."
 msgstr "Use la acción de reasignación para mover una unidad."
 
-#: apps/organization/serializers.py:51
+#: apps/organization/serializers.py:53
 msgid "The parent unit is inactive."
 msgstr "La unidad superior está inactiva."
 
-#: apps/organization/services.py:26
+#: apps/organization/serializers.py:169
+msgid "The end date must be after the start date."
+msgstr "La fecha de fin debe ser posterior a la fecha de inicio."
+
+#: apps/organization/services.py:33
 msgid "A unit cannot be moved under itself or one of its descendants."
 msgstr ""
 "Una unidad no puede moverse bajo sí misma ni bajo una de sus dependientes."
 
-#: apps/organization/services.py:28
+#: apps/organization/services.py:35
 msgid "The new parent unit is inactive."
 msgstr "La nueva unidad superior está inactiva."
 
-#: apps/organization/services.py:62
+#: apps/organization/services.py:69
 msgid "Deactivate or move the active child units first."
 msgstr "Desactive o mueva primero las unidades dependientes activas."
 
-#: apps/organization/services.py:77
+#: apps/organization/services.py:84
 msgid "This account is already linked to a person."
 msgstr "Esta cuenta ya está vinculada a una persona."
 
-#: apps/organization/services.py:79
+#: apps/organization/services.py:86
 msgid "This person is already linked to an account."
 msgstr "Esta persona ya está vinculada a una cuenta."
 
-#: apps/organization/services.py:96
+#: apps/organization/services.py:103
 msgid "The link has already ended."
 msgstr "El vínculo ya finalizó."
+
+#: apps/organization/services.py:157
+msgid "Configure the institution profile first."
+msgstr "Configure primero el perfil institucional."
+
+#: apps/organization/services.py:162
+msgid "The logo must not exceed 512 KB."
+msgstr "El logo no debe superar 512 KB."
+
+#: apps/organization/services.py:165
+msgid "The logo must be a PNG or JPEG image."
+msgstr "El logo debe ser una imagen PNG o JPEG."
+
+#: apps/organization/services.py:181
+msgid "An inactive period cannot be the current one."
+msgstr "Un periodo inactivo no puede ser el actual."
 
 #: apps/regulatory_framework/admin.py:90
 msgid "Submit selected versions for review"
@@ -768,21 +862,10 @@ msgstr "estado jurídico"
 msgid "verification status"
 msgstr "estado de verificación"
 
-#: apps/regulatory_framework/models.py:274
-#: apps/regulatory_framework/models.py:524
-#: apps/regulatory_framework/models.py:561
-msgid "code"
-msgstr "código"
-
 #: apps/regulatory_framework/models.py:275
 #: apps/regulatory_framework/models.py:525
 msgid "domain"
 msgstr "dominio"
-
-#: apps/regulatory_framework/models.py:276
-#: apps/regulatory_framework/models.py:526
-msgid "name"
-msgstr "nombre"
 
 #: apps/regulatory_framework/models.py:278
 #: apps/regulatory_framework/models.py:320

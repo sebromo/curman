@@ -3105,6 +3105,92 @@ paths:
               schema:
                 $ref: '#/components/schemas/Committee'
           description: ''
+  /api/v1/organization/institution/:
+    get:
+      operationId: v1_organization_institution_retrieve
+      description: |-
+        Institution identity and branding. Readable without signing in (login page branding);
+        changes need `organization.change_institutionprofile` institution-wide.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstitutionProfile'
+          description: ''
+    put:
+      operationId: v1_organization_institution_update
+      description: |-
+        Institution identity and branding. Readable without signing in (login page branding);
+        changes need `organization.change_institutionprofile` institution-wide.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InstitutionProfileRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstitutionProfile'
+          description: ''
+  /api/v1/organization/institution/logo/:
+    get:
+      operationId: v1_organization_institution_logo_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+          description: ''
+        '404':
+          description: No response body
+    put:
+      operationId: v1_organization_institution_logo_update
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LogoUploadRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstitutionProfile'
+          description: ''
+    delete:
+      operationId: v1_organization_institution_logo_destroy
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/organization/memberships/:
     get:
       operationId: v1_organization_memberships_list
@@ -3360,6 +3446,157 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Person'
+          description: ''
+  /api/v1/organization/periods/:
+    get:
+      operationId: v1_organization_periods_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAcademicPeriodList'
+          description: ''
+    post:
+      operationId: v1_organization_periods_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcademicPeriodRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicPeriod'
+          description: ''
+  /api/v1/organization/periods/{id}/:
+    get:
+      operationId: v1_organization_periods_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este academic period.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicPeriod'
+          description: ''
+    put:
+      operationId: v1_organization_periods_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este academic period.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcademicPeriodRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicPeriod'
+          description: ''
+    patch:
+      operationId: v1_organization_periods_partial_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este academic period.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAcademicPeriodRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicPeriod'
+          description: ''
+  /api/v1/organization/periods/{id}/make-current/:
+    post:
+      operationId: v1_organization_periods_make_current_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este academic period.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicPeriod'
           description: ''
   /api/v1/organization/reorganizations/:
     get:
@@ -4847,6 +5084,79 @@ paths:
           description: No response body
 components:
   schemas:
+    AcademicPeriod:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          title: Código
+          maxLength: 20
+        name:
+          type: string
+          title: Nombre
+          maxLength: 120
+        kind:
+          type: string
+          title: Tipo
+          description: p. ej. semestre, año, trimestre
+          maxLength: 40
+        start_date:
+          type: string
+          format: date
+          title: Fecha de inicio
+        end_date:
+          type: string
+          format: date
+          title: Fecha de fin
+        is_current:
+          type: boolean
+          readOnly: true
+          title: Actual
+        is_active:
+          type: boolean
+      required:
+      - code
+      - end_date
+      - id
+      - is_current
+      - name
+      - start_date
+    AcademicPeriodRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          title: Código
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          title: Nombre
+          maxLength: 120
+        kind:
+          type: string
+          title: Tipo
+          description: p. ej. semestre, año, trimestre
+          maxLength: 40
+        start_date:
+          type: string
+          format: date
+          title: Fecha de inicio
+        end_date:
+          type: string
+          format: date
+          title: Fecha de fin
+        is_active:
+          type: boolean
+      required:
+      - code
+      - end_date
+      - name
+      - start_date
     AccessKindEnum:
       enum:
       - official_publisher
@@ -6420,6 +6730,112 @@ components:
         * `active` - Activo
         * `closed` - Cerrado
         * `cancelled` - Cancelado
+    InstitutionProfile:
+      type: object
+      properties:
+        name:
+          type: string
+          title: Nombre
+          maxLength: 300
+        short_name:
+          type: string
+          title: Nombre corto
+          maxLength: 60
+        legal_character:
+          type: string
+          title: Carácter institucional
+          description: Tal como figura en el registro oficial, p. ej. 'Institución
+            Universitaria'.
+          maxLength: 120
+        snies_code:
+          type: string
+          title: Código SNIES
+          maxLength: 20
+        tax_id:
+          type: string
+          title: Identificación tributaria (NIT)
+          maxLength: 30
+        city:
+          type: string
+          title: Ciudad
+          maxLength: 120
+        website:
+          title: Sitio web
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        primary_color:
+          type: string
+          title: Color primario
+          maxLength: 7
+        secondary_color:
+          type: string
+          title: Color secundario
+          maxLength: 7
+        has_logo:
+          type: boolean
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - has_logo
+      - name
+      - updated_at
+    InstitutionProfileRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          title: Nombre
+          maxLength: 300
+        short_name:
+          type: string
+          title: Nombre corto
+          maxLength: 60
+        legal_character:
+          type: string
+          title: Carácter institucional
+          description: Tal como figura en el registro oficial, p. ej. 'Institución
+            Universitaria'.
+          maxLength: 120
+        snies_code:
+          type: string
+          title: Código SNIES
+          maxLength: 20
+        tax_id:
+          type: string
+          title: Identificación tributaria (NIT)
+          maxLength: 30
+        city:
+          type: string
+          title: Ciudad
+          maxLength: 120
+        website:
+          title: Sitio web
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        primary_color:
+          type: string
+          minLength: 1
+          title: Color primario
+          maxLength: 7
+        secondary_color:
+          type: string
+          minLength: 1
+          title: Color secundario
+          maxLength: 7
+      required:
+      - name
     InstrumentRelation:
       type: object
       properties:
@@ -6582,6 +6998,14 @@ components:
       required:
       - password
       - username
+    LogoUploadRequest:
+      type: object
+      properties:
+        file:
+          type: string
+          format: binary
+      required:
+      - file
     Mapping:
       type: object
       properties:
@@ -6840,6 +7264,29 @@ components:
       - curriculum_version
       - description
       - kind
+    PaginatedAcademicPeriodList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AcademicPeriod'
     PaginatedAccountList:
       type: object
       required:
@@ -7807,6 +8254,34 @@ components:
           minLength: 1
       required:
       - new_password
+    PatchedAcademicPeriodRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          title: Código
+          maxLength: 20
+        name:
+          type: string
+          minLength: 1
+          title: Nombre
+          maxLength: 120
+        kind:
+          type: string
+          title: Tipo
+          description: p. ej. semestre, año, trimestre
+          maxLength: 40
+        start_date:
+          type: string
+          format: date
+          title: Fecha de inicio
+        end_date:
+          type: string
+          format: date
+          title: Fecha de fin
+        is_active:
+          type: boolean
     PatchedAccountRequest:
       type: object
       description: User administration. Superuser/staff flags are operator-only and

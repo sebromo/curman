@@ -61,7 +61,7 @@ describe("password flows", () => {
     await user.type(screen.getByLabelText("Confirmar nueva contraseña"), "Different-123");
     await user.click(screen.getByRole("button", { name: "Guardar contraseña" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Las contraseñas no coinciden.");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls.some(([path]) => path.includes("password-reset"))).toBe(false);
   });
 
   it("confirms a reset with the link's uid and token", async () => {

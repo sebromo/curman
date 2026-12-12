@@ -280,3 +280,14 @@ textarea {
   padding-inline-start: 1rem;
   font-size: 0.85em;
 }
+
+.brand-logo {
+  max-height: 2.5rem;
+  width: auto;
+}
+
+.logo-preview {
+  max-height: 4rem;
+  width: auto;
+  align-self: center;
+}

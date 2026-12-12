@@ -1,3 +1,4 @@
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from . import views
@@ -10,6 +11,11 @@ router.register("people", views.PersonViewSet, basename="person")
 router.register("appointments", views.AppointmentViewSet, basename="appointment")
 router.register("committees", views.CommitteeViewSet, basename="committee")
 router.register("memberships", views.CommitteeMembershipViewSet, basename="membership")
+router.register("periods", views.AcademicPeriodViewSet, basename="academic-period")
 router.register("user-links", views.UserPersonLinkViewSet, basename="user-link")
 
-urlpatterns = router.urls
+urlpatterns = [
+    path("institution/", views.InstitutionProfileView.as_view(), name="institution-profile"),
+    path("institution/logo/", views.InstitutionLogoView.as_view(), name="institution-logo"),
+    *router.urls,
+]
