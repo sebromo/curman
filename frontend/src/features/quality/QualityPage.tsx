@@ -1,17 +1,22 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useAccess } from "@/app/AccessContext";
 import ResourceList, { display } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
 
-import { KINDS, QUALITY, SUBJECTS } from "./api";
+import { KINDS, QUALITY } from "./api";
 import ProcessDetail from "./ProcessDetail";
+import ProcessCreateWizard from "./ProcessCreateWizard";
 
 export default function QualityPage() {
   const { t } = useTranslation("quality");
+  const { can } = useAccess();
   const format = useFormatters();
   const [kind, setKind] = useState<(typeof KINDS)[number]>("self_evaluation");
   const [selected, setSelected] = useState<number | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [listRefresh, setListRefresh] = useState(0);
 
   return (
     <>
@@ -33,13 +38,30 @@ export default function QualityPage() {
           </button>
         ))}
       </div>
+      {can("quality_processes.add_qualityprocess") && (
+        <div className="form-actions">
+          <button type="button" onClick={() => setCreating((current) => !current)}>
+            {t("wizard.title")}
+          </button>
+        </div>
+      )}
+      {creating && (
+        <ProcessCreateWizard
+          key={kind}
+          kind={kind}
+          onCancel={() => setCreating(false)}
+          onCreated={(id) => {
+            setCreating(false);
+            setSelected(id);
+            setListRefresh((current) => current + 1);
+          }}
+        />
+      )}
       {selected !== null && <ProcessDetail id={selected} onClose={() => setSelected(null)} />}
       <ResourceList
-        key={kind}
+        key={`${kind}-${listRefresh}`}
         title={t(`kind.${kind}`)}
         endpoint={`${QUALITY}/processes/?kind=${kind}`}
-        createPermission="quality_processes.add_qualityprocess"
-        fixedValues={{ kind }}
         columns={[
           { key: "name", label: t("columns.name") },
           {
@@ -58,41 +80,6 @@ export default function QualityPage() {
             label: t("columns.referenceDate"),
             render: (row) => (row.reference_date ? format.day(display(row.reference_date)) : ""),
           },
-        ]}
-        fields={[
-          { name: "name", label: t("columns.name"), type: "text", required: true },
-          ...(kind === "self_evaluation"
-            ? []
-            : [
-                {
-                  name: "process_type",
-                  label: t("columns.procedure"),
-                  type: "relation" as const,
-                  endpoint: `/api/v1/regulatory/process-types/?domain=${kind === "accreditation" ? "cna" : "men"}`,
-                  required: true,
-                },
-              ]),
-          {
-            name: "subject_kind",
-            label: t("columns.subject"),
-            type: "select",
-            required: true,
-            options: SUBJECTS.map((s) => ({ value: s, label: t(`subject.${s}`) })),
-          },
-          {
-            name: "program",
-            label: t("columns.program"),
-            type: "relation",
-            endpoint: "/api/v1/curriculum/programs/",
-          },
-          {
-            name: "responsible_unit",
-            label: t("columns.unit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
-          },
-          { name: "reference_date", label: t("columns.referenceDate"), type: "date" },
-          { name: "description", label: t("columns.description"), type: "textarea" },
         ]}
         rowActions={[
           {

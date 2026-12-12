@@ -14,12 +14,22 @@ import {
   PARTICIPANT_ROLES,
   QUALITY,
   REQUIREMENT_STATUSES,
+  getFindings,
   getHistory,
+  getPreviousProcesses,
   getProcess,
   getReadiness,
   processAction,
+  updateProcess,
 } from "./api";
-import type { QualityProcess, Readiness, StatusChange } from "./api";
+import type {
+  Finding,
+  PaginatedQualityProcessList,
+  QualityProcess,
+  QualityProcessRelation,
+  Readiness,
+  StatusChange,
+} from "./api";
 
 function text(form: FormData, name: string): string {
   const value = form.get(name);
@@ -97,6 +107,12 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
   const [process, setProcess] = useState<QualityProcess | null>(null);
   const [readiness, setReadiness] = useState<Readiness | null>(null);
   const [history, setHistory] = useState<StatusChange[]>([]);
+  const [previousProcesses, setPreviousProcesses] = useState<QualityProcessRelation[]>([]);
+  const [previousCandidates, setPreviousCandidates] = useState<QualityProcess[]>([]);
+  const [previousLoadError, setPreviousLoadError] = useState<string | null>(null);
+  const [findings, setFindings] = useState<Finding[]>([]);
+  const [selectedFindingIds, setSelectedFindingIds] = useState<number[]>([]);
+  const [selectedPreviousIds, setSelectedPreviousIds] = useState<number[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [refresh, setRefresh] = useState(0);
@@ -104,12 +120,20 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([getProcess(id), getReadiness(id), getHistory(id)])
-      .then(([p, r, h]) => {
+    Promise.all([
+      getProcess(id),
+      getReadiness(id),
+      getHistory(id),
+      getPreviousProcesses(id),
+      getFindings(id),
+    ])
+      .then(([p, r, h, prior, findingPage]) => {
         if (cancelled) return;
         setProcess(p);
         setReadiness(r);
         setHistory(h);
+        setPreviousProcesses(prior.results);
+        setFindings(findingPage.results);
       })
       .catch(() => {
         if (!cancelled) setLoadError(true);
@@ -119,14 +143,97 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
     };
   }, [id, refresh]);
 
-  async function run(action: string, body?: unknown) {
+  useEffect(() => {
+    if (!process) return;
+    const subjectFilter =
+      process.subject_kind === "program"
+        ? process.program
+          ? `program=${String(process.program)}`
+          : null
+        : process.responsible_unit
+          ? `responsible_unit=${String(process.responsible_unit)}`
+          : null;
+    if (!subjectFilter) return;
+    let cancelled = false;
+    const statuses = ["closed", "archived"] as const;
+    Promise.all(
+      statuses.map((status) =>
+        apiRequest<PaginatedQualityProcessList>(
+          `${QUALITY}/processes/?${subjectFilter}&kind=${process.kind}&status=${status}&limit=200`,
+        ),
+      ),
+    )
+      .then((pages) => {
+        if (!cancelled) {
+          setPreviousLoadError(null);
+          setSelectedPreviousIds([]);
+          setPreviousCandidates(pages.flatMap((page) => page.results));
+        }
+      })
+      .catch((caught: unknown) => {
+        if (!cancelled) {
+          setPreviousLoadError(caught instanceof ApiError ? caught.message : t("errors.failed"));
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [process, refresh, t]);
+
+  async function run(action: string, body?: unknown): Promise<boolean> {
     setError(null);
     try {
       await processAction(id, action, body);
       bump();
+      return true;
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.message : t("errors.failed"));
+      return false;
+    }
+  }
+
+  async function saveTimeframe(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setError(null);
+    try {
+      await updateProcess(id, {
+        planned_start: text(form, "planned_start") || null,
+        planned_end: text(form, "planned_end") || null,
+        observation_start: text(form, "observation_start") || null,
+        observation_end: text(form, "observation_end") || null,
+      });
+      bump();
     } catch (caught) {
       setError(caught instanceof ApiError ? caught.message : t("errors.failed"));
     }
+  }
+
+  async function createImprovementPlan(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (selectedFindingIds.length === 0) {
+      setError(t("plan.selectFinding"));
+      return;
+    }
+    const form = new FormData(event.currentTarget);
+    const saved = await run("improvement-plan", {
+      findings: selectedFindingIds,
+      title: text(form, "title"),
+      start_date: text(form, "start_date"),
+      end_date: text(form, "end_date"),
+    });
+    if (saved) setSelectedFindingIds([]);
+  }
+
+  async function linkPreviousProcesses(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (selectedPreviousIds.length === 0) return;
+    const form = new FormData(event.currentTarget);
+    const saved = await run("link-previous-processes", {
+      previous_processes: selectedPreviousIds,
+      previous_process_relation: text(form, "previous_process_relation"),
+    });
+    if (saved) setSelectedPreviousIds([]);
   }
 
   function onTransition(event: SubmitEvent<HTMLFormElement>, to: string) {
@@ -155,6 +262,16 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
     process.status,
   );
   const external = process.kind !== "self_evaluation";
+  const availablePreviousProcesses = previousCandidates.filter(
+    (candidate) =>
+      candidate.id !== id &&
+      !previousProcesses.some((relation) => relation.previous_process === candidate.id),
+  );
+  const planEligibleFindings = findings.filter(
+    (finding) =>
+      (finding.kind === "weakness" || finding.kind === "recommendation") &&
+      finding.improvement_plan === null,
+  );
 
   return (
     <section className="card detail" aria-labelledby="process-title">
@@ -177,6 +294,22 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         </dd>
         <dt>{t("columns.referenceDate")}</dt>
         <dd>{process.reference_date ? format.day(process.reference_date) : "—"}</dd>
+        {process.period_label && (
+          <>
+            <dt>{t("wizard.period")}</dt>
+            <dd>{process.period_label}</dd>
+          </>
+        )}
+        <dt>{t("wizard.plannedWindow")}</dt>
+        <dd>
+          {process.planned_start ? format.day(process.planned_start) : "—"} –{" "}
+          {process.planned_end ? format.day(process.planned_end) : "—"}
+        </dd>
+        <dt>{t("wizard.observationWindow")}</dt>
+        <dd>
+          {process.observation_start ? format.day(process.observation_start) : "—"} –{" "}
+          {process.observation_end ? format.day(process.observation_end) : "—"}
+        </dd>
         <dt>{t("columns.version")}</dt>
         <dd>
           {process.framework_version_label ?? t("version.none")}
@@ -199,6 +332,58 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
           </>
         )}
       </dl>
+      {canChange && !locked && (
+        <form
+          key={refresh}
+          className="inline-form"
+          aria-label={t("wizard.timeframe")}
+          onSubmit={(event) => void saveTimeframe(event)}
+        >
+          <h3>{t("schedule.title")}</h3>
+          <p className="muted">{t("schedule.help")}</p>
+          <div className="field">
+            <label htmlFor="edit-planned-start">{t("wizard.plannedStart")}</label>
+            <input
+              id="edit-planned-start"
+              name="planned_start"
+              type="date"
+              defaultValue={process.planned_start ?? ""}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="edit-planned-end">{t("wizard.plannedEnd")}</label>
+            <input
+              id="edit-planned-end"
+              name="planned_end"
+              type="date"
+              min={process.planned_start ?? undefined}
+              defaultValue={process.planned_end ?? ""}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="edit-observation-start">{t("wizard.observationStart")}</label>
+            <input
+              id="edit-observation-start"
+              name="observation_start"
+              type="date"
+              defaultValue={process.observation_start ?? ""}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="edit-observation-end">{t("wizard.observationEnd")}</label>
+            <input
+              id="edit-observation-end"
+              name="observation_end"
+              type="date"
+              min={process.observation_start ?? undefined}
+              defaultValue={process.observation_end ?? ""}
+            />
+          </div>
+          <div className="form-actions">
+            <button type="submit">{t("actions.save")}</button>
+          </div>
+        </form>
+      )}
       {error && (
         <p className="error" role="alert">
           {error}
@@ -345,6 +530,71 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         ]}
       />
 
+      <section aria-labelledby="previous-processes-title">
+        <h3 id="previous-processes-title">{t("sections.previousProcesses")}</h3>
+        {previousProcesses.length === 0 ? (
+          <p>{t("history.noPreviousProcesses")}</p>
+        ) : (
+          <ul>
+            {previousProcesses.map((relation) => (
+              <li key={relation.id}>
+                {relation.previous_process_name} —{" "}
+                {t(`wizard.relation.${relation.previous_process_relation}`)} —{" "}
+                {t(`status.${relation.previous_process_status}`)}
+                {relation.previous_process_reference_date &&
+                  ` (${format.day(relation.previous_process_reference_date)})`}
+              </li>
+            ))}
+          </ul>
+        )}
+        {previousLoadError && (
+          <p className="error" role="alert">
+            {previousLoadError}
+          </p>
+        )}
+        {canChange && !locked && availablePreviousProcesses.length > 0 && (
+          <form className="inline-form" onSubmit={(event) => void linkPreviousProcesses(event)}>
+            <h4>{t("history.linkPreviousProcesses")}</h4>
+            <div className="field">
+              <label htmlFor="detail-previous-relation">{t("wizard.relationType")}</label>
+              <select id="detail-previous-relation" name="previous_process_relation">
+                {(["continuity", "renewal", "reference"] as const).map((value) => (
+                  <option key={value} value={value}>
+                    {t(`wizard.relation.${value}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {availablePreviousProcesses.map((candidate) => (
+              <label className="check-option" key={candidate.id}>
+                <input
+                  type="checkbox"
+                  checked={selectedPreviousIds.includes(candidate.id)}
+                  onChange={(event) => {
+                    setSelectedPreviousIds((current) =>
+                      event.target.checked
+                        ? [...current, candidate.id]
+                        : current.filter((value) => value !== candidate.id),
+                    );
+                  }}
+                />
+                {candidate.name} — {t(`status.${candidate.status}`)}
+              </label>
+            ))}
+            <div className="form-actions">
+              <button type="submit" disabled={selectedPreviousIds.length === 0}>
+                {t("history.link")}
+              </button>
+            </div>
+          </form>
+        )}
+        {canChange &&
+          !locked &&
+          !previousLoadError &&
+          availablePreviousProcesses.length === 0 &&
+          previousProcesses.length === 0 && <p>{t("wizard.noPreviousProcesses")}</p>}
+      </section>
+
       <ResourceList
         title={t("sections.participants")}
         endpoint={`${QUALITY}/participants/?process=${String(id)}`}
@@ -423,31 +673,37 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         ]}
       />
 
-      {canChange && (
+      {canChange && planEligibleFindings.length === 0 && (
+        <p className="muted">{t("plan.noSelectableFindings")}</p>
+      )}
+      {canChange && planEligibleFindings.length > 0 && (
         <form
           className="inline-form"
           aria-label={t("plan.title")}
-          onSubmit={(event) => {
-            event.preventDefault();
-            const form = new FormData(event.currentTarget);
-            const ids = text(form, "findings")
-              .split(",")
-              .map((v) => Number(v.trim()))
-              .filter((v) => Number.isInteger(v) && v > 0);
-            void run("improvement-plan", {
-              findings: ids,
-              title: text(form, "title"),
-              start_date: text(form, "start_date"),
-              end_date: text(form, "end_date"),
-            });
-          }}
+          onSubmit={(event) => void createImprovementPlan(event)}
         >
           <h3>{t("plan.title")}</h3>
           <p className="muted">{t("plan.help")}</p>
-          <div className="field">
-            <label htmlFor="plan-findings">{t("plan.findings")}</label>
-            <input id="plan-findings" name="findings" required />
-          </div>
+          <fieldset>
+            <legend>{t("plan.findings")}</legend>
+            {planEligibleFindings.map((finding) => (
+              <label className="check-option" key={finding.id}>
+                <input
+                  type="checkbox"
+                  checked={selectedFindingIds.includes(finding.id)}
+                  onChange={(event) => {
+                    setSelectedFindingIds((current) =>
+                      event.target.checked
+                        ? [...current, finding.id]
+                        : current.filter((value) => value !== finding.id),
+                    );
+                  }}
+                />
+                {finding.requirement_code && `${finding.requirement_code} — `}
+                {finding.description}
+              </label>
+            ))}
+          </fieldset>
           <div className="field">
             <label htmlFor="plan-title">{t("plan.name")}</label>
             <input id="plan-title" name="title" required />
@@ -461,7 +717,9 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
             <input id="plan-end" name="end_date" type="date" required />
           </div>
           <div className="form-actions">
-            <button type="submit">{t("plan.create")}</button>
+            <button type="submit" disabled={selectedFindingIds.length === 0}>
+              {t("plan.create")}
+            </button>
           </div>
         </form>
       )}

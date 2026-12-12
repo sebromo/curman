@@ -105,6 +105,14 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         view_permission="improvement_plans.view_improvementplan",
     ),
     ModuleDefinition(
+        "indicators",
+        "Indicadores",
+        "Indicators",
+        "Definición, seguimiento y trazabilidad de indicadores institucionales",
+        requires=("organization", "evidence"),
+        view_permission="indicators.view_indicatordefinition",
+    ),
+    ModuleDefinition(
         "quality_processes",
         "Procesos de calidad",
         "Quality processes",

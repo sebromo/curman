@@ -974,6 +974,42 @@ msgstr "Un proceso institucional no tiene programa."
 msgid "Choose the responsible unit."
 msgstr "Elija la unidad responsable."
 
+#: apps/quality_processes/models.py
+msgid "Continues a previous process"
+msgstr "Continúa un proceso anterior"
+
+#: apps/quality_processes/models.py
+msgid "Prepares a renewal"
+msgstr "Prepara una renovación"
+
+#: apps/quality_processes/models.py
+msgid "Uses as reference"
+msgstr "Usa como referencia"
+
+#: apps/quality_processes/services.py
+msgid "A previous process can only be selected once."
+msgstr "Un proceso anterior solo puede seleccionarse una vez."
+
+#: apps/quality_processes/services.py
+msgid "One or more selected processes do not exist."
+msgstr "Uno o más procesos seleccionados no existen."
+
+#: apps/quality_processes/services.py
+msgid "A process cannot refer to itself."
+msgstr "Un proceso no puede relacionarse consigo mismo."
+
+#: apps/quality_processes/services.py
+msgid "Only closed or archived processes can be linked as history."
+msgstr "Solo se pueden relacionar como historial procesos cerrados o archivados."
+
+#: apps/quality_processes/services.py
+msgid "Previous processes must have the same institutional subject."
+msgstr "Los procesos anteriores deben corresponder al mismo sujeto institucional."
+
+#: apps/quality_processes/services.py
+msgid "Choose a valid relationship type."
+msgstr "Elija un tipo de relación válido."
+
 #: apps/quality_processes/services.py:135
 #: apps/quality_processes/services.py:252
 msgid "The process can no longer change."
@@ -1484,3 +1520,153 @@ msgid "This record can only be changed while its parent is a draft."
 msgstr ""
 "Este registro solo puede modificarse mientras su elemento superior sea un "
 "borrador."
+
+#: apps/indicators/models.py
+msgid "Count"
+msgstr "Conteo"
+
+#: apps/indicators/models.py
+msgid "Percentage"
+msgstr "Porcentaje"
+
+#: apps/indicators/models.py
+msgid "Rate"
+msgstr "Tasa"
+
+#: apps/indicators/models.py
+msgid "Average"
+msgstr "Promedio"
+
+#: apps/indicators/models.py
+msgid "Ratio"
+msgstr "Razón"
+
+#: apps/indicators/models.py
+msgid "Currency"
+msgstr "Moneda"
+
+#: apps/indicators/models.py
+msgid "Monthly"
+msgstr "Mensual"
+
+#: apps/indicators/models.py
+msgid "Quarterly"
+msgstr "Trimestral"
+
+#: apps/indicators/models.py
+msgid "Semester"
+msgstr "Semestral"
+
+#: apps/indicators/models.py
+msgid "Annual"
+msgstr "Anual"
+
+#: apps/indicators/models.py
+msgid "Event-based"
+msgstr "Por evento"
+
+#: apps/indicators/models.py
+msgid "Retired"
+msgstr "Retirado"
+
+#: apps/indicators/models.py
+msgid "The responsible unit is inactive."
+msgstr "La unidad responsable está inactiva."
+
+#: apps/indicators/models.py
+msgid "Published or retired definitions cannot be edited."
+msgstr "Las definiciones publicadas o retiradas no se pueden editar."
+
+#: apps/indicators/models.py
+msgid "An observation cannot be overwritten; add a revision."
+msgstr "No se puede sobrescribir una observación; agregue una revisión."
+
+#: apps/indicators/models.py
+msgid "Indicator observations cannot be deleted."
+msgstr "No se pueden eliminar las observaciones de indicadores."
+
+#: apps/indicators/models.py
+msgid "Observation revisions cannot be modified."
+msgstr "No se pueden modificar las revisiones de observaciones."
+
+#: apps/indicators/models.py
+msgid "Observation revisions cannot be deleted."
+msgstr "No se pueden eliminar las revisiones de observaciones."
+
+#: apps/indicators/services.py
+msgid "Only draft indicator definitions can be edited."
+msgstr "Solo se pueden editar definiciones de indicadores en borrador."
+
+#: apps/indicators/services.py
+msgid "A new version can only start from the current published version."
+msgstr "Una nueva versión solo puede partir de la versión publicada vigente."
+
+#: apps/indicators/services.py apps/indicators/serializers.py
+msgid "Explain why a new version is needed."
+msgstr "Explique por qué se necesita una nueva versión."
+
+#: apps/indicators/services.py
+msgid "A draft version already exists for this indicator; edit or retire it first."
+msgstr ""
+"Ya existe una versión en borrador de este indicador; edítela o retírela "
+"primero."
+
+#: apps/indicators/services.py
+msgid "Only a draft indicator definition can be published."
+msgstr "Solo se puede publicar una definición de indicador en borrador."
+
+#: apps/indicators/services.py
+msgid "A new version must start after the current version."
+msgstr "Una nueva versión debe iniciar después de la versión vigente."
+
+#: apps/indicators/services.py
+msgid "Only the current published definition can be retired."
+msgstr "Solo se puede retirar la definición publicada vigente."
+
+#: apps/indicators/services.py
+msgid "Enter numerator and denominator, not a value."
+msgstr "Ingrese el numerador y el denominador, no un valor directo."
+
+#: apps/indicators/services.py
+msgid "This measurement needs both numerator and denominator."
+msgstr "Esta medición requiere numerador y denominador."
+
+#: apps/indicators/services.py
+msgid "The denominator must be greater than zero."
+msgstr "El denominador debe ser mayor que cero."
+
+#: apps/indicators/services.py
+msgid "Enter a value for this measurement type."
+msgstr "Ingrese un valor para este tipo de medición."
+
+#: apps/indicators/services.py
+msgid "This measurement type accepts a direct value only."
+msgstr "Este tipo de medición solo acepta un valor directo."
+
+#: apps/indicators/services.py
+msgid "A count cannot be negative."
+msgstr "Un conteo no puede ser negativo."
+
+#: apps/indicators/services.py
+msgid "Observations require a current published definition."
+msgstr "Las observaciones requieren una definición publicada vigente."
+
+#: apps/indicators/services.py
+msgid "The unit is outside the indicator scope."
+msgstr "La unidad está fuera del alcance del indicador."
+
+#: apps/indicators/services.py
+msgid "An observation already exists for this definition, period and unit."
+msgstr "Ya existe una observación para esta definición, periodo y unidad."
+
+#: apps/indicators/serializers.py
+msgid "Enter the period this observation represents."
+msgstr "Ingrese el periodo que representa esta observación."
+
+#: apps/indicators/serializers.py
+msgid "Describe the source of this observation."
+msgstr "Describa la fuente de esta observación."
+
+#: apps/indicators/serializers.py
+msgid "Describe the source for this revision."
+msgstr "Describa la fuente de esta revisión."

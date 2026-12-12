@@ -75,10 +75,37 @@
     "open": "Open",
     "close": "Close",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "retry": "Retry"
+  },
+  "wizard": {
+    "title": "Create quality process",
+    "steps": "Process creation steps",
+    "scope": "Process and subject",
+    "timeframe": "Period and observation window",
+    "history": "Historical continuity",
+    "period": "Primary academic period",
+    "plannedWindow": "Planned window",
+    "observationWindow": "Observation period",
+    "plannedStart": "Planned process start",
+    "plannedEnd": "Planned process end",
+    "observationStart": "Observation period start",
+    "observationEnd": "Observation period end",
+    "historyHelp": "You can link closed or archived processes for the same program or unit. The relationship preserves historical context and does not modify the earlier process.",
+    "noPreviousProcesses": "No closed or archived processes are available for this subject.",
+    "relationType": "Relationship to the selected processes",
+    "relation": {
+      "continuity": "Continues the previous process",
+      "renewal": "Prepares a renewal",
+      "reference": "Uses as reference"
+    },
+    "next": "Continue",
+    "back": "Back",
+    "create": "Create process"
   },
   "sections": {
     "requirements": "Framework requirements",
+    "previousProcesses": "Related previous processes",
     "participants": "Participants",
     "findings": "Findings",
     "history": "Status history"
@@ -114,10 +141,16 @@
     "statusFor": "Status of {{code}}",
     "naReason": "Why does it not apply?"
   },
+  "schedule": {
+    "title": "Schedule and observation period",
+    "help": "Adjust dates while the process is unlocked. The observation period defines the information interval to be analyzed."
+  },
   "plan": {
     "title": "Create improvement plan",
-    "help": "Enter the numbers of the findings (weaknesses or recommendations) separated by commas; each becomes an action.",
-    "findings": "Findings",
+    "help": "Select the weaknesses and recommendations that should become actions in the plan.",
+    "findings": "Eligible findings",
+    "noSelectableFindings": "There are no unlinked weaknesses or recommendations.",
+    "selectFinding": "Select at least one finding.",
     "name": "Plan title",
     "start": "Start",
     "end": "End",
@@ -136,7 +169,10 @@
     "recorded": "Decision recorded: {{outcome}}, resolution {{number}} of {{date}}."
   },
   "history": {
-    "empty": "No status changes."
+    "empty": "No status changes.",
+    "noPreviousProcesses": "No previous processes are linked.",
+    "linkPreviousProcesses": "Link closed or archived processes",
+    "link": "Link processes"
   },
   "errors": {
     "failed": "The operation could not be completed.",

@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "apps.learning_outcomes",
     "apps.improvement_plans",
     "apps.quality_processes",
+    "apps.indicators",
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -140,6 +141,8 @@ EVIDENCE_LINK_TARGETS: dict[str, str | None] = {
     "quality_processes.qualityprocess": "responsible_unit",
     "quality_processes.requirement": "process__responsible_unit",
     "quality_processes.finding": "process__responsible_unit",
+    "indicators.indicatordefinition": "responsible_unit",
+    "indicators.indicatorobservation": "responsible_unit",
 }
 # Separation of duties: whoever uploaded a version cannot verify it (institutional decision).
 EVIDENCE_SEPARATE_VERIFIER = env.bool("CURMAN_EVIDENCE_SEPARATE_VERIFIER", default=True)
@@ -195,6 +198,9 @@ SPECTACULAR_SETTINGS = {
         "QualityDecisionOutcomeEnum": "apps.quality_processes.models.DecisionOutcome",
         "QualitySubjectKindEnum": "apps.quality_processes.models.SubjectKind",
         "RegulatorySubjectKindEnum": "apps.regulatory_framework.models.SubjectKind",
+        "IndicatorMeasurementTypeEnum": "apps.indicators.models.MeasurementType",
+        "IndicatorFrequencyEnum": "apps.indicators.models.Frequency",
+        "IndicatorDefinitionStatusEnum": "apps.indicators.models.DefinitionStatus",
     },
 }
 

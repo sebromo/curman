@@ -410,6 +410,118 @@ def test_api_flow_and_readiness(
     assert len(dossier["requirements"]) == 3
 
 
+def test_process_creation_can_link_closed_history(
+    coordinator: User,
+    process: QualityProcess,
+    program: AcademicProgram,
+    cna: dict[str, Any],
+) -> None:
+    QualityProcess.objects.filter(pk=process.pk).update(status=ProcessStatus.CLOSED)
+    c = client_for(coordinator)
+    response = c.post(
+        "/api/v1/quality/processes/",
+        {
+            "kind": "accreditation",
+            "process_type": cna["type"].pk,
+            "subject_kind": "program",
+            "program": program.pk,
+            "name": "Renovación TDS",
+            "reference_date": "2028-03-01",
+            "observation_start": "2024-01-01",
+            "observation_end": "2027-12-31",
+            "previous_processes": [process.pk],
+            "previous_process_relation": "renewal",
+        },
+        format="json",
+    )
+    assert response.status_code == 201, response.json()
+    process_id = response.json()["id"]
+    assert response.json()["observation_start"] == "2024-01-01"
+    links = c.get(f"/api/v1/quality/processes/{process_id}/previous-processes/")
+    assert links.status_code == 200
+    assert links.json()["results"][0]["previous_process"] == process.pk
+    assert links.json()["results"][0]["previous_process_relation"] == "renewal"
+
+
+def test_process_creation_rejects_reversed_observation_window(
+    coordinator: User, program: AcademicProgram, cna: dict[str, Any]
+) -> None:
+    response = client_for(coordinator).post(
+        "/api/v1/quality/processes/",
+        {
+            "kind": "accreditation",
+            "process_type": cna["type"].pk,
+            "subject_kind": "program",
+            "program": program.pk,
+            "name": "Acreditación TDS",
+            "observation_start": "2027-01-01",
+            "observation_end": "2026-12-31",
+        },
+        format="json",
+    )
+    assert response.status_code == 400
+
+
+def test_process_observation_window_can_be_updated(
+    coordinator: User, process: QualityProcess
+) -> None:
+    response = client_for(coordinator).patch(
+        f"/api/v1/quality/processes/{process.pk}/",
+        {"observation_start": "2024-01-01", "observation_end": "2026-12-31"},
+        format="json",
+    )
+    assert response.status_code == 200
+    assert response.json()["observation_start"] == "2024-01-01"
+    assert response.json()["observation_end"] == "2026-12-31"
+
+
+def test_link_previous_process_endpoint(
+    coordinator: User,
+    process: QualityProcess,
+    program: AcademicProgram,
+    cna: dict[str, Any],
+) -> None:
+    QualityProcess.objects.filter(pk=process.pk).update(status=ProcessStatus.CLOSED)
+    current = services.create_process(
+        data={
+            "kind": "accreditation",
+            "process_type": cna["type"],
+            "subject_kind": "program",
+            "program": program,
+            "name": "Nueva acreditación TDS",
+        },
+        actor=coordinator,
+    )
+    response = client_for(coordinator).post(
+        f"/api/v1/quality/processes/{current.pk}/link-previous-processes/",
+        {"previous_processes": [process.pk], "previous_process_relation": "continuity"},
+        format="json",
+    )
+    assert response.status_code == 200, response.json()
+    assert response.json()["results"][0]["previous_process"] == process.pk
+
+
+def test_process_creation_rejects_active_previous_process(
+    coordinator: User,
+    process: QualityProcess,
+    program: AcademicProgram,
+    cna: dict[str, Any],
+) -> None:
+    response = client_for(coordinator).post(
+        "/api/v1/quality/processes/",
+        {
+            "kind": "accreditation",
+            "process_type": cna["type"].pk,
+            "subject_kind": "program",
+            "program": program.pk,
+            "name": "Nueva acreditación TDS",
+            "previous_processes": [process.pk],
+        },
+        format="json",
+    )
+    assert response.status_code == 400
+
+
 def test_api_refuses_out_of_scope_users(
     process: QualityProcess,
     make_user: Callable[..., User],
@@ -420,6 +532,15 @@ def test_api_refuses_out_of_scope_users(
     grant(outsider, ALL, other_faculty)
     c = client_for(outsider)
     assert c.get(f"/api/v1/quality/processes/{process.pk}/").status_code == 404
+    assert c.get(f"/api/v1/quality/processes/{process.pk}/previous-processes/").status_code == 404
+    assert (
+        c.post(
+            f"/api/v1/quality/processes/{process.pk}/link-previous-processes/",
+            {"previous_processes": [], "previous_process_relation": "continuity"},
+            format="json",
+        ).status_code
+        == 404
+    )
     assert (
         c.post(
             f"/api/v1/quality/processes/{process.pk}/transition/",

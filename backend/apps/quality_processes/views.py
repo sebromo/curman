@@ -26,6 +26,8 @@ from .serializers import (
     MappedSerializer,
     ParticipantSerializer,
     PinVersionSerializer,
+    PreviousProcessLinksRequestSerializer,
+    QualityProcessRelationSerializer,
     QualityProcessSerializer,
     ReadinessSerializer,
     RequirementSerializer,
@@ -58,7 +60,14 @@ class QualityProcessViewSet(ScopedViewSet):
     serializer_class = QualityProcessSerializer
     unit_field = "responsible_unit"
     search_fields = ("name", "description", "external_reference")
-    filter_fields = ("kind", "status", "program", "subject_kind", "process_type")
+    filter_fields = (
+        "kind",
+        "status",
+        "program",
+        "responsible_unit",
+        "subject_kind",
+        "process_type",
+    )
     action_permissions = {
         "pin_version": CHANGE,
         "evaluation_model": CHANGE,
@@ -67,13 +76,23 @@ class QualityProcessViewSet(ScopedViewSet):
         "readiness": VIEW,
         "dossier": VIEW,
         "history": VIEW,
+        "previous_processes": VIEW,
+        "link_previous_processes": CHANGE,
         "decision": services.PERM_DECISION,
         "improvement_plan": CHANGE,
     }
 
     def perform_create(self, serializer: Any) -> None:
+        data = dict(serializer.validated_data)
+        previous_processes = data.pop("previous_processes", [])
+        relation_type = data.pop("previous_process_relation", "continuity")
         serializer.instance = _domain(
-            lambda: services.create_process(data=dict(serializer.validated_data), actor=self.actor)
+            lambda: services.create_process(
+                data=data,
+                actor=self.actor,
+                previous_process_ids=[process.pk for process in previous_processes],
+                relation_type=relation_type,
+            )
         )
 
     def perform_update(self, serializer: Any) -> None:
@@ -163,6 +182,42 @@ class QualityProcessViewSet(ScopedViewSet):
         return Response(
             StatusChangeSerializer(process.history.select_related("actor"), many=True).data
         )
+
+    @extend_schema(responses=QualityProcessRelationSerializer(many=True))
+    @action(detail=True, methods=["get"], url_path="previous-processes")
+    def previous_processes(self, request: Request, pk: str | None = None) -> Response:
+        process = self.get_object()
+        relations = process.previous_process_links.select_related("previous_process")
+        page = self.paginate_queryset(relations)
+        if page is not None:
+            return self.get_paginated_response(
+                QualityProcessRelationSerializer(page, many=True).data
+            )
+        return Response(QualityProcessRelationSerializer(relations, many=True).data)
+
+    @extend_schema(
+        request=PreviousProcessLinksRequestSerializer,
+        responses=QualityProcessRelationSerializer(many=True),
+    )
+    @action(detail=True, methods=["post"], url_path="link-previous-processes")
+    def link_previous_processes(self, request: Request, pk: str | None = None) -> Response:
+        body = PreviousProcessLinksRequestSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        process = self.get_object()
+        relations = _domain(
+            lambda: services.link_previous_processes(
+                process_id=process.pk,
+                previous_process_ids=body.validated_data["previous_processes"],
+                relation_type=body.validated_data["previous_process_relation"],
+                actor=self.actor,
+            )
+        )
+        page = self.paginate_queryset(relations)
+        if page is not None:
+            return self.get_paginated_response(
+                QualityProcessRelationSerializer(page, many=True).data
+            )
+        return Response(QualityProcessRelationSerializer(relations, many=True).data)
 
     @extend_schema(request=DecisionRequestSerializer, responses={201: ExternalDecisionSerializer})
     @action(detail=True, methods=["post"])

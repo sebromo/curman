@@ -23,7 +23,8 @@
     "administration": "Administration",
     "regulatory": "Regulatory framework",
     "account": "My account",
-    "quality": "Quality processes"
+    "quality": "Quality processes",
+    "indicators": "Indicators"
   },
   "status": {
     "loading": "Loading…"

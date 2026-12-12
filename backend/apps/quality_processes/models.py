@@ -90,6 +90,8 @@ class QualityProcess(models.Model):
     )
     planned_start = models.DateField(null=True, blank=True)
     planned_end = models.DateField(null=True, blank=True)
+    observation_start = models.DateField(null=True, blank=True)
+    observation_end = models.DateField(null=True, blank=True)
 
     framework_version = models.ForeignKey(
         "regulatory_framework.FrameworkVersion",
@@ -161,6 +163,12 @@ class QualityProcess(models.Model):
                 name="quality_process_planned_dates_ordered",
             ),
             models.CheckConstraint(
+                condition=models.Q(observation_end__isnull=True)
+                | models.Q(observation_start__isnull=True)
+                | models.Q(observation_end__gte=models.F("observation_start")),
+                name="quality_process_observation_dates_ordered",
+            ),
+            models.CheckConstraint(
                 condition=models.Q(status__in=ProcessStatus.values),
                 name="quality_process_status_valid",
             ),
@@ -173,6 +181,38 @@ class QualityProcess(models.Model):
     @property
     def is_locked(self) -> bool:
         return self.status in LOCKED_STATUSES
+
+
+class ProcessRelationType(models.TextChoices):
+    CONTINUITY = "continuity", _("Continues a previous process")
+    RENEWAL = "renewal", _("Prepares a renewal")
+    REFERENCE = "reference", _("Uses as reference")
+
+
+class QualityProcessRelation(models.Model):
+    process = models.ForeignKey(
+        QualityProcess, on_delete=models.PROTECT, related_name="previous_process_links"
+    )
+    previous_process = models.ForeignKey(
+        QualityProcess, on_delete=models.PROTECT, related_name="next_process_links"
+    )
+    relation_type = models.CharField(max_length=16, choices=ProcessRelationType.choices)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["previous_process__created_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["process", "previous_process"], name="quality_process_relation_unique"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(process=models.F("previous_process")),
+                name="quality_process_relation_not_self",
+            ),
+        ]
 
 
 class StatusChange(models.Model):

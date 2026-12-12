@@ -19,6 +19,7 @@ dependencies and the foundational flag). "Foundational" modules cannot be disabl
 | `learning_outcomes` | functional | RAP/RAA, configurable contribution levels, mappings, assessments, coverage/gap report | curriculum |
 | `improvement_plans` | functional | Plans, actions, progress history, verification (needs linked evidence), overdue/summary selectors; public `create_plan`/`add_action` services | organization, evidence |
 | `quality_processes` | functional | Self-evaluation, CNA accreditation and MEN qualified-registration processes: lifecycle with guarded transitions and history, framework-version pin with recorded applicability answer, requirements mapped from the pinned version (evidence attached per requirement), participants, findings, readiness, submission dossier, external decision and recommendations, improvement plans from findings. See [QUALITY-PROCESSES.md](QUALITY-PROCESSES.md) | organization, regulatory_framework, curriculum, evidence, evaluation_engine, improvement_plans |
+| `indicators` | functional | Versioned indicator definitions, scoped publication and retirement, periodic values with append-only revisions, numerator/denominator validation and audit history. See [QUALITY-INDICATORS.md](QUALITY-INDICATORS.md) | organization, evidence |
 | `common` (not a module) | support | Liveness/readiness endpoints, request-id middleware, exception handler, immutability helper | — |
 
 `identity` deliberately has no institutional-person model: accounts and people are separate
@@ -26,9 +27,11 @@ concepts linked only through `organization.UserPersonLink`.
 
 ## Planned (not implemented)
 
-Surveys, indicators and reporting/exports, SIS/LMS integrations, notifications, and validated
-regulatory content (the bundled baseline is pending validation; no MEN applicability rules, no
-aspects or weights of the CNA models). See "Known limitations" in `docs/ARCHITECTURE.md`.
+Surveys and reporting/exports, SIS/LMS integrations, notifications, and validated regulatory
+content (the bundled baseline is pending validation; no MEN applicability rules, no aspects or
+weights of the CNA models). Indicator trends, CSV imports, and direct links from quality-process
+requirements to indicator observations remain planned. See "Known limitations" in
+`docs/ARCHITECTURE.md`.
 
 ## Rules for adding a module
 

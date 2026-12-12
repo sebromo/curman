@@ -10,6 +10,7 @@ import enImprovement from "@/locales/en/improvement.json";
 import enAdministration from "@/locales/en/administration.json";
 import enRegulatory from "@/locales/en/regulatory.json";
 import enQuality from "@/locales/en/quality.json";
+import enIndicators from "@/locales/en/indicators.json";
 import esOrganization from "@/locales/es/organization.json";
 import esEvidence from "@/locales/es/evidence.json";
 import esEvaluation from "@/locales/es/evaluation.json";
@@ -18,6 +19,7 @@ import esImprovement from "@/locales/es/improvement.json";
 import esAdministration from "@/locales/es/administration.json";
 import esRegulatory from "@/locales/es/regulatory.json";
 import esQuality from "@/locales/es/quality.json";
+import esIndicators from "@/locales/es/indicators.json";
 import enCommon from "@/locales/en/common.json";
 import enHome from "@/locales/en/home.json";
 import enIdentity from "@/locales/en/identity.json";
@@ -44,6 +46,7 @@ export const resources = {
     administration: esAdministration,
     regulatory: esRegulatory,
     quality: esQuality,
+    indicators: esIndicators,
   },
   en: {
     common: enCommon,
@@ -57,6 +60,7 @@ export const resources = {
     administration: enAdministration,
     regulatory: enRegulatory,
     quality: enQuality,
+    indicators: enIndicators,
   },
 } as const;
 

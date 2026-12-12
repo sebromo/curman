@@ -14,6 +14,34 @@ through them.
   those systems; CurMan records the filing date and number (`submitted`) and later the authority's
   decision. No screen or API claims an external submission happened.
 
+## Process workspace
+
+The quality-process page separates processes by kind. Creating a process uses a three-step form:
+
+1. **Process and subject:** name, program or institutional unit, external procedure where
+   applicable, and optional primary academic period. For program processes the responsible unit is
+   taken from the program.
+2. **Period and observation window:** description, reference/filing date, planned process dates,
+   and the start/end dates of the information observation period.
+3. **Historical continuity:** optionally link closed or archived processes for the same kind and
+   program or unit. The selected relationship is recorded as continuity, renewal, or reference.
+
+The detail view shows the selected subject, period, version, status and date windows. While the
+process is not locked, a user with `change_qualityprocess` may update planned and observation dates.
+The backend and database reject reversed date ranges. Historical links can also be added from the
+detail view; a link does not edit the earlier process and cannot point to an active process, a
+different subject, or the process itself. Unique and self-link constraints are enforced in the
+database, and both sides of a relationship are protected from deletion.
+
+Improvement-plan creation uses checkboxes populated from the current process's unplanned weaknesses
+and recommendations; users do not need to look up or enter database IDs. Each selected finding
+still becomes an action through the improvement-plans service.
+
+The history endpoints are `GET /api/v1/quality/processes/{id}/previous-processes/` and
+`POST /api/v1/quality/processes/{id}/link-previous-processes/`. Creation can include
+`previous_processes` and `previous_process_relation` in the same transaction. Read access is scoped
+to the process unit; linking requires `change_qualityprocess`.
+
 ## Lifecycle
 
 `draft → planning → active → evidence_collection → evaluation → consolidation → review → approved`

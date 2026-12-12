@@ -36,8 +36,10 @@ from .models import (
     FindingSource,
     ParticipantRole,
     ProcessKind,
+    ProcessRelationType,
     ProcessStatus,
     QualityProcess,
+    QualityProcessRelation,
     Requirement,
     RequirementStatus,
     StatusChange,
@@ -98,8 +100,83 @@ def _check_subject(data: dict[str, Any]) -> None:
         raise ValidationError({"program": _("An institutional process has no program.")})
 
 
+def _validate_previous_processes(
+    process: QualityProcess, previous_process_ids: list[int]
+) -> list[QualityProcess]:
+    if len(previous_process_ids) != len(set(previous_process_ids)):
+        raise ValidationError(
+            {"previous_processes": _("A previous process can only be selected once.")}
+        )
+    previous_processes = list(
+        QualityProcess.objects.select_for_update().filter(pk__in=previous_process_ids)
+    )
+    if len(previous_processes) != len(previous_process_ids):
+        raise ValidationError(
+            {"previous_processes": _("One or more selected processes do not exist.")}
+        )
+    for previous in previous_processes:
+        if previous.pk == process.pk:
+            raise ValidationError({"previous_processes": _("A process cannot refer to itself.")})
+        if previous.status not in (ProcessStatus.CLOSED, ProcessStatus.ARCHIVED):
+            raise ValidationError(
+                {
+                    "previous_processes": _(
+                        "Only closed or archived processes can be linked as history."
+                    )
+                }
+            )
+        same_subject = previous.subject_kind == process.subject_kind and (
+            previous.program_id == process.program_id
+            if process.subject_kind == SubjectKind.PROGRAM
+            else previous.responsible_unit_id == process.responsible_unit_id
+        )
+        if not same_subject:
+            raise ValidationError(
+                {
+                    "previous_processes": _(
+                        "Previous processes must have the same institutional subject."
+                    )
+                }
+            )
+    return previous_processes
+
+
+def _create_previous_process_links(
+    *,
+    process: QualityProcess,
+    previous_processes: list[QualityProcess],
+    relation_type: str,
+    actor: User,
+) -> None:
+    if relation_type not in ProcessRelationType.values:
+        raise ValidationError({"relation_type": _("Choose a valid relationship type.")})
+    for previous in previous_processes:
+        relation = QualityProcessRelation.objects.create(
+            process=process,
+            previous_process=previous,
+            relation_type=relation_type,
+            created_by=actor,
+        )
+        audit.record(
+            actor=actor,
+            action="link",
+            entity=relation,
+            changes={
+                "process": process.pk,
+                "previous_process": previous.pk,
+                "relation_type": relation_type,
+            },
+        )
+
+
 @transaction.atomic
-def create_process(*, data: dict[str, Any], actor: User) -> QualityProcess:
+def create_process(
+    *,
+    data: dict[str, Any],
+    actor: User,
+    previous_process_ids: list[int] | None = None,
+    relation_type: str = ProcessRelationType.CONTINUITY,
+) -> QualityProcess:
     _check_subject(data)
     program: AcademicProgram | None = data.get("program")
     unit: OrganizationalUnit | None = data.get("responsible_unit")
@@ -114,6 +191,14 @@ def create_process(*, data: dict[str, Any], actor: User) -> QualityProcess:
     process.full_clean()
     process.save()
     audit.record(actor=actor, action="create", entity=process, changes=audit.snapshot(process))
+    if previous_process_ids:
+        previous_processes = _validate_previous_processes(process, previous_process_ids)
+        _create_previous_process_links(
+            process=process,
+            previous_processes=previous_processes,
+            relation_type=relation_type,
+            actor=actor,
+        )
     return process
 
 
@@ -123,6 +208,8 @@ EDITABLE_FIELDS = (
     "reference_date",
     "planned_start",
     "planned_end",
+    "observation_start",
+    "observation_end",
     "period",
 )
 
@@ -147,6 +234,32 @@ def update_process(*, process_id: int, data: dict[str, Any], actor: User) -> Qua
         actor=actor, action="update", entity=process, changes=_snapshot_changes(before, process)
     )
     return process
+
+
+@transaction.atomic
+def link_previous_processes(
+    *,
+    process_id: int,
+    previous_process_ids: list[int],
+    relation_type: str,
+    actor: User,
+) -> list[QualityProcessRelation]:
+    process = _lock(process_id)
+    require(actor, PERM_CHANGE, process.responsible_unit)
+    if process.is_locked:
+        raise ValidationError(_("The process can no longer change."))
+    if relation_type not in ProcessRelationType.values:
+        raise ValidationError({"relation_type": _("Choose a valid relationship type.")})
+    previous_processes = _validate_previous_processes(process, previous_process_ids)
+    existing_ids = set(process.previous_process_links.values_list("previous_process_id", flat=True))
+    new_processes = [item for item in previous_processes if item.pk not in existing_ids]
+    _create_previous_process_links(
+        process=process,
+        previous_processes=new_processes,
+        relation_type=relation_type,
+        actor=actor,
+    )
+    return list(process.previous_process_links.select_related("previous_process", "created_by"))
 
 
 # --- Framework version and evaluation model ------------------------------------------------

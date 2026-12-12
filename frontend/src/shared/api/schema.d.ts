@@ -1299,6 +1299,162 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/indicators/definitions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_indicators_definitions_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_indicators_definitions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/definitions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_indicators_definitions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_indicators_definitions_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/indicators/definitions/{id}/new-version/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_indicators_definitions_new_version_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/definitions/{id}/publish/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_indicators_definitions_publish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/definitions/{id}/retire/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_indicators_definitions_retire_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/observations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_indicators_observations_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_indicators_observations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/observations/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_indicators_observations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/observations/{id}/revise/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_indicators_observations_revise_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/observations/{id}/revisions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_indicators_observations_revisions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/learning-outcomes/alignments/": {
         parameters: {
             query?: never;
@@ -2247,6 +2403,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/quality/processes/{id}/link-previous-processes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_processes_link_previous_processes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/quality/processes/{id}/map-requirements/": {
         parameters: {
             query?: never;
@@ -2275,6 +2448,23 @@ export interface paths {
         put?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         post: operations["v1_quality_processes_pin_version_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/previous-processes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_previous_processes_list"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3917,6 +4107,121 @@ export interface components {
          * @enum {string}
          */
         ImprovementPlanStatusEnum: "draft" | "active" | "closed" | "cancelled";
+        IndicatorDefinition: {
+            readonly id: number;
+            code: string;
+            /** @default 1 */
+            readonly version: number;
+            name: string;
+            definition: string;
+            dimension: string;
+            measurement_type: components["schemas"]["IndicatorMeasurementTypeEnum"];
+            unit: string;
+            frequency: components["schemas"]["IndicatorFrequencyEnum"];
+            source: string;
+            population?: string;
+            numerator_definition?: string;
+            denominator_definition?: string;
+            /** Format: decimal */
+            target?: string | null;
+            responsible_unit: number;
+            readonly responsible_unit_label: string;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_until?: string | null;
+            change_reason?: string;
+            readonly status: components["schemas"]["IndicatorDefinitionStatusEnum"];
+            /** @default false */
+            readonly is_current: boolean;
+            readonly created_by: number;
+            readonly created_by_label: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly published_by: number | null;
+            readonly published_by_label: string | null;
+            /** Format: date-time */
+            readonly published_at: string | null;
+            /** @default 0 */
+            readonly observation_count: number;
+        };
+        IndicatorDefinitionRequest: {
+            code: string;
+            name: string;
+            definition: string;
+            dimension: string;
+            measurement_type: components["schemas"]["IndicatorMeasurementTypeEnum"];
+            unit: string;
+            frequency: components["schemas"]["IndicatorFrequencyEnum"];
+            source: string;
+            population?: string;
+            numerator_definition?: string;
+            denominator_definition?: string;
+            /** Format: decimal */
+            target?: string | null;
+            responsible_unit: number;
+            /** Format: date */
+            effective_from: string;
+            /** Format: date */
+            effective_until?: string | null;
+            change_reason?: string;
+        };
+        /**
+         * @description * `draft` - Borrador
+         *     * `published` - Publicado
+         *     * `retired` - Retired
+         * @enum {string}
+         */
+        IndicatorDefinitionStatusEnum: "draft" | "published" | "retired";
+        /**
+         * @description * `monthly` - Monthly
+         *     * `quarterly` - Quarterly
+         *     * `semester` - Semester
+         *     * `annual` - Annual
+         *     * `event_based` - Event-based
+         *     * `other` - Otro
+         * @enum {string}
+         */
+        IndicatorFrequencyEnum: "monthly" | "quarterly" | "semester" | "annual" | "event_based" | "other";
+        /**
+         * @description * `count` - Count
+         *     * `percentage` - Percentage
+         *     * `rate` - Rate
+         *     * `average` - Average
+         *     * `ratio` - Ratio
+         *     * `currency` - Currency
+         * @enum {string}
+         */
+        IndicatorMeasurementTypeEnum: "count" | "percentage" | "rate" | "average" | "ratio" | "currency";
+        IndicatorObservation: {
+            readonly id: number;
+            readonly definition: number;
+            readonly definition_code: string;
+            readonly definition_name: string;
+            readonly period: string;
+            readonly responsible_unit: number;
+            readonly unit_label: string;
+            readonly created_by: number;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly latest_revision: unknown;
+        };
+        IndicatorObservationRevision: {
+            readonly id: number;
+            readonly revision: number;
+            /** Format: decimal */
+            readonly value: string;
+            /** Format: decimal */
+            readonly numerator: string | null;
+            /** Format: decimal */
+            readonly denominator: string | null;
+            readonly source: string;
+            readonly notes: string;
+            readonly created_by: number;
+            readonly created_by_label: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
         InstitutionProfile: {
             /** Nombre */
             name: string;
@@ -4086,6 +4391,34 @@ export interface components {
             requires: string[];
             dependents: string[];
             view_permission: string;
+        };
+        NewVersionRequest: {
+            change_reason: string;
+        };
+        ObservationInputRequest: {
+            definition: number;
+            period: string;
+            responsible_unit?: number;
+            /** Format: decimal */
+            value?: string;
+            /** Format: decimal */
+            numerator?: string;
+            /** Format: decimal */
+            denominator?: string;
+            /** @default  */
+            notes: string;
+            source: string;
+        };
+        ObservationRevisionInputRequest: {
+            /** Format: decimal */
+            value?: string;
+            /** Format: decimal */
+            numerator?: string;
+            /** Format: decimal */
+            denominator?: string;
+            /** @default  */
+            notes: string;
+            source: string;
         };
         /**
          * @description * `open` - Abierta
@@ -4556,6 +4889,51 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["ImportBatch"][];
         };
+        PaginatedIndicatorDefinitionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["IndicatorDefinition"][];
+        };
+        PaginatedIndicatorObservationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["IndicatorObservation"][];
+        };
+        PaginatedIndicatorObservationRevisionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["IndicatorObservationRevision"][];
+        };
         PaginatedLevelList: {
             /** @example 123 */
             count: number;
@@ -4705,6 +5083,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["QualityProcess"][];
+        };
+        PaginatedQualityProcessRelationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["QualityProcessRelation"][];
         };
         PaginatedRegulatoryFrameworkList: {
             /** @example 123 */
@@ -5251,6 +5644,27 @@ export interface components {
             effective_until?: string | null;
             supersedes?: number | null;
         };
+        PatchedIndicatorDefinitionRequest: {
+            code?: string;
+            name?: string;
+            definition?: string;
+            dimension?: string;
+            measurement_type?: components["schemas"]["IndicatorMeasurementTypeEnum"];
+            unit?: string;
+            frequency?: components["schemas"]["IndicatorFrequencyEnum"];
+            source?: string;
+            population?: string;
+            numerator_definition?: string;
+            denominator_definition?: string;
+            /** Format: decimal */
+            target?: string | null;
+            responsible_unit?: number;
+            /** Format: date */
+            effective_from?: string;
+            /** Format: date */
+            effective_until?: string | null;
+            change_reason?: string;
+        };
         PatchedLevelRequest: {
             code?: string;
             name?: string;
@@ -5371,6 +5785,12 @@ export interface components {
             planned_start?: string | null;
             /** Format: date */
             planned_end?: string | null;
+            /** Format: date */
+            observation_start?: string | null;
+            /** Format: date */
+            observation_end?: string | null;
+            previous_processes?: number[];
+            previous_process_relation?: components["schemas"]["PreviousProcessRelationEnum"];
         };
         PatchedRegulatoryFrameworkRequest: {
             /** Código */
@@ -5577,6 +5997,17 @@ export interface components {
          * @enum {string}
          */
         PreferredLanguageEnum: "es" | "en";
+        PreviousProcessLinksRequestRequest: {
+            previous_processes: number[];
+            previous_process_relation: components["schemas"]["PreviousProcessRelationEnum"];
+        };
+        /**
+         * @description * `continuity` - Continues a previous process
+         *     * `renewal` - Prepares a renewal
+         *     * `reference` - Uses as reference
+         * @enum {string}
+         */
+        PreviousProcessRelationEnum: "continuity" | "renewal" | "reference";
         /**
          * @description * `low` - Baja
          *     * `medium` - Media
@@ -5669,6 +6100,7 @@ export interface components {
             responsible_unit?: number;
             readonly unit_label: string;
             period?: number | null;
+            readonly period_label: string | null;
             /** Nombre */
             name: string;
             /** Descripción */
@@ -5683,6 +6115,10 @@ export interface components {
             planned_start?: string | null;
             /** Format: date */
             planned_end?: string | null;
+            /** Format: date */
+            observation_start?: string | null;
+            /** Format: date */
+            observation_end?: string | null;
             readonly framework_version: number | null;
             readonly framework_version_label: string | null;
             readonly pin_resolution: number | null;
@@ -5708,6 +6144,18 @@ export interface components {
          * @enum {string}
          */
         QualityProcessKindEnum: "self_evaluation" | "accreditation" | "qualified_registration";
+        QualityProcessRelation: {
+            readonly id: number;
+            readonly previous_process: number;
+            readonly previous_process_name: string;
+            readonly previous_process_status: string;
+            readonly previous_process_kind: string;
+            /** Format: date */
+            readonly previous_process_reference_date: string | null;
+            readonly previous_process_relation: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
         QualityProcessRequest: {
             /** Tipo */
             kind: components["schemas"]["QualityProcessKindEnum"];
@@ -5732,6 +6180,12 @@ export interface components {
             planned_start?: string | null;
             /** Format: date */
             planned_end?: string | null;
+            /** Format: date */
+            observation_start?: string | null;
+            /** Format: date */
+            observation_end?: string | null;
+            previous_processes?: number[];
+            previous_process_relation?: components["schemas"]["PreviousProcessRelationEnum"];
         };
         /**
          * @description * `draft` - Borrador
@@ -9070,6 +9524,293 @@ export interface operations {
             };
         };
     };
+    v1_indicators_definitions_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIndicatorDefinitionList"];
+                };
+            };
+        };
+    };
+    v1_indicators_definitions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IndicatorDefinitionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorDefinition"];
+                };
+            };
+        };
+    };
+    v1_indicators_definitions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorDefinition"];
+                };
+            };
+        };
+    };
+    v1_indicators_definitions_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedIndicatorDefinitionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorDefinition"];
+                };
+            };
+        };
+    };
+    v1_indicators_definitions_new_version_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewVersionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorDefinition"];
+                };
+            };
+        };
+    };
+    v1_indicators_definitions_publish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorDefinition"];
+                };
+            };
+        };
+    };
+    v1_indicators_definitions_retire_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorDefinition"];
+                };
+            };
+        };
+    };
+    v1_indicators_observations_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIndicatorObservationList"];
+                };
+            };
+        };
+    };
+    v1_indicators_observations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ObservationInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorObservation"];
+                };
+            };
+        };
+    };
+    v1_indicators_observations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator observation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorObservation"];
+                };
+            };
+        };
+    };
+    v1_indicators_observations_revise_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator observation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ObservationRevisionInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorObservation"];
+                };
+            };
+        };
+    };
+    v1_indicators_observations_revisions_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator observation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIndicatorObservationRevisionList"];
+                };
+            };
+        };
+    };
     v1_learning_outcomes_alignments_list: {
         parameters: {
             query?: {
@@ -11496,6 +12237,37 @@ export interface operations {
             };
         };
     };
+    v1_quality_processes_link_previous_processes_create: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviousProcessLinksRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedQualityProcessRelationList"];
+                };
+            };
+        };
+    };
     v1_quality_processes_map_requirements_create: {
         parameters: {
             query?: never;
@@ -11540,6 +12312,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_previous_processes_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedQualityProcessRelationList"];
                 };
             };
         };

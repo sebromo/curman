@@ -1,0 +1,103 @@
+{
+  "title": "Indicators",
+  "intro": "Define versioned institutional indicators, record results by period, and preserve revision history. Published values remain available as historical references.",
+  "loading": "Loading indicator…",
+  "noPublishedDefinitions": "There are no published indicators available.",
+  "noValue": "No value",
+  "sections": {
+    "definitions": "Indicator catalog",
+    "observations": "Results by period"
+  },
+  "columns": {
+    "code": "Code",
+    "name": "Indicator",
+    "versionedName": "{{name}} · v{{version}}",
+    "unit": "Responsible unit",
+    "status": "Status",
+    "observations": "Records",
+    "period": "Period",
+    "value": "Result",
+    "source": "Source"
+  },
+  "fields": {
+    "code": "Stable code",
+    "name": "Name",
+    "definition": "Operational definition",
+    "dimension": "Institutional dimension",
+    "measurementType": "Measurement type",
+    "unit": "Unit of measure",
+    "frequency": "Frequency",
+    "source": "Information source",
+    "population": "Reference population",
+    "numerator": "Numerator definition",
+    "denominator": "Denominator definition",
+    "target": "Target",
+    "responsibleUnit": "Responsible unit",
+    "effectiveFrom": "Effective from",
+    "effectiveUntil": "Effective until",
+    "period": "Result period",
+    "value": "Observed value",
+    "numeratorValue": "Observed numerator",
+    "denominatorValue": "Observed denominator",
+    "notes": "Notes",
+    "changeReason": "Reason for change"
+  },
+  "measurement": {
+    "count": "Count",
+    "percentage": "Percentage",
+    "rate": "Rate",
+    "average": "Average",
+    "ratio": "Ratio",
+    "currency": "Currency"
+  },
+  "frequency": {
+    "monthly": "Monthly",
+    "quarterly": "Quarterly",
+    "semester": "Semester",
+    "annual": "Annual",
+    "event_based": "Event-based",
+    "other": "Other"
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "retired": "Retired"
+  },
+  "actions": {
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "close": "Close",
+    "edit": "Edit draft",
+    "publish": "Publish",
+    "createVersion": "Create version",
+    "retire": "Retire",
+    "history": "View history",
+    "addRevision": "Add revision"
+  },
+  "editor": {
+    "title": "Edit {{code}} · version {{version}}"
+  },
+  "version": {
+    "title": "Create new version"
+  },
+  "history": {
+    "title": "History for {{code}} · {{period}}",
+    "empty": "There are no results to show yet.",
+    "revision": "Revision",
+    "value": "Value",
+    "source": "Source",
+    "author": "Recorded by",
+    "date": "Recorded on",
+    "addRevision": "Record a correction",
+    "count": "{{count}} revisions",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "errors": {
+    "load": "Could not load the indicator.",
+    "save": "Could not save the changes.",
+    "history": "Could not load the history.",
+    "revise": "Could not add the revision.",
+    "version": "Could not create the new version."
+  }
+}

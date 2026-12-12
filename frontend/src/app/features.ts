@@ -29,6 +29,13 @@ export const FEATURES: FeatureDefinition[] = [
     Component: lazy(() => import("@/features/regulatory/RegulatoryPage")),
   },
   {
+    moduleCode: "indicators",
+    path: "indicators",
+    labelKey: "nav.indicators",
+    permission: "indicators.view_indicatordefinition",
+    Component: lazy(() => import("@/features/indicators/IndicatorsPage")),
+  },
+  {
     moduleCode: "quality_processes",
     path: "quality",
     labelKey: "nav.quality",

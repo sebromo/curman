@@ -19,4 +19,5 @@ urlpatterns = [
     path("api/v1/learning-outcomes/", include("apps.learning_outcomes.urls")),
     path("api/v1/improvement-plans/", include("apps.improvement_plans.urls")),
     path("api/v1/quality/", include("apps.quality_processes.urls")),
+    path("api/v1/indicators/", include("apps.indicators.urls")),
 ]

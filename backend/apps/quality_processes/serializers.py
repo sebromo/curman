@@ -8,8 +8,10 @@ from .models import (
     Finding,
     FindingSource,
     Participant,
+    ProcessRelationType,
     ProcessStatus,
     QualityProcess,
+    QualityProcessRelation,
     Requirement,
     StatusChange,
 )
@@ -32,10 +34,19 @@ class ExternalDecisionSerializer(serializers.ModelSerializer[ExternalDecision]):
 
 
 class QualityProcessSerializer(serializers.ModelSerializer[QualityProcess]):
+    previous_processes = serializers.PrimaryKeyRelatedField(
+        queryset=QualityProcess.objects.all(), many=True, required=False, write_only=True
+    )
+    previous_process_relation = serializers.ChoiceField(
+        choices=ProcessRelationType.choices, required=False, write_only=True
+    )
     program_label = serializers.CharField(
         source="program.__str__", read_only=True, default=None, allow_null=True
     )
     unit_label = serializers.CharField(source="responsible_unit.__str__", read_only=True)
+    period_label = serializers.CharField(
+        source="period.__str__", read_only=True, default=None, allow_null=True
+    )
     process_type_code = serializers.CharField(
         source="process_type.code", read_only=True, default=None, allow_null=True
     )
@@ -60,11 +71,16 @@ class QualityProcessSerializer(serializers.ModelSerializer[QualityProcess]):
             "responsible_unit",
             "unit_label",
             "period",
+            "period_label",
             "name",
             "description",
             "reference_date",
             "planned_start",
             "planned_end",
+            "observation_start",
+            "observation_end",
+            "previous_processes",
+            "previous_process_relation",
             "framework_version",
             "framework_version_label",
             "pin_resolution",
@@ -98,6 +114,8 @@ class QualityProcessSerializer(serializers.ModelSerializer[QualityProcess]):
         if self.instance is not None:
             for name in ("kind", "process_type", "subject_kind", "program", "responsible_unit"):
                 fields[name].read_only = True
+            fields["previous_processes"].read_only = True
+            fields["previous_process_relation"].read_only = True
         return fields
 
 
@@ -107,6 +125,39 @@ class StatusChangeSerializer(serializers.ModelSerializer[StatusChange]):
     class Meta:
         model = StatusChange
         fields = ["id", "from_status", "to_status", "notes", "actor_username", "occurred_at"]
+
+
+class QualityProcessRelationSerializer(serializers.ModelSerializer[QualityProcessRelation]):
+    previous_process_name = serializers.CharField(source="previous_process.name", read_only=True)
+    previous_process_status = serializers.CharField(
+        source="previous_process.status", read_only=True
+    )
+    previous_process_kind = serializers.CharField(source="previous_process.kind", read_only=True)
+    previous_process_reference_date = serializers.DateField(
+        source="previous_process.reference_date", read_only=True, allow_null=True
+    )
+    previous_process_relation = serializers.CharField(source="relation_type", read_only=True)
+
+    class Meta:
+        model = QualityProcessRelation
+        fields = [
+            "id",
+            "previous_process",
+            "previous_process_name",
+            "previous_process_status",
+            "previous_process_kind",
+            "previous_process_reference_date",
+            "previous_process_relation",
+            "created_at",
+        ]
+        read_only_fields = fields
+
+
+class PreviousProcessLinksRequestSerializer(serializers.Serializer[dict[str, Any]]):
+    previous_processes = serializers.ListField(
+        child=serializers.IntegerField(min_value=1), allow_empty=True
+    )
+    previous_process_relation = serializers.ChoiceField(choices=ProcessRelationType.choices)
 
 
 class ParticipantSerializer(serializers.ModelSerializer[Participant]):

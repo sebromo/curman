@@ -2821,6 +2821,318 @@ paths:
               schema:
                 $ref: '#/components/schemas/Plan'
           description: ''
+  /api/v1/indicators/definitions/:
+    get:
+      operationId: v1_indicators_definitions_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIndicatorDefinitionList'
+          description: ''
+    post:
+      operationId: v1_indicators_definitions_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IndicatorDefinitionRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorDefinition'
+          description: ''
+  /api/v1/indicators/definitions/{id}/:
+    get:
+      operationId: v1_indicators_definitions_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este indicator definition.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorDefinition'
+          description: ''
+    patch:
+      operationId: v1_indicators_definitions_partial_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este indicator definition.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedIndicatorDefinitionRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorDefinition'
+          description: ''
+  /api/v1/indicators/definitions/{id}/new-version/:
+    post:
+      operationId: v1_indicators_definitions_new_version_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este indicator definition.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewVersionRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorDefinition'
+          description: ''
+  /api/v1/indicators/definitions/{id}/publish/:
+    post:
+      operationId: v1_indicators_definitions_publish_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este indicator definition.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorDefinition'
+          description: ''
+  /api/v1/indicators/definitions/{id}/retire/:
+    post:
+      operationId: v1_indicators_definitions_retire_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este indicator definition.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorDefinition'
+          description: ''
+  /api/v1/indicators/observations/:
+    get:
+      operationId: v1_indicators_observations_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIndicatorObservationList'
+          description: ''
+    post:
+      operationId: v1_indicators_observations_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObservationInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorObservation'
+          description: ''
+  /api/v1/indicators/observations/{id}/:
+    get:
+      operationId: v1_indicators_observations_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este indicator observation.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorObservation'
+          description: ''
+  /api/v1/indicators/observations/{id}/revise/:
+    post:
+      operationId: v1_indicators_observations_revise_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este indicator observation.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObservationRevisionInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorObservation'
+          description: ''
+  /api/v1/indicators/observations/{id}/revisions/:
+    get:
+      operationId: v1_indicators_observations_revisions_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este indicator observation.
+        required: true
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIndicatorObservationRevisionList'
+          description: ''
   /api/v1/learning-outcomes/alignments/:
     get:
       operationId: v1_learning_outcomes_alignments_list
@@ -5365,6 +5677,47 @@ paths:
               schema:
                 $ref: '#/components/schemas/CreatedId'
           description: ''
+  /api/v1/quality/processes/{id}/link-previous-processes/:
+    post:
+      operationId: v1_quality_processes_link_previous_processes_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreviousProcessLinksRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedQualityProcessRelationList'
+          description: ''
   /api/v1/quality/processes/{id}/map-requirements/:
     post:
       operationId: v1_quality_processes_map_requirements_create
@@ -5415,6 +5768,41 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/QualityProcess'
+          description: ''
+  /api/v1/quality/processes/{id}/previous-processes/:
+    get:
+      operationId: v1_quality_processes_previous_processes_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedQualityProcessRelationList'
           description: ''
   /api/v1/quality/processes/{id}/readiness/:
     get:
@@ -9435,6 +9823,322 @@ components:
         * `active` - Activo
         * `closed` - Cerrado
         * `cancelled` - Cancelado
+    IndicatorDefinition:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        version:
+          type: integer
+          readOnly: true
+          default: 1
+        name:
+          type: string
+          maxLength: 200
+        definition:
+          type: string
+        dimension:
+          type: string
+          maxLength: 120
+        measurement_type:
+          $ref: '#/components/schemas/IndicatorMeasurementTypeEnum'
+        unit:
+          type: string
+          maxLength: 80
+        frequency:
+          $ref: '#/components/schemas/IndicatorFrequencyEnum'
+        source:
+          type: string
+        population:
+          type: string
+        numerator_definition:
+          type: string
+        denominator_definition:
+          type: string
+        target:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+          nullable: true
+        responsible_unit:
+          type: integer
+        responsible_unit_label:
+          type: string
+          readOnly: true
+        effective_from:
+          type: string
+          format: date
+        effective_until:
+          type: string
+          format: date
+          nullable: true
+        change_reason:
+          type: string
+        status:
+          allOf:
+          - $ref: '#/components/schemas/IndicatorDefinitionStatusEnum'
+          readOnly: true
+        is_current:
+          type: boolean
+          readOnly: true
+          default: false
+        created_by:
+          type: integer
+          readOnly: true
+        created_by_label:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        published_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        published_by_label:
+          type: string
+          readOnly: true
+          nullable: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        observation_count:
+          type: integer
+          readOnly: true
+          default: 0
+      required:
+      - code
+      - created_at
+      - created_by
+      - created_by_label
+      - definition
+      - dimension
+      - effective_from
+      - frequency
+      - id
+      - is_current
+      - measurement_type
+      - name
+      - observation_count
+      - published_at
+      - published_by
+      - published_by_label
+      - responsible_unit
+      - responsible_unit_label
+      - source
+      - status
+      - unit
+      - version
+    IndicatorDefinitionRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        definition:
+          type: string
+          minLength: 1
+        dimension:
+          type: string
+          minLength: 1
+          maxLength: 120
+        measurement_type:
+          $ref: '#/components/schemas/IndicatorMeasurementTypeEnum'
+        unit:
+          type: string
+          minLength: 1
+          maxLength: 80
+        frequency:
+          $ref: '#/components/schemas/IndicatorFrequencyEnum'
+        source:
+          type: string
+          minLength: 1
+        population:
+          type: string
+        numerator_definition:
+          type: string
+        denominator_definition:
+          type: string
+        target:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+          nullable: true
+        responsible_unit:
+          type: integer
+        effective_from:
+          type: string
+          format: date
+        effective_until:
+          type: string
+          format: date
+          nullable: true
+        change_reason:
+          type: string
+      required:
+      - code
+      - definition
+      - dimension
+      - effective_from
+      - frequency
+      - measurement_type
+      - name
+      - responsible_unit
+      - source
+      - unit
+    IndicatorDefinitionStatusEnum:
+      enum:
+      - draft
+      - published
+      - retired
+      type: string
+      description: |-
+        * `draft` - Borrador
+        * `published` - Publicado
+        * `retired` - Retired
+    IndicatorFrequencyEnum:
+      enum:
+      - monthly
+      - quarterly
+      - semester
+      - annual
+      - event_based
+      - other
+      type: string
+      description: |-
+        * `monthly` - Monthly
+        * `quarterly` - Quarterly
+        * `semester` - Semester
+        * `annual` - Annual
+        * `event_based` - Event-based
+        * `other` - Otro
+    IndicatorMeasurementTypeEnum:
+      enum:
+      - count
+      - percentage
+      - rate
+      - average
+      - ratio
+      - currency
+      type: string
+      description: |-
+        * `count` - Count
+        * `percentage` - Percentage
+        * `rate` - Rate
+        * `average` - Average
+        * `ratio` - Ratio
+        * `currency` - Currency
+    IndicatorObservation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        definition:
+          type: integer
+          readOnly: true
+        definition_code:
+          type: string
+          readOnly: true
+        definition_name:
+          type: string
+          readOnly: true
+        period:
+          type: string
+          readOnly: true
+        responsible_unit:
+          type: integer
+          readOnly: true
+        unit_label:
+          type: string
+          readOnly: true
+        created_by:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        latest_revision:
+          readOnly: true
+      required:
+      - created_at
+      - created_by
+      - definition
+      - definition_code
+      - definition_name
+      - id
+      - latest_revision
+      - period
+      - responsible_unit
+      - unit_label
+    IndicatorObservationRevision:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        revision:
+          type: integer
+          readOnly: true
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+          readOnly: true
+        numerator:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+          readOnly: true
+          nullable: true
+        denominator:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+          readOnly: true
+          nullable: true
+        source:
+          type: string
+          readOnly: true
+        notes:
+          type: string
+          readOnly: true
+        created_by:
+          type: integer
+          readOnly: true
+        created_by_label:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - created_by
+      - created_by_label
+      - denominator
+      - id
+      - notes
+      - numerator
+      - revision
+      - source
+      - value
     InstitutionProfile:
       type: object
       properties:
@@ -9837,6 +10541,70 @@ components:
       - requires
       - version
       - view_permission
+    NewVersionRequest:
+      type: object
+      properties:
+        change_reason:
+          type: string
+          minLength: 1
+      required:
+      - change_reason
+    ObservationInputRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
+        period:
+          type: string
+          minLength: 1
+          maxLength: 40
+        responsible_unit:
+          type: integer
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+        numerator:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+        denominator:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+        notes:
+          type: string
+          default: ''
+        source:
+          type: string
+          minLength: 1
+      required:
+      - definition
+      - period
+      - source
+    ObservationRevisionInputRequest:
+      type: object
+      properties:
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+        numerator:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+        denominator:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+        notes:
+          type: string
+          default: ''
+        source:
+          type: string
+          minLength: 1
+      required:
+      - source
     OpenClosedStatusEnum:
       enum:
       - open
@@ -10613,6 +11381,75 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ImportBatch'
+    PaginatedIndicatorDefinitionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/IndicatorDefinition'
+    PaginatedIndicatorObservationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/IndicatorObservation'
+    PaginatedIndicatorObservationRevisionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/IndicatorObservationRevision'
     PaginatedLevelList:
       type: object
       required:
@@ -10843,6 +11680,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/QualityProcess'
+    PaginatedQualityProcessRelationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/QualityProcessRelation'
     PaginatedRegulatoryFrameworkList:
       type: object
       required:
@@ -11861,6 +12721,58 @@ components:
         supersedes:
           type: integer
           nullable: true
+    PatchedIndicatorDefinitionRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        definition:
+          type: string
+          minLength: 1
+        dimension:
+          type: string
+          minLength: 1
+          maxLength: 120
+        measurement_type:
+          $ref: '#/components/schemas/IndicatorMeasurementTypeEnum'
+        unit:
+          type: string
+          minLength: 1
+          maxLength: 80
+        frequency:
+          $ref: '#/components/schemas/IndicatorFrequencyEnum'
+        source:
+          type: string
+          minLength: 1
+        population:
+          type: string
+        numerator_definition:
+          type: string
+        denominator_definition:
+          type: string
+        target:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+          nullable: true
+        responsible_unit:
+          type: integer
+        effective_from:
+          type: string
+          format: date
+        effective_until:
+          type: string
+          format: date
+          nullable: true
+        change_reason:
+          type: string
     PatchedLevelRequest:
       type: object
       properties:
@@ -12125,6 +13037,24 @@ components:
           type: string
           format: date
           nullable: true
+        observation_start:
+          type: string
+          format: date
+          nullable: true
+        observation_end:
+          type: string
+          format: date
+          nullable: true
+        previous_processes:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+        previous_process_relation:
+          allOf:
+          - $ref: '#/components/schemas/PreviousProcessRelationEnum'
+          writeOnly: true
     PatchedRegulatoryFrameworkRequest:
       type: object
       properties:
@@ -12571,6 +13501,29 @@ components:
       description: |-
         * `es` - Español
         * `en` - English
+    PreviousProcessLinksRequestRequest:
+      type: object
+      properties:
+        previous_processes:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        previous_process_relation:
+          $ref: '#/components/schemas/PreviousProcessRelationEnum'
+      required:
+      - previous_process_relation
+      - previous_processes
+    PreviousProcessRelationEnum:
+      enum:
+      - continuity
+      - renewal
+      - reference
+      type: string
+      description: |-
+        * `continuity` - Continues a previous process
+        * `renewal` - Prepares a renewal
+        * `reference` - Uses as reference
     PriorityEnum:
       enum:
       - low
@@ -12799,6 +13752,10 @@ components:
         period:
           type: integer
           nullable: true
+        period_label:
+          type: string
+          readOnly: true
+          nullable: true
         name:
           type: string
           title: Nombre
@@ -12818,6 +13775,14 @@ components:
           format: date
           nullable: true
         planned_end:
+          type: string
+          format: date
+          nullable: true
+        observation_start:
+          type: string
+          format: date
+          nullable: true
+        observation_end:
           type: string
           format: date
           nullable: true
@@ -12886,6 +13851,7 @@ components:
       - id
       - kind
       - name
+      - period_label
       - pin_provisional
       - pin_reason
       - pin_resolution
@@ -12905,6 +13871,45 @@ components:
         * `self_evaluation` - Autoevaluación
         * `accreditation` - Acreditación en alta calidad (CNA)
         * `qualified_registration` - Registro calificado (MEN)
+    QualityProcessRelation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        previous_process:
+          type: integer
+          readOnly: true
+        previous_process_name:
+          type: string
+          readOnly: true
+        previous_process_status:
+          type: string
+          readOnly: true
+        previous_process_kind:
+          type: string
+          readOnly: true
+        previous_process_reference_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        previous_process_relation:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - previous_process
+      - previous_process_kind
+      - previous_process_name
+      - previous_process_reference_date
+      - previous_process_relation
+      - previous_process_status
     QualityProcessRequest:
       type: object
       properties:
@@ -12952,6 +13957,24 @@ components:
           type: string
           format: date
           nullable: true
+        observation_start:
+          type: string
+          format: date
+          nullable: true
+        observation_end:
+          type: string
+          format: date
+          nullable: true
+        previous_processes:
+          type: array
+          items:
+            type: integer
+            writeOnly: true
+          writeOnly: true
+        previous_process_relation:
+          allOf:
+          - $ref: '#/components/schemas/PreviousProcessRelationEnum'
+          writeOnly: true
       required:
       - kind
       - name

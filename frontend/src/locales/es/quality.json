@@ -75,10 +75,37 @@
     "open": "Abrir",
     "close": "Cerrar",
     "save": "Guardar",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "retry": "Reintentar"
+  },
+  "wizard": {
+    "title": "Crear proceso de calidad",
+    "steps": "Pasos para crear el proceso",
+    "scope": "Proceso y sujeto",
+    "timeframe": "Periodo y alcance temporal",
+    "history": "Continuidad histórica",
+    "period": "Periodo académico principal",
+    "plannedWindow": "Ventana prevista",
+    "observationWindow": "Periodo de observación",
+    "plannedStart": "Inicio previsto del proceso",
+    "plannedEnd": "Fin previsto del proceso",
+    "observationStart": "Inicio del periodo de observación",
+    "observationEnd": "Fin del periodo de observación",
+    "historyHelp": "Puede vincular procesos cerrados o archivados del mismo programa o unidad. La relación conserva el contexto histórico y no modifica el proceso anterior.",
+    "noPreviousProcesses": "No hay procesos cerrados o archivados disponibles para este sujeto.",
+    "relationType": "Relación con los procesos seleccionados",
+    "relation": {
+      "continuity": "Continúa el proceso anterior",
+      "renewal": "Prepara una renovación",
+      "reference": "Usa como referencia"
+    },
+    "next": "Continuar",
+    "back": "Anterior",
+    "create": "Crear proceso"
   },
   "sections": {
     "requirements": "Requisitos del marco",
+    "previousProcesses": "Procesos anteriores relacionados",
     "participants": "Participantes",
     "findings": "Hallazgos",
     "history": "Historial de estados"
@@ -116,10 +143,16 @@
     "statusFor": "Estado de {{code}}",
     "naReason": "¿Por qué no aplica?"
   },
+  "schedule": {
+    "title": "Planificación y periodo de observación",
+    "help": "Ajuste las fechas mientras el proceso no esté bloqueado. El periodo de observación define el intervalo de información que debe analizarse."
+  },
   "plan": {
     "title": "Crear plan de mejoramiento",
-    "help": "Indique los números de los hallazgos (debilidades o recomendaciones) separados por comas; cada uno se convierte en una acción.",
-    "findings": "Hallazgos",
+    "help": "Seleccione las debilidades y recomendaciones que deben convertirse en acciones del plan.",
+    "findings": "Hallazgos elegibles",
+    "noSelectableFindings": "No hay debilidades o recomendaciones sin plan asociado.",
+    "selectFinding": "Seleccione al menos un hallazgo.",
     "name": "Título del plan",
     "start": "Inicio",
     "end": "Fin",
@@ -138,7 +171,10 @@
     "recorded": "Decisión registrada: {{outcome}}, resolución {{number}} del {{date}}."
   },
   "history": {
-    "empty": "Sin cambios de estado."
+    "empty": "Sin cambios de estado.",
+    "noPreviousProcesses": "No se han relacionado procesos anteriores.",
+    "linkPreviousProcesses": "Relacionar procesos cerrados o archivados",
+    "link": "Relacionar procesos"
   },
   "errors": {
     "failed": "No fue posible completar la operación.",

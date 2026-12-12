@@ -23,7 +23,8 @@
     "administration": "Administración",
     "regulatory": "Marco regulatorio",
     "account": "Mi cuenta",
-    "quality": "Procesos de calidad"
+    "quality": "Procesos de calidad",
+    "indicators": "Indicadores"
   },
   "status": {
     "loading": "Cargando…"

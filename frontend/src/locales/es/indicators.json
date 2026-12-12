@@ -1,0 +1,103 @@
+{
+  "title": "Indicadores",
+  "intro": "Defina indicadores institucionales versionados, registre sus resultados por periodo y conserve el historial de revisiones. Los valores publicados se mantienen como referencia histórica.",
+  "loading": "Cargando indicador…",
+  "noPublishedDefinitions": "No hay indicadores publicados disponibles.",
+  "noValue": "Sin valor",
+  "sections": {
+    "definitions": "Catálogo de indicadores",
+    "observations": "Resultados por periodo"
+  },
+  "columns": {
+    "code": "Código",
+    "name": "Indicador",
+    "versionedName": "{{name}} · v{{version}}",
+    "unit": "Unidad responsable",
+    "status": "Estado",
+    "observations": "Registros",
+    "period": "Periodo",
+    "value": "Resultado",
+    "source": "Fuente"
+  },
+  "fields": {
+    "code": "Código estable",
+    "name": "Nombre",
+    "definition": "Definición operacional",
+    "dimension": "Dimensión institucional",
+    "measurementType": "Tipo de medición",
+    "unit": "Unidad de medida",
+    "frequency": "Frecuencia",
+    "source": "Fuente de información",
+    "population": "Población de referencia",
+    "numerator": "Definición del numerador",
+    "denominator": "Definición del denominador",
+    "target": "Meta",
+    "responsibleUnit": "Unidad responsable",
+    "effectiveFrom": "Vigente desde",
+    "effectiveUntil": "Vigente hasta",
+    "period": "Periodo del resultado",
+    "value": "Valor observado",
+    "numeratorValue": "Numerador observado",
+    "denominatorValue": "Denominador observado",
+    "notes": "Notas",
+    "changeReason": "Justificación del cambio"
+  },
+  "measurement": {
+    "count": "Conteo",
+    "percentage": "Porcentaje",
+    "rate": "Tasa",
+    "average": "Promedio",
+    "ratio": "Razón",
+    "currency": "Moneda"
+  },
+  "frequency": {
+    "monthly": "Mensual",
+    "quarterly": "Trimestral",
+    "semester": "Semestral",
+    "annual": "Anual",
+    "event_based": "Por evento",
+    "other": "Otra"
+  },
+  "status": {
+    "draft": "Borrador",
+    "published": "Publicado",
+    "retired": "Retirado"
+  },
+  "actions": {
+    "save": "Guardar cambios",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "edit": "Editar borrador",
+    "publish": "Publicar",
+    "createVersion": "Crear versión",
+    "retire": "Retirar",
+    "history": "Ver historial",
+    "addRevision": "Agregar revisión"
+  },
+  "editor": {
+    "title": "Editar {{code}} · versión {{version}}"
+  },
+  "version": {
+    "title": "Crear nueva versión"
+  },
+  "history": {
+    "title": "Historial de {{code}} · {{period}}",
+    "empty": "Todavía no hay resultados para mostrar.",
+    "revision": "Revisión",
+    "value": "Valor",
+    "source": "Fuente",
+    "author": "Registrado por",
+    "date": "Fecha de registro",
+    "addRevision": "Registrar una corrección",
+    "count": "{{count}} revisiones",
+    "previous": "Anteriores",
+    "next": "Siguientes"
+  },
+  "errors": {
+    "load": "No fue posible cargar el indicador.",
+    "save": "No fue posible guardar los cambios.",
+    "history": "No fue posible cargar el historial.",
+    "revise": "No fue posible agregar la revisión.",
+    "version": "No fue posible crear la nueva versión."
+  }
+}
