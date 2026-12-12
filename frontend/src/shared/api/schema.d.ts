@@ -1591,6 +1591,440 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/regulatory/frameworks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_regulatory_frameworks_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/frameworks/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_regulatory_frameworks_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/imports/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_regulatory_imports_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/imports/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_regulatory_imports_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/instruments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_instruments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/instruments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_instruments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/instruments/{id}/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        post: operations["v1_regulatory_instruments_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/nodes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_nodes_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/nodes/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_nodes_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/nodes/{id}/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        post: operations["v1_regulatory_nodes_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/process-types/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_regulatory_process_types_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/process-types/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_regulatory_process_types_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/rules/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_rules_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/rules/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_rules_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/rules/{id}/set-active/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        post: operations["v1_regulatory_rules_set_active_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/rules/{id}/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        post: operations["v1_regulatory_rules_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/rules/resolve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Which framework version governs a process (see applicability.py for the rules). */
+        get: operations["v1_regulatory_rules_resolve_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/verification-events/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_regulatory_verification_events_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/verification-events/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_regulatory_verification_events_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/versions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_versions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/versions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_versions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/versions/{id}/publish/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        post: operations["v1_regulatory_versions_publish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/versions/{id}/return-to-draft/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        post: operations["v1_regulatory_versions_return_to_draft_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/versions/{id}/submit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        post: operations["v1_regulatory_versions_submit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/versions/{id}/tree/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        get: operations["v1_regulatory_versions_tree_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/versions/{id}/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Adds POST {id}/verify/ for records with a verification status. */
+        post: operations["v1_regulatory_versions_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/roles/": {
         parameters: {
             query?: never;
@@ -1632,6 +2066,13 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `official_publisher` - Publicación oficial (autoridad emisora)
+         *     * `official_compilation` - Compilación normativa oficial
+         *     * `secondary_copy` - Copia secundaria (no oficial)
+         * @enum {string}
+         */
+        AccessKindEnum: "official_publisher" | "official_compilation" | "secondary_copy";
         Action: {
             readonly id: number;
             plan: number;
@@ -1659,6 +2100,47 @@ export interface components {
         ActionVerifyRequest: {
             /** @default  */
             observations: string;
+        };
+        ApplicabilityExclusion: {
+            rule: components["schemas"]["ApplicabilityRule"];
+            reason: string;
+        };
+        ApplicabilityResolution: {
+            outcome: components["schemas"]["OutcomeEnum"];
+            version: components["schemas"]["FrameworkVersion"] | null;
+            effect: string;
+            decisive_rules: components["schemas"]["ApplicabilityRule"][];
+            options: components["schemas"]["FrameworkVersion"][];
+            considered: components["schemas"]["ApplicabilityRule"][];
+            excluded: components["schemas"]["ApplicabilityExclusion"][];
+            provisional: boolean;
+            pinned_version_id: number | null;
+            pinned_differs: boolean | null;
+        };
+        ApplicabilityRule: {
+            readonly id: number;
+            /** Código */
+            code: string;
+            process_type: number;
+            readonly process_type_code: string;
+            framework_version: number;
+            readonly version_label: string;
+            subject_kind?: components["schemas"]["SubjectKindEnum"];
+            date_basis?: components["schemas"]["DateBasisEnum"];
+            /** Format: date */
+            applies_from?: string | null;
+            /** Format: date */
+            applies_until?: string | null;
+            effect: components["schemas"]["EffectEnum"];
+            /** @description Los números menores prevalecen cuando coinciden varias reglas obligatorias. */
+            priority?: number;
+            source_instrument: number;
+            readonly source_label: string;
+            source_reference?: string;
+            notes?: string;
+            notes_en?: string;
+            verification_status?: components["schemas"]["RegulatoryVerificationStatusEnum"];
+            is_active?: boolean;
         };
         Appointment: {
             readonly id: number;
@@ -1841,9 +2323,39 @@ export interface components {
          * @enum {string}
          */
         CurriculumVersionStatusEnum: "draft" | "published" | "superseded";
+        /**
+         * @description * `filing_date` - Fecha de radicación
+         *     * `process_start_date` - Fecha de inicio del proceso
+         * @enum {string}
+         */
+        DateBasisEnum: "filing_date" | "process_start_date";
+        /**
+         * @description * `law` - Ley
+         *     * `decree` - Decreto
+         *     * `resolution` - Resolución
+         *     * `agreement` - Acuerdo
+         *     * `circular` - Circular
+         *     * `guideline` - Lineamiento
+         *     * `other` - Otro
+         * @enum {string}
+         */
+        DocumentTypeEnum: "law" | "decree" | "resolution" | "agreement" | "circular" | "guideline" | "other";
+        /**
+         * @description * `cna` - CNA - Acreditación de alta calidad
+         *     * `men` - MEN - Registro calificado
+         *     * `other` - Otro
+         * @enum {string}
+         */
+        DomainEnum: "cna" | "men" | "other";
         DraftRequest: {
             version_label: string;
         };
+        /**
+         * @description * `mandatory` - Obligatoria
+         *     * `optional` - Opcional (la institución puede elegir)
+         * @enum {string}
+         */
+        EffectEnum: "mandatory" | "optional";
         Evaluation: {
             readonly id: number;
             model: number;
@@ -1988,6 +2500,85 @@ export interface components {
             /** Format: date-time */
             verified_at?: string | null;
         };
+        FrameworkNode: {
+            readonly id: number;
+            version: number;
+            node_type: number;
+            readonly node_type_code: string;
+            parent?: number | null;
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            description_en?: string;
+            position?: number;
+            source_instrument?: number | null;
+            readonly source_label: string;
+            /** @description Artículo, anexo, página o sección de la fuente. */
+            source_reference?: string;
+            verification_status?: components["schemas"]["RegulatoryVerificationStatusEnum"];
+        };
+        FrameworkNodeType: {
+            readonly id: number;
+            code: string;
+            name: string;
+            name_en?: string;
+            /** @description Profundidad en la jerarquía; 0 es el nivel superior. */
+            level: number;
+        };
+        FrameworkTreeNode: {
+            id: number;
+            parent_id: number | null;
+            depth: number;
+            code: string;
+            name: string;
+            name_en: string;
+            node_type_code: string;
+            source_reference: string;
+            verification_status: components["schemas"]["RegulatoryVerificationStatusEnum"];
+        };
+        FrameworkVersion: {
+            readonly id: number;
+            framework: number;
+            readonly framework_code: string;
+            readonly framework_name: string;
+            /** Etiqueta de la versión */
+            label: string;
+            /** Descripción */
+            description?: string;
+            /** Traducción al inglés de la descripción */
+            description_en?: string;
+            /** Disposiciones transitorias */
+            transitional_provisions?: string;
+            instruments?: number[];
+            status?: components["schemas"]["FrameworkVersionStatusEnum"];
+            /** Estado de verificación */
+            verification_status?: components["schemas"]["RegulatoryVerificationStatusEnum"];
+            /**
+             * Vigente desde
+             * Format: date
+             */
+            effective_from?: string | null;
+            /**
+             * Vigente hasta
+             * Format: date
+             */
+            effective_until?: string | null;
+            supersedes?: number | null;
+            /** Format: date-time */
+            readonly published_at: string | null;
+            readonly published_by: number | null;
+            readonly node_count: number;
+            readonly pending_node_count: number;
+        };
+        /**
+         * @description * `draft` - Borrador
+         *     * `in_review` - En revisión
+         *     * `published` - Publicado
+         *     * `superseded` - Sustituido
+         * @enum {string}
+         */
+        FrameworkVersionStatusEnum: "draft" | "in_review" | "published" | "superseded";
         HealthStatus: {
             status: string;
         };
@@ -2000,6 +2591,27 @@ export interface components {
             /** Format: date-time */
             readonly recorded_at: string;
         };
+        ImportBatch: {
+            readonly id: number;
+            dataset_code: string;
+            dataset_version: string;
+            file_name: string;
+            sha256: string;
+            status: components["schemas"]["ImportBatchStatusEnum"];
+            imported_by: number;
+            readonly imported_by_username: string;
+            /** Format: date-time */
+            readonly imported_at: string;
+            counts?: unknown;
+            changes?: unknown;
+            conflicts?: unknown;
+        };
+        /**
+         * @description * `applied` - Aplicada
+         *     * `unchanged` - Sin cambios (ya importado)
+         * @enum {string}
+         */
+        ImportBatchStatusEnum: "applied" | "unchanged";
         /**
          * @description * `pending` - Pendiente
          *     * `in_progress` - En progreso
@@ -2017,6 +2629,25 @@ export interface components {
          * @enum {string}
          */
         ImprovementPlanStatusEnum: "draft" | "active" | "closed" | "cancelled";
+        InstrumentRelation: {
+            readonly id: number;
+            source: number;
+            readonly source_label: string;
+            target: number;
+            readonly target_label: string;
+            relation_type: components["schemas"]["RelationTypeEnum"];
+            notes?: string;
+        };
+        InstrumentSource: {
+            readonly id: number;
+            /** Format: uri */
+            url: string;
+            publisher?: string;
+            access_kind: components["schemas"]["AccessKindEnum"];
+            /** Format: date */
+            accessed_on?: string | null;
+            notes?: string;
+        };
         /**
          * @description * `rap` - Program learning outcome (RAP)
          *     * `raa` - Course learning outcome (RAA)
@@ -2026,6 +2657,14 @@ export interface components {
         LanguageRequest: {
             preferred_language: components["schemas"]["PreferredLanguageEnum"];
         };
+        /**
+         * @description * `unverified` - Sin verificar
+         *     * `in_force` - Vigente
+         *     * `superseded` - Sustituido
+         *     * `repealed` - Derogado
+         * @enum {string}
+         */
+        LegalStatusEnum: "unverified" | "in_force" | "superseded" | "repealed";
         Level: {
             readonly id: number;
             code: string;
@@ -2149,6 +2788,14 @@ export interface components {
             course?: number | null;
             is_active?: boolean;
         };
+        /**
+         * @description * `resolved` - resolved
+         *     * `choice_required` - choice_required
+         *     * `ambiguous` - ambiguous
+         *     * `no_rule` - no_rule
+         * @enum {string}
+         */
+        OutcomeEnum: "resolved" | "choice_required" | "ambiguous" | "no_rule";
         OutcomeRequest: {
             curriculum_version: number;
             kind: components["schemas"]["KindEnum"];
@@ -2172,6 +2819,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Action"][];
+        };
+        PaginatedApplicabilityRuleList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ApplicabilityRule"][];
         };
         PaginatedAppointmentList: {
             /** @example 123 */
@@ -2353,6 +3015,51 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["EvidenceVersion"][];
         };
+        PaginatedFrameworkNodeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["FrameworkNode"][];
+        };
+        PaginatedFrameworkTreeNodeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["FrameworkTreeNode"][];
+        };
+        PaginatedFrameworkVersionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["FrameworkVersion"][];
+        };
         PaginatedHistoryList: {
             /** @example 123 */
             count: number;
@@ -2367,6 +3074,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["History"][];
+        };
+        PaginatedImportBatchList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ImportBatch"][];
         };
         PaginatedLevelList: {
             /** @example 123 */
@@ -2458,6 +3180,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Plan"][];
         };
+        PaginatedProcessTypeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ProcessType"][];
+        };
         PaginatedProgramList: {
             /** @example 123 */
             count: number;
@@ -2472,6 +3209,36 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Program"][];
+        };
+        PaginatedRegulatoryFrameworkList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["RegulatoryFramework"][];
+        };
+        PaginatedRegulatoryInstrumentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["RegulatoryInstrument"][];
         };
         PaginatedResultList: {
             /** @example 123 */
@@ -2592,6 +3359,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["UserPersonLink"][];
+        };
+        PaginatedVerificationEventList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["VerificationEvent"][];
         };
         PaginatedVersionList: {
             /** @example 123 */
@@ -2892,6 +3674,20 @@ export interface components {
          * @enum {string}
          */
         PriorityEnum: "low" | "medium" | "high";
+        ProcessType: {
+            readonly id: number;
+            /** Código */
+            code: string;
+            /** Dominio */
+            domain: components["schemas"]["DomainEnum"];
+            /** Nombre */
+            name: string;
+            /** Traducción al inglés del nombre */
+            name_en?: string;
+            /** Descripción */
+            description?: string;
+            is_active?: boolean;
+        };
         Program: {
             readonly id: number;
             code: string;
@@ -2929,6 +3725,101 @@ export interface components {
             /** @default  */
             reason: string;
         };
+        RegulatoryFramework: {
+            readonly id: number;
+            /** Código */
+            code: string;
+            /** Dominio */
+            domain: components["schemas"]["DomainEnum"];
+            /** Nombre */
+            name: string;
+            /** Traducción al inglés del nombre */
+            name_en?: string;
+            /** Descripción */
+            description?: string;
+            /** Traducción al inglés de la descripción */
+            description_en?: string;
+            readonly node_types: components["schemas"]["FrameworkNodeType"][];
+        };
+        RegulatoryInstrument: {
+            readonly id: number;
+            readonly citation: string;
+            /** Autoridad emisora */
+            issuing_authority: string;
+            /** Tipo de documento */
+            document_type: components["schemas"]["DocumentTypeEnum"];
+            /**
+             * Número
+             * @default
+             */
+            number: string;
+            /** Año */
+            year?: number | null;
+            /** Nombre oficial */
+            official_name: string;
+            /** Traducción al inglés del nombre */
+            official_name_en?: string;
+            /** Resumen */
+            summary?: string;
+            /** Traducción al inglés del resumen */
+            summary_en?: string;
+            /**
+             * Fecha de expedición
+             * Format: date
+             */
+            issue_date?: string | null;
+            /**
+             * Fecha de publicación
+             * Format: date
+             */
+            publication_date?: string | null;
+            /** Referencia del Diario Oficial */
+            gazette_reference?: string;
+            /**
+             * Vigente desde
+             * Format: date
+             */
+            effective_from?: string | null;
+            /**
+             * Vigente hasta
+             * Format: date
+             */
+            effective_until?: string | null;
+            /** URL de la fuente oficial */
+            source_url?: string;
+            /** Tipo de fuente */
+            source_kind?: components["schemas"]["SourceKindEnum"];
+            /** Estado jurídico */
+            legal_status?: components["schemas"]["LegalStatusEnum"];
+            /** Estado de verificación */
+            verification_status?: components["schemas"]["RegulatoryVerificationStatusEnum"];
+            /**
+             * Notas de procedencia
+             * @description Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
+             */
+            provenance_notes?: string;
+            readonly sources: components["schemas"]["InstrumentSource"][];
+            readonly outgoing_relations: components["schemas"]["InstrumentRelation"][];
+            readonly incoming_relations: components["schemas"]["InstrumentRelation"][];
+        };
+        /**
+         * @description * `pending_validation` - Pendiente de validación
+         *     * `institutionally_validated` - Validado institucionalmente
+         *     * `officially_verified` - Verificado oficialmente
+         * @enum {string}
+         */
+        RegulatoryVerificationStatusEnum: "pending_validation" | "institutionally_validated" | "officially_verified";
+        /**
+         * @description * `amends` - Modifica
+         *     * `repeals` - Deroga
+         *     * `replaces` - Reemplaza
+         *     * `supersedes` - Sustituye
+         *     * `implements` - Implementa
+         *     * `develops` - Desarrolla
+         *     * `references` - Referencia
+         * @enum {string}
+         */
+        RelationTypeEnum: "amends" | "repeals" | "replaces" | "supersedes" | "implements" | "develops" | "references";
         Result: {
             readonly id: number;
             evaluation: number;
@@ -2957,6 +3848,9 @@ export interface components {
             /** Format: date */
             closed_on?: string | null;
             readonly created_by: number;
+        };
+        ReviewNotesRequest: {
+            notes: string;
         };
         ReviewRequest: {
             program: number;
@@ -3019,6 +3913,10 @@ export interface components {
             description?: string;
             permission_codes?: string[];
         };
+        RuleActiveRequestRequest: {
+            is_active: boolean;
+            notes: string;
+        };
         /**
          * @description * `institution` - Toda la institución
          *     * `unit` - Unidad organizacional y sus dependientes
@@ -3050,6 +3948,20 @@ export interface components {
             authenticated: boolean;
             user: components["schemas"]["User"] | null;
         };
+        /**
+         * @description * `official_instrument` - Instrumento normativo oficial
+         *     * `official_guidance` - Interpretación u orientación oficial
+         *     * `institutional_interpretation` - Interpretación institucional
+         * @enum {string}
+         */
+        SourceKindEnum: "official_instrument" | "official_guidance" | "institutional_interpretation";
+        /**
+         * @description * `program` - Programa académico
+         *     * `institution` - Institución
+         *     * `any` - Cualquiera
+         * @enum {string}
+         */
+        SubjectKindEnum: "program" | "institution" | "any";
         UnitReorganization: {
             readonly id: number;
             unit: number;
@@ -3112,6 +4024,24 @@ export interface components {
         UserPersonLinkRequest: {
             user: number;
             person: number;
+        };
+        VerificationEvent: {
+            readonly id: number;
+            instrument?: number | null;
+            version?: number | null;
+            node?: number | null;
+            rule?: number | null;
+            from_status: components["schemas"]["RegulatoryVerificationStatusEnum"];
+            to_status: components["schemas"]["RegulatoryVerificationStatusEnum"];
+            notes: string;
+            actor: number;
+            readonly actor_username: string;
+            /** Format: date-time */
+            readonly occurred_at: string;
+        };
+        VerificationRequestRequest: {
+            to_status: components["schemas"]["RegulatoryVerificationStatusEnum"];
+            notes: string;
         };
         Version: {
             readonly id: number;
@@ -6746,6 +7676,628 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserPersonLink"];
+                };
+            };
+        };
+    };
+    v1_regulatory_frameworks_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRegulatoryFrameworkList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_frameworks_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este regulatory framework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegulatoryFramework"];
+                };
+            };
+        };
+    };
+    v1_regulatory_imports_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedImportBatchList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_imports_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este import batch. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportBatch"];
+                };
+            };
+        };
+    };
+    v1_regulatory_instruments_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRegulatoryInstrumentList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_instruments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este regulatory instrument. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegulatoryInstrument"];
+                };
+            };
+        };
+    };
+    v1_regulatory_instruments_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este regulatory instrument. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerificationRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerificationEvent"];
+                };
+            };
+        };
+    };
+    v1_regulatory_nodes_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedFrameworkNodeList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_nodes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este framework node. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrameworkNode"];
+                };
+            };
+        };
+    };
+    v1_regulatory_nodes_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este framework node. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerificationRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerificationEvent"];
+                };
+            };
+        };
+    };
+    v1_regulatory_process_types_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedProcessTypeList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_process_types_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este process type. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcessType"];
+                };
+            };
+        };
+    };
+    v1_regulatory_rules_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedApplicabilityRuleList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_rules_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este applicability rule. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicabilityRule"];
+                };
+            };
+        };
+    };
+    v1_regulatory_rules_set_active_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este applicability rule. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RuleActiveRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicabilityRule"];
+                };
+            };
+        };
+    };
+    v1_regulatory_rules_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este applicability rule. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerificationRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerificationEvent"];
+                };
+            };
+        };
+    };
+    v1_regulatory_rules_resolve_retrieve: {
+        parameters: {
+            query: {
+                date_basis?: string;
+                include_unvalidated?: boolean;
+                pinned_version?: number;
+                process_type: string;
+                /** @description YYYY-MM-DD */
+                reference_date: string;
+                subject_kind?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplicabilityResolution"];
+                };
+            };
+        };
+    };
+    v1_regulatory_verification_events_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedVerificationEventList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_verification_events_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este verification event. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerificationEvent"];
+                };
+            };
+        };
+    };
+    v1_regulatory_versions_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedFrameworkVersionList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_versions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este framework version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrameworkVersion"];
+                };
+            };
+        };
+    };
+    v1_regulatory_versions_publish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este framework version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrameworkVersion"];
+                };
+            };
+        };
+    };
+    v1_regulatory_versions_return_to_draft_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este framework version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewNotesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrameworkVersion"];
+                };
+            };
+        };
+    };
+    v1_regulatory_versions_submit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este framework version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrameworkVersion"];
+                };
+            };
+        };
+    };
+    v1_regulatory_versions_tree_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este framework version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedFrameworkTreeNodeList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_versions_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este framework version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerificationRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerificationEvent"];
                 };
             };
         };

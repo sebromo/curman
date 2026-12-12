@@ -1,0 +1,143 @@
+{
+  "title": "Regulatory framework",
+  "disclaimer": "Regulatory content is shown with its verification status. Anything “Pending validation” is neither an official nor a validated requirement: it needs institutional or legal review.",
+  "sections": {
+    "instruments": "Regulatory instruments",
+    "versions": "Framework versions",
+    "rules": "Applicability rules",
+    "imports": "Import history"
+  },
+  "columns": {
+    "citation": "Reference",
+    "officialName": "Official name",
+    "authority": "Issuing authority",
+    "sourceKind": "Source kind",
+    "legalStatus": "Legal status",
+    "verification": "Verification",
+    "framework": "Framework",
+    "version": "Version",
+    "status": "Status",
+    "effectiveFrom": "Effective from",
+    "pendingNodes": "Pending elements",
+    "pendingOf": "{{pending}} of {{total}}",
+    "code": "Code",
+    "subject": "Subject",
+    "appliesFrom": "Applies from",
+    "appliesUntil": "Applies until",
+    "effect": "Effect",
+    "active": "Active",
+    "dataset": "Dataset",
+    "importedBy": "Imported by",
+    "importedAt": "Imported at"
+  },
+  "actions": {
+    "details": "Provenance",
+    "validate": "Validate",
+    "structure": "Structure",
+    "submit": "Submit for review",
+    "return": "Return to draft",
+    "publish": "Publish"
+  },
+  "decision": {
+    "verifyTitle": "Change verification: {{record}}",
+    "returnTitle": "Return to draft: {{record}}",
+    "status": "New verification status",
+    "notes": "Justification"
+  },
+  "detail": {
+    "title": "Instrument",
+    "close": "Close",
+    "none": "Not recorded",
+    "translation": "Non-authoritative translation: {{text}}",
+    "issueDate": "Issue date",
+    "publicationDate": "Publication date",
+    "gazette": "Official gazette",
+    "officialSource": "Official source",
+    "provenance": "Provenance notes",
+    "sources": "Sources consulted",
+    "accessedOn": "accessed on {{date}}",
+    "relations": "Relations with other instruments",
+    "incoming": "{{source}} — {{relation}} this instrument"
+  },
+  "structure": {
+    "title": "Structure of {{version}}",
+    "empty": "This version has no structure loaded."
+  },
+  "resolve": {
+    "title": "Which version applies?",
+    "help": "Queries the recorded applicability rules. When no rule applies the system does not guess: an institutional or legal decision is needed.",
+    "processType": "Process type",
+    "referenceDate": "Reference (filing) date",
+    "subject": "Subject",
+    "includeUnvalidated": "Include unvalidated content (preview)",
+    "submit": "Check",
+    "provisional": "Provisional result: it relies on content pending validation or not published. It is not an official determination.",
+    "version": "Version: {{framework}} — {{label}}",
+    "options": "Possible versions",
+    "decisive": "Decisive rules",
+    "excluded": "Excluded rules",
+    "ruleSource": "({{source}}, {{reference}})",
+    "noRuleHelp": "No current rule covers this case."
+  },
+  "enums": {
+    "verification": {
+      "pending_validation": "Pending validation",
+      "institutionally_validated": "Institutionally validated",
+      "officially_verified": "Officially verified"
+    },
+    "legalStatus": {
+      "unverified": "Unverified",
+      "in_force": "In force",
+      "superseded": "Superseded",
+      "repealed": "Repealed"
+    },
+    "sourceKind": {
+      "official_instrument": "Official regulatory instrument",
+      "official_guidance": "Official interpretation or guidance",
+      "institutional_interpretation": "Institutional interpretation"
+    },
+    "accessKind": {
+      "official_publisher": "Official publication",
+      "official_compilation": "Official compilation",
+      "secondary_copy": "Secondary copy (non-official)"
+    },
+    "relation": {
+      "amends": "Amends",
+      "repeals": "Repeals",
+      "replaces": "Replaces",
+      "supersedes": "Supersedes",
+      "implements": "Implements",
+      "develops": "Develops",
+      "references": "References"
+    },
+    "status": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "published": "Published",
+      "superseded": "Superseded"
+    },
+    "subject": {
+      "program": "Academic program",
+      "institution": "Institution",
+      "any": "Any"
+    },
+    "effect": {
+      "mandatory": "Mandatory",
+      "optional": "Optional"
+    },
+    "outcome": {
+      "resolved": "Version determined",
+      "choice_required": "The institution must choose",
+      "ambiguous": "Conflicting rules",
+      "no_rule": "No applicable rule"
+    },
+    "exclusion": {
+      "rule_pending_validation": "rule pending validation",
+      "version_not_published": "version not published"
+    },
+    "importStatus": {
+      "applied": "Applied",
+      "unchanged": "No changes"
+    }
+  }
+}

@@ -27,6 +27,15 @@ ROLES: dict[str, tuple[str, str, dict[str, str]]] = {
             "audit": "view",
         },
     ),
+    "regulatory_steward": (
+        "Gestión normativa",
+        "Regulatory steward",
+        {
+            "regulatory_framework": "*",
+            "organization": "view",
+            "audit": "view",
+        },
+    ),
     "program_director": (
         "Dirección de programa",
         "Program director",

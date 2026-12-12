@@ -3770,6 +3770,688 @@ paths:
               schema:
                 $ref: '#/components/schemas/UserPersonLink'
           description: ''
+  /api/v1/regulatory/frameworks/:
+    get:
+      operationId: v1_regulatory_frameworks_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRegulatoryFrameworkList'
+          description: ''
+  /api/v1/regulatory/frameworks/{id}/:
+    get:
+      operationId: v1_regulatory_frameworks_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este regulatory framework.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegulatoryFramework'
+          description: ''
+  /api/v1/regulatory/imports/:
+    get:
+      operationId: v1_regulatory_imports_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedImportBatchList'
+          description: ''
+  /api/v1/regulatory/imports/{id}/:
+    get:
+      operationId: v1_regulatory_imports_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este import batch.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportBatch'
+          description: ''
+  /api/v1/regulatory/instruments/:
+    get:
+      operationId: v1_regulatory_instruments_list
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRegulatoryInstrumentList'
+          description: ''
+  /api/v1/regulatory/instruments/{id}/:
+    get:
+      operationId: v1_regulatory_instruments_retrieve
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este regulatory instrument.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegulatoryInstrument'
+          description: ''
+  /api/v1/regulatory/instruments/{id}/verify/:
+    post:
+      operationId: v1_regulatory_instruments_verify_create
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este regulatory instrument.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerificationRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationEvent'
+          description: ''
+  /api/v1/regulatory/nodes/:
+    get:
+      operationId: v1_regulatory_nodes_list
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFrameworkNodeList'
+          description: ''
+  /api/v1/regulatory/nodes/{id}/:
+    get:
+      operationId: v1_regulatory_nodes_retrieve
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este framework node.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FrameworkNode'
+          description: ''
+  /api/v1/regulatory/nodes/{id}/verify/:
+    post:
+      operationId: v1_regulatory_nodes_verify_create
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este framework node.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerificationRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationEvent'
+          description: ''
+  /api/v1/regulatory/process-types/:
+    get:
+      operationId: v1_regulatory_process_types_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProcessTypeList'
+          description: ''
+  /api/v1/regulatory/process-types/{id}/:
+    get:
+      operationId: v1_regulatory_process_types_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este process type.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProcessType'
+          description: ''
+  /api/v1/regulatory/rules/:
+    get:
+      operationId: v1_regulatory_rules_list
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedApplicabilityRuleList'
+          description: ''
+  /api/v1/regulatory/rules/{id}/:
+    get:
+      operationId: v1_regulatory_rules_retrieve
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este applicability rule.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicabilityRule'
+          description: ''
+  /api/v1/regulatory/rules/{id}/set-active/:
+    post:
+      operationId: v1_regulatory_rules_set_active_create
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este applicability rule.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuleActiveRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicabilityRule'
+          description: ''
+  /api/v1/regulatory/rules/{id}/verify/:
+    post:
+      operationId: v1_regulatory_rules_verify_create
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este applicability rule.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerificationRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationEvent'
+          description: ''
+  /api/v1/regulatory/rules/resolve/:
+    get:
+      operationId: v1_regulatory_rules_resolve_retrieve
+      description: Which framework version governs a process (see applicability.py
+        for the rules).
+      parameters:
+      - in: query
+        name: date_basis
+        schema:
+          type: string
+      - in: query
+        name: include_unvalidated
+        schema:
+          type: boolean
+      - in: query
+        name: pinned_version
+        schema:
+          type: integer
+      - in: query
+        name: process_type
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: reference_date
+        schema:
+          type: string
+        description: YYYY-MM-DD
+        required: true
+      - in: query
+        name: subject_kind
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicabilityResolution'
+          description: ''
+  /api/v1/regulatory/verification-events/:
+    get:
+      operationId: v1_regulatory_verification_events_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVerificationEventList'
+          description: ''
+  /api/v1/regulatory/verification-events/{id}/:
+    get:
+      operationId: v1_regulatory_verification_events_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este verification event.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationEvent'
+          description: ''
+  /api/v1/regulatory/versions/:
+    get:
+      operationId: v1_regulatory_versions_list
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFrameworkVersionList'
+          description: ''
+  /api/v1/regulatory/versions/{id}/:
+    get:
+      operationId: v1_regulatory_versions_retrieve
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este framework version.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FrameworkVersion'
+          description: ''
+  /api/v1/regulatory/versions/{id}/publish/:
+    post:
+      operationId: v1_regulatory_versions_publish_create
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este framework version.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FrameworkVersion'
+          description: ''
+  /api/v1/regulatory/versions/{id}/return-to-draft/:
+    post:
+      operationId: v1_regulatory_versions_return_to_draft_create
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este framework version.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewNotesRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FrameworkVersion'
+          description: ''
+  /api/v1/regulatory/versions/{id}/submit/:
+    post:
+      operationId: v1_regulatory_versions_submit_create
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este framework version.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FrameworkVersion'
+          description: ''
+  /api/v1/regulatory/versions/{id}/tree/:
+    get:
+      operationId: v1_regulatory_versions_tree_list
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este framework version.
+        required: true
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFrameworkTreeNodeList'
+          description: ''
+  /api/v1/regulatory/versions/{id}/verify/:
+    post:
+      operationId: v1_regulatory_versions_verify_create
+      description: Adds POST {id}/verify/ for records with a verification status.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este framework version.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerificationRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationEvent'
+          description: ''
   /api/v1/roles/:
     get:
       operationId: v1_roles_list
@@ -3900,6 +4582,16 @@ paths:
           description: ''
 components:
   schemas:
+    AccessKindEnum:
+      enum:
+      - official_publisher
+      - official_compilation
+      - secondary_copy
+      type: string
+      description: |-
+        * `official_publisher` - Publicación oficial (autoridad emisora)
+        * `official_compilation` - Compilación normativa oficial
+        * `secondary_copy` - Copia secundaria (no oficial)
     Action:
       type: object
       properties:
@@ -3973,6 +4665,129 @@ components:
         observations:
           type: string
           default: ''
+    ApplicabilityExclusion:
+      type: object
+      properties:
+        rule:
+          $ref: '#/components/schemas/ApplicabilityRule'
+        reason:
+          type: string
+      required:
+      - reason
+      - rule
+    ApplicabilityResolution:
+      type: object
+      properties:
+        outcome:
+          $ref: '#/components/schemas/OutcomeEnum'
+        version:
+          allOf:
+          - $ref: '#/components/schemas/FrameworkVersion'
+          nullable: true
+        effect:
+          type: string
+        decisive_rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicabilityRule'
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/FrameworkVersion'
+        considered:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicabilityRule'
+        excluded:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicabilityExclusion'
+        provisional:
+          type: boolean
+        pinned_version_id:
+          type: integer
+          nullable: true
+        pinned_differs:
+          type: boolean
+          nullable: true
+      required:
+      - considered
+      - decisive_rules
+      - effect
+      - excluded
+      - options
+      - outcome
+      - pinned_differs
+      - pinned_version_id
+      - provisional
+      - version
+    ApplicabilityRule:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          title: Código
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        process_type:
+          type: integer
+        process_type_code:
+          type: string
+          readOnly: true
+        framework_version:
+          type: integer
+        version_label:
+          type: string
+          readOnly: true
+        subject_kind:
+          $ref: '#/components/schemas/SubjectKindEnum'
+        date_basis:
+          $ref: '#/components/schemas/DateBasisEnum'
+        applies_from:
+          type: string
+          format: date
+          nullable: true
+        applies_until:
+          type: string
+          format: date
+          nullable: true
+        effect:
+          $ref: '#/components/schemas/EffectEnum'
+        priority:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Los números menores prevalecen cuando coinciden varias reglas
+            obligatorias.
+        source_instrument:
+          type: integer
+        source_label:
+          type: string
+          readOnly: true
+        source_reference:
+          type: string
+          maxLength: 200
+        notes:
+          type: string
+        notes_en:
+          type: string
+        verification_status:
+          $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
+        is_active:
+          type: boolean
+      required:
+      - code
+      - effect
+      - framework_version
+      - id
+      - process_type
+      - process_type_code
+      - source_instrument
+      - source_label
+      - version_label
     Appointment:
       type: object
       properties:
@@ -4450,6 +5265,42 @@ components:
         * `draft` - Borrador
         * `published` - Publicado
         * `superseded` - Sustituido
+    DateBasisEnum:
+      enum:
+      - filing_date
+      - process_start_date
+      type: string
+      description: |-
+        * `filing_date` - Fecha de radicación
+        * `process_start_date` - Fecha de inicio del proceso
+    DocumentTypeEnum:
+      enum:
+      - law
+      - decree
+      - resolution
+      - agreement
+      - circular
+      - guideline
+      - other
+      type: string
+      description: |-
+        * `law` - Ley
+        * `decree` - Decreto
+        * `resolution` - Resolución
+        * `agreement` - Acuerdo
+        * `circular` - Circular
+        * `guideline` - Lineamiento
+        * `other` - Otro
+    DomainEnum:
+      enum:
+      - cna
+      - men
+      - other
+      type: string
+      description: |-
+        * `cna` - CNA - Acreditación de alta calidad
+        * `men` - MEN - Registro calificado
+        * `other` - Otro
     DraftRequest:
       type: object
       properties:
@@ -4459,6 +5310,14 @@ components:
           maxLength: 60
       required:
       - version_label
+    EffectEnum:
+      enum:
+      - mandatory
+      - optional
+      type: string
+      description: |-
+        * `mandatory` - Obligatoria
+        * `optional` - Opcional (la institución puede elegir)
     Evaluation:
       type: object
       properties:
@@ -4848,6 +5707,204 @@ components:
       - size
       - uploaded_at
       - uploaded_by
+    FrameworkNode:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        version:
+          type: integer
+        node_type:
+          type: integer
+        node_type_code:
+          type: string
+          readOnly: true
+        parent:
+          type: integer
+          nullable: true
+        code:
+          type: string
+          maxLength: 60
+        name:
+          type: string
+          maxLength: 500
+        name_en:
+          type: string
+          maxLength: 500
+        description:
+          type: string
+        description_en:
+          type: string
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        source_instrument:
+          type: integer
+          nullable: true
+        source_label:
+          type: string
+          readOnly: true
+        source_reference:
+          type: string
+          description: Artículo, anexo, página o sección de la fuente.
+          maxLength: 200
+        verification_status:
+          $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
+      required:
+      - code
+      - id
+      - name
+      - node_type
+      - node_type_code
+      - source_label
+      - version
+    FrameworkNodeType:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 120
+        name_en:
+          type: string
+          maxLength: 120
+        level:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          description: Profundidad en la jerarquía; 0 es el nivel superior.
+      required:
+      - code
+      - id
+      - level
+      - name
+    FrameworkTreeNode:
+      type: object
+      properties:
+        id:
+          type: integer
+        parent_id:
+          type: integer
+          nullable: true
+        depth:
+          type: integer
+        code:
+          type: string
+        name:
+          type: string
+        name_en:
+          type: string
+        node_type_code:
+          type: string
+        source_reference:
+          type: string
+        verification_status:
+          $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
+      required:
+      - code
+      - depth
+      - id
+      - name
+      - name_en
+      - node_type_code
+      - parent_id
+      - source_reference
+      - verification_status
+    FrameworkVersion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        framework:
+          type: integer
+        framework_code:
+          type: string
+          readOnly: true
+        framework_name:
+          type: string
+          readOnly: true
+        label:
+          type: string
+          title: Etiqueta de la versión
+          maxLength: 60
+        description:
+          type: string
+          title: Descripción
+        description_en:
+          type: string
+          title: Traducción al inglés de la descripción
+        transitional_provisions:
+          type: string
+          title: Disposiciones transitorias
+        instruments:
+          type: array
+          items:
+            type: integer
+        status:
+          $ref: '#/components/schemas/FrameworkVersionStatusEnum'
+        verification_status:
+          allOf:
+          - $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
+          title: Estado de verificación
+        effective_from:
+          type: string
+          format: date
+          nullable: true
+          title: Vigente desde
+        effective_until:
+          type: string
+          format: date
+          nullable: true
+          title: Vigente hasta
+        supersedes:
+          type: integer
+          nullable: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        published_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        node_count:
+          type: integer
+          readOnly: true
+        pending_node_count:
+          type: integer
+          readOnly: true
+      required:
+      - framework
+      - framework_code
+      - framework_name
+      - id
+      - label
+      - node_count
+      - pending_node_count
+      - published_at
+      - published_by
+    FrameworkVersionStatusEnum:
+      enum:
+      - draft
+      - in_review
+      - published
+      - superseded
+      type: string
+      description: |-
+        * `draft` - Borrador
+        * `in_review` - En revisión
+        * `published` - Publicado
+        * `superseded` - Sustituido
     HealthStatus:
       type: object
       properties:
@@ -4881,6 +5938,57 @@ components:
       - progress
       - recorded_at
       - recorded_by
+    ImportBatch:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        dataset_code:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        dataset_version:
+          type: string
+          maxLength: 40
+        file_name:
+          type: string
+          maxLength: 300
+        sha256:
+          type: string
+          maxLength: 64
+        status:
+          $ref: '#/components/schemas/ImportBatchStatusEnum'
+        imported_by:
+          type: integer
+        imported_by_username:
+          type: string
+          readOnly: true
+        imported_at:
+          type: string
+          format: date-time
+          readOnly: true
+        counts: {}
+        changes: {}
+        conflicts: {}
+      required:
+      - dataset_code
+      - dataset_version
+      - file_name
+      - id
+      - imported_at
+      - imported_by
+      - imported_by_username
+      - sha256
+      - status
+    ImportBatchStatusEnum:
+      enum:
+      - applied
+      - unchanged
+      type: string
+      description: |-
+        * `applied` - Aplicada
+        * `unchanged` - Sin cambios (ya importado)
     ImprovementActionStatusEnum:
       enum:
       - pending
@@ -4907,6 +6015,58 @@ components:
         * `active` - Activo
         * `closed` - Cerrado
         * `cancelled` - Cancelado
+    InstrumentRelation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        source:
+          type: integer
+        source_label:
+          type: string
+          readOnly: true
+        target:
+          type: integer
+        target_label:
+          type: string
+          readOnly: true
+        relation_type:
+          $ref: '#/components/schemas/RelationTypeEnum'
+        notes:
+          type: string
+      required:
+      - id
+      - relation_type
+      - source
+      - source_label
+      - target
+      - target_label
+    InstrumentSource:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        url:
+          type: string
+          format: uri
+          maxLength: 500
+        publisher:
+          type: string
+          maxLength: 200
+        access_kind:
+          $ref: '#/components/schemas/AccessKindEnum'
+        accessed_on:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+      required:
+      - access_kind
+      - id
+      - url
     KindEnum:
       enum:
       - rap
@@ -4922,6 +6082,18 @@ components:
           $ref: '#/components/schemas/PreferredLanguageEnum'
       required:
       - preferred_language
+    LegalStatusEnum:
+      enum:
+      - unverified
+      - in_force
+      - superseded
+      - repealed
+      type: string
+      description: |-
+        * `unverified` - Sin verificar
+        * `in_force` - Vigente
+        * `superseded` - Sustituido
+        * `repealed` - Derogado
     Level:
       type: object
       properties:
@@ -5224,6 +6396,18 @@ components:
       - description
       - id
       - kind
+    OutcomeEnum:
+      enum:
+      - resolved
+      - choice_required
+      - ambiguous
+      - no_rule
+      type: string
+      description: |-
+        * `resolved` - resolved
+        * `choice_required` - choice_required
+        * `ambiguous` - ambiguous
+        * `no_rule` - no_rule
     OutcomeRequest:
       type: object
       properties:
@@ -5273,6 +6457,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Action'
+    PaginatedApplicabilityRuleList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicabilityRule'
     PaginatedAppointmentList:
       type: object
       required:
@@ -5549,6 +6756,75 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/EvidenceVersion'
+    PaginatedFrameworkNodeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FrameworkNode'
+    PaginatedFrameworkTreeNodeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FrameworkTreeNode'
+    PaginatedFrameworkVersionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/FrameworkVersion'
     PaginatedHistoryList:
       type: object
       required:
@@ -5572,6 +6848,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/History'
+    PaginatedImportBatchList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ImportBatch'
     PaginatedLevelList:
       type: object
       required:
@@ -5710,6 +7009,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Plan'
+    PaginatedProcessTypeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProcessType'
     PaginatedProgramList:
       type: object
       required:
@@ -5733,6 +7055,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Program'
+    PaginatedRegulatoryFrameworkList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RegulatoryFramework'
+    PaginatedRegulatoryInstrumentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RegulatoryInstrument'
     PaginatedResultList:
       type: object
       required:
@@ -5917,6 +7285,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UserPersonLink'
+    PaginatedVerificationEventList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/VerificationEvent'
     PaginatedVersionList:
       type: object
       required:
@@ -6627,6 +8018,39 @@ components:
         * `low` - Baja
         * `medium` - Media
         * `high` - Alta
+    ProcessType:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          title: Código
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        domain:
+          allOf:
+          - $ref: '#/components/schemas/DomainEnum'
+          title: Dominio
+        name:
+          type: string
+          title: Nombre
+          maxLength: 300
+        name_en:
+          type: string
+          title: Traducción al inglés del nombre
+          maxLength: 300
+        description:
+          type: string
+          title: Descripción
+        is_active:
+          type: boolean
+      required:
+      - code
+      - domain
+      - id
+      - name
     Program:
       type: object
       properties:
@@ -6722,6 +8146,188 @@ components:
       required:
       - effective_date
       - new_parent
+    RegulatoryFramework:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          title: Código
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        domain:
+          allOf:
+          - $ref: '#/components/schemas/DomainEnum'
+          title: Dominio
+        name:
+          type: string
+          title: Nombre
+          maxLength: 300
+        name_en:
+          type: string
+          title: Traducción al inglés del nombre
+          maxLength: 300
+        description:
+          type: string
+          title: Descripción
+        description_en:
+          type: string
+          title: Traducción al inglés de la descripción
+        node_types:
+          type: array
+          items:
+            $ref: '#/components/schemas/FrameworkNodeType'
+          readOnly: true
+      required:
+      - code
+      - domain
+      - id
+      - name
+      - node_types
+    RegulatoryInstrument:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        citation:
+          type: string
+          readOnly: true
+        issuing_authority:
+          type: string
+          title: Autoridad emisora
+          maxLength: 120
+        document_type:
+          allOf:
+          - $ref: '#/components/schemas/DocumentTypeEnum'
+          title: Tipo de documento
+        number:
+          type: string
+          default: ''
+          title: Número
+          maxLength: 40
+        year:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+          title: Año
+        official_name:
+          type: string
+          title: Nombre oficial
+          maxLength: 500
+        official_name_en:
+          type: string
+          title: Traducción al inglés del nombre
+          maxLength: 500
+        summary:
+          type: string
+          title: Resumen
+        summary_en:
+          type: string
+          title: Traducción al inglés del resumen
+        issue_date:
+          type: string
+          format: date
+          nullable: true
+          title: Fecha de expedición
+        publication_date:
+          type: string
+          format: date
+          nullable: true
+          title: Fecha de publicación
+        gazette_reference:
+          type: string
+          title: Referencia del Diario Oficial
+          maxLength: 200
+        effective_from:
+          type: string
+          format: date
+          nullable: true
+          title: Vigente desde
+        effective_until:
+          type: string
+          format: date
+          nullable: true
+          title: Vigente hasta
+        source_url:
+          title: URL de la fuente oficial
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        source_kind:
+          allOf:
+          - $ref: '#/components/schemas/SourceKindEnum'
+          title: Tipo de fuente
+        legal_status:
+          allOf:
+          - $ref: '#/components/schemas/LegalStatusEnum'
+          title: Estado jurídico
+        verification_status:
+          allOf:
+          - $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
+          title: Estado de verificación
+        provenance_notes:
+          type: string
+          title: Notas de procedencia
+          description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstrumentSource'
+          readOnly: true
+        outgoing_relations:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstrumentRelation'
+          readOnly: true
+        incoming_relations:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstrumentRelation'
+          readOnly: true
+      required:
+      - citation
+      - document_type
+      - id
+      - incoming_relations
+      - issuing_authority
+      - official_name
+      - outgoing_relations
+      - sources
+    RegulatoryVerificationStatusEnum:
+      enum:
+      - pending_validation
+      - institutionally_validated
+      - officially_verified
+      type: string
+      description: |-
+        * `pending_validation` - Pendiente de validación
+        * `institutionally_validated` - Validado institucionalmente
+        * `officially_verified` - Verificado oficialmente
+    RelationTypeEnum:
+      enum:
+      - amends
+      - repeals
+      - replaces
+      - supersedes
+      - implements
+      - develops
+      - references
+      type: string
+      description: |-
+        * `amends` - Modifica
+        * `repeals` - Deroga
+        * `replaces` - Reemplaza
+        * `supersedes` - Sustituye
+        * `implements` - Implementa
+        * `develops` - Desarrolla
+        * `references` - Referencia
     Result:
       type: object
       properties:
@@ -6798,6 +8404,15 @@ components:
       - opened_on
       - program
       - title
+    ReviewNotesRequest:
+      type: object
+      properties:
+        notes:
+          type: string
+          minLength: 1
+          maxLength: 4000
+      required:
+      - notes
     ReviewRequest:
       type: object
       properties:
@@ -6959,6 +8574,18 @@ components:
       required:
       - code
       - name
+    RuleActiveRequestRequest:
+      type: object
+      properties:
+        is_active:
+          type: boolean
+        notes:
+          type: string
+          minLength: 1
+          maxLength: 4000
+      required:
+      - is_active
+      - notes
     ScopeTypeEnum:
       enum:
       - institution
@@ -7028,6 +8655,26 @@ components:
       required:
       - authenticated
       - user
+    SourceKindEnum:
+      enum:
+      - official_instrument
+      - official_guidance
+      - institutional_interpretation
+      type: string
+      description: |-
+        * `official_instrument` - Instrumento normativo oficial
+        * `official_guidance` - Interpretación u orientación oficial
+        * `institutional_interpretation` - Interpretación institucional
+    SubjectKindEnum:
+      enum:
+      - program
+      - institution
+      - any
+      type: string
+      description: |-
+        * `program` - Programa académico
+        * `institution` - Institución
+        * `any` - Cualquiera
     UnitReorganization:
       type: object
       properties:
@@ -7185,6 +8832,59 @@ components:
       required:
       - person
       - user
+    VerificationEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        instrument:
+          type: integer
+          nullable: true
+        version:
+          type: integer
+          nullable: true
+        node:
+          type: integer
+          nullable: true
+        rule:
+          type: integer
+          nullable: true
+        from_status:
+          $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
+        to_status:
+          $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
+        notes:
+          type: string
+        actor:
+          type: integer
+        actor_username:
+          type: string
+          readOnly: true
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actor
+      - actor_username
+      - from_status
+      - id
+      - notes
+      - occurred_at
+      - to_status
+    VerificationRequestRequest:
+      type: object
+      properties:
+        to_status:
+          $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
+        notes:
+          type: string
+          minLength: 1
+          maxLength: 4000
+      required:
+      - notes
+      - to_status
     Version:
       type: object
       properties:

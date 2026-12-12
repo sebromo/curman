@@ -14,14 +14,14 @@ backend/
   common/          health endpoints (liveness, readiness)
   apps/
     identity/ audit/ module_registry/ organization/ access_control/
-    regulatory_framework/ evidence/ evaluation_engine/ curriculum/
+    regulatory_framework/ evidence/ evaluation_engine/ curriculum/   (regulatory data in regulatory_framework/data/)
     learning_outcomes/ improvement_plans/   (see docs/MODULES.md)
   locale/es/       Spanish message catalog (.po committed, .mo built)
 frontend/src/
   app/             routing, layout, language switcher
   shared/          API client, generated API types, i18n and formatting
-  features/        identity, home, organization, evidence, evaluation-engine, curriculum,
-                   improvement-plans, administration (module toggles, roles, audit)
+  features/        identity, home, organization, regulatory, evidence, evaluation-engine,
+                   curriculum, improvement-plans, administration (module toggles, roles, audit)
   locales/{es,en}/ translation resources, one JSON file per module
 docker/            Nginx config, PostgreSQL init script
 openapi/schema.yaml   generated API contract
@@ -101,7 +101,9 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
   database owner could drop the trigger. Only create/update and key service operations are audited.
 - No notifications, reporting/exports, surveys, indicators, integrations, backup scripts or
   structured JSON logging (logs carry the request id).
-- Regulatory content is not loaded; processes (self-evaluation, accreditation, registration) are
-  not implemented, so nothing pins a framework version yet except `EvaluationModel.framework_version`.
+- Regulatory content: a baseline dataset (instruments, CNA factors, transition rules) is bundled,
+  pending validation and loaded only on request; processes (self-evaluation, accreditation,
+  registration) are not implemented, so nothing pins a framework version yet except
+  `EvaluationModel.framework_version`. The applicability engine reports, but never changes, a pin.
 - Frontend screens are generic list/create views per module (search, pagination, key actions);
   there are no detail screens, matrices or dashboards beyond the improvement-plan summary.

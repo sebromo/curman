@@ -60,6 +60,7 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         "Marco regulatorio",
         "Regulatory framework",
         "Instrumentos y versiones del marco CNA/MEN",
+        requires=("audit", "access_control"),
         foundational=True,
         view_permission="regulatory_framework.view_frameworkversion",
     ),

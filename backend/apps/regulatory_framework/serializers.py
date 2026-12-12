@@ -1,0 +1,291 @@
+from typing import Any
+
+from rest_framework import serializers
+
+from .models import (
+    ApplicabilityRule,
+    DateBasis,
+    FrameworkNode,
+    FrameworkNodeType,
+    FrameworkVersion,
+    ImportBatch,
+    InstrumentRelation,
+    InstrumentSource,
+    ProcessType,
+    RegulatoryFramework,
+    RegulatoryInstrument,
+    SubjectKind,
+    VerificationEvent,
+    VerificationStatus,
+)
+
+
+class InstrumentSourceSerializer(serializers.ModelSerializer[InstrumentSource]):
+    class Meta:
+        model = InstrumentSource
+        fields = ["id", "url", "publisher", "access_kind", "accessed_on", "notes"]
+
+
+class InstrumentRelationSerializer(serializers.ModelSerializer[InstrumentRelation]):
+    source_label = serializers.CharField(source="source.__str__", read_only=True)
+    target_label = serializers.CharField(source="target.__str__", read_only=True)
+
+    class Meta:
+        model = InstrumentRelation
+        fields = [
+            "id",
+            "source",
+            "source_label",
+            "target",
+            "target_label",
+            "relation_type",
+            "notes",
+        ]
+
+
+class RegulatoryInstrumentSerializer(serializers.ModelSerializer[RegulatoryInstrument]):
+    citation = serializers.CharField(source="__str__", read_only=True)
+    sources = InstrumentSourceSerializer(many=True, read_only=True)
+    outgoing_relations = InstrumentRelationSerializer(many=True, read_only=True)
+    incoming_relations = InstrumentRelationSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = RegulatoryInstrument
+        fields = [
+            "id",
+            "citation",
+            "issuing_authority",
+            "document_type",
+            "number",
+            "year",
+            "official_name",
+            "official_name_en",
+            "summary",
+            "summary_en",
+            "issue_date",
+            "publication_date",
+            "gazette_reference",
+            "effective_from",
+            "effective_until",
+            "source_url",
+            "source_kind",
+            "legal_status",
+            "verification_status",
+            "provenance_notes",
+            "sources",
+            "outgoing_relations",
+            "incoming_relations",
+        ]
+
+
+class FrameworkNodeTypeSerializer(serializers.ModelSerializer[FrameworkNodeType]):
+    class Meta:
+        model = FrameworkNodeType
+        fields = ["id", "code", "name", "name_en", "level"]
+
+
+class RegulatoryFrameworkSerializer(serializers.ModelSerializer[RegulatoryFramework]):
+    node_types = FrameworkNodeTypeSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = RegulatoryFramework
+        fields = [
+            "id",
+            "code",
+            "domain",
+            "name",
+            "name_en",
+            "description",
+            "description_en",
+            "node_types",
+        ]
+
+
+class FrameworkVersionSerializer(serializers.ModelSerializer[FrameworkVersion]):
+    framework_code = serializers.CharField(source="framework.code", read_only=True)
+    framework_name = serializers.CharField(source="framework.name", read_only=True)
+    node_count = serializers.IntegerField(read_only=True)
+    pending_node_count = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = FrameworkVersion
+        fields = [
+            "id",
+            "framework",
+            "framework_code",
+            "framework_name",
+            "label",
+            "description",
+            "description_en",
+            "transitional_provisions",
+            "instruments",
+            "status",
+            "verification_status",
+            "effective_from",
+            "effective_until",
+            "supersedes",
+            "published_at",
+            "published_by",
+            "node_count",
+            "pending_node_count",
+        ]
+
+
+class FrameworkNodeSerializer(serializers.ModelSerializer[FrameworkNode]):
+    node_type_code = serializers.CharField(source="node_type.code", read_only=True)
+    source_label = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FrameworkNode
+        fields = [
+            "id",
+            "version",
+            "node_type",
+            "node_type_code",
+            "parent",
+            "code",
+            "name",
+            "name_en",
+            "description",
+            "description_en",
+            "position",
+            "source_instrument",
+            "source_label",
+            "source_reference",
+            "verification_status",
+        ]
+
+    def get_source_label(self, obj: FrameworkNode) -> str:
+        return str(obj.source_instrument) if obj.source_instrument_id else ""
+
+
+class FrameworkTreeNodeSerializer(serializers.Serializer[Any]):
+    id = serializers.IntegerField()
+    parent_id = serializers.IntegerField(allow_null=True)
+    depth = serializers.IntegerField()
+    code = serializers.CharField()
+    name = serializers.CharField()
+    name_en = serializers.CharField()
+    node_type_code = serializers.CharField()
+    source_reference = serializers.CharField()
+    verification_status = serializers.ChoiceField(choices=VerificationStatus.choices)
+
+
+class ProcessTypeSerializer(serializers.ModelSerializer[ProcessType]):
+    class Meta:
+        model = ProcessType
+        fields = ["id", "code", "domain", "name", "name_en", "description", "is_active"]
+
+
+class ApplicabilityRuleSerializer(serializers.ModelSerializer[ApplicabilityRule]):
+    process_type_code = serializers.CharField(source="process_type.code", read_only=True)
+    version_label = serializers.CharField(source="framework_version.__str__", read_only=True)
+    source_label = serializers.CharField(source="source_instrument.__str__", read_only=True)
+
+    class Meta:
+        model = ApplicabilityRule
+        fields = [
+            "id",
+            "code",
+            "process_type",
+            "process_type_code",
+            "framework_version",
+            "version_label",
+            "subject_kind",
+            "date_basis",
+            "applies_from",
+            "applies_until",
+            "effect",
+            "priority",
+            "source_instrument",
+            "source_label",
+            "source_reference",
+            "notes",
+            "notes_en",
+            "verification_status",
+            "is_active",
+        ]
+
+
+class ImportBatchSerializer(serializers.ModelSerializer[ImportBatch]):
+    imported_by_username = serializers.CharField(source="imported_by.username", read_only=True)
+
+    class Meta:
+        model = ImportBatch
+        fields = [
+            "id",
+            "dataset_code",
+            "dataset_version",
+            "file_name",
+            "sha256",
+            "status",
+            "imported_by",
+            "imported_by_username",
+            "imported_at",
+            "counts",
+            "changes",
+            "conflicts",
+        ]
+
+
+class VerificationEventSerializer(serializers.ModelSerializer[VerificationEvent]):
+    actor_username = serializers.CharField(source="actor.username", read_only=True)
+
+    class Meta:
+        model = VerificationEvent
+        fields = [
+            "id",
+            "instrument",
+            "version",
+            "node",
+            "rule",
+            "from_status",
+            "to_status",
+            "notes",
+            "actor",
+            "actor_username",
+            "occurred_at",
+        ]
+
+
+class VerificationRequestSerializer(serializers.Serializer[Any]):
+    to_status = serializers.ChoiceField(choices=VerificationStatus.choices)
+    notes = serializers.CharField(max_length=4000)
+
+
+class ReviewNotesSerializer(serializers.Serializer[Any]):
+    notes = serializers.CharField(max_length=4000)
+
+
+class RuleActiveRequestSerializer(serializers.Serializer[Any]):
+    is_active = serializers.BooleanField()
+    notes = serializers.CharField(max_length=4000)
+
+
+class ResolveQuerySerializer(serializers.Serializer[Any]):
+    process_type = serializers.SlugField()
+    reference_date = serializers.DateField()
+    subject_kind = serializers.ChoiceField(choices=SubjectKind.choices, default=SubjectKind.ANY)
+    date_basis = serializers.ChoiceField(choices=DateBasis.choices, default=DateBasis.FILING_DATE)
+    include_unvalidated = serializers.BooleanField(default=False)
+    pinned_version = serializers.IntegerField(required=False)
+
+
+class ApplicabilityExclusionSerializer(serializers.Serializer[Any]):
+    rule = ApplicabilityRuleSerializer()
+    reason = serializers.CharField()
+
+
+class ApplicabilityResolutionSerializer(serializers.Serializer[Any]):
+    outcome = serializers.ChoiceField(
+        choices=["resolved", "choice_required", "ambiguous", "no_rule"]
+    )
+    version = FrameworkVersionSerializer(allow_null=True)
+    effect = serializers.CharField()
+    decisive_rules = ApplicabilityRuleSerializer(many=True)
+    options = FrameworkVersionSerializer(many=True)
+    considered = ApplicabilityRuleSerializer(many=True)
+    excluded = ApplicabilityExclusionSerializer(many=True)
+    provisional = serializers.BooleanField()
+    pinned_version_id = serializers.IntegerField(allow_null=True)
+    pinned_differs = serializers.BooleanField(allow_null=True)

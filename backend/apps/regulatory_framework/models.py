@@ -65,6 +65,41 @@ class VersionStatus(models.TextChoices):
     SUPERSEDED = "superseded", _("Superseded")
 
 
+class SourceKind(models.TextChoices):
+    """What kind of authority an instrument carries (not how well it has been checked)."""
+
+    OFFICIAL_INSTRUMENT = "official_instrument", _("Official regulatory instrument")
+    OFFICIAL_GUIDANCE = "official_guidance", _("Official interpretation or guidance")
+    INSTITUTIONAL_INTERPRETATION = (
+        "institutional_interpretation",
+        _("Institutional interpretation"),
+    )
+
+
+class AccessKind(models.TextChoices):
+    """Where a copy of an instrument was consulted."""
+
+    OFFICIAL_PUBLISHER = "official_publisher", _("Official publisher (issuing authority)")
+    OFFICIAL_COMPILATION = "official_compilation", _("Official legal compilation")
+    SECONDARY_COPY = "secondary_copy", _("Secondary copy (non-official)")
+
+
+class SubjectKind(models.TextChoices):
+    PROGRAM = "program", _("Academic program")
+    INSTITUTION = "institution", _("Institution")
+    ANY = "any", _("Any")
+
+
+class DateBasis(models.TextChoices):
+    FILING_DATE = "filing_date", _("Filing date")
+    PROCESS_START_DATE = "process_start_date", _("Process start date")
+
+
+class RuleEffect(models.TextChoices):
+    MANDATORY = "mandatory", _("Mandatory")
+    OPTIONAL = "optional", _("Optional (institution may choose)")
+
+
 class PublishedRecordError(ValidationError):
     """Raised when a published regulatory version or its structure is modified."""
 
@@ -92,10 +127,25 @@ class RegulatoryInstrument(TimestampedModel):
     )
     summary = models.TextField(_("summary"), blank=True)
     summary_en = models.TextField(_("English translation of the summary"), blank=True)
+    issue_date = models.DateField(_("issue date"), null=True, blank=True)
     publication_date = models.DateField(_("publication date"), null=True, blank=True)
+    gazette_reference = models.CharField(
+        _("official gazette reference"), max_length=200, blank=True
+    )
     effective_from = models.DateField(_("effective from"), null=True, blank=True)
     effective_until = models.DateField(_("effective until"), null=True, blank=True)
     source_url = models.URLField(_("official source URL"), max_length=500, blank=True)
+    source_kind = models.CharField(
+        _("source kind"),
+        max_length=30,
+        choices=SourceKind.choices,
+        default=SourceKind.OFFICIAL_INSTRUMENT,
+    )
+    provenance_notes = models.TextField(
+        _("provenance notes"),
+        blank=True,
+        help_text=_("What was checked, discrepancies between sources and open questions."),
+    )
     legal_status = models.CharField(
         _("legal status"),
         max_length=20,
@@ -138,6 +188,30 @@ class RegulatoryInstrument(TimestampedModel):
             part for part in (self.document_type, self.number, str(self.year or "")) if part
         )
         return f"{self.issuing_authority} {label}".strip()
+
+
+class InstrumentSource(TimestampedModel):
+    """A place where the instrument's text was consulted (traceability of the loaded data)."""
+
+    instrument = models.ForeignKey(
+        RegulatoryInstrument, on_delete=models.PROTECT, related_name="sources"
+    )
+    url = models.URLField(max_length=500)
+    publisher = models.CharField(max_length=200, blank=True)
+    access_kind = models.CharField(max_length=30, choices=AccessKind.choices)
+    accessed_on = models.DateField(null=True, blank=True)
+    notes = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["instrument", "access_kind", "url"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["instrument", "url"], name="regulatory_instrument_source_unique"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return self.url
 
 
 class InstrumentRelation(TimestampedModel):
@@ -415,3 +489,217 @@ class FrameworkNode(TimestampedModel):
             raise PublishedRecordError(
                 _("The structure can only be edited while the version is a draft.")
             )
+
+
+class ProcessType(TimestampedModel):
+    """A kind of quality-assurance procedure (e.g. accreditation renewal) — data, not code."""
+
+    code = models.SlugField(_("code"), max_length=60, unique=True)
+    domain = models.CharField(_("domain"), max_length=10, choices=FrameworkDomain.choices)
+    name = models.CharField(_("name"), max_length=300)
+    name_en = models.CharField(_("English translation of the name"), max_length=300, blank=True)
+    description = models.TextField(_("description"), blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["domain", "code"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+_RULE_CONTENT_FIELDS = (
+    "code",
+    "process_type_id",
+    "framework_version_id",
+    "subject_kind",
+    "date_basis",
+    "applies_from",
+    "applies_until",
+    "effect",
+    "priority",
+    "source_instrument_id",
+    "source_reference",
+)
+
+
+class ApplicabilityRule(TimestampedModel):
+    """States which framework version governs a process, by process type, subject and date.
+
+    Rules are data traceable to a source. Once validated, their content is frozen: a change
+    requires a new rule (the old one is deactivated), so earlier resolutions stay explainable.
+    """
+
+    code = models.SlugField(_("code"), max_length=80, unique=True)
+    process_type = models.ForeignKey(
+        ProcessType, on_delete=models.PROTECT, related_name="applicability_rules"
+    )
+    framework_version = models.ForeignKey(
+        FrameworkVersion, on_delete=models.PROTECT, related_name="applicability_rules"
+    )
+    subject_kind = models.CharField(
+        max_length=12, choices=SubjectKind.choices, default=SubjectKind.ANY
+    )
+    date_basis = models.CharField(
+        max_length=20, choices=DateBasis.choices, default=DateBasis.FILING_DATE
+    )
+    applies_from = models.DateField(null=True, blank=True)
+    applies_until = models.DateField(null=True, blank=True)
+    effect = models.CharField(max_length=12, choices=RuleEffect.choices)
+    priority = models.PositiveSmallIntegerField(
+        default=100, help_text=_("Lower numbers win when several mandatory rules match.")
+    )
+    source_instrument = models.ForeignKey(
+        RegulatoryInstrument, on_delete=models.PROTECT, related_name="applicability_rules"
+    )
+    source_reference = models.CharField(max_length=200, blank=True)
+    notes = models.TextField(blank=True)
+    notes_en = models.TextField(blank=True)
+    verification_status = models.CharField(
+        max_length=30,
+        choices=VerificationStatus.choices,
+        default=VerificationStatus.PENDING_VALIDATION,
+    )
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["process_type", "priority", "applies_from"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(applies_until__isnull=True)
+                | models.Q(applies_from__isnull=True)
+                | models.Q(applies_until__gte=models.F("applies_from")),
+                name="applicability_rule_valid_period",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.code
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        with transaction.atomic():
+            if self.pk:
+                original = type(self).objects.select_for_update().filter(pk=self.pk).first()
+                if (
+                    original is not None
+                    and original.verification_status != VerificationStatus.PENDING_VALIDATION
+                ):
+                    changed = [
+                        f for f in _RULE_CONTENT_FIELDS if getattr(self, f) != getattr(original, f)
+                    ]
+                    if changed:
+                        raise PublishedRecordError(
+                            _("A validated rule is immutable; changed fields: %(fields)s.")
+                            % {"fields": ", ".join(changed)}
+                        )
+            super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise PublishedRecordError(_("Applicability rules are deactivated, never deleted."))
+
+
+class AppendOnlyModel(models.Model):
+    class Meta:
+        abstract = True
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk and type(self)._default_manager.filter(pk=self.pk).exists():
+            raise PublishedRecordError(_("History records cannot be modified."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise PublishedRecordError(_("History records cannot be deleted."))
+
+
+def _exactly_one(*fields: str) -> models.Q:
+    terms = []
+    for chosen in fields:
+        term = models.Q(**{f"{chosen}__isnull": False})
+        for other in fields:
+            if other != chosen:
+                term &= models.Q(**{f"{other}__isnull": True})
+        terms.append(term)
+    condition = terms[0]
+    for term in terms[1:]:
+        condition |= term
+    return condition
+
+
+class ImportStatus(models.TextChoices):
+    APPLIED = "applied", _("Applied")
+    UNCHANGED = "unchanged", _("No changes (already imported)")
+
+
+class ImportBatch(AppendOnlyModel):
+    """One run of a regulatory dataset import: what file, by whom, and what it changed."""
+
+    dataset_code = models.SlugField(max_length=80)
+    dataset_version = models.CharField(max_length=40)
+    file_name = models.CharField(max_length=300)
+    sha256 = models.CharField(max_length=64)
+    status = models.CharField(max_length=12, choices=ImportStatus.choices)
+    imported_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    imported_at = models.DateTimeField(auto_now_add=True)
+    counts = models.JSONField(default=dict)
+    changes = models.JSONField(default=list)
+    conflicts = models.JSONField(default=list)
+
+    class Meta:
+        ordering = ["-imported_at"]
+        permissions = [("import_dataset", "Can import regulatory datasets")]
+
+    def __str__(self) -> str:
+        return f"{self.dataset_code} {self.dataset_version} ({self.imported_at:%Y-%m-%d})"
+
+
+class VerificationEvent(AppendOnlyModel):
+    """Append-only history of verification-status changes of regulatory content."""
+
+    instrument = models.ForeignKey(
+        RegulatoryInstrument,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="verification_events",
+    )
+    version = models.ForeignKey(
+        FrameworkVersion,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="verification_events",
+    )
+    node = models.ForeignKey(
+        FrameworkNode,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="verification_events",
+    )
+    rule = models.ForeignKey(
+        ApplicabilityRule,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="verification_events",
+    )
+    from_status = models.CharField(max_length=30, choices=VerificationStatus.choices)
+    to_status = models.CharField(max_length=30, choices=VerificationStatus.choices)
+    notes = models.TextField()
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    occurred_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-occurred_at", "-id"]
+        permissions = [("validate_content", "Can validate regulatory content")]
+        constraints = [
+            models.CheckConstraint(
+                condition=_exactly_one("instrument", "version", "node", "rule"),
+                name="verification_event_single_target",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.from_status} → {self.to_status}"

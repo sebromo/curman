@@ -1,0 +1,143 @@
+{
+  "title": "Marco regulatorio",
+  "disclaimer": "El contenido normativo se muestra con su estado de verificación. Lo que está «Pendiente de validación» no es un requisito oficial ni validado: requiere revisión institucional o jurídica.",
+  "sections": {
+    "instruments": "Instrumentos normativos",
+    "versions": "Versiones de los marcos",
+    "rules": "Reglas de aplicabilidad",
+    "imports": "Historial de importaciones"
+  },
+  "columns": {
+    "citation": "Referencia",
+    "officialName": "Nombre oficial",
+    "authority": "Autoridad emisora",
+    "sourceKind": "Tipo de fuente",
+    "legalStatus": "Estado legal",
+    "verification": "Verificación",
+    "framework": "Marco",
+    "version": "Versión",
+    "status": "Estado",
+    "effectiveFrom": "Vigente desde",
+    "pendingNodes": "Elementos pendientes",
+    "pendingOf": "{{pending}} de {{total}}",
+    "code": "Código",
+    "subject": "Sujeto",
+    "appliesFrom": "Aplica desde",
+    "appliesUntil": "Aplica hasta",
+    "effect": "Efecto",
+    "active": "Activa",
+    "dataset": "Conjunto de datos",
+    "importedBy": "Importado por",
+    "importedAt": "Fecha de importación"
+  },
+  "actions": {
+    "details": "Procedencia",
+    "validate": "Validar",
+    "structure": "Estructura",
+    "submit": "Enviar a revisión",
+    "return": "Devolver a borrador",
+    "publish": "Publicar"
+  },
+  "decision": {
+    "verifyTitle": "Cambiar verificación: {{record}}",
+    "returnTitle": "Devolver a borrador: {{record}}",
+    "status": "Nuevo estado de verificación",
+    "notes": "Justificación"
+  },
+  "detail": {
+    "title": "Instrumento",
+    "close": "Cerrar",
+    "none": "Sin dato",
+    "translation": "Traducción no oficial: {{text}}",
+    "issueDate": "Fecha de expedición",
+    "publicationDate": "Fecha de publicación",
+    "gazette": "Diario Oficial",
+    "officialSource": "Fuente oficial",
+    "provenance": "Notas de procedencia",
+    "sources": "Fuentes consultadas",
+    "accessedOn": "consultada el {{date}}",
+    "relations": "Relaciones con otros instrumentos",
+    "incoming": "{{source}} — {{relation}} este instrumento"
+  },
+  "structure": {
+    "title": "Estructura de {{version}}",
+    "empty": "Esta versión no tiene estructura cargada."
+  },
+  "resolve": {
+    "title": "¿Qué versión aplica?",
+    "help": "Consulta las reglas de aplicabilidad registradas. Si ninguna regla aplica, el sistema no lo adivina: debe decidirse institucional o jurídicamente.",
+    "processType": "Tipo de proceso",
+    "referenceDate": "Fecha de referencia (radicación)",
+    "subject": "Sujeto",
+    "includeUnvalidated": "Incluir contenido no validado (vista previa)",
+    "submit": "Consultar",
+    "provisional": "Resultado provisional: depende de contenido pendiente de validación o no publicado. No es una determinación oficial.",
+    "version": "Versión: {{framework}} — {{label}}",
+    "options": "Versiones posibles",
+    "decisive": "Reglas determinantes",
+    "excluded": "Reglas excluidas",
+    "ruleSource": "({{source}}, {{reference}})",
+    "noRuleHelp": "Ninguna regla vigente cubre este caso."
+  },
+  "enums": {
+    "verification": {
+      "pending_validation": "Pendiente de validación",
+      "institutionally_validated": "Validado institucionalmente",
+      "officially_verified": "Verificado oficialmente"
+    },
+    "legalStatus": {
+      "unverified": "Sin verificar",
+      "in_force": "Vigente",
+      "superseded": "Sustituido",
+      "repealed": "Derogado"
+    },
+    "sourceKind": {
+      "official_instrument": "Instrumento normativo oficial",
+      "official_guidance": "Interpretación u orientación oficial",
+      "institutional_interpretation": "Interpretación institucional"
+    },
+    "accessKind": {
+      "official_publisher": "Publicación oficial",
+      "official_compilation": "Compilación oficial",
+      "secondary_copy": "Copia secundaria (no oficial)"
+    },
+    "relation": {
+      "amends": "Modifica",
+      "repeals": "Deroga",
+      "replaces": "Reemplaza",
+      "supersedes": "Sustituye",
+      "implements": "Reglamenta",
+      "develops": "Desarrolla",
+      "references": "Hace referencia a"
+    },
+    "status": {
+      "draft": "Borrador",
+      "in_review": "En revisión",
+      "published": "Publicada",
+      "superseded": "Sustituida"
+    },
+    "subject": {
+      "program": "Programa académico",
+      "institution": "Institución",
+      "any": "Cualquiera"
+    },
+    "effect": {
+      "mandatory": "Obligatoria",
+      "optional": "Opcional"
+    },
+    "outcome": {
+      "resolved": "Versión determinada",
+      "choice_required": "La institución debe elegir",
+      "ambiguous": "Reglas en conflicto",
+      "no_rule": "Sin regla aplicable"
+    },
+    "exclusion": {
+      "rule_pending_validation": "regla pendiente de validación",
+      "version_not_published": "versión no publicada"
+    },
+    "importStatus": {
+      "applied": "Aplicada",
+      "unchanged": "Sin cambios"
+    }
+  }
+}

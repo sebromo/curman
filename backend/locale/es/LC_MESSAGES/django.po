@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 11:20-0500\n"
+"POT-Creation-Date: 2026-12-12 12:05-0500\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -221,13 +221,17 @@ msgid "Only active plans can be closed."
 msgstr "Solo los planes activos pueden cerrarse."
 
 msgid "All actions must be verified or cancelled before closing the plan."
-msgstr "Todas las acciones deben estar verificadas o canceladas antes de cerrar el plan."
+msgstr ""
+"Todas las acciones deben estar verificadas o canceladas antes de cerrar el "
+"plan."
 
 msgid "The course belongs to a different curriculum version."
 msgstr "El curso pertenece a otra versión curricular."
 
 msgid "A mapping links a course outcome (RAA) to a program outcome (RAP)."
-msgstr "Un mapeo vincula un resultado de asignatura (RAA) con un resultado de programa (RAP)."
+msgstr ""
+"Un mapeo vincula un resultado de asignatura (RAA) con un resultado de "
+"programa (RAP)."
 
 msgid "Both outcomes must belong to the same curriculum version."
 msgstr "Ambos resultados deben pertenecer a la misma versión curricular."
@@ -307,7 +311,8 @@ msgid "The parent unit is inactive."
 msgstr "La unidad superior está inactiva."
 
 msgid "A unit cannot be moved under itself or one of its descendants."
-msgstr "Una unidad no puede moverse bajo sí misma ni bajo una de sus dependientes."
+msgstr ""
+"Una unidad no puede moverse bajo sí misma ni bajo una de sus dependientes."
 
 msgid "The new parent unit is inactive."
 msgstr "La nueva unidad superior está inactiva."
@@ -332,6 +337,19 @@ msgstr "Publicar las versiones seleccionadas"
 
 msgid "You are not allowed to do this."
 msgstr "No tiene permiso para realizar esta acción."
+
+#, python-format
+msgid "Locked record differs from the dataset: %s"
+msgstr "El registro bloqueado difiere del conjunto de datos: %s"
+
+msgid "Locked version has other sources."
+msgstr "La versión bloqueada tiene otras fuentes."
+
+msgid "The version is not a draft."
+msgstr "La versión no es un borrador."
+
+msgid "In the database but not in the dataset."
+msgstr "Está en la base de datos pero no en el conjunto de datos."
 
 msgid "Pending validation"
 msgstr "Pendiente de validación"
@@ -402,6 +420,45 @@ msgstr "En revisión"
 msgid "Published"
 msgstr "Publicado"
 
+msgid "Official regulatory instrument"
+msgstr "Instrumento normativo oficial"
+
+msgid "Official interpretation or guidance"
+msgstr "Interpretación u orientación oficial"
+
+msgid "Institutional interpretation"
+msgstr "Interpretación institucional"
+
+msgid "Official publisher (issuing authority)"
+msgstr "Publicación oficial (autoridad emisora)"
+
+msgid "Official legal compilation"
+msgstr "Compilación normativa oficial"
+
+msgid "Secondary copy (non-official)"
+msgstr "Copia secundaria (no oficial)"
+
+msgid "Academic program"
+msgstr "Programa académico"
+
+msgid "Institution"
+msgstr "Institución"
+
+msgid "Any"
+msgstr "Cualquiera"
+
+msgid "Filing date"
+msgstr "Fecha de radicación"
+
+msgid "Process start date"
+msgstr "Fecha de inicio del proceso"
+
+msgid "Mandatory"
+msgstr "Obligatoria"
+
+msgid "Optional (institution may choose)"
+msgstr "Opcional (la institución puede elegir)"
+
 msgid "issuing authority"
 msgstr "autoridad emisora"
 
@@ -426,8 +483,14 @@ msgstr "resumen"
 msgid "English translation of the summary"
 msgstr "traducción al inglés del resumen"
 
+msgid "issue date"
+msgstr "fecha de expedición"
+
 msgid "publication date"
 msgstr "fecha de publicación"
+
+msgid "official gazette reference"
+msgstr "referencia del Diario Oficial"
 
 msgid "effective from"
 msgstr "vigente desde"
@@ -437,6 +500,15 @@ msgstr "vigente hasta"
 
 msgid "official source URL"
 msgstr "URL de la fuente oficial"
+
+msgid "source kind"
+msgstr "tipo de fuente"
+
+msgid "provenance notes"
+msgstr "notas de procedencia"
+
+msgid "What was checked, discrepancies between sources and open questions."
+msgstr "Qué se verificó, discrepancias entre fuentes y preguntas abiertas."
 
 msgid "legal status"
 msgstr "estado jurídico"
@@ -494,8 +566,36 @@ msgstr "Un nodo debe estar en un nivel más profundo que su nodo padre."
 msgid "The structure can only be edited while the version is a draft."
 msgstr "La estructura solo puede editarse mientras la versión sea un borrador."
 
+msgid "Lower numbers win when several mandatory rules match."
+msgstr "Los números menores prevalecen cuando coinciden varias reglas obligatorias."
+
+#, python-format
+msgid "A validated rule is immutable; changed fields: %(fields)s."
+msgstr "Una regla validada es inmutable; campos modificados: %(fields)s."
+
+msgid "Applicability rules are deactivated, never deleted."
+msgstr "Las reglas de aplicabilidad se desactivan, nunca se eliminan."
+
+msgid "History records cannot be modified."
+msgstr "Los registros históricos no pueden modificarse."
+
+msgid "History records cannot be deleted."
+msgstr "Los registros históricos no pueden eliminarse."
+
+msgid "Applied"
+msgstr "Aplicada"
+
+msgid "No changes (already imported)"
+msgstr "Sin cambios (ya importado)"
+
 msgid "Only draft versions can be submitted for review."
 msgstr "Solo las versiones en borrador pueden enviarse a revisión."
+
+msgid "Explain why the version is returned to draft."
+msgstr "Explique por qué la versión vuelve a borrador."
+
+msgid "Only versions in review can be returned to draft."
+msgstr "Solo las versiones en revisión pueden volver a borrador."
 
 msgid "Only versions in review can be published."
 msgstr "Solo las versiones en revisión pueden publicarse."
@@ -503,5 +603,26 @@ msgstr "Solo las versiones en revisión pueden publicarse."
 msgid "The content must be validated before publication."
 msgstr "El contenido debe validarse antes de su publicación."
 
+#, python-format
+msgid "%(count)s structure elements are still pending validation."
+msgstr "%(count)s elementos de la estructura siguen pendientes de validación."
+
+msgid "Unknown verification status."
+msgstr "Estado de verificación desconocido."
+
+msgid "A justification is required to change a verification status."
+msgstr "Se requiere una justificación para cambiar un estado de verificación."
+
+msgid "Unknown target."
+msgstr "Destino desconocido."
+
+msgid "The record already has this verification status."
+msgstr "El registro ya tiene este estado de verificación."
+
+msgid "Explain why the rule is activated or deactivated."
+msgstr "Explique por qué se activa o desactiva la regla."
+
 msgid "This record can only be changed while its parent is a draft."
-msgstr "Este registro solo puede modificarse mientras su elemento superior sea un borrador."
+msgstr ""
+"Este registro solo puede modificarse mientras su elemento superior sea un "
+"borrador."

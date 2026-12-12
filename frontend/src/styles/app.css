@@ -235,3 +235,42 @@ textarea {
   border: 1px solid var(--color-border);
   border-radius: 0.375rem;
 }
+
+.muted {
+  color: var(--color-muted);
+}
+
+.warning {
+  border-inline-start: 4px solid #8a5a00;
+  background: #fff6e0;
+  color: #4a3200;
+  padding: 0.5rem 0.75rem;
+}
+
+.badge {
+  display: inline-block;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  font-size: 0.85em;
+}
+
+.badge-pending_validation {
+  border-color: #8a5a00;
+  color: #6b4500;
+}
+
+.badge-institutionally_validated,
+.badge-officially_verified {
+  border-color: var(--color-ok);
+  color: var(--color-ok);
+}
+
+.tree {
+  list-style: none;
+  padding: 0;
+}
+
+.tree li {
+  padding: 0.25rem 0;
+}

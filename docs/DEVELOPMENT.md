@@ -31,6 +31,8 @@ docker compose -f compose.yaml -f compose.dev.yaml up -d db    # localhost:5433
 .venv/bin/python backend/manage.py migrate
 .venv/bin/python backend/manage.py seed_roles     # default roles (idempotent)
 .venv/bin/python backend/manage.py createsuperuser
+# optional: load the regulatory baseline (pending validation, nothing is published)
+.venv/bin/python backend/manage.py load_regulatory_dataset --actor <username> [--dry-run]
 .venv/bin/python backend/manage.py runserver
 (cd frontend && npm run dev)       # Vite proxies /api, /admin, /static to :8000
 ```
@@ -66,9 +68,12 @@ yet support 7; `openapi-typescript` needs the `overrides` entry in `package.json
 # edit .env: CURMAN_PUBLIC_HOST (e.g. curman.example.edu.co) and CURMAN_PUBLIC_ORIGIN (https://…)
 docker compose up -d --build
 docker compose run --rm app python manage.py createsuperuser
+docker compose run --rm app python manage.py load_regulatory_dataset --actor <username>
 ```
 
 `docker compose up` first runs the `migrate` service (explicit, one-shot: `migrate` + `seed_roles`), then `app`, then `web`.
+The regulatory dataset is never loaded automatically: an operator runs `load_regulatory_dataset`
+explicitly, naming the responsible user (who needs `regulatory_framework.import_dataset`).
 Nginx listens on `CURMAN_HTTP_PORT` (default 8090). Terminate TLS in an institutional reverse proxy
 in front of it (forwarding `X-Forwarded-Proto: https`); production settings redirect plain HTTP and
 set secure cookies. For a local trial over plain HTTP only:

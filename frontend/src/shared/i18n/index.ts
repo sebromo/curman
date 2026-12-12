@@ -8,12 +8,14 @@ import enEvaluation from "@/locales/en/evaluation.json";
 import enCurriculum from "@/locales/en/curriculum.json";
 import enImprovement from "@/locales/en/improvement.json";
 import enAdministration from "@/locales/en/administration.json";
+import enRegulatory from "@/locales/en/regulatory.json";
 import esOrganization from "@/locales/es/organization.json";
 import esEvidence from "@/locales/es/evidence.json";
 import esEvaluation from "@/locales/es/evaluation.json";
 import esCurriculum from "@/locales/es/curriculum.json";
 import esImprovement from "@/locales/es/improvement.json";
 import esAdministration from "@/locales/es/administration.json";
+import esRegulatory from "@/locales/es/regulatory.json";
 import enCommon from "@/locales/en/common.json";
 import enHome from "@/locales/en/home.json";
 import enIdentity from "@/locales/en/identity.json";
@@ -38,6 +40,7 @@ export const resources = {
     curriculum: esCurriculum,
     improvement: esImprovement,
     administration: esAdministration,
+    regulatory: esRegulatory,
   },
   en: {
     common: enCommon,
@@ -49,6 +52,7 @@ export const resources = {
     curriculum: enCurriculum,
     improvement: enImprovement,
     administration: enAdministration,
+    regulatory: enRegulatory,
   },
 } as const;
 

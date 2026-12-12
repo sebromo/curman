@@ -1,0 +1,804 @@
+{
+  "dataset": {
+    "code": "co-baseline",
+    "version": "2026-12-12",
+    "description": "Línea base regulatoria inicial (CNA/CESU/MEN). Todo el contenido está pendiente de validación institucional y jurídica."
+  },
+  "instruments": [
+    {
+      "key": "decreto-1075-2015",
+      "issuing_authority": "Presidencia de la República - Ministerio de Educación Nacional",
+      "document_type": "decree",
+      "number": "1075",
+      "year": 2015,
+      "official_name": "Por medio del cual se expide el Decreto Único Reglamentario del Sector Educación",
+      "official_name_en": "Issuing the Single Regulatory Decree of the Education Sector",
+      "issue_date": "2015-05-26",
+      "publication_date": "2015-05-26",
+      "gazette_reference": "Diario Oficial No. 49.523 de 26 de mayo de 2015",
+      "source_url": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=73672",
+      "provenance_notes": "Fecha y Diario Oficial tomados de la compilación del Régimen Legal de Bogotá y de una copia institucional. Ha sido modificado muchas veces; el texto vigente debe consultarse en una compilación oficial actualizada (SUIN-Juriscol o Gestor Normativo de Función Pública). Estado legal sin verificar.",
+      "sources": [
+        {
+          "url": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=73672",
+          "publisher": "Alcaldía Mayor de Bogotá - Régimen Legal de Bogotá",
+          "access_kind": "official_compilation",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "key": "decreto-1330-2019",
+      "issuing_authority": "Presidencia de la República - Ministerio de Educación Nacional",
+      "document_type": "decree",
+      "number": "1330",
+      "year": 2019,
+      "official_name": "Por el cual se sustituye el Capítulo 2 y se suprime el Capítulo 7 del Título 3 de la Parte 5 del Libro 2 del Decreto 1075 de 2015 -Único Reglamentario del Sector Educación",
+      "official_name_en": "Replacing Chapter 2 and removing Chapter 7 of Title 3, Part 5, Book 2 of Decree 1075 of 2015",
+      "summary": "Reglamenta el registro calificado de programas académicos de educación superior.",
+      "summary_en": "Regulates qualified registration of higher-education academic programs.",
+      "issue_date": "2019-07-25",
+      "publication_date": "2019-07-25",
+      "gazette_reference": "Diario Oficial No. 51.025 de 25 de julio de 2019",
+      "source_url": "https://www.mineducacion.gov.co/portal/ejestematicos/Normas-sobre-EducacionSuperior/387348:Decreto-1330-de-julio-25-de-2019",
+      "provenance_notes": "Título y fecha según la página del Ministerio de Educación. Modificado parcialmente por el Decreto 529 de 2024. Estado legal sin verificar.",
+      "sources": [
+        {
+          "url": "https://www.mineducacion.gov.co/portal/ejestematicos/Normas-sobre-EducacionSuperior/387348:Decreto-1330-de-julio-25-de-2019",
+          "publisher": "Ministerio de Educación Nacional",
+          "access_kind": "official_publisher",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        },
+        {
+          "url": "https://funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=98270",
+          "publisher": "Función Pública - Gestor Normativo",
+          "access_kind": "official_compilation",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "key": "decreto-0529-2024",
+      "issuing_authority": "Presidencia de la República - Ministerio de Educación Nacional",
+      "document_type": "decree",
+      "number": "0529",
+      "year": 2024,
+      "official_name": "Por medio del cual se modifica parcialmente el Capítulo 2 del Título 3 de la Parte 5 del Libro 2 del Decreto 1075 de 2015 - Único Reglamentario del Sector Educación",
+      "official_name_en": "Partially amending Chapter 2 of Title 3, Part 5, Book 2 of Decree 1075 of 2015",
+      "summary": "Modifica la regulación del registro calificado; introduce la etapa de prerradicación.",
+      "summary_en": "Amends qualified-registration rules; introduces the pre-filing stage.",
+      "issue_date": "2024-04-29",
+      "publication_date": "2024-04-29",
+      "gazette_reference": "Diario Oficial No. 52.742 de 29 de abril de 2024",
+      "source_url": "https://www.mineducacion.gov.co/1780/articles-400474_decreto_0529_abril_2024.pdf",
+      "provenance_notes": "Fecha y Diario Oficial según la copia del Gestor Normativo de Función Pública y la nota del Ministerio. Una compilación secundaria indica que su art. 9 derogó la Resolución 2265 de 2023; no confirmado en el texto oficial. Estado legal sin verificar.",
+      "sources": [
+        {
+          "url": "https://www.mineducacion.gov.co/1780/articles-400474_decreto_0529_abril_2024.pdf",
+          "publisher": "Ministerio de Educación Nacional",
+          "access_kind": "official_publisher",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        },
+        {
+          "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=238936",
+          "publisher": "Función Pública - Gestor Normativo",
+          "access_kind": "official_compilation",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "key": "decreto-1427-2025",
+      "issuing_authority": "Presidencia de la República - Ministerio de Educación Nacional",
+      "document_type": "decree",
+      "number": "1427",
+      "year": 2025,
+      "official_name": "Por medio del cual se modifica el artículo transitorio 2.5.3.2.12.2 del Decreto 1075 de 2015 - Único Reglamentario del Sector Educación",
+      "official_name_en": "Amending transitional article 2.5.3.2.12.2 of Decree 1075 of 2015",
+      "summary": "Modifica el artículo transitorio sobre la etapa de prerradicación de solicitudes de registro calificado (plazos hasta 2027). Rige a partir del día siguiente de su publicación.",
+      "summary_en": "Amends the transitional article on the pre-filing stage of qualified-registration requests (deadlines up to 2027). In force from the day after publication.",
+      "issue_date": "2025-12-24",
+      "publication_date": "2025-12-26",
+      "effective_from": "2025-12-27",
+      "gazette_reference": "Diario Oficial No. 53.347 de 26 de diciembre de 2025",
+      "source_url": "https://www.mineducacion.gov.co/1780/w3-article-427026.html",
+      "provenance_notes": "Texto consultado en una copia no oficial (Normograma Keralty). La fecha de vigencia se deriva del art. 2 (rige a partir del día siguiente de su publicación). Las disposiciones transitorias de prerradicación (plazos de 2027) no se han cargado como reglas: requieren lectura jurídica del texto oficial.",
+      "sources": [
+        {
+          "url": "https://www.mineducacion.gov.co/1780/w3-article-427026.html",
+          "publisher": "Ministerio de Educación Nacional",
+          "access_kind": "official_publisher",
+          "accessed_on": "2026-12-12",
+          "notes": "Comunicado de prensa, no el texto del decreto."
+        },
+        {
+          "url": "https://normograma.com/keralty/compilacion/docs/decreto_1427_2025.htm",
+          "publisher": "Normograma (Keralty)",
+          "access_kind": "secondary_copy",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "key": "resolucion-15224-2020",
+      "issuing_authority": "Ministerio de Educación Nacional",
+      "document_type": "resolution",
+      "number": "015224",
+      "year": 2020,
+      "official_name": "Resolución 015224 de 24 de agosto de 2020 (título completo pendiente de transcripción desde la fuente oficial)",
+      "official_name_en": "Resolution 015224 of 24 August 2020",
+      "summary": "Establece los parámetros de autoevaluación, verificación y evaluación de las condiciones de calidad de carácter institucional para obtener y renovar el registro calificado.",
+      "summary_en": "Sets the self-evaluation, verification and evaluation parameters for institutional quality conditions to obtain and renew qualified registration.",
+      "issue_date": "2020-08-24",
+      "publication_date": "2020-08-24",
+      "gazette_reference": "Diario Oficial No. 51.416 de 24 de agosto de 2020",
+      "legal_status": "repealed",
+      "source_url": "https://www.mineducacion.gov.co/1759/w3-article-400477.html",
+      "provenance_notes": "Las compilaciones del ICBF y del ICFES registran su derogatoria por el art. 12 de la Resolución 2265 de 2023 (a partir del 31 de marzo de 2023). Aparecía en la lista inicial del proyecto como 'donde aplique': solo sería relevante para trámites históricos. Verificar.",
+      "sources": [
+        {
+          "url": "https://www.mineducacion.gov.co/1759/w3-article-400477.html",
+          "publisher": "Ministerio de Educación Nacional",
+          "access_kind": "official_publisher",
+          "accessed_on": "2026-12-12",
+          "notes": "Noticia de expedición."
+        },
+        {
+          "url": "https://www.icbf.gov.co/cargues/avance/compilacion/docs/resolucion_mineducacion_15224_2020.htm",
+          "publisher": "ICBF - compilación normativa",
+          "access_kind": "official_compilation",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "key": "resolucion-2265-2023",
+      "issuing_authority": "Ministerio de Educación Nacional",
+      "document_type": "resolution",
+      "number": "002265",
+      "year": 2023,
+      "official_name": "Resolución 002265 de 2023 (título pendiente de transcripción: las fuentes consultadas no coinciden)",
+      "official_name_en": "Resolution 002265 of 2023",
+      "summary": "Según compilaciones, deroga las Resoluciones 15224 de 2020, 21795 de 2020 y 20600 de 2021 y rige a partir del 31 de marzo de 2023.",
+      "summary_en": "According to compilations, repeals Resolutions 15224 of 2020, 21795 of 2020 and 20600 of 2021, in force from 31 March 2023.",
+      "publication_date": "2023-02-15",
+      "gazette_reference": "Diario Oficial No. 52.309 de 15 de febrero de 2023",
+      "source_url": "https://normograma.icfes.gov.co/docs/pdf/resolucion_mineducacion_2265_2023.pdf",
+      "provenance_notes": "Algunas fuentes la describen como modificación parcial de la Resolución 15178 de 2022 (zonas rurales de difícil acceso); otras como la norma de parámetros de condiciones de calidad. Una compilación indica que fue derogada por el Decreto 529 de 2024 (art. 9). Requiere verificación jurídica completa.",
+      "sources": [
+        {
+          "url": "https://normograma.icfes.gov.co/docs/pdf/resolucion_mineducacion_2265_2023.pdf",
+          "publisher": "ICFES - Normograma",
+          "access_kind": "official_compilation",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        },
+        {
+          "url": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=137497",
+          "publisher": "Alcaldía Mayor de Bogotá - Régimen Legal de Bogotá",
+          "access_kind": "official_compilation",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "key": "acuerdo-cesu-02-2020",
+      "issuing_authority": "Consejo Nacional de Educación Superior (CESU)",
+      "document_type": "agreement",
+      "number": "02",
+      "year": 2020,
+      "official_name": "Por el cual se actualiza el modelo de acreditación en alta calidad",
+      "official_name_en": "Updating the high-quality accreditation model",
+      "issue_date": "2020-07-01",
+      "effective_from": "2020-07-01",
+      "legal_status": "repealed",
+      "source_url": "https://www.mineducacion.gov.co/portal/salaprensa/Noticias/399571:El-Consejo-Nacional-de-Educacion-Superior-CESU-actualiza-el-Modelo-de-Acreditacion-en-Alta-Calidad-para-Instituciones-y-Programas-de-Educacion-Superior-en-Colombia-mediante-el-Acuerdo-02-de-2020",
+      "provenance_notes": "Firmado el 1 de julio de 2020 según el Ministerio. Número y fecha del Diario Oficial no verificados. Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial de ese acuerdo); conforme a sus arts. 69-72 sigue rigiendo trámites radicados antes de la entrada en vigor del nuevo acuerdo.",
+      "sources": [
+        {
+          "url": "https://www.mineducacion.gov.co/portal/salaprensa/Noticias/399571:El-Consejo-Nacional-de-Educacion-Superior-CESU-actualiza-el-Modelo-de-Acreditacion-en-Alta-Calidad-para-Instituciones-y-Programas-de-Educacion-Superior-en-Colombia-mediante-el-Acuerdo-02-de-2020",
+          "publisher": "Ministerio de Educación Nacional",
+          "access_kind": "official_publisher",
+          "accessed_on": "2026-12-12",
+          "notes": "Noticia de expedición."
+        },
+        {
+          "url": "https://normograma.com/keralty/compilacion/docs/acuerdo_cesu_0002_2020.htm",
+          "publisher": "Normograma (Keralty)",
+          "access_kind": "secondary_copy",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "key": "acuerdo-cesu-04-2022",
+      "issuing_authority": "Consejo Nacional de Educación Superior (CESU)",
+      "document_type": "agreement",
+      "number": "04",
+      "year": 2022,
+      "official_name": "Acuerdo 04 de 2022 del CESU (título completo pendiente de transcripción desde la fuente oficial)",
+      "official_name_en": "CESU Agreement 04 of 2022",
+      "summary": "Modifica el parágrafo 1 del artículo 26 y el artículo 42 del Acuerdo 02 de 2020.",
+      "summary_en": "Amends paragraph 1 of article 26 and article 42 of Agreement 02 of 2020.",
+      "legal_status": "repealed",
+      "source_url": "https://www.mineducacion.gov.co/1780/w3-article-411504.html",
+      "provenance_notes": "Fechas discrepantes: aprobado en sesión del 1 de julio de 2022; la copia de Normograma lo fecha el 14 de julio de 2022; el Ministerio lo publica el 27 de julio de 2022. Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial).",
+      "sources": [
+        {
+          "url": "https://www.mineducacion.gov.co/1780/w3-article-411504.html",
+          "publisher": "Ministerio de Educación Nacional",
+          "access_kind": "official_publisher",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        },
+        {
+          "url": "https://normograma.com/keralty/compilacion/docs/acuerdo_cesu_0004_2022.htm",
+          "publisher": "Normograma (Keralty)",
+          "access_kind": "secondary_copy",
+          "accessed_on": "2026-12-12",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "key": "acuerdo-cesu-01-2025",
+      "issuing_authority": "Consejo Nacional de Educación Superior (CESU)",
+      "document_type": "agreement",
+      "number": "01",
+      "year": 2025,
+      "official_name": "Por el cual se actualiza el Modelo de Acreditación en Alta Calidad",
+      "official_name_en": "Updating the High-Quality Accreditation Model",
+      "summary": "Nuevo modelo de acreditación en alta calidad para programas (art. 12, factores) e instituciones (art. 25, factores). Aplicación gradual (art. 68), régimen de transición (arts. 69-72), vigencia y derogatorias (art. 73: deroga los Acuerdos 02 de 2020 y 04 de 2022).",
+      "summary_en": "New high-quality accreditation model for programs (art. 12, factors) and institutions (art. 25, factors). Gradual application (art. 68), transition (arts. 69-72), entry into force and repeals (art. 73: repeals Agreements 02 of 2020 and 04 of 2022).",
+      "issue_date": "2025-05-26",
+      "publication_date": "2025-05-28",
+      "effective_from": "2025-05-29",
+      "gazette_reference": "Diario Oficial No. 53.131 de 28 de mayo de 2025",
+      "source_url": "https://www.mineducacion.gov.co/portal/salaprensa/Comunicados/424520:El-Ministro-de-Educacion-Nacional-Daniel-Rojas-Medellin-firmo-el-Acuerdo-01-de-2025-CESU-por-el-cual-se-actualiza-el-Modelo-de-Acreditacion-en-Alta-Calidad-y-se-avanza-en-el-fortalecimiento-de-la-educacion-superior",
+      "provenance_notes": "Texto consultado en copia no oficial (Normograma Keralty). Fecha de expedición: 26 de mayo de 2025 según esa copia; análisis secundarios citan 30 de mayo de 2025, incompatible con la publicación del 28 de mayo. Vigencia derivada del art. 73 (rige a partir del día siguiente de su publicación). Se reportan lineamientos aprobados por el CESU el 16 de diciembre de 2025 (no verificados, no cargados).",
+      "sources": [
+        {
+          "url": "https://www.mineducacion.gov.co/portal/salaprensa/Comunicados/424520:El-Ministro-de-Educacion-Nacional-Daniel-Rojas-Medellin-firmo-el-Acuerdo-01-de-2025-CESU-por-el-cual-se-actualiza-el-Modelo-de-Acreditacion-en-Alta-Calidad-y-se-avanza-en-el-fortalecimiento-de-la-educacion-superior",
+          "publisher": "Ministerio de Educación Nacional",
+          "access_kind": "official_publisher",
+          "accessed_on": "2026-12-12",
+          "notes": "Comunicado de firma, no el texto."
+        },
+        {
+          "url": "https://normograma.com/keralty/compilacion/docs/acuerdo_cesu_0001_2025.htm",
+          "publisher": "Normograma (Keralty)",
+          "access_kind": "secondary_copy",
+          "accessed_on": "2026-12-12",
+          "notes": "Texto completo consultado: arts. 12, 25, 37, 68-73."
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "source": "decreto-1330-2019",
+      "target": "decreto-1075-2015",
+      "relation_type": "amends",
+      "notes": "Sustituye el Capítulo 2 y suprime el Capítulo 7 del Título 3, Parte 5, Libro 2."
+    },
+    {
+      "source": "decreto-0529-2024",
+      "target": "decreto-1075-2015",
+      "relation_type": "amends",
+      "notes": "Modifica parcialmente el Capítulo 2 del Título 3, Parte 5, Libro 2."
+    },
+    {
+      "source": "decreto-1427-2025",
+      "target": "decreto-1075-2015",
+      "relation_type": "amends",
+      "notes": "Modifica el artículo transitorio 2.5.3.2.12.2."
+    },
+    {
+      "source": "acuerdo-cesu-04-2022",
+      "target": "acuerdo-cesu-02-2020",
+      "relation_type": "amends",
+      "notes": "Parágrafo 1 del art. 26 y art. 42."
+    },
+    {
+      "source": "acuerdo-cesu-01-2025",
+      "target": "acuerdo-cesu-02-2020",
+      "relation_type": "repeals",
+      "notes": "Art. 73 (según copia no oficial)."
+    },
+    {
+      "source": "acuerdo-cesu-01-2025",
+      "target": "acuerdo-cesu-04-2022",
+      "relation_type": "repeals",
+      "notes": "Art. 73 (según copia no oficial)."
+    },
+    {
+      "source": "resolucion-2265-2023",
+      "target": "resolucion-15224-2020",
+      "relation_type": "repeals",
+      "notes": "Art. 12, según compilaciones del ICBF/ICFES."
+    }
+  ],
+  "process_types": [
+    {
+      "code": "cna-condiciones-iniciales",
+      "domain": "cna",
+      "name": "Apreciación de condiciones iniciales",
+      "name_en": "Appraisal of initial conditions"
+    },
+    {
+      "code": "cna-acreditacion",
+      "domain": "cna",
+      "name": "Acreditación en alta calidad (radicación del informe de autoevaluación)",
+      "name_en": "High-quality accreditation (filing of the self-evaluation report)"
+    },
+    {
+      "code": "cna-renovacion-acreditacion",
+      "domain": "cna",
+      "name": "Renovación de la acreditación en alta calidad",
+      "name_en": "Renewal of high-quality accreditation"
+    },
+    {
+      "code": "men-registro-calificado",
+      "domain": "men",
+      "name": "Obtención de registro calificado",
+      "name_en": "Obtaining qualified registration"
+    },
+    {
+      "code": "men-renovacion-registro-calificado",
+      "domain": "men",
+      "name": "Renovación de registro calificado",
+      "name_en": "Renewal of qualified registration"
+    }
+  ],
+  "frameworks": [
+    {
+      "code": "cna-programas",
+      "domain": "cna",
+      "name": "Modelo de acreditación en alta calidad - programas académicos",
+      "name_en": "High-quality accreditation model - academic programs",
+      "node_types": [
+        {
+          "code": "factor",
+          "name": "Factor",
+          "name_en": "Factor",
+          "level": 0
+        },
+        {
+          "code": "caracteristica",
+          "name": "Característica",
+          "name_en": "Characteristic",
+          "level": 1
+        }
+      ],
+      "versions": [
+        {
+          "label": "acuerdo-02-2020",
+          "description": "Modelo del Acuerdo CESU 02 de 2020 (modificado por el Acuerdo 04 de 2022). Estructura no cargada.",
+          "description_en": "Model of CESU Agreement 02 of 2020 (amended by Agreement 04 of 2022). Structure not loaded.",
+          "effective_from": "2020-07-01",
+          "instruments": [
+            "acuerdo-cesu-02-2020",
+            "acuerdo-cesu-04-2022"
+          ]
+        },
+        {
+          "label": "acuerdo-01-2025",
+          "description": "Modelo del Acuerdo CESU 01 de 2025. Cargados solo los factores; las características (arts. 13 y 26) están pendientes.",
+          "description_en": "Model of CESU Agreement 01 of 2025. Only factors loaded; characteristics (arts. 13 and 26) pending.",
+          "effective_from": "2025-05-29",
+          "supersedes": "acuerdo-02-2020",
+          "instruments": [
+            "acuerdo-cesu-01-2025"
+          ],
+          "transitional_provisions": "[Resumen no oficial; verificar contra el texto oficial] Art. 68 (aplicación gradual): informes de autoevaluación para acreditación a partir del 1 de enero de 2027; solicitudes de renovación a partir del 1 de junio de 2027; solicitudes de apreciación de condiciones iniciales a partir del 1 de enero de 2026. Art. 69: trámites suspendidos con base en el art. 42 del Acuerdo 02 de 2020 continúan en la etapa en que se encuentren. Art. 72: solicitudes radicadas antes de la entrada en vigor se tramitan con las normas vigentes al radicar. Art. 37, parágrafo transitorio: quienes estaban dentro del plazo de 12 meses del Acuerdo 02 de 2020 para radicar el informe de autoevaluación lo tienen extendido a 24 meses.",
+          "nodes": [
+            {
+              "code": "F1",
+              "type": "factor",
+              "name": "Proyecto educativo del programa e identidad institucional",
+              "position": 1,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 1"
+            },
+            {
+              "code": "F2",
+              "type": "factor",
+              "name": "Comunidad de estudiantes",
+              "position": 2,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 2"
+            },
+            {
+              "code": "F3",
+              "type": "factor",
+              "name": "Comunidad de profesores",
+              "position": 3,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 3"
+            },
+            {
+              "code": "F4",
+              "type": "factor",
+              "name": "Comunidad de egresados",
+              "position": 4,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 4"
+            },
+            {
+              "code": "F5",
+              "type": "factor",
+              "name": "Aspectos académicos y evaluación",
+              "position": 5,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 5"
+            },
+            {
+              "code": "F6",
+              "type": "factor",
+              "name": "Permanencia y graduación",
+              "position": 6,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 6"
+            },
+            {
+              "code": "F7",
+              "type": "factor",
+              "name": "Proyección e interacción con el entorno",
+              "position": 7,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 7"
+            },
+            {
+              "code": "F8",
+              "type": "factor",
+              "name": "Aportes de la investigación, la innovación, el desarrollo tecnológico, la creación e investigación-creación artística y cultural, asociados al programa académico",
+              "position": 8,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 8"
+            },
+            {
+              "code": "F9",
+              "type": "factor",
+              "name": "Bienestar de la comunidad académica del programa",
+              "position": 9,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 9"
+            },
+            {
+              "code": "F10",
+              "type": "factor",
+              "name": "Recursos físicos, tecnológicos, medios educativos y ambientes de aprendizaje",
+              "position": 10,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 10"
+            },
+            {
+              "code": "F11",
+              "type": "factor",
+              "name": "Organización, administración y financiación del programa académico",
+              "position": 11,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 11"
+            },
+            {
+              "code": "F12",
+              "type": "factor",
+              "name": "Aseguramiento de la alta calidad del programa",
+              "position": 12,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 12, Factor 12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "cna-instituciones",
+      "domain": "cna",
+      "name": "Modelo de acreditación en alta calidad - instituciones",
+      "name_en": "High-quality accreditation model - institutions",
+      "node_types": [
+        {
+          "code": "factor",
+          "name": "Factor",
+          "name_en": "Factor",
+          "level": 0
+        },
+        {
+          "code": "caracteristica",
+          "name": "Característica",
+          "name_en": "Characteristic",
+          "level": 1
+        }
+      ],
+      "versions": [
+        {
+          "label": "acuerdo-02-2020",
+          "description": "Modelo del Acuerdo CESU 02 de 2020 (modificado por el Acuerdo 04 de 2022). Estructura no cargada.",
+          "description_en": "Model of CESU Agreement 02 of 2020 (amended by Agreement 04 of 2022). Structure not loaded.",
+          "effective_from": "2020-07-01",
+          "instruments": [
+            "acuerdo-cesu-02-2020",
+            "acuerdo-cesu-04-2022"
+          ]
+        },
+        {
+          "label": "acuerdo-01-2025",
+          "description": "Modelo del Acuerdo CESU 01 de 2025. Cargados solo los factores; las características (arts. 13 y 26) están pendientes.",
+          "description_en": "Model of CESU Agreement 01 of 2025. Only factors loaded; characteristics (arts. 13 and 26) pending.",
+          "effective_from": "2025-05-29",
+          "supersedes": "acuerdo-02-2020",
+          "instruments": [
+            "acuerdo-cesu-01-2025"
+          ],
+          "transitional_provisions": "[Resumen no oficial; verificar contra el texto oficial] Art. 68 (aplicación gradual): informes de autoevaluación para acreditación a partir del 1 de enero de 2027; solicitudes de renovación a partir del 1 de junio de 2027; solicitudes de apreciación de condiciones iniciales a partir del 1 de enero de 2026. Art. 69: trámites suspendidos con base en el art. 42 del Acuerdo 02 de 2020 continúan en la etapa en que se encuentren. Art. 72: solicitudes radicadas antes de la entrada en vigor se tramitan con las normas vigentes al radicar. Art. 37, parágrafo transitorio: quienes estaban dentro del plazo de 12 meses del Acuerdo 02 de 2020 para radicar el informe de autoevaluación lo tienen extendido a 24 meses.",
+          "nodes": [
+            {
+              "code": "F1",
+              "type": "factor",
+              "name": "Identidad institucional",
+              "position": 1,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 1"
+            },
+            {
+              "code": "F2",
+              "type": "factor",
+              "name": "Gobierno institucional, organización y transparencia",
+              "position": 2,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 2"
+            },
+            {
+              "code": "F3",
+              "type": "factor",
+              "name": "Desarrollo ambientalmente sostenible y gestión institucional",
+              "position": 3,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 3"
+            },
+            {
+              "code": "F4",
+              "type": "factor",
+              "name": "Sistema interno de aseguramiento de la calidad",
+              "position": 4,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 4"
+            },
+            {
+              "code": "F5",
+              "type": "factor",
+              "name": "Estructura y procesos académicos",
+              "position": 5,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 5"
+            },
+            {
+              "code": "F6",
+              "type": "factor",
+              "name": "Aportes de la investigación, la innovación, el desarrollo tecnológico, la creación e investigación-creación artística y cultural al entorno",
+              "position": 6,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 6"
+            },
+            {
+              "code": "F7",
+              "type": "factor",
+              "name": "Extensión, proyección e impacto social",
+              "position": 7,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 7"
+            },
+            {
+              "code": "F8",
+              "type": "factor",
+              "name": "Visibilidad regional, nacional e internacional",
+              "position": 8,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 8"
+            },
+            {
+              "code": "F9",
+              "type": "factor",
+              "name": "Bienestar institucional",
+              "position": 9,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 9"
+            },
+            {
+              "code": "F10",
+              "type": "factor",
+              "name": "Comunidad de profesores",
+              "position": 10,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 10"
+            },
+            {
+              "code": "F11",
+              "type": "factor",
+              "name": "Comunidad de estudiantes",
+              "position": 11,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 11"
+            },
+            {
+              "code": "F12",
+              "type": "factor",
+              "name": "Comunidad de egresados",
+              "position": 12,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 25, Factor 12"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "code": "cna-acreditacion-program-a01-2025",
+      "process_type": "cna-acreditacion",
+      "version": "cna-programas:acuerdo-01-2025",
+      "subject_kind": "program",
+      "applies_from": "2027-01-01",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 68",
+      "notes": "Aplicación gradual del nuevo modelo a partir del 2027-01-01, según copia no oficial del acuerdo.",
+      "notes_en": "Gradual application of the new model from 2027-01-01, per a non-official copy of the agreement."
+    },
+    {
+      "code": "cna-acreditacion-program-a02-2020-radicadas",
+      "process_type": "cna-acreditacion",
+      "version": "cna-programas:acuerdo-02-2020",
+      "subject_kind": "program",
+      "applies_until": "2025-05-28",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 72",
+      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+    },
+    {
+      "code": "cna-renovacion-acreditacion-program-a01-2025",
+      "process_type": "cna-renovacion-acreditacion",
+      "version": "cna-programas:acuerdo-01-2025",
+      "subject_kind": "program",
+      "applies_from": "2027-06-01",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 68",
+      "notes": "Aplicación gradual del nuevo modelo a partir del 2027-06-01, según copia no oficial del acuerdo.",
+      "notes_en": "Gradual application of the new model from 2027-06-01, per a non-official copy of the agreement."
+    },
+    {
+      "code": "cna-renovacion-acreditacion-program-a02-2020-radicadas",
+      "process_type": "cna-renovacion-acreditacion",
+      "version": "cna-programas:acuerdo-02-2020",
+      "subject_kind": "program",
+      "applies_until": "2025-05-28",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 72",
+      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+    },
+    {
+      "code": "cna-condiciones-iniciales-program-a01-2025",
+      "process_type": "cna-condiciones-iniciales",
+      "version": "cna-programas:acuerdo-01-2025",
+      "subject_kind": "program",
+      "applies_from": "2026-01-01",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 68",
+      "notes": "Aplicación gradual del nuevo modelo a partir del 2026-01-01, según copia no oficial del acuerdo.",
+      "notes_en": "Gradual application of the new model from 2026-01-01, per a non-official copy of the agreement."
+    },
+    {
+      "code": "cna-condiciones-iniciales-program-a02-2020-radicadas",
+      "process_type": "cna-condiciones-iniciales",
+      "version": "cna-programas:acuerdo-02-2020",
+      "subject_kind": "program",
+      "applies_until": "2025-05-28",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 72",
+      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+    },
+    {
+      "code": "cna-acreditacion-institution-a01-2025",
+      "process_type": "cna-acreditacion",
+      "version": "cna-instituciones:acuerdo-01-2025",
+      "subject_kind": "institution",
+      "applies_from": "2027-01-01",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 68",
+      "notes": "Aplicación gradual del nuevo modelo a partir del 2027-01-01, según copia no oficial del acuerdo.",
+      "notes_en": "Gradual application of the new model from 2027-01-01, per a non-official copy of the agreement."
+    },
+    {
+      "code": "cna-acreditacion-institution-a02-2020-radicadas",
+      "process_type": "cna-acreditacion",
+      "version": "cna-instituciones:acuerdo-02-2020",
+      "subject_kind": "institution",
+      "applies_until": "2025-05-28",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 72",
+      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+    },
+    {
+      "code": "cna-renovacion-acreditacion-institution-a01-2025",
+      "process_type": "cna-renovacion-acreditacion",
+      "version": "cna-instituciones:acuerdo-01-2025",
+      "subject_kind": "institution",
+      "applies_from": "2027-06-01",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 68",
+      "notes": "Aplicación gradual del nuevo modelo a partir del 2027-06-01, según copia no oficial del acuerdo.",
+      "notes_en": "Gradual application of the new model from 2027-06-01, per a non-official copy of the agreement."
+    },
+    {
+      "code": "cna-renovacion-acreditacion-institution-a02-2020-radicadas",
+      "process_type": "cna-renovacion-acreditacion",
+      "version": "cna-instituciones:acuerdo-02-2020",
+      "subject_kind": "institution",
+      "applies_until": "2025-05-28",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 72",
+      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+    },
+    {
+      "code": "cna-condiciones-iniciales-institution-a01-2025",
+      "process_type": "cna-condiciones-iniciales",
+      "version": "cna-instituciones:acuerdo-01-2025",
+      "subject_kind": "institution",
+      "applies_from": "2026-01-01",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 68",
+      "notes": "Aplicación gradual del nuevo modelo a partir del 2026-01-01, según copia no oficial del acuerdo.",
+      "notes_en": "Gradual application of the new model from 2026-01-01, per a non-official copy of the agreement."
+    },
+    {
+      "code": "cna-condiciones-iniciales-institution-a02-2020-radicadas",
+      "process_type": "cna-condiciones-iniciales",
+      "version": "cna-instituciones:acuerdo-02-2020",
+      "subject_kind": "institution",
+      "applies_until": "2025-05-28",
+      "effect": "mandatory",
+      "priority": 10,
+      "source": "acuerdo-cesu-01-2025",
+      "source_reference": "Art. 72",
+      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+    }
+  ]
+}

@@ -22,6 +22,13 @@ export const FEATURES: FeatureDefinition[] = [
     Component: lazy(() => import("@/features/organization/OrganizationPage")),
   },
   {
+    moduleCode: "regulatory_framework",
+    path: "regulatory",
+    labelKey: "nav.regulatory",
+    permission: "regulatory_framework.view_frameworkversion",
+    Component: lazy(() => import("@/features/regulatory/RegulatoryPage")),
+  },
+  {
     moduleCode: "evidence",
     path: "evidence",
     labelKey: "nav.evidence",

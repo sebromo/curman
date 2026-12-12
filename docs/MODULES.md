@@ -12,7 +12,7 @@ dependencies and the foundational flag). "Foundational" modules cannot be disabl
 | `module_registry` | foundational | `ModuleState`, enable/disable services with dependency checks, API | audit |
 | `organization` | foundational | Configurable unit types and hierarchy (materialized path), reorganization history, people, appointments, committees, memberships, explicit user↔person links | audit |
 | `access_control` | foundational | Roles (sets of permissions), role assignments scoped to institution or an org subtree, `RoleBackend`, DRF base viewsets, `/context/` endpoint, `seed_roles` | organization, audit, module_registry |
-| `regulatory_framework` | foundational | Instruments, frameworks, versions, node types/nodes, publication services (data model only; **no content loaded**) | identity |
+| `regulatory_framework` | foundational | Instruments with provenance (sources consulted), frameworks, versions, node types/nodes, process types, applicability rules and engine, dataset importer (`load_regulatory_dataset`), validation history, review/publication services, read API and screens. A **baseline dataset pending validation** is bundled but never loaded automatically | identity, audit, access_control |
 | `evidence` | functional | Items, immutable file versions (hash, private storage), confidentiality, verification, generic links pinning a version to any record, authorized downloads | organization |
 | `evaluation_engine` | functional | Versioned evaluation models and weighted criteria, evaluations, scores, immutable calculation snapshots, controlled recalculation | organization, regulatory_framework |
 | `curriculum` | functional | Programs, curriculum versions (immutable once published), courses/prerequisites, version comparison, curricular reviews | organization |
@@ -27,8 +27,9 @@ concepts linked only through `organization.UserPersonLink`.
 
 Self-evaluation, high-quality accreditation and qualified-registration *processes* (workflows,
 applicability rules), surveys, indicators and reporting/exports, SIS/LMS integrations,
-notifications, institutional configuration screens, regulatory content and administration UI for
-the regulatory framework. See "Known limitations" in `docs/ARCHITECTURE.md`.
+notifications, institutional configuration screens, and validated regulatory content (the bundled
+baseline is pending validation; characteristics/aspects of the CNA models and MEN quality
+conditions are not loaded). See "Known limitations" in `docs/ARCHITECTURE.md`.
 
 ## Rules for adding a module
 

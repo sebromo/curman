@@ -12,6 +12,8 @@ export function localeFor(language: string): string {
 
 export interface Formatters {
   date: (value: Date | string | number) => string;
+  /** A calendar date without time ("YYYY-MM-DD"), shown as that same day in every time zone. */
+  day: (isoDate: string) => string;
   dateTime: (value: Date | string | number) => string;
   number: (value: number, options?: Intl.NumberFormatOptions) => string;
   percent: (fraction: number, fractionDigits?: number) => string;
@@ -24,6 +26,10 @@ export function createFormatters(language: string): Formatters {
   return {
     date: (value) =>
       new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone }).format(new Date(value)),
+    day: (isoDate) =>
+      new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+        new Date(`${isoDate.slice(0, 10)}T00:00:00Z`),
+      ),
     dateTime: (value) =>
       new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone }).format(
         new Date(value),

@@ -51,13 +51,15 @@ def draft_version(framework: RegulatoryFramework) -> FrameworkVersion:
 
 
 @pytest.fixture
-def publisher(db: None) -> User:
-    from django.contrib.auth.models import Permission
-
+def publisher(db: None, grant: Callable[..., object]) -> User:
     user = User.objects.create_user("publisher", password="A-strong-password-1")
-    user.user_permissions.add(
-        Permission.objects.get(codename="publish_frameworkversion"),
-        Permission.objects.get(codename="change_frameworkversion"),
+    grant(
+        user,
+        [
+            "regulatory_framework.publish_frameworkversion",
+            "regulatory_framework.change_frameworkversion",
+            "regulatory_framework.validate_content",
+        ],
     )
     return user
 
@@ -66,9 +68,19 @@ def publisher(db: None) -> User:
 def make_node(
     draft_version: FrameworkVersion, node_types: list[FrameworkNodeType]
 ) -> Callable[..., FrameworkNode]:
-    def _make(code: str, level: int = 0, parent: FrameworkNode | None = None) -> FrameworkNode:
+    def _make(
+        code: str,
+        level: int = 0,
+        parent: FrameworkNode | None = None,
+        status: str = VerificationStatus.INSTITUTIONALLY_VALIDATED,
+    ) -> FrameworkNode:
         return FrameworkNode.objects.create(
-            version=draft_version, node_type=node_types[level], code=code, name=code, parent=parent
+            version=draft_version,
+            node_type=node_types[level],
+            code=code,
+            name=code,
+            parent=parent,
+            verification_status=status,
         )
 
     return _make

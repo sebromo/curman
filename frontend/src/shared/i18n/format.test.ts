@@ -25,6 +25,11 @@ describe("Spanish formatting", () => {
     expect(plain(format.dateTime(SAMPLE))).toMatch(/^5\/03\/2026,? 10:30/);
   });
 
+  it("keeps calendar dates on the same day (no time-zone shift)", () => {
+    expect(format.day("2025-05-29")).toBe("29 de mayo de 2025");
+    expect(format.day("2027-01-01")).toBe("1 de enero de 2027");
+  });
+
   it("formats numbers, percentages and currency", () => {
     expect(format.number(1234567.89, { maximumFractionDigits: 2 })).toBe("1.234.567,89");
     expect(plain(format.percent(0.857))).toMatch(/^85,7 ?%$/);
