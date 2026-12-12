@@ -21,10 +21,25 @@ INSTALLED_APPS = [
     "rest_framework",
     "drf_spectacular",
     "apps.identity",
+    "apps.audit",
+    "apps.module_registry",
+    "apps.organization",
+    "apps.access_control",
     "apps.regulatory_framework",
+    "apps.evidence",
+    "apps.evaluation_engine",
+    "apps.curriculum",
+    "apps.learning_outcomes",
+    "apps.improvement_plans",
+]
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+    "apps.access_control.backends.RoleBackend",
 ]
 
 MIDDLEWARE = [
+    "common.request_context.RequestIdMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -100,6 +115,7 @@ STORAGES = {
 }
 
 # Private storage for evidence files. It is never served as static or media content.
+EVIDENCE_MAX_BYTES = env.int("CURMAN_EVIDENCE_MAX_BYTES", default=20 * 1024 * 1024)
 PRIVATE_STORAGE_ROOT = Path(env("CURMAN_PRIVATE_STORAGE_ROOT", default=str(REPO_ROOT / "private")))
 
 SESSION_COOKIE_HTTPONLY = True
@@ -117,6 +133,7 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.LimitOffsetPagination",
     "PAGE_SIZE": 25,
+    "EXCEPTION_HANDLER": "common.exceptions.api_exception_handler",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"login": "10/min"},
 }
@@ -128,14 +145,31 @@ SPECTACULAR_SETTINGS = {
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
     "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {
+        "FrameworkVersionStatusEnum": "apps.regulatory_framework.models.VersionStatus",
+        "EvaluationModelStatusEnum": "apps.evaluation_engine.models.ModelStatus",
+        "OpenClosedStatusEnum": "apps.evaluation_engine.models.EvaluationStatus",
+        "CurriculumVersionStatusEnum": "apps.curriculum.models.VersionStatus",
+        "ImprovementPlanStatusEnum": "apps.improvement_plans.models.PlanStatus",
+        "ImprovementActionStatusEnum": "apps.improvement_plans.models.ActionStatus",
+        "EvidenceVerificationStatusEnum": "apps.evidence.models.VerificationStatus",
+        "RegulatoryVerificationStatusEnum": "apps.regulatory_framework.models.VerificationStatus",
+    },
 }
 
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
-        "standard": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
+        "standard": {"format": "%(asctime)s %(levelname)s [%(request_id)s] %(name)s %(message)s"},
     },
-    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "standard"}},
+    "filters": {"request_id": {"()": "common.request_context.RequestIdFilter"}},
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "standard",
+            "filters": ["request_id"],
+        }
+    },
     "root": {"handlers": ["console"], "level": env("DJANGO_LOG_LEVEL", default="INFO")},
 }

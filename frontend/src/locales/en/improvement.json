@@ -1,0 +1,39 @@
+{
+  "title": "Improvement plans",
+  "progressFailed": "The progress could not be updated.",
+  "sections": { "summary": "Summary", "plans": "Plans", "actions": "Actions" },
+  "summary": { "total": "Actions", "overdue": "Overdue", "completion": "Verified" },
+  "columns": {
+    "title": "Title",
+    "origin": "Origin",
+    "status": "Status",
+    "endDate": "End date",
+    "description": "Description",
+    "deadline": "Deadline",
+    "progress": "Progress (%)"
+  },
+  "fields": {
+    "responsibleUnit": "Responsible unit",
+    "startDate": "Start date",
+    "plan": "Plan",
+    "priority": "Priority"
+  },
+  "actions": {
+    "activate": "Activate",
+    "close": "Close",
+    "verify": "Verify",
+    "updateProgress": "Update"
+  },
+  "enums": {
+    "origin": {
+      "self_evaluation": "Self-evaluation",
+      "accreditation": "High-quality accreditation",
+      "qualified_registration": "Qualified registration",
+      "curricular": "Curricular surveillance",
+      "learning_outcomes": "Learning outcomes",
+      "indicator": "Indicator",
+      "other": "Other"
+    },
+    "priority": { "low": "Low", "medium": "Medium", "high": "High" }
+  }
+}

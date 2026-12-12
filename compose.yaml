@@ -37,7 +37,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     image: curman-app:local
-    command: ["python", "manage.py", "migrate", "--noinput"]
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed_roles"]
     environment: *app-environment
     depends_on:
       db:

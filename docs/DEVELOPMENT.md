@@ -29,6 +29,7 @@ uv sync                                                        # .venv from uv.l
 docker compose -f compose.yaml -f compose.dev.yaml up -d db    # localhost:5433
 (cd backend && ../.venv/bin/python manage.py compilemessages -l es)
 .venv/bin/python backend/manage.py migrate
+.venv/bin/python backend/manage.py seed_roles     # default roles (idempotent)
 .venv/bin/python backend/manage.py createsuperuser
 .venv/bin/python backend/manage.py runserver
 (cd frontend && npm run dev)       # Vite proxies /api, /admin, /static to :8000
@@ -67,7 +68,7 @@ docker compose up -d --build
 docker compose run --rm app python manage.py createsuperuser
 ```
 
-`docker compose up` first runs the `migrate` service (explicit, one-shot), then `app`, then `web`.
+`docker compose up` first runs the `migrate` service (explicit, one-shot: `migrate` + `seed_roles`), then `app`, then `web`.
 Nginx listens on `CURMAN_HTTP_PORT` (default 8090). Terminate TLS in an institutional reverse proxy
 in front of it (forwarding `X-Forwarded-Proto: https`); production settings redirect plain HTTP and
 set secure cookies. For a local trial over plain HTTP only:
@@ -83,4 +84,4 @@ Backup/restore procedures and scripts are not implemented yet. Back up the `db_d
 
 - CSRF failures return Django's HTML 403 page rather than a JSON error.
 - Login throttling uses Django's in-process cache (per worker); a shared cache is a future decision.
-- No audit trail, correlation IDs or structured log format yet.
+- Logs carry a request id but are not structured JSON.

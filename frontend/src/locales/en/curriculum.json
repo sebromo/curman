@@ -1,0 +1,33 @@
+{
+  "title": "Curriculum",
+  "sections": { "programs": "Academic programs", "versions": "Curriculum versions" },
+  "columns": {
+    "code": "Code",
+    "name": "Name",
+    "level": "Level",
+    "modality": "Modality",
+    "active": "Active",
+    "program": "Program",
+    "label": "Version",
+    "status": "Status",
+    "effectiveFrom": "Effective from"
+  },
+  "fields": { "unit": "Responsible unit" },
+  "actions": { "publish": "Publish" },
+  "enums": {
+    "level": {
+      "technical": "Technical",
+      "technological": "Technological",
+      "undergraduate": "Undergraduate",
+      "specialization": "Specialization",
+      "masters": "Master's",
+      "doctorate": "Doctorate"
+    },
+    "modality": {
+      "on_site": "On-site",
+      "virtual": "Virtual",
+      "blended": "Blended",
+      "distance": "Distance"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Administración",
+  "loadFailed": "No fue posible completar la operación.",
+  "modulesHelp": "Los módulos desactivados bloquean nuevas operaciones; sus datos históricos se conservan.",
+  "sections": { "modules": "Módulos", "roles": "Roles", "audit": "Auditoría" },
+  "columns": {
+    "module": "Módulo",
+    "requires": "Requiere",
+    "state": "Estado",
+    "actions": "Acciones",
+    "code": "Código",
+    "name": "Nombre",
+    "system": "Del sistema",
+    "when": "Fecha",
+    "actor": "Usuario",
+    "action": "Operación",
+    "entity": "Registro"
+  },
+  "state": { "foundational": "Fundamental", "enabled": "Activo", "disabled": "Desactivado" },
+  "actions": { "enable": "Activar", "disable": "Desactivar" }
+}

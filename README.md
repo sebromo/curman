@@ -4,10 +4,12 @@ Academic quality-management platform for Institución Universitaria Pascual Brav
 framework management (CNA/MEN), self-evaluation, accreditation, qualified registration, curriculum
 and learning outcomes, evidence, improvement plans, surveys and indicators.
 
-> **Status: project foundation.** This repository currently contains the platform foundation only
-> (project structure, tooling, bilingual infrastructure, authentication session API, and the
-> data-model foundations of the regulatory framework engine). The functional modules are **not**
-> implemented yet. See [`docs/MODULES.md`](docs/MODULES.md) for exactly what exists.
+> **Status: early skeleton.** Implemented: platform foundation, audit, module registry,
+> organization/personnel, role-based scoped authorization, evidence, evaluation engine,
+> curriculum, learning outcomes and improvement plans (backend + generic frontend screens).
+> **Not** implemented: regulatory content, accreditation/registration/self-evaluation processes,
+> surveys, indicators, integrations, reporting. See [`docs/MODULES.md`](docs/MODULES.md) and the
+> known limitations in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Stack
 
@@ -25,6 +27,7 @@ uv sync                                     # Python environment in .venv
 docker compose -f compose.yaml -f compose.dev.yaml up -d db   # PostgreSQL on localhost:5433
 (cd backend && ../.venv/bin/python manage.py compilemessages -l es)
 .venv/bin/python backend/manage.py migrate
+.venv/bin/python backend/manage.py seed_roles
 .venv/bin/python backend/manage.py createsuperuser
 .venv/bin/python backend/manage.py runserver     # API on :8000
 (cd frontend && npm run dev)                     # UI on :5173

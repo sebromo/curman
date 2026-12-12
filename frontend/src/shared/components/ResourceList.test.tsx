@@ -1,0 +1,124 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { AccessProvider } from "@/app/AccessContext";
+import { AuthProvider } from "@/features/identity/AuthContext";
+import { contextFor, mockApi, moduleInfo, sessionFor } from "@/test/mockApi";
+
+import ResourceList from "./ResourceList";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  document.cookie = "csrftoken=; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+});
+
+const page = (results: Record<string, unknown>[], count = results.length) => ({
+  body: { count, results },
+});
+
+function setup(routes: Parameters<typeof mockApi>[0], permissions: string[] = ["x.add_y"]) {
+  const fetchMock = mockApi({
+    "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
+    "GET /api/v1/context/": () => ({ body: contextFor(permissions, [moduleInfo("x")]) }),
+    ...routes,
+  });
+  render(
+    <MemoryRouter>
+      <AuthProvider>
+        <AccessProvider>
+          <ResourceList
+            title="Unidades"
+            endpoint="/api/v1/things/"
+            createPermission="x.add_y"
+            columns={[
+              { key: "name", label: "Nombre" },
+              { key: "is_active", label: "Activo" },
+            ]}
+            fields={[{ name: "name", label: "Nombre", type: "text", required: true }]}
+          />
+        </AccessProvider>
+      </AuthProvider>
+    </MemoryRouter>,
+  );
+  return fetchMock;
+}
+
+describe("ResourceList", () => {
+  it("shows loading, rows and translated booleans", async () => {
+    setup({
+      "GET /api/v1/things/?limit=10&offset=0": () =>
+        page([{ id: 1, name: "Facultad", is_active: true }]),
+    });
+    expect(screen.getByRole("status")).toHaveTextContent("Cargando");
+    expect(await screen.findByText("Facultad")).toBeVisible();
+    expect(screen.getByText("Sí")).toBeVisible();
+    expect(screen.getByText("1 registro")).toBeVisible();
+  });
+
+  it("shows an empty state", async () => {
+    setup({ "GET /api/v1/things/?limit=10&offset=0": () => page([]) });
+    expect(await screen.findByText("No hay registros.")).toBeVisible();
+  });
+
+  it("shows the backend error when loading fails", async () => {
+    setup({
+      "GET /api/v1/things/?limit=10&offset=0": () => ({
+        status: 403,
+        body: { detail: "Prohibido" },
+      }),
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Prohibido");
+  });
+
+  it("searches on the server and resets pagination", async () => {
+    const fetchMock = setup({
+      "GET /api/v1/things/?limit=10&offset=0": () => page([{ id: 1, name: "A" }], 30),
+      "GET /api/v1/things/?limit=10&offset=10": () => page([{ id: 2, name: "B" }], 30),
+      "GET /api/v1/things/?limit=10&offset=0&search=zzz": () => page([]),
+    });
+    const user = userEvent.setup();
+    await screen.findByText("A");
+    await user.click(screen.getByRole("button", { name: "Siguiente" }));
+    expect(await screen.findByText("B")).toBeVisible();
+    await user.type(screen.getByRole("searchbox", { name: "Buscar" }), "zzz");
+    expect(await screen.findByText("No hay registros.")).toBeVisible();
+    expect(
+      fetchMock.mock.calls.some(
+        ([path]) => path === "/api/v1/things/?limit=10&offset=0&search=zzz",
+      ),
+    ).toBe(true);
+  });
+
+  it("creates a record and reloads, showing server validation errors", async () => {
+    document.cookie = "csrftoken=tok";
+    let attempts = 0;
+    const fetchMock = setup({
+      "GET /api/v1/things/?limit=10&offset=0": () => page([]),
+      "POST /api/v1/things/": () => {
+        attempts += 1;
+        return attempts === 1
+          ? { status: 400, body: { name: ["Este campo es obligatorio."] } }
+          : { status: 201, body: { id: 5 } };
+      },
+    });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Crear" }));
+    await user.type(screen.getByLabelText("Nombre"), "Nueva");
+    await user.click(screen.getByRole("button", { name: "Guardar" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Este campo es obligatorio.");
+    await user.click(screen.getByRole("button", { name: "Guardar" }));
+    await waitFor(() => {
+      expect(screen.queryByLabelText("Nombre")).not.toBeInTheDocument();
+    });
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
+    expect(post?.[1]?.body).toBe('{"name":"Nueva"}');
+  });
+
+  it("hides the create form without permission", async () => {
+    setup({ "GET /api/v1/things/?limit=10&offset=0": () => page([]) }, []);
+    await screen.findByText("No hay registros.");
+    expect(screen.queryByRole("button", { name: "Crear" })).not.toBeInTheDocument();
+  });
+});

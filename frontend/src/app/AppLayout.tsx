@@ -3,11 +3,14 @@ import { Link, Outlet } from "react-router-dom";
 
 import { useAuth } from "@/features/identity/AuthContext";
 
+import { useAccess } from "./AccessContext";
+import { FEATURES } from "./features";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function AppLayout() {
   const { t } = useTranslation();
   const { ready, user, signOut } = useAuth();
+  const access = useAccess();
 
   return (
     <>
@@ -21,6 +24,16 @@ export default function AppLayout() {
         </div>
         <nav aria-label={t("nav.main")}>
           <Link to="/">{t("nav.home")}</Link>
+          {user &&
+            access.ready &&
+            FEATURES.filter(
+              (feature) =>
+                access.isModuleEnabled(feature.moduleCode) && access.can(feature.permission),
+            ).map((feature) => (
+              <Link key={feature.path} to={`/${feature.path}`}>
+                {t(feature.labelKey)}
+              </Link>
+            ))}
           {ready &&
             (user ? (
               <button type="button" className="link" onClick={() => void signOut()}>

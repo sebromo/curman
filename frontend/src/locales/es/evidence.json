@@ -1,0 +1,26 @@
+{
+  "title": "Evidencias",
+  "uploadFailed": "No fue posible cargar el archivo.",
+  "sections": { "items": "Evidencias", "versions": "Versiones de archivos" },
+  "columns": {
+    "name": "Nombre",
+    "confidentiality": "Confidencialidad",
+    "versions": "Versiones",
+    "upload": "Cargar versión",
+    "item": "Evidencia",
+    "version": "Versión",
+    "file": "Archivo",
+    "status": "Verificación",
+    "uploadedAt": "Cargado",
+    "download": "Descarga"
+  },
+  "fields": { "description": "Descripción", "responsibleUnit": "Unidad responsable" },
+  "actions": { "download": "Descargar", "verify": "Verificar" },
+  "enums": {
+    "confidentiality": {
+      "internal": "Interna",
+      "restricted": "Restringida",
+      "confidential": "Confidencial"
+    }
+  }
+}

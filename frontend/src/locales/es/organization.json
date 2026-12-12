@@ -1,0 +1,45 @@
+{
+  "title": "Organización y personal",
+  "sections": {
+    "units": "Unidades organizacionales",
+    "people": "Personas",
+    "committees": "Comités y grupos de trabajo"
+  },
+  "columns": {
+    "code": "Código",
+    "name": "Nombre",
+    "active": "Activo",
+    "firstName": "Nombres",
+    "lastName": "Apellidos",
+    "personType": "Tipo de persona",
+    "committeeType": "Tipo de comité"
+  },
+  "fields": {
+    "unitType": "Tipo de unidad",
+    "parent": "Unidad superior",
+    "responsibleUnit": "Unidad responsable"
+  },
+  "actions": { "deactivate": "Desactivar" },
+  "enums": {
+    "personType": {
+      "teacher": "Docente",
+      "academic_director": "Dirección académica",
+      "program_coordinator": "Coordinación de programa",
+      "department_director": "Dirección de departamento",
+      "administrative": "Personal administrativo",
+      "academic_support": "Apoyo académico",
+      "other": "Otro"
+    },
+    "committeeType": {
+      "academic": "Comité académico",
+      "curriculum": "Comité de currículo",
+      "self_evaluation": "Comité de autoevaluación",
+      "accreditation": "Comité de acreditación",
+      "quality": "Grupo de aseguramiento de la calidad",
+      "academic_support": "Grupo de apoyo académico",
+      "working_group": "Grupo de trabajo",
+      "special_commission": "Comisión especial",
+      "other": "Otro"
+    }
+  }
+}

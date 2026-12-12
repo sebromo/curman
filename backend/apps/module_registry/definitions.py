@@ -1,0 +1,137 @@
+"""Declarative module registry. Adding a module = adding a definition here (see docs/MODULES.md).
+
+Definitions live in code (they describe what is deployed); only the enabled/disabled state of
+functional modules is stored in the database.
+"""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class ModuleDefinition:
+    code: str
+    name: str
+    name_en: str
+    description: str
+    requires: tuple[str, ...] = ()
+    foundational: bool = False
+    version: str = "0.1.0"
+    view_permission: str = ""
+
+
+DEFINITIONS: tuple[ModuleDefinition, ...] = (
+    ModuleDefinition(
+        "identity", "Identidad", "Identity", "Cuentas y autenticación", foundational=True
+    ),
+    ModuleDefinition(
+        "organization",
+        "Organización y personal",
+        "Organization and personnel",
+        "Estructura institucional, personas, comités",
+        foundational=True,
+        view_permission="organization.view_organizationalunit",
+    ),
+    ModuleDefinition(
+        "access_control",
+        "Control de acceso",
+        "Access control",
+        "Roles y permisos con alcance organizacional",
+        foundational=True,
+        view_permission="access_control.view_role",
+    ),
+    ModuleDefinition(
+        "module_registry",
+        "Registro de módulos",
+        "Module registry",
+        "Activación de módulos funcionales",
+        foundational=True,
+        view_permission="module_registry.view_modulestate",
+    ),
+    ModuleDefinition(
+        "audit",
+        "Auditoría",
+        "Audit",
+        "Trazabilidad de operaciones",
+        foundational=True,
+        view_permission="audit.view_auditrecord",
+    ),
+    ModuleDefinition(
+        "regulatory_framework",
+        "Marco regulatorio",
+        "Regulatory framework",
+        "Instrumentos y versiones del marco CNA/MEN",
+        foundational=True,
+        view_permission="regulatory_framework.view_frameworkversion",
+    ),
+    ModuleDefinition(
+        "evidence",
+        "Evidencias",
+        "Evidence",
+        "Repositorio institucional de evidencias",
+        requires=("organization",),
+        view_permission="evidence.view_evidenceitem",
+    ),
+    ModuleDefinition(
+        "evaluation_engine",
+        "Motor de evaluación",
+        "Evaluation engine",
+        "Modelos de evaluación y puntaje ponderado",
+        requires=("organization", "regulatory_framework"),
+        view_permission="evaluation_engine.view_evaluation",
+    ),
+    ModuleDefinition(
+        "curriculum",
+        "Currículo",
+        "Curriculum",
+        "Programas, planes de estudio y vigilancia curricular",
+        requires=("organization",),
+        view_permission="curriculum.view_academicprogram",
+    ),
+    ModuleDefinition(
+        "learning_outcomes",
+        "Resultados de aprendizaje",
+        "Learning outcomes",
+        "RAP/RAA, mapeo y cobertura",
+        requires=("curriculum",),
+        view_permission="learning_outcomes.view_learningoutcome",
+    ),
+    ModuleDefinition(
+        "improvement_plans",
+        "Planes de mejoramiento",
+        "Improvement plans",
+        "Planes, acciones y seguimiento",
+        requires=("organization", "evidence"),
+        view_permission="improvement_plans.view_improvementplan",
+    ),
+)
+
+BY_CODE = {d.code: d for d in DEFINITIONS}
+
+
+def validate_definitions(definitions: tuple[ModuleDefinition, ...] = DEFINITIONS) -> None:
+    """Raises ValueError for unknown dependencies, circular dependencies, or foundational modules
+    that depend on functional ones."""
+    by_code = {d.code: d for d in definitions}
+    for d in definitions:
+        for dep in d.requires:
+            if dep not in by_code:
+                raise ValueError(f"{d.code} requires unknown module {dep}")
+            if d.foundational and not by_code[dep].foundational:
+                raise ValueError(f"foundational {d.code} cannot depend on functional {dep}")
+
+    visiting: set[str] = set()
+    done: set[str] = set()
+
+    def visit(code: str) -> None:
+        if code in done:
+            return
+        if code in visiting:
+            raise ValueError(f"circular module dependency at {code}")
+        visiting.add(code)
+        for dep in by_code[code].requires:
+            visit(dep)
+        visiting.discard(code)
+        done.add(code)
+
+    for d in definitions:
+        visit(d.code)

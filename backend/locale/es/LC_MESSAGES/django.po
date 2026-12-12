@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 10:40-0500\n"
+"POT-Creation-Date: 2026-12-12 11:20-0500\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -13,6 +13,129 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
 "1 : 2;\n"
+
+msgid "Whole institution"
+msgstr "Toda la institución"
+
+msgid "Organizational unit and its descendants"
+msgstr "Unidad organizacional y sus dependientes"
+
+msgid "The end date cannot precede the start date."
+msgstr "La fecha final no puede ser anterior a la fecha inicial."
+
+msgid "action"
+msgstr "acción"
+
+msgid "Invalid status change."
+msgstr "Cambio de estado no válido."
+
+msgid "A published curriculum version is immutable."
+msgstr "Una versión curricular publicada es inmutable."
+
+msgid "Only draft versions can be published."
+msgstr "Solo las versiones en borrador pueden publicarse."
+
+msgid "An effective date is required to publish."
+msgstr "Se requiere una fecha de vigencia para publicar."
+
+msgid "A curriculum version needs at least one course."
+msgstr "Una versión curricular requiere al menos un curso."
+
+msgid "Only a published version can be superseded."
+msgstr "Solo una versión publicada puede ser sustituida."
+
+msgid "Only published versions can be used as a base."
+msgstr "Solo las versiones publicadas pueden usarse como base."
+
+msgid "Prerequisites must belong to the same curriculum version."
+msgstr "Los prerrequisitos deben pertenecer a la misma versión curricular."
+
+msgid "A course cannot be its own prerequisite."
+msgstr "Un curso no puede ser su propio prerrequisito."
+
+msgid "A published evaluation model is immutable."
+msgstr "Un modelo de evaluación publicado es inmutable."
+
+msgid "The parent criterion belongs to a different model."
+msgstr "El criterio superior pertenece a otro modelo."
+
+msgid "Calculation results are immutable."
+msgstr "Los resultados de cálculo son inmutables."
+
+msgid "Calculation results cannot be deleted."
+msgstr "Los resultados de cálculo no pueden eliminarse."
+
+msgid "The model has no criteria."
+msgstr "El modelo no tiene criterios."
+
+msgid "top level"
+msgstr "nivel superior"
+
+#, python-format
+msgid "Weights under %(where)s sum to %(total)s, expected 100."
+msgstr "Los pesos bajo %(where)s suman %(total)s; se esperaba 100."
+
+msgid "Only draft models can be published."
+msgstr "Solo los modelos en borrador pueden publicarse."
+
+msgid "Evaluations require a published model."
+msgstr "Las evaluaciones requieren un modelo publicado."
+
+msgid "The evaluation is closed."
+msgstr "La evaluación está cerrada."
+
+msgid "The criterion does not belong to the evaluation's model."
+msgstr "El criterio no pertenece al modelo de la evaluación."
+
+msgid "Only leaf criteria can be scored."
+msgstr "Solo los criterios de último nivel pueden calificarse."
+
+msgid "The value is outside the model's scale."
+msgstr "El valor está fuera de la escala del modelo."
+
+#, python-format
+msgid "Missing scores: %(codes)s."
+msgstr "Faltan calificaciones: %(codes)s."
+
+msgid "A reason is required to recalculate a closed evaluation."
+msgstr "Se requiere un motivo para recalcular una evaluación cerrada."
+
+msgid "The evaluation is already closed."
+msgstr "La evaluación ya está cerrada."
+
+msgid "Internal"
+msgstr "Interna"
+
+msgid "Restricted"
+msgstr "Restringida"
+
+msgid "Confidential"
+msgstr "Confidencial"
+
+msgid "Unverified"
+msgstr "Sin verificar"
+
+msgid "Verified"
+msgstr "Verificada"
+
+msgid "Rejected"
+msgstr "Rechazada"
+
+msgid "This file type is not allowed."
+msgstr "Este tipo de archivo no está permitido."
+
+msgid "The file is empty or exceeds the size limit."
+msgstr "El archivo está vacío o excede el tamaño máximo."
+
+msgid "The file content does not match its extension."
+msgstr "El contenido del archivo no corresponde a su extensión."
+
+msgid "Unknown target type."
+msgstr "Tipo de destino desconocido."
+
+msgid "The target record does not exist."
+msgstr "El registro de destino no existe."
+
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -21,6 +144,185 @@ msgstr "idioma preferido"
 
 msgid "The username or password is incorrect."
 msgstr "El nombre de usuario o la contraseña son incorrectos."
+
+msgid "Self-evaluation"
+msgstr "Autoevaluación"
+
+msgid "High-quality accreditation"
+msgstr "Acreditación de alta calidad"
+
+msgid "Qualified registration"
+msgstr "Registro calificado"
+
+msgid "Curricular surveillance"
+msgstr "Vigilancia curricular"
+
+msgid "RAP/RAA evaluation"
+msgstr "Evaluación de RAP/RAA"
+
+msgid "Institutional indicator"
+msgstr "Indicador institucional"
+
+msgid "Other"
+msgstr "Otro"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "Active"
+msgstr "Activo"
+
+msgid "Closed"
+msgstr "Cerrado"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "Pending"
+msgstr "Pendiente"
+
+msgid "In progress"
+msgstr "En progreso"
+
+msgid "Completed, awaiting verification"
+msgstr "Completada, pendiente de verificación"
+
+msgid "Low"
+msgstr "Baja"
+
+msgid "Medium"
+msgstr "Media"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Only draft plans can be activated."
+msgstr "Solo los planes en borrador pueden activarse."
+
+msgid "A plan needs at least one action."
+msgstr "Un plan requiere al menos una acción."
+
+msgid "Progress can only be recorded on active plans."
+msgstr "El avance solo puede registrarse en planes activos."
+
+msgid "The action is already finished."
+msgstr "La acción ya finalizó."
+
+msgid "Progress must be between 0 and 100."
+msgstr "El avance debe estar entre 0 y 100."
+
+msgid "Only completed actions can be verified."
+msgstr "Solo las acciones completadas pueden verificarse."
+
+msgid "Link at least one evidence version before verifying."
+msgstr "Vincule al menos una versión de evidencia antes de verificar."
+
+msgid "Only active plans can be closed."
+msgstr "Solo los planes activos pueden cerrarse."
+
+msgid "All actions must be verified or cancelled before closing the plan."
+msgstr "Todas las acciones deben estar verificadas o canceladas antes de cerrar el plan."
+
+msgid "The course belongs to a different curriculum version."
+msgstr "El curso pertenece a otra versión curricular."
+
+msgid "A mapping links a course outcome (RAA) to a program outcome (RAP)."
+msgstr "Un mapeo vincula un resultado de asignatura (RAA) con un resultado de programa (RAP)."
+
+msgid "Both outcomes must belong to the same curriculum version."
+msgstr "Ambos resultados deben pertenecer a la misma versión curricular."
+
+msgid "Unknown module."
+msgstr "Módulo desconocido."
+
+#, python-format
+msgid "Required modules are disabled: %(modules)s."
+msgstr "Los módulos requeridos están desactivados: %(modules)s."
+
+msgid "Foundational modules cannot be disabled."
+msgstr "Los módulos fundamentales no pueden desactivarse."
+
+#, python-format
+msgid "Modules that depend on it are still enabled: %(modules)s."
+msgstr "Aún hay módulos activos que dependen de él: %(modules)s."
+
+msgid "Teacher"
+msgstr "Docente"
+
+msgid "Academic director"
+msgstr "Dirección académica"
+
+msgid "Program coordinator"
+msgstr "Coordinación de programa"
+
+msgid "Department director"
+msgstr "Dirección de departamento"
+
+msgid "Administrative staff"
+msgstr "Personal administrativo"
+
+msgid "Academic support staff"
+msgstr "Personal de apoyo académico"
+
+msgid "Academic committee"
+msgstr "Comité académico"
+
+msgid "Curriculum committee"
+msgstr "Comité de currículo"
+
+msgid "Self-evaluation committee"
+msgstr "Comité de autoevaluación"
+
+msgid "Accreditation committee"
+msgstr "Comité de acreditación"
+
+msgid "Quality-assurance group"
+msgstr "Grupo de aseguramiento de la calidad"
+
+msgid "Academic support group"
+msgstr "Grupo de apoyo académico"
+
+msgid "Working group"
+msgstr "Grupo de trabajo"
+
+msgid "Special commission"
+msgstr "Comisión especial"
+
+msgid "Member"
+msgstr "Miembro"
+
+msgid "Chair / coordinator"
+msgstr "Presidencia / coordinación"
+
+msgid "Secretary"
+msgstr "Secretaría"
+
+msgid "Advisor"
+msgstr "Asesor"
+
+msgid "Use the reassign action to move a unit."
+msgstr "Use la acción de reasignación para mover una unidad."
+
+msgid "The parent unit is inactive."
+msgstr "La unidad superior está inactiva."
+
+msgid "A unit cannot be moved under itself or one of its descendants."
+msgstr "Una unidad no puede moverse bajo sí misma ni bajo una de sus dependientes."
+
+msgid "The new parent unit is inactive."
+msgstr "La nueva unidad superior está inactiva."
+
+msgid "Deactivate or move the active child units first."
+msgstr "Desactive o mueva primero las unidades dependientes activas."
+
+msgid "This account is already linked to a person."
+msgstr "Esta cuenta ya está vinculada a una persona."
+
+msgid "This person is already linked to an account."
+msgstr "Esta persona ya está vinculada a una cuenta."
+
+msgid "The link has already ended."
+msgstr "El vínculo ya finalizó."
 
 msgid "Submit selected versions for review"
 msgstr "Enviar a revisión las versiones seleccionadas"
@@ -58,12 +360,6 @@ msgstr "Circular"
 msgid "Guideline"
 msgstr "Lineamiento"
 
-msgid "Other"
-msgstr "Otro"
-
-msgid "Unverified"
-msgstr "Sin verificar"
-
 msgid "In force"
 msgstr "Vigente"
 
@@ -99,9 +395,6 @@ msgstr "CNA - Acreditación de alta calidad"
 
 msgid "MEN - Qualified registration"
 msgstr "MEN - Registro calificado"
-
-msgid "Draft"
-msgstr "Borrador"
 
 msgid "In review"
 msgstr "En revisión"
@@ -210,8 +503,5 @@ msgstr "Solo las versiones en revisión pueden publicarse."
 msgid "The content must be validated before publication."
 msgstr "El contenido debe validarse antes de su publicación."
 
-msgid "An effective date is required to publish."
-msgstr "Se requiere una fecha de vigencia para publicar."
-
-msgid "Only a published version can be superseded."
-msgstr "Solo una versión publicada puede ser sustituida."
+msgid "This record can only be changed while its parent is a draft."
+msgstr "Este registro solo puede modificarse mientras su elemento superior sea un borrador."

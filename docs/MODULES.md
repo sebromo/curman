@@ -2,34 +2,33 @@
 
 ## Implemented
 
+Declared in `backend/apps/module_registry/definitions.py` (single source of truth for codes,
+dependencies and the foundational flag). "Foundational" modules cannot be disabled.
+
 | Module | Kind | Contents | Depends on |
 | --- | --- | --- | --- |
-| `identity` | foundational | Custom `User` (with `preferred_language`), session/login/logout/language API, locale middleware, Django admin integration | — |
-| `regulatory_framework` | foundational | Instruments, relations, frameworks, versions, node types and nodes; publication services; Django admin | `identity` (publisher, user model) |
-| `common` (not a module) | support | Liveness and readiness endpoints | — |
+| `identity` | foundational | Custom `User` (+ `preferred_language`), session/login/logout/language API | — |
+| `audit` | foundational | Append-only `AuditRecord` (ORM guards + PostgreSQL trigger), read API, request correlation id | identity |
+| `module_registry` | foundational | `ModuleState`, enable/disable services with dependency checks, API | audit |
+| `organization` | foundational | Configurable unit types and hierarchy (materialized path), reorganization history, people, appointments, committees, memberships, explicit user↔person links | audit |
+| `access_control` | foundational | Roles (sets of permissions), role assignments scoped to institution or an org subtree, `RoleBackend`, DRF base viewsets, `/context/` endpoint, `seed_roles` | organization, audit, module_registry |
+| `regulatory_framework` | foundational | Instruments, frameworks, versions, node types/nodes, publication services (data model only; **no content loaded**) | identity |
+| `evidence` | functional | Items, immutable file versions (hash, private storage), confidentiality, verification, generic links pinning a version to any record, authorized downloads | organization |
+| `evaluation_engine` | functional | Versioned evaluation models and weighted criteria, evaluations, scores, immutable calculation snapshots, controlled recalculation | organization, regulatory_framework |
+| `curriculum` | functional | Programs, curriculum versions (immutable once published), courses/prerequisites, version comparison, curricular reviews | organization |
+| `learning_outcomes` | functional | RAP/RAA, configurable contribution levels, mappings, assessments, coverage/gap report | curriculum |
+| `improvement_plans` | functional | Plans, actions, progress history, verification (needs linked evidence), overdue/summary selectors | organization, evidence |
+| `common` (not a module) | support | Liveness/readiness endpoints, request-id middleware, exception handler, immutability helper | — |
 
 `identity` deliberately has no institutional-person model: accounts and people are separate
-concepts and will be linked explicitly by the organization module.
+concepts linked only through `organization.UserPersonLink`.
 
 ## Planned (not implemented)
 
-Foundational (always on): organization and personnel, access control (roles, scoped permissions),
-module registry, audit, institutional configuration.
-
-Functional (enable/disable per institution): evidence, evaluation engine, curriculum, learning
-outcomes (RAP/RAA), self-evaluation, high-quality accreditation, qualified registration,
-improvement plans, surveys, indicators and reporting, integrations (SIS/LMS).
-
-Tentative dependency direction (to be finalized and enforced when each module is built):
-
-```
-self_evaluation ─┬─> regulatory_framework, organization, evidence, evaluation_engine
-accreditation ───┤
-qualified_reg. ──┴─> + curriculum
-learning_outcomes ──> curriculum
-improvement_plans ──> organization, evidence
-indicators ─────────> any module's public selectors
-```
+Self-evaluation, high-quality accreditation and qualified-registration *processes* (workflows,
+applicability rules), surveys, indicators and reporting/exports, SIS/LMS integrations,
+notifications, institutional configuration screens, regulatory content and administration UI for
+the regulatory framework. See "Known limitations" in `docs/ARCHITECTURE.md`.
 
 ## Rules for adding a module
 
@@ -42,5 +41,7 @@ indicators ─────────> any module's public selectors
 4. Keep foreign keys `PROTECT`; add constraints; write migrations; add authorization tests.
 5. Update this document in the same change.
 
-Runtime enable/disable (module registry) is not implemented yet; until it exists every installed
-module is always active.
+Add the module's `ModuleDefinition` in `module_registry/definitions.py` (tests validate the graph:
+no cycles, no unknown dependencies, foundational modules never depend on functional ones). Every
+API viewset sets `module_code`; a disabled module returns 403 for all of its endpoints while its
+data stays in the database.

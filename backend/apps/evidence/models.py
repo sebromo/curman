@@ -1,0 +1,130 @@
+from typing import Any
+
+from django.conf import settings
+from django.contrib.contenttypes.fields import GenericForeignKey
+from django.contrib.contenttypes.models import ContentType
+from django.core.files.storage import FileSystemStorage
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+
+def private_storage() -> FileSystemStorage:
+    """Private storage outside any served directory; files are only reachable through the API."""
+    return FileSystemStorage(location=settings.PRIVATE_STORAGE_ROOT, base_url=None)
+
+
+class Confidentiality(models.TextChoices):
+    INTERNAL = "internal", _("Internal")
+    RESTRICTED = "restricted", _("Restricted")
+    CONFIDENTIAL = "confidential", _("Confidential")
+
+
+class VerificationStatus(models.TextChoices):
+    UNVERIFIED = "unverified", _("Unverified")
+    VERIFIED = "verified", _("Verified")
+    REJECTED = "rejected", _("Rejected")
+
+
+class EvidenceItem(models.Model):
+    name = models.CharField(max_length=300)
+    description = models.TextField(blank=True)
+    document_type = models.CharField(max_length=80, blank=True)
+    category = models.CharField(max_length=80, blank=True)
+    source = models.CharField(max_length=200, blank=True)
+    period = models.CharField(max_length=40, blank=True)
+    responsible_unit = models.ForeignKey(
+        "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="+"
+    )
+    responsible_person = models.ForeignKey(
+        "organization.Person", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    confidentiality = models.CharField(
+        max_length=20, choices=Confidentiality.choices, default=Confidentiality.INTERNAL
+    )
+    valid_from = models.DateField(null=True, blank=True)
+    valid_until = models.DateField(null=True, blank=True)
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        permissions = [("view_confidential_evidenceitem", "Can view confidential evidence")]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(valid_until__isnull=True)
+                | models.Q(valid_from__isnull=True)
+                | models.Q(valid_until__gte=models.F("valid_from")),
+                name="evidence_item_valid_period",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class EvidenceVersion(models.Model):
+    """Immutable uploaded file revision. A new upload never replaces an earlier version."""
+
+    item = models.ForeignKey(EvidenceItem, on_delete=models.PROTECT, related_name="versions")
+    number = models.PositiveIntegerField()
+    storage_path = models.CharField(max_length=200, editable=False)
+    original_filename = models.CharField(max_length=255)
+    content_type = models.CharField(max_length=100)
+    size = models.PositiveBigIntegerField()
+    sha256 = models.CharField(max_length=64)
+    notes = models.TextField(blank=True)
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+    verification_status = models.CharField(
+        max_length=20, choices=VerificationStatus.choices, default=VerificationStatus.UNVERIFIED
+    )
+    verified_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, related_name="+"
+    )
+    verified_at = models.DateTimeField(null=True)
+
+    class Meta:
+        ordering = ["item", "-number"]
+        permissions = [("verify_evidenceversion", "Can verify evidence versions")]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["item", "number"], name="evidence_version_unique_number"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.item.name} v{self.number}"
+
+
+class EvidenceLink(models.Model):
+    """Pins an exact evidence version to any record (a score, an improvement action...)."""
+
+    version = models.ForeignKey(EvidenceVersion, on_delete=models.PROTECT, related_name="links")
+    target_type = models.ForeignKey(ContentType, on_delete=models.PROTECT, related_name="+")
+    target_id = models.PositiveBigIntegerField()
+    target = GenericForeignKey("target_type", "target_id")
+    purpose = models.CharField(max_length=300, blank=True)
+    linked_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    linked_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-linked_at"]
+        indexes = [models.Index(fields=["target_type", "target_id"])]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["version", "target_type", "target_id"], name="evidence_link_unique"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.version} -> {self.target_type_id}:{self.target_id}"
+
+    def target_label(self) -> Any:
+        return str(self.target) if self.target is not None else ""

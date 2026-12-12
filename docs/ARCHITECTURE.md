@@ -13,21 +13,22 @@ backend/
   config/          settings (base/development/production/test), urls, wsgi/asgi
   common/          health endpoints (liveness, readiness)
   apps/
-    identity/              custom User, session auth API, language preference
-    regulatory_framework/  data model foundations + publication services
+    identity/ audit/ module_registry/ organization/ access_control/
+    regulatory_framework/ evidence/ evaluation_engine/ curriculum/
+    learning_outcomes/ improvement_plans/   (see docs/MODULES.md)
   locale/es/       Spanish message catalog (.po committed, .mo built)
 frontend/src/
   app/             routing, layout, language switcher
   shared/          API client, generated API types, i18n and formatting
-  features/        identity (login), home
+  features/        identity, home, organization, evidence, evaluation-engine, curriculum,
+                   improvement-plans, administration (module toggles, roles, audit)
   locales/{es,en}/ translation resources, one JSON file per module
 docker/            Nginx config, PostgreSQL init script
 openapi/schema.yaml   generated API contract
 ```
 
-Further modules from the product definition (organization, access control, module registry,
-audit, evidence, evaluation engine, …) will be added as `backend/apps/<module>/` following
-[`MODULES.md`](MODULES.md). Their folders are not created until they are implemented.
+New modules follow the convention in [`MODULES.md`](MODULES.md); folders are not created until
+they are implemented.
 
 ## Request flow
 
@@ -41,8 +42,7 @@ requests; login itself is CSRF-protected.
 - `ATOMIC_REQUESTS=True`: each API request is one transaction (health endpoints opt out).
 - Writes are explicit service functions (`services.py`) that use `transaction.atomic` and
   `select_for_update`. Reads that grow complex go in `selectors.py`.
-- Authorization is Django permissions today (e.g. `publish_frameworkversion`); the scoped,
-  organization-aware authorization framework is a later phase and not yet implemented.
+- Authorization: see the section below.
 - Database integrity: unique/check constraints plus `PROTECT` foreign keys. Historical records are
   protected from modification at the model layer in addition to constraints.
 - API contract: drf-spectacular produces `openapi/schema.yaml`; `openapi-typescript` generates
@@ -70,8 +70,38 @@ cookies, HSTS and HTTPS redirects unless `CURMAN_ALLOW_INSECURE_HTTP=true` (loca
 TLS is expected to terminate at an institutional reverse proxy in front of Nginx that sets
 `X-Forwarded-Proto`.
 
-## Not yet implemented (by design for this stage)
+## Authorization
 
-Audit trail, organization and personnel, scoped authorization, module registry, evidence storage,
-backup scripts, structured logging with correlation IDs, notifications, reporting, and every
-functional module. They are described in the product definition but must not be assumed to exist.
+`access_control.services.has_permission(user, "app.codename", unit=None)` is the single decision
+point. Roles hold Django permissions; `RoleAssignment`s attach a role to a user for the whole
+institution or for an organizational unit **and its descendants** (path-prefix match), with
+validity dates. Views derive from `ScopedViewSet`/`ScopedReadOnlyViewSet`, which enforce, in order:
+authentication, module enabled, role permission, object-level scope (404 for rows outside scope),
+create-time scope on the target unit, and audit of create/update. Domain services re-check
+permissions with `require()` so rules hold outside HTTP. `user.has_perm` also honors roles
+(global check). Superusers pass every permission check but are still blocked by disabled modules.
+
+Committees, memberships and appointments are organizational facts, **not** permissions.
+
+## Historical preservation
+
+Published regulatory versions, curriculum versions, evaluation models and their criteria/courses
+are immutable (model-level guards that read the *stored* status, plus database constraints where
+possible). Evaluation results are immutable snapshots including weights and scores; changing a
+model later never alters them. Evidence versions are append-only and links pin an exact version.
+Foreign keys are `PROTECT`; units, people and plans are deactivated, never deleted.
+
+## Known limitations
+
+- Deletion is not exposed by the API; there is no archival UI yet.
+- Scope model has institution and organizational-unit scopes only (no committee/process scopes).
+- Disabling a module does not yet check for "active processes"; it only blocks new operations and
+  dependent modules. No export view for disabled modules.
+- Audit trail is protected by ORM guards and a database trigger, not cryptographically; the
+  database owner could drop the trigger. Only create/update and key service operations are audited.
+- No notifications, reporting/exports, surveys, indicators, integrations, backup scripts or
+  structured JSON logging (logs carry the request id).
+- Regulatory content is not loaded; processes (self-evaluation, accreditation, registration) are
+  not implemented, so nothing pins a framework version yet except `EvaluationModel.framework_version`.
+- Frontend screens are generic list/create views per module (search, pagination, key actions);
+  there are no detail screens, matrices or dashboards beyond the improvement-plan summary.

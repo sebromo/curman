@@ -1,0 +1,26 @@
+{
+  "title": "Evidence",
+  "uploadFailed": "The file could not be uploaded.",
+  "sections": { "items": "Evidence items", "versions": "File versions" },
+  "columns": {
+    "name": "Name",
+    "confidentiality": "Confidentiality",
+    "versions": "Versions",
+    "upload": "Upload version",
+    "item": "Evidence",
+    "version": "Version",
+    "file": "File",
+    "status": "Verification",
+    "uploadedAt": "Uploaded",
+    "download": "Download"
+  },
+  "fields": { "description": "Description", "responsibleUnit": "Responsible unit" },
+  "actions": { "download": "Download", "verify": "Verify" },
+  "enums": {
+    "confidentiality": {
+      "internal": "Internal",
+      "restricted": "Restricted",
+      "confidential": "Confidential"
+    }
+  }
+}

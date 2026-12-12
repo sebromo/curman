@@ -1,0 +1,33 @@
+{
+  "title": "Currículo",
+  "sections": { "programs": "Programas académicos", "versions": "Versiones curriculares" },
+  "columns": {
+    "code": "Código",
+    "name": "Nombre",
+    "level": "Nivel",
+    "modality": "Modalidad",
+    "active": "Activo",
+    "program": "Programa",
+    "label": "Versión",
+    "status": "Estado",
+    "effectiveFrom": "Vigente desde"
+  },
+  "fields": { "unit": "Unidad responsable" },
+  "actions": { "publish": "Publicar" },
+  "enums": {
+    "level": {
+      "technical": "Técnico",
+      "technological": "Tecnológico",
+      "undergraduate": "Pregrado",
+      "specialization": "Especialización",
+      "masters": "Maestría",
+      "doctorate": "Doctorado"
+    },
+    "modality": {
+      "on_site": "Presencial",
+      "virtual": "Virtual",
+      "blended": "Combinada",
+      "distance": "A distancia"
+    }
+  }
+}

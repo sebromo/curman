@@ -14,7 +14,13 @@
     "home": "Home",
     "login": "Sign in",
     "logout": "Sign out",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "organization": "Organization",
+    "evidence": "Evidence",
+    "evaluation": "Evaluation",
+    "curriculum": "Curriculum",
+    "improvement": "Improvement",
+    "administration": "Administration"
   },
   "status": {
     "loading": "Loading…"
@@ -22,5 +28,23 @@
   "errors": {
     "generic": "An unexpected error occurred. Please try again.",
     "network": "Could not connect to the server."
+  },
+  "table": {
+    "search": "Search",
+    "previous": "Previous",
+    "next": "Next",
+    "empty": "No records.",
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "actions": "Actions",
+    "count_one": "{{count}} record",
+    "count_other": "{{count}} records"
+  },
+  "access": {
+    "forbiddenTitle": "Access unavailable",
+    "forbiddenText": "The module is disabled or you do not have permission to access this section."
   }
 }

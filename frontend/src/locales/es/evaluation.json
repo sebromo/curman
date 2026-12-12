@@ -1,0 +1,26 @@
+{
+  "title": "Motor de evaluación",
+  "sections": {
+    "models": "Modelos de evaluación",
+    "evaluations": "Evaluaciones",
+    "results": "Resultados calculados"
+  },
+  "columns": {
+    "code": "Código",
+    "version": "Versión",
+    "name": "Nombre",
+    "status": "Estado",
+    "period": "Periodo",
+    "evaluation": "Evaluación",
+    "sequence": "Cálculo n.º",
+    "total": "Puntaje total",
+    "final": "Definitivo"
+  },
+  "fields": {
+    "scaleMin": "Escala mínima",
+    "scaleMax": "Escala máxima",
+    "model": "Modelo publicado",
+    "subjectUnit": "Unidad evaluada"
+  },
+  "actions": { "publish": "Publicar", "calculate": "Calcular", "close": "Cerrar" }
+}

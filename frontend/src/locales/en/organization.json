@@ -1,0 +1,45 @@
+{
+  "title": "Organization and personnel",
+  "sections": {
+    "units": "Organizational units",
+    "people": "People",
+    "committees": "Committees and working groups"
+  },
+  "columns": {
+    "code": "Code",
+    "name": "Name",
+    "active": "Active",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "personType": "Person type",
+    "committeeType": "Committee type"
+  },
+  "fields": {
+    "unitType": "Unit type",
+    "parent": "Parent unit",
+    "responsibleUnit": "Responsible unit"
+  },
+  "actions": { "deactivate": "Deactivate" },
+  "enums": {
+    "personType": {
+      "teacher": "Teacher",
+      "academic_director": "Academic director",
+      "program_coordinator": "Program coordinator",
+      "department_director": "Department director",
+      "administrative": "Administrative staff",
+      "academic_support": "Academic support staff",
+      "other": "Other"
+    },
+    "committeeType": {
+      "academic": "Academic committee",
+      "curriculum": "Curriculum committee",
+      "self_evaluation": "Self-evaluation committee",
+      "accreditation": "Accreditation committee",
+      "quality": "Quality-assurance group",
+      "academic_support": "Academic support group",
+      "working_group": "Working group",
+      "special_commission": "Special commission",
+      "other": "Other"
+    }
+  }
+}

@@ -1,0 +1,209 @@
+import { useEffect, useState } from "react";
+import type { SubmitEvent } from "react";
+import { useTranslation } from "react-i18next";
+
+import { useAccess } from "@/app/AccessContext";
+import { apiRequest } from "@/shared/api/client";
+import ResourceList, { display } from "@/shared/components/ResourceList";
+import type { FieldOption, Row } from "@/shared/components/ResourceList";
+import { useFormatters } from "@/shared/i18n/format";
+
+interface Summary {
+  total: number;
+  overdue: number;
+  completion_rate: number;
+}
+
+const ORIGINS = [
+  "self_evaluation",
+  "accreditation",
+  "qualified_registration",
+  "curricular",
+  "learning_outcomes",
+  "indicator",
+  "other",
+];
+const PRIORITIES = ["low", "medium", "high"];
+
+function ProgressForm({ row, onDone }: { row: Row; onDone: () => void }) {
+  const { t } = useTranslation("improvement");
+  const { can } = useAccess();
+  const [error, setError] = useState<string | null>(null);
+  if (!can("improvement_plans.change_improvementaction") || row.status === "verified") return null;
+
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = new FormData(event.currentTarget).get("progress");
+    try {
+      await apiRequest(`/api/v1/improvement-plans/actions/${display(row.id)}/progress/`, {
+        method: "POST",
+        body: { progress: Number(value) },
+      });
+      setError(null);
+      onDone();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : t("progressFailed"));
+    }
+  }
+
+  return (
+    <form onSubmit={(event) => void submit(event)} className="inline-form compact">
+      <input
+        name="progress"
+        type="number"
+        min={0}
+        max={100}
+        defaultValue={display(row.progress)}
+        aria-label={t("columns.progress")}
+      />
+      <button type="submit">{t("actions.updateProgress")}</button>
+      {error && (
+        <span className="error" role="alert">
+          {error}
+        </span>
+      )}
+    </form>
+  );
+}
+
+export default function ImprovementPage() {
+  const { t } = useTranslation("improvement");
+  const { can } = useAccess();
+  const format = useFormatters();
+  const [summary, setSummary] = useState<Summary | null>(null);
+  const [refresh, setRefresh] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiRequest<Summary>("/api/v1/improvement-plans/actions/summary/")
+      .then((data) => {
+        if (!cancelled) setSummary(data);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [refresh]);
+
+  const options = (group: string, values: string[]): FieldOption[] =>
+    values.map((value) => ({ value, label: t(`enums.${group}.${value}`) }));
+  const post = (path: string) => apiRequest(path, { method: "POST" });
+
+  return (
+    <>
+      <h1>{t("title")}</h1>
+      {summary && (
+        <section className="card" aria-label={t("sections.summary")}>
+          <dl className="facts">
+            <dt>{t("summary.total")}</dt>
+            <dd>{format.number(summary.total)}</dd>
+            <dt>{t("summary.overdue")}</dt>
+            <dd>{format.number(summary.overdue)}</dd>
+            <dt>{t("summary.completion")}</dt>
+            <dd>{format.percent(summary.completion_rate)}</dd>
+          </dl>
+        </section>
+      )}
+      <ResourceList
+        title={t("sections.plans")}
+        endpoint="/api/v1/improvement-plans/plans/"
+        createPermission="improvement_plans.add_improvementplan"
+        refreshKey={refresh}
+        columns={[
+          { key: "title", label: t("columns.title") },
+          { key: "origin", label: t("columns.origin") },
+          { key: "status", label: t("columns.status") },
+          { key: "end_date", label: t("columns.endDate") },
+        ]}
+        fields={[
+          { name: "title", label: t("columns.title"), type: "text", required: true },
+          {
+            name: "origin",
+            label: t("columns.origin"),
+            type: "select",
+            options: options("origin", ORIGINS),
+          },
+          {
+            name: "responsible_unit",
+            label: t("fields.responsibleUnit"),
+            type: "relation",
+            endpoint: "/api/v1/organization/units/",
+            required: true,
+          },
+          { name: "start_date", label: t("fields.startDate"), type: "date", required: true },
+          { name: "end_date", label: t("columns.endDate"), type: "date", required: true },
+        ]}
+        rowActions={[
+          {
+            label: t("actions.activate"),
+            visible: (row) =>
+              row.status === "draft" && can("improvement_plans.change_improvementplan"),
+            run: (row) =>
+              post(`/api/v1/improvement-plans/plans/${display(row.id)}/activate/`).finally(() =>
+                setRefresh((n) => n + 1),
+              ),
+          },
+          {
+            label: t("actions.close"),
+            visible: (row) =>
+              row.status === "active" && can("improvement_plans.change_improvementplan"),
+            run: (row) =>
+              post(`/api/v1/improvement-plans/plans/${display(row.id)}/close/`).finally(() =>
+                setRefresh((n) => n + 1),
+              ),
+          },
+        ]}
+      />
+      <ResourceList
+        title={t("sections.actions")}
+        endpoint="/api/v1/improvement-plans/actions/"
+        createPermission="improvement_plans.add_improvementaction"
+        refreshKey={refresh}
+        columns={[
+          { key: "description", label: t("columns.description") },
+          { key: "deadline", label: t("columns.deadline") },
+          { key: "status", label: t("columns.status") },
+          {
+            key: "progress",
+            label: t("columns.progress"),
+            render: (row) => <ProgressForm row={row} onDone={() => setRefresh((n) => n + 1)} />,
+          },
+        ]}
+        fields={[
+          {
+            name: "plan",
+            label: t("fields.plan"),
+            type: "relation",
+            endpoint: "/api/v1/improvement-plans/plans/",
+            optionLabel: "title",
+            required: true,
+          },
+          {
+            name: "description",
+            label: t("columns.description"),
+            type: "textarea",
+            required: true,
+          },
+          { name: "deadline", label: t("columns.deadline"), type: "date", required: true },
+          {
+            name: "priority",
+            label: t("fields.priority"),
+            type: "select",
+            options: options("priority", PRIORITIES),
+          },
+        ]}
+        rowActions={[
+          {
+            label: t("actions.verify"),
+            visible: (row) =>
+              row.status === "completed" && can("improvement_plans.verify_improvementaction"),
+            run: (row) =>
+              post(`/api/v1/improvement-plans/actions/${display(row.id)}/verify/`).finally(() =>
+                setRefresh((n) => n + 1),
+              ),
+          },
+        ]}
+      />
+    </>
+  );
+}

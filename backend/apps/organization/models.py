@@ -1,0 +1,256 @@
+from __future__ import annotations
+
+from typing import Any
+
+from django.conf import settings
+from django.db import models, transaction
+from django.utils.translation import gettext_lazy as _
+
+
+class Timestamped(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
+class UnitType(Timestamped):
+    """Administrator-configurable kind of organizational unit (faculty, department, office...)."""
+
+    code = models.SlugField(max_length=60, unique=True)
+    name = models.CharField(max_length=120)
+    name_en = models.CharField(max_length=120, blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class OrganizationalUnit(Timestamped):
+    type = models.ForeignKey(UnitType, on_delete=models.PROTECT, related_name="units")
+    code = models.CharField(max_length=40, unique=True)
+    name = models.CharField(max_length=300)
+    name_en = models.CharField(max_length=300, blank=True)
+    description = models.TextField(blank=True)
+    parent = models.ForeignKey(
+        "self", on_delete=models.PROTECT, null=True, blank=True, related_name="children"
+    )
+    # Materialized ancestry ("/1/5/9/") makes subtree/scope checks one indexed prefix query.
+    path = models.CharField(max_length=500, blank=True, editable=False, db_index=True)
+    is_active = models.BooleanField(default=True)
+    effective_from = models.DateField(null=True, blank=True)
+    effective_until = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["path"]
+        constraints = [
+            models.CheckConstraint(
+                condition=~models.Q(parent=models.F("id")), name="org_unit_not_own_parent"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(effective_until__isnull=True)
+                | models.Q(effective_from__isnull=True)
+                | models.Q(effective_until__gte=models.F("effective_from")),
+                name="org_unit_valid_period",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.code} {self.name}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        with transaction.atomic():
+            creating = self._state.adding
+            super().save(*args, **kwargs)
+            if creating:
+                base = self.parent.path if self.parent_id and self.parent else "/"
+                self.path = f"{base}{self.pk}/"
+                type(self).objects.filter(pk=self.pk).update(path=self.path)
+
+
+class UnitReorganization(models.Model):
+    """History of parent changes; units are reorganized, never rewritten silently."""
+
+    unit = models.ForeignKey(OrganizationalUnit, on_delete=models.PROTECT, related_name="moves")
+    old_parent = models.ForeignKey(
+        OrganizationalUnit, on_delete=models.PROTECT, null=True, related_name="+"
+    )
+    new_parent = models.ForeignKey(
+        OrganizationalUnit, on_delete=models.PROTECT, null=True, related_name="+"
+    )
+    effective_date = models.DateField()
+    reason = models.TextField(blank=True)
+    performed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-effective_date", "-id"]
+        default_permissions = ("view",)
+
+
+class PersonType(models.TextChoices):
+    TEACHER = "teacher", _("Teacher")
+    ACADEMIC_DIRECTOR = "academic_director", _("Academic director")
+    PROGRAM_COORDINATOR = "program_coordinator", _("Program coordinator")
+    DEPARTMENT_DIRECTOR = "department_director", _("Department director")
+    ADMINISTRATIVE = "administrative", _("Administrative staff")
+    ACADEMIC_SUPPORT = "academic_support", _("Academic support staff")
+    OTHER = "other", _("Other")
+
+
+class Person(Timestamped):
+    """Institutional person. Independent from login accounts (see UserPersonLink)."""
+
+    person_type = models.CharField(max_length=30, choices=PersonType.choices)
+    first_name = models.CharField(max_length=150)
+    last_name = models.CharField(max_length=150)
+    institutional_code = models.CharField(max_length=40, blank=True)
+    email = models.EmailField(blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["last_name", "first_name"]
+        verbose_name_plural = "people"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["institutional_code"],
+                condition=~models.Q(institutional_code=""),
+                name="org_person_unique_code",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.last_name}, {self.first_name}"
+
+
+class Appointment(Timestamped):
+    person = models.ForeignKey(Person, on_delete=models.PROTECT, related_name="appointments")
+    unit = models.ForeignKey(
+        OrganizationalUnit, on_delete=models.PROTECT, related_name="appointments"
+    )
+    position = models.CharField(max_length=200)
+    start_date = models.DateField()
+    end_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-start_date"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["person", "unit", "position", "start_date"], name="org_appointment_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(end_date__isnull=True)
+                | models.Q(end_date__gte=models.F("start_date")),
+                name="org_appointment_valid_period",
+            ),
+        ]
+
+
+class CommitteeType(models.TextChoices):
+    ACADEMIC = "academic", _("Academic committee")
+    CURRICULUM = "curriculum", _("Curriculum committee")
+    SELF_EVALUATION = "self_evaluation", _("Self-evaluation committee")
+    ACCREDITATION = "accreditation", _("Accreditation committee")
+    QUALITY = "quality", _("Quality-assurance group")
+    ACADEMIC_SUPPORT = "academic_support", _("Academic support group")
+    WORKING_GROUP = "working_group", _("Working group")
+    SPECIAL_COMMISSION = "special_commission", _("Special commission")
+    OTHER = "other", _("Other")
+
+
+class Committee(Timestamped):
+    """Cross-functional body, modeled separately from the organizational hierarchy."""
+
+    name = models.CharField(max_length=300)
+    name_en = models.CharField(max_length=300, blank=True)
+    committee_type = models.CharField(max_length=30, choices=CommitteeType.choices)
+    description = models.TextField(blank=True)
+    responsible_unit = models.ForeignKey(
+        OrganizationalUnit, on_delete=models.PROTECT, related_name="committees"
+    )
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["name"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(end_date__isnull=True)
+                | models.Q(start_date__isnull=True)
+                | models.Q(end_date__gte=models.F("start_date")),
+                name="org_committee_valid_period",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class MembershipRole(models.TextChoices):
+    MEMBER = "member", _("Member")
+    CHAIR = "chair", _("Chair / coordinator")
+    SECRETARY = "secretary", _("Secretary")
+    ADVISOR = "advisor", _("Advisor")
+
+
+class CommitteeMembership(Timestamped):
+    committee = models.ForeignKey(Committee, on_delete=models.PROTECT, related_name="memberships")
+    person = models.ForeignKey(Person, on_delete=models.PROTECT, related_name="memberships")
+    role = models.CharField(
+        max_length=20, choices=MembershipRole.choices, default=MembershipRole.MEMBER
+    )
+    responsibilities = models.TextField(blank=True)
+    start_date = models.DateField()
+    end_date = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["committee", "-start_date"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["committee", "person", "role", "start_date"], name="org_membership_unique"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(end_date__isnull=True)
+                | models.Q(end_date__gte=models.F("start_date")),
+                name="org_membership_valid_period",
+            ),
+        ]
+
+
+class UserPersonLink(models.Model):
+    """Explicit, auditable link between a login account and an institutional person.
+
+    Links are never inferred from email equality and keep their history (ended links stay).
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="person_links"
+    )
+    person = models.ForeignKey(Person, on_delete=models.PROTECT, related_name="user_links")
+    linked_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    linked_at = models.DateTimeField(auto_now_add=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-linked_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user"],
+                condition=models.Q(ended_at__isnull=True),
+                name="org_link_one_active_per_user",
+            ),
+            models.UniqueConstraint(
+                fields=["person"],
+                condition=models.Q(ended_at__isnull=True),
+                name="org_link_one_active_per_person",
+            ),
+        ]

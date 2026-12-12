@@ -42,3 +42,31 @@ export function sessionFor(preferredLanguage: "es" | "en" = "es") {
 }
 
 export const readyHealth = { status: "ok" };
+
+export function moduleInfo(code: string, enabled = true, foundational = false) {
+  return {
+    code,
+    name: code,
+    name_en: code,
+    description: "",
+    version: "0.1.0",
+    foundational,
+    enabled,
+    requires: [],
+    dependents: [],
+    view_permission: "",
+  };
+}
+
+export function contextFor(
+  permissions: string[],
+  modules: ReturnType<typeof moduleInfo>[],
+  isSuperuser = false,
+) {
+  return {
+    user: sessionFor("es").user,
+    is_superuser: isSuperuser,
+    permissions,
+    modules,
+  };
+}

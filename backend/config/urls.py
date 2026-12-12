@@ -7,4 +7,13 @@ urlpatterns = [
     path("api/health/", include("common.urls")),
     path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/v1/auth/", include("apps.identity.urls")),
+    path("api/v1/", include("apps.access_control.urls")),
+    path("api/v1/modules/", include("apps.module_registry.urls")),
+    path("api/v1/audit/", include("apps.audit.urls")),
+    path("api/v1/organization/", include("apps.organization.urls")),
+    path("api/v1/evidence/", include("apps.evidence.urls")),
+    path("api/v1/evaluation/", include("apps.evaluation_engine.urls")),
+    path("api/v1/curriculum/", include("apps.curriculum.urls")),
+    path("api/v1/learning-outcomes/", include("apps.learning_outcomes.urls")),
+    path("api/v1/improvement-plans/", include("apps.improvement_plans.urls")),
 ]

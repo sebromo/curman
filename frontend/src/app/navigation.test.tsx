@@ -1,0 +1,70 @@
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { contextFor, mockApi, moduleInfo, readyHealth, sessionFor } from "@/test/mockApi";
+
+import App from "./App";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+function renderAt(path: string, context: ReturnType<typeof contextFor>) {
+  mockApi({
+    "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
+    "GET /api/v1/context/": () => ({ body: context }),
+    "GET /api/health/ready/": () => ({ body: readyHealth }),
+    "GET /api/v1/evidence/items/?limit=10&offset=0": () => ({ body: { count: 0, results: [] } }),
+    "GET /api/v1/evidence/versions/?limit=10&offset=0": () => ({ body: { count: 0, results: [] } }),
+  });
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+const modules = [
+  moduleInfo("organization", true, true),
+  moduleInfo("evidence"),
+  moduleInfo("curriculum", false),
+  moduleInfo("module_registry", true, true),
+];
+
+describe("module- and permission-aware navigation", () => {
+  it("only offers enabled modules the user may view", async () => {
+    renderAt(
+      "/",
+      contextFor(["evidence.view_evidenceitem", "curriculum.view_academicprogram"], modules),
+    );
+
+    expect(await screen.findByRole("link", { name: "Evidencias" })).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Currículo" })).not.toBeInTheDocument(); // disabled
+    expect(screen.queryByRole("link", { name: "Organización" })).not.toBeInTheDocument(); // no permission
+    expect(screen.queryByRole("link", { name: "Administración" })).not.toBeInTheDocument();
+  });
+
+  it("offers everything enabled to superusers", async () => {
+    renderAt("/", contextFor([], modules, true));
+
+    expect(await screen.findByRole("link", { name: "Organización" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Administración" })).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Currículo" })).not.toBeInTheDocument();
+  });
+
+  it("renders an authorized feature route", async () => {
+    renderAt("/evidence", contextFor(["evidence.view_evidenceitem"], modules));
+    expect(await screen.findByRole("heading", { name: "Evidencias", level: 1 })).toBeVisible();
+  });
+
+  it("blocks direct navigation to a disabled module", async () => {
+    renderAt("/curriculum", contextFor(["curriculum.view_academicprogram"], modules));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Acceso no disponible");
+  });
+
+  it("blocks direct navigation without permission", async () => {
+    renderAt("/evidence", contextFor([], modules));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Acceso no disponible");
+  });
+});

@@ -1,0 +1,39 @@
+{
+  "title": "Planes de mejoramiento",
+  "progressFailed": "No fue posible actualizar el avance.",
+  "sections": { "summary": "Resumen", "plans": "Planes", "actions": "Acciones" },
+  "summary": { "total": "Acciones", "overdue": "Vencidas", "completion": "Verificadas" },
+  "columns": {
+    "title": "Título",
+    "origin": "Origen",
+    "status": "Estado",
+    "endDate": "Fecha final",
+    "description": "Descripción",
+    "deadline": "Fecha límite",
+    "progress": "Avance (%)"
+  },
+  "fields": {
+    "responsibleUnit": "Unidad responsable",
+    "startDate": "Fecha inicial",
+    "plan": "Plan",
+    "priority": "Prioridad"
+  },
+  "actions": {
+    "activate": "Activar",
+    "close": "Cerrar",
+    "verify": "Verificar",
+    "updateProgress": "Actualizar"
+  },
+  "enums": {
+    "origin": {
+      "self_evaluation": "Autoevaluación",
+      "accreditation": "Acreditación de alta calidad",
+      "qualified_registration": "Registro calificado",
+      "curricular": "Vigilancia curricular",
+      "learning_outcomes": "Resultados de aprendizaje",
+      "indicator": "Indicador",
+      "other": "Otro"
+    },
+    "priority": { "low": "Baja", "medium": "Media", "high": "Alta" }
+  }
+}

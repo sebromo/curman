@@ -14,7 +14,13 @@
     "home": "Inicio",
     "login": "Iniciar sesión",
     "logout": "Cerrar sesión",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "organization": "Organización",
+    "evidence": "Evidencias",
+    "evaluation": "Evaluación",
+    "curriculum": "Currículo",
+    "improvement": "Mejoramiento",
+    "administration": "Administración"
   },
   "status": {
     "loading": "Cargando…"
@@ -22,5 +28,24 @@
   "errors": {
     "generic": "Ocurrió un error inesperado. Inténtelo de nuevo.",
     "network": "No fue posible conectar con el servidor."
+  },
+  "table": {
+    "search": "Buscar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "empty": "No hay registros.",
+    "create": "Crear",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "yes": "Sí",
+    "no": "No",
+    "actions": "Acciones",
+    "count_one": "{{count}} registro",
+    "count_many": "{{count}} de registros",
+    "count_other": "{{count}} registros"
+  },
+  "access": {
+    "forbiddenTitle": "Acceso no disponible",
+    "forbiddenText": "El módulo está desactivado o no tiene permiso para acceder a esta sección."
   }
 }

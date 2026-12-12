@@ -1,0 +1,26 @@
+{
+  "title": "Evaluation engine",
+  "sections": {
+    "models": "Evaluation models",
+    "evaluations": "Evaluations",
+    "results": "Calculated results"
+  },
+  "columns": {
+    "code": "Code",
+    "version": "Version",
+    "name": "Name",
+    "status": "Status",
+    "period": "Period",
+    "evaluation": "Evaluation",
+    "sequence": "Calculation no.",
+    "total": "Total score",
+    "final": "Final"
+  },
+  "fields": {
+    "scaleMin": "Scale minimum",
+    "scaleMax": "Scale maximum",
+    "model": "Published model",
+    "subjectUnit": "Evaluated unit"
+  },
+  "actions": { "publish": "Publish", "calculate": "Calculate", "close": "Close" }
+}

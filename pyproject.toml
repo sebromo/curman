@@ -35,7 +35,7 @@ extend-exclude = ["frontend", "node_modules"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "DJ", "S", "C4", "SIM", "RUF"]
-ignore = ["RUF012", "DJ012"]
+ignore = ["RUF012", "DJ012", "DJ008"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["apps", "common", "config"]
