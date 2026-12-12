@@ -81,9 +81,9 @@ def test_viewer_reads_provenance(
 
     version = FrameworkVersion.objects.get(framework__code="cna-programas", label="acuerdo-01-2025")
     detail = client.get(f"{BASE}/versions/{version.pk}/").json()
-    assert detail["node_count"] == detail["pending_node_count"] == 12
+    assert detail["node_count"] == detail["pending_node_count"] == 63
     tree = client.get(f"{BASE}/versions/{version.pk}/tree/").json()
-    assert [n["code"] for n in tree][:2] == ["F1", "F2"]
+    assert [n["code"] for n in tree][:4] == ["F1", "C1", "C2", "F2"]  # depth-first
 
 
 def test_viewer_cannot_validate_or_publish(

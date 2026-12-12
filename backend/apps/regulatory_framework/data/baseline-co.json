@@ -1,7 +1,7 @@
 {
   "dataset": {
     "code": "co-baseline",
-    "version": "2026-12-12.2",
+    "version": "2026-12-12.3",
     "description": "Línea base regulatoria inicial (CNA/CESU/MEN). Todo el contenido está pendiente de validación institucional y jurídica."
   },
   "instruments": [
@@ -201,7 +201,7 @@
       "effective_from": "2020-07-01",
       "legal_status": "repealed",
       "source_url": "https://www.mineducacion.gov.co/portal/salaprensa/Noticias/399571:El-Consejo-Nacional-de-Educacion-Superior-CESU-actualiza-el-Modelo-de-Acreditacion-en-Alta-Calidad-para-Instituciones-y-Programas-de-Educacion-Superior-en-Colombia-mediante-el-Acuerdo-02-de-2020",
-      "provenance_notes": "Firmado el 1 de julio de 2020 según el Ministerio; su art. 63 dispone que rige a partir del 1 de julio de 2020 (copia no oficial). Número y fecha del Diario Oficial no encontrados. Su art. 42 fue modificado por el art. 2 del Acuerdo 04 de 2022. Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial); conforme a sus arts. 69-72 sigue rigiendo trámites radicados antes de la entrada en vigor del nuevo acuerdo.",
+      "provenance_notes": "Firmado el 1 de julio de 2020 según el Ministerio; su art. 63 dispone que rige a partir del 1 de julio de 2020 (copia no oficial). Número y fecha del Diario Oficial no encontrados. Su art. 42 fue modificado por el art. 2 del Acuerdo 04 de 2022. Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial); conforme a sus arts. 69-72 sigue rigiendo trámites radicados antes de la entrada en vigor del nuevo acuerdo. Fecha de fin derivada: día anterior a la entrada en vigor del Acuerdo 01 de 2025 (2025-05-29), que lo deroga; por verificar.",
       "sources": [
         {
           "url": "https://www.mineducacion.gov.co/portal/salaprensa/Noticias/399571:El-Consejo-Nacional-de-Educacion-Superior-CESU-actualiza-el-Modelo-de-Acreditacion-en-Alta-Calidad-para-Instituciones-y-Programas-de-Educacion-Superior-en-Colombia-mediante-el-Acuerdo-02-de-2020",
@@ -217,7 +217,8 @@
           "accessed_on": "2026-12-12",
           "notes": ""
         }
-      ]
+      ],
+      "effective_until": "2025-05-28"
     },
     {
       "key": "acuerdo-cesu-04-2022",
@@ -231,7 +232,7 @@
       "summary_en": "Amends paragraph 1 of article 26 and article 42 of Agreement 02 of 2020.",
       "legal_status": "repealed",
       "source_url": "https://www.mineducacion.gov.co/1780/w3-article-411504.html",
-      "provenance_notes": "Título y fecha (27 de julio de 2022) según la página oficial del Ministerio de Educación. Aprobado en sesión del CESU del 1 de julio de 2022; la copia de Normograma lo fecha el 14 de julio de 2022 (fecha de expedición por confirmar). Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial).",
+      "provenance_notes": "Título y fecha (27 de julio de 2022) según la página oficial del Ministerio de Educación. Aprobado en sesión del CESU del 1 de julio de 2022; la copia de Normograma lo fecha el 14 de julio de 2022 (fecha de expedición por confirmar). Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial). Fecha de fin derivada: día anterior a la entrada en vigor del Acuerdo 01 de 2025 (2025-05-29), que lo deroga; por verificar.",
       "sources": [
         {
           "url": "https://www.mineducacion.gov.co/1780/w3-article-411504.html",
@@ -248,7 +249,8 @@
           "notes": ""
         }
       ],
-      "publication_date": "2022-07-27"
+      "publication_date": "2022-07-27",
+      "effective_until": "2025-05-28"
     },
     {
       "key": "acuerdo-cesu-01-2025",
@@ -393,8 +395,8 @@
         },
         {
           "label": "acuerdo-01-2025",
-          "description": "Modelo del Acuerdo CESU 01 de 2025. Cargados solo los factores; las características (arts. 13 y 26) están pendientes.",
-          "description_en": "Model of CESU Agreement 01 of 2025. Only factors loaded; characteristics (arts. 13 and 26) pending.",
+          "description": "Modelo del Acuerdo CESU 01 de 2025: factores y características (Art. 13), extraídos de una copia no oficial; algunos nombres están truncados y deben completarse. Pendiente de validación.",
+          "description_en": "Model of CESU Agreement 01 of 2025: factors and characteristics (Art. 13), extracted from a non-official copy; some names are truncated and must be completed. Pending validation.",
           "effective_from": "2025-05-29",
           "supersedes": "acuerdo-02-2020",
           "instruments": [
@@ -497,6 +499,485 @@
               "position": 12,
               "source": "acuerdo-cesu-01-2025",
               "source_reference": "Art. 12, Factor 12"
+            },
+            {
+              "code": "C1",
+              "type": "caracteristica",
+              "parent": "F1",
+              "name": "Proyecto educativo del programa.",
+              "position": 1,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 1"
+            },
+            {
+              "code": "C2",
+              "type": "caracteristica",
+              "parent": "F1",
+              "name": "Relevancia académica y pertinencia social del programa académico.",
+              "position": 2,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 2"
+            },
+            {
+              "code": "C3",
+              "type": "caracteristica",
+              "parent": "F2",
+              "name": "Incidencia de las actividades de formación integral.",
+              "position": 3,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 3"
+            },
+            {
+              "code": "C4",
+              "type": "caracteristica",
+              "parent": "F2",
+              "name": "Orientación, acompañamiento y seguimiento a estudiantes.",
+              "position": 4,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 4"
+            },
+            {
+              "code": "C5",
+              "type": "caracteristica",
+              "parent": "F2",
+              "name": "Estrategias pedagógicas para el fortalecimiento de la autonomía y el trabajo colaborativo con responsabilidad social.",
+              "position": 5,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 5"
+            },
+            {
+              "code": "C6",
+              "type": "caracteristica",
+              "parent": "F2",
+              "name": "Políticas académicas y normativas en el proceso formativo en procura de una cultura de paz y tolerancia, el antirracismo…",
+              "position": 6,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 6",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C7",
+              "type": "caracteristica",
+              "parent": "F2",
+              "name": "Estímulos y apoyos para todos los estudiantes y en atención a la diversidad, el pluralismo y la inclusión.",
+              "position": 7,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 7"
+            },
+            {
+              "code": "C8",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Resultados de los procesos de selección, vinculación y permanencia de los profesores en el mejoramiento del programa.",
+              "position": 8,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 8"
+            },
+            {
+              "code": "C9",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Estatuto, trayectoria y reconocimiento profesoral.",
+              "position": 9,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 9"
+            },
+            {
+              "code": "C10",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Planta profesoral para materializar el proyecto educativo del programa.",
+              "position": 10,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 10"
+            },
+            {
+              "code": "C11",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Capacidades, procesos, y resultados, del desarrollo profesoral del programa en coherencia con el proyecto educativo.",
+              "position": 11,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 11"
+            },
+            {
+              "code": "C12",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Coherencia entre los estímulos a la trayectoria de los profesores del programa y el proyecto educativo.",
+              "position": 12,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 12"
+            },
+            {
+              "code": "C13",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Producción, pertinencia, utilización e impacto de material docente.",
+              "position": 13,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 13"
+            },
+            {
+              "code": "C14",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Evaluación integral de profesores y sus efectos en el mejoramiento del programa.",
+              "position": 14,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 14"
+            },
+            {
+              "code": "C15",
+              "type": "caracteristica",
+              "parent": "F4",
+              "name": "Seguimiento de los egresados, su caracterización y aportes en el mejoramiento del programa.",
+              "position": 15,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 15"
+            },
+            {
+              "code": "C16",
+              "type": "caracteristica",
+              "parent": "F4",
+              "name": "Impacto y reconocimientos obtenidos por los egresados en el medio social y el ámbito académico.",
+              "position": 16,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 16"
+            },
+            {
+              "code": "C17",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Evaluación de la gestión curricular y sus efectos en la mejora del programa desde una perspectiva de integralidad…",
+              "position": 17,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 17",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C18",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Coherencia de las estrategias pedagógicas con el proyecto educativo del programa académico y las características…",
+              "position": 18,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 18",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C19",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Sistema de evaluación de estudiantes en coherencia con las transformaciones en las teorías y métodos de aprendizaje…",
+              "position": 19,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 19",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C20",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Aportes del sistema de evaluación de los procesos y resultados académicos al mejoramiento curricular del programa.",
+              "position": 20,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 20"
+            },
+            {
+              "code": "C21",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Coherencia entre las competencias, capacidades, habilidades y/o destrezas, los procesos y resultados académicos previstos…",
+              "position": 21,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 21",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C22",
+              "type": "caracteristica",
+              "parent": "F6",
+              "name": "Impacto de las políticas y estrategias implementadas para la permanencia y la graduación.",
+              "position": 22,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 22"
+            },
+            {
+              "code": "C23",
+              "type": "caracteristica",
+              "parent": "F6",
+              "name": "Caracterización y atención de estudiantes a través de los sistemas, estrategias y programas dispuestos para tal fin.",
+              "position": 23,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 23"
+            },
+            {
+              "code": "C24",
+              "type": "caracteristica",
+              "parent": "F6",
+              "name": "Evolución de los ajustes a los aspectos curriculares y pedagógicos como resultado de los programas de permanencia…",
+              "position": 24,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 24",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C25",
+              "type": "caracteristica",
+              "parent": "F6",
+              "name": "Contribución de los mecanismos de selección a la reducción de la deserción y la graduación oportuna.",
+              "position": 25,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 25"
+            },
+            {
+              "code": "C26",
+              "type": "caracteristica",
+              "parent": "F7",
+              "name": "Inserción del programa en contextos académicos locales, regionales, nacionales e internacionales.",
+              "position": 26,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 26"
+            },
+            {
+              "code": "C27",
+              "type": "caracteristica",
+              "parent": "F7",
+              "name": "Resultados y logros de las relaciones y de la cooperación de profesores y estudiantes con comunidades locales, regionales…",
+              "position": 27,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 27",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C28",
+              "type": "caracteristica",
+              "parent": "F7",
+              "name": "Efectos de las políticas para el desarrollo de habilidades comunicativas en una o varias lenguas en coherencia…",
+              "position": 28,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 28",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C29",
+              "type": "caracteristica",
+              "parent": "F7",
+              "name": "Impacto y aportes de la proyección e interacción social en diferentes contextos.",
+              "position": 29,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 29"
+            },
+            {
+              "code": "C30",
+              "type": "caracteristica",
+              "parent": "F8",
+              "name": "Capacidades y procesos para la consolidación de la investigación, el desarrollo tecnológico, la innovación…",
+              "position": 30,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 30",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C31",
+              "type": "caracteristica",
+              "parent": "F8",
+              "name": "Identificación de los resultados, logros e impactos de la investigación, el desarrollo tecnológico, la innovación…",
+              "position": 31,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 31",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C32",
+              "type": "caracteristica",
+              "parent": "F8",
+              "name": "Coherencia de las líneas de investigación y/o creación y resultados con el proyecto educativo del programa académico.",
+              "position": 32,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 32"
+            },
+            {
+              "code": "C33",
+              "type": "caracteristica",
+              "parent": "F8",
+              "name": "Resultados de la formación para la investigación, desarrollo tecnológico, la innovación y la creación.",
+              "position": 33,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 33"
+            },
+            {
+              "code": "C34",
+              "type": "caracteristica",
+              "parent": "F8",
+              "name": "Demostración del uso de los resultados de investigación, el desarrollo tecnológico, la innovación y/o la creación…",
+              "position": 34,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 34",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C35",
+              "type": "caracteristica",
+              "parent": "F8",
+              "name": "Impacto de la investigación y/o la investigación-creación en el contexto en el que se ofrece el programa.",
+              "position": 35,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 35"
+            },
+            {
+              "code": "C36",
+              "type": "caracteristica",
+              "parent": "F9",
+              "name": "Evolución y evaluación de los programas y servicios que desarrollan las políticas de bienestar en el marco del pluralismo…",
+              "position": 36,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 36",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C37",
+              "type": "caracteristica",
+              "parent": "F9",
+              "name": "Incidencia de los programas, planes y actividades de bienestar en la formación integral y en la calidad de vida…",
+              "position": 37,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 37",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C38",
+              "type": "caracteristica",
+              "parent": "F9",
+              "name": "Adaptación y evaluación de los programas, actividades e infraestructura de bienestar a las condiciones particulares…",
+              "position": 38,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 38",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C39",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Evolución y evaluación de los medios educativos que soportan los ambientes de aprendizaje del programa.",
+              "position": 39,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 39"
+            },
+            {
+              "code": "C40",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Aporte de los medios educativos en los procesos y resultados académicos de los estudiantes atendiendo su contexto…",
+              "position": 40,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 40",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C41",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Evolución de la suficiencia y calidad de los medios educativos, recursos bibliográficos y de información…",
+              "position": 41,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 41",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C42",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Evolución, suficiencia y evaluación de los recursos de infraestructura física y tecnológica en coherencia con el…",
+              "position": 42,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 42",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C43",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Identificación de los logros y resultados de la organización y la gestión del programa.",
+              "position": 43,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 43"
+            },
+            {
+              "code": "C44",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Evolución y evaluación de la sostenibilidad, los recursos y las capacidades del programa en coherencia con el…",
+              "position": 44,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 44",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C45",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Liderazgo en la dirección y gestión.",
+              "position": 45,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 45"
+            },
+            {
+              "code": "C46",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Sistemas de comunicación e información actualizados, accesibles y oportunos en el mejoramiento del programa.",
+              "position": 46,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 46"
+            },
+            {
+              "code": "C47",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Consolidación de los recursos y capacidades coherentes con la evolución del programa.",
+              "position": 47,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 47"
+            },
+            {
+              "code": "C48",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Identificación de la sostenibilidad financiera del programa académico.",
+              "position": 48,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 48"
+            },
+            {
+              "code": "C49",
+              "type": "caracteristica",
+              "parent": "F12",
+              "name": "Reflexión y participación de la comunidad en los procesos de gestión, autoevaluación, autorregulación…",
+              "position": 49,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 49",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C50",
+              "type": "caracteristica",
+              "parent": "F12",
+              "name": "Consolidación de la información y los datos que dan cuenta de los resultados, logros e impactos de la alta calidad…",
+              "position": 50,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 50",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C51",
+              "type": "caracteristica",
+              "parent": "F12",
+              "name": "Identificación de los principales resultados, logros e impactos de la cultura de la calidad en el mejoramiento del programa.",
+              "position": 51,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 13, característica 51"
             }
           ]
         }
@@ -534,8 +1015,8 @@
         },
         {
           "label": "acuerdo-01-2025",
-          "description": "Modelo del Acuerdo CESU 01 de 2025. Cargados solo los factores; las características (arts. 13 y 26) están pendientes.",
-          "description_en": "Model of CESU Agreement 01 of 2025. Only factors loaded; characteristics (arts. 13 and 26) pending.",
+          "description": "Modelo del Acuerdo CESU 01 de 2025: factores y características (Art. 26), extraídos de una copia no oficial; algunos nombres están truncados y deben completarse. Pendiente de validación.",
+          "description_en": "Model of CESU Agreement 01 of 2025: factors and characteristics (Art. 26), extracted from a non-official copy; some names are truncated and must be completed. Pending validation.",
           "effective_from": "2025-05-29",
           "supersedes": "acuerdo-02-2020",
           "instruments": [
@@ -638,6 +1119,602 @@
               "position": 12,
               "source": "acuerdo-cesu-01-2025",
               "source_reference": "Art. 25, Factor 12"
+            },
+            {
+              "code": "C1",
+              "type": "caracteristica",
+              "parent": "F1",
+              "name": "Demostración de la coherencia, pertinencia y relevancia de la misión con el desarrollo de las labores formativas…",
+              "position": 1,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 1",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C2",
+              "type": "caracteristica",
+              "parent": "F1",
+              "name": "Apropiación del proyecto educativo institucional, o lo que haga sus veces, por parte de la comunidad académica.",
+              "position": 2,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 2"
+            },
+            {
+              "code": "C3",
+              "type": "caracteristica",
+              "parent": "F1",
+              "name": "Coherencia de los resultados, logros e impactos de la institución con su identidad.",
+              "position": 3,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 3"
+            },
+            {
+              "code": "C4",
+              "type": "caracteristica",
+              "parent": "F2",
+              "name": "Participación efectiva de los miembros de la comunidad institucional en las decisiones y el desarrollo institucional…",
+              "position": 4,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 4",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C5",
+              "type": "caracteristica",
+              "parent": "F2",
+              "name": "Consolidación e implementación de las políticas en coherencia con su planeación y propósitos misionales.",
+              "position": 5,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 5"
+            },
+            {
+              "code": "C6",
+              "type": "caracteristica",
+              "parent": "F2",
+              "name": "Mecanismos y medios utilizados en la rendición de cuentas institucionales.",
+              "position": 6,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 6"
+            },
+            {
+              "code": "C7",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Administración y gestión de la institución en el desarrollo ambiental sostenible y permanente.",
+              "position": 7,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 7"
+            },
+            {
+              "code": "C8",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Sistemas de comunicación e información actualizados, accesibles y necesarios para el mejoramiento de la institución.",
+              "position": 8,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 8"
+            },
+            {
+              "code": "C9",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Evolución de los recursos de apoyo académico acorde con las características de la comunidad académica…",
+              "position": 9,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 9",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C10",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Evolución de la infraestructura física y tecnológica acorde con las características de la comunidad académica…",
+              "position": 10,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 10",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C11",
+              "type": "caracteristica",
+              "parent": "F3",
+              "name": "Ejecución de los recursos financieros en coherencia con el proyecto educativo institucional, los planes de mejoramiento…",
+              "position": 11,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 11",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C12",
+              "type": "caracteristica",
+              "parent": "F4",
+              "name": "Cultura de la autoevaluación desde procesos de reflexión permanente de la comunidad institucional como un insumo…",
+              "position": 12,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 12",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C13",
+              "type": "caracteristica",
+              "parent": "F4",
+              "name": "Gestión de la información como soporte fundamental del aseguramiento de la calidad y del mejoramiento.",
+              "position": 13,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 13"
+            },
+            {
+              "code": "C14",
+              "type": "caracteristica",
+              "parent": "F4",
+              "name": "Consolidación y evolución del sistema interno de aseguramiento de la calidad.",
+              "position": 14,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 14"
+            },
+            {
+              "code": "C15",
+              "type": "caracteristica",
+              "parent": "F4",
+              "name": "Evaluación integral de directivas, profesores, estudiantes y personal administrativo como parte del mejoramiento…",
+              "position": 15,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 15",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C16",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Componentes formativos acordes con la identidad institucional y en coherencia con el proyecto educativo.",
+              "position": 16,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 16"
+            },
+            {
+              "code": "C17",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Coherencia de los componentes pedagógicos y de evaluación con la identidad institucional, el proyecto educativo…",
+              "position": 17,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 17",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C18",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Relevancia social de los procesos académicos para responder efectivamente a los cambios propios del contexto…",
+              "position": 18,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 18",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C19",
+              "type": "caracteristica",
+              "parent": "F5",
+              "name": "Consolidación y fortalecimiento de los procesos de creación, modificación y ampliación de programas académicos…",
+              "position": 19,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 19",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C20",
+              "type": "caracteristica",
+              "parent": "F6",
+              "name": "Resultados de las acciones de formación para la investigación, creación e innovación en coherencia con sus capacidades…",
+              "position": 20,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 20",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C21",
+              "type": "caracteristica",
+              "parent": "F6",
+              "name": "Procesos de investigación, desarrollo tecnológico, innovación, creación e investigación-creación artística y cultural…",
+              "position": 21,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 21",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C22",
+              "type": "caracteristica",
+              "parent": "F6",
+              "name": "Identificación de los logros alcanzados e impactos generados derivados de los procesos de investigación, desarrollo…",
+              "position": 22,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 22",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C23",
+              "type": "caracteristica",
+              "parent": "F7",
+              "name": "Visibilidad de las contribuciones realizadas por la institución para el desarrollo sostenible, económico, ambiental…",
+              "position": 23,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 23",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C24",
+              "type": "caracteristica",
+              "parent": "F7",
+              "name": "Contribuciones de la institución y de sus programas al ejercicio de los derechos sociales, económicos y culturales…",
+              "position": 24,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 24",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C25",
+              "type": "caracteristica",
+              "parent": "F7",
+              "name": "Identificación del impacto social, cultural y artístico de la institución.",
+              "position": 25,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 25"
+            },
+            {
+              "code": "C26",
+              "type": "caracteristica",
+              "parent": "F8",
+              "name": "Interacción de la institución en contextos locales, regionales, nacionales e internacionales.",
+              "position": 26,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 26"
+            },
+            {
+              "code": "C27",
+              "type": "caracteristica",
+              "parent": "F8",
+              "name": "Contribución de las relaciones externas de profesores y estudiantes en el desarrollo de las labores formativas…",
+              "position": 27,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 27",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C28",
+              "type": "caracteristica",
+              "parent": "F9",
+              "name": "Políticas del bienestar institucional para el desarrollo humano y el mejoramiento de la calidad de vida…",
+              "position": 28,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 28",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C29",
+              "type": "caracteristica",
+              "parent": "F9",
+              "name": "Consolidación de los programas y la infraestructura del bienestar acorde con las características de la comunidad…",
+              "position": 29,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 29",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C30",
+              "type": "caracteristica",
+              "parent": "F9",
+              "name": "Estrategias de articulación del bienestar con las funciones de docencia, investigación y extensión y, con el…",
+              "position": 30,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 30",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C31",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Procesos de selección, vinculación y permanencia e impactos en los logros de la institución.",
+              "position": 31,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 31"
+            },
+            {
+              "code": "C32",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Estatuto, trayectoria y reconocimiento profesoral.",
+              "position": 32,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 32"
+            },
+            {
+              "code": "C33",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Fortalecimiento de la planta profesoral en número, dedicación, formación y experiencia para materializar el…",
+              "position": 33,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 33",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C34",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Políticas, capacidades, procesos, y resultados del desarrollo profesoral en coherencia con el proyecto educativo…",
+              "position": 34,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 34",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C35",
+              "type": "caracteristica",
+              "parent": "F10",
+              "name": "Coherencia entre los estímulos a la trayectoria de los profesores y el proyecto educativo institucional.",
+              "position": 35,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 35"
+            },
+            {
+              "code": "C36",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Impacto del estatuto estudiantil en el proceso formativo, la permanencia y la graduación oportuna.",
+              "position": 36,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 36"
+            },
+            {
+              "code": "C37",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Resultados de los programas de seguimiento, orientación, acompañamiento a todos los estudiantes…",
+              "position": 37,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 37",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C38",
+              "type": "caracteristica",
+              "parent": "F11",
+              "name": "Resultados de los estímulos y apoyos para estudiantes.",
+              "position": 38,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 38"
+            },
+            {
+              "code": "C39",
+              "type": "caracteristica",
+              "parent": "F12",
+              "name": "Evidencias del seguimiento y de la caracterización de los egresados, identificando sus aportes a las innovaciones…",
+              "position": 39,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 39",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C40",
+              "type": "caracteristica",
+              "parent": "F12",
+              "name": "Identificación y sistematización del impacto de los egresados en el medio social, académico y los reconocimientos…",
+              "position": 40,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 40",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            },
+            {
+              "code": "C41",
+              "type": "caracteristica",
+              "parent": "F12",
+              "name": "Incidencia de los programas o acciones con los egresados en el fortalecimiento del vínculo con la Institución…",
+              "position": 41,
+              "source": "acuerdo-cesu-01-2025",
+              "source_reference": "Art. 26, característica 41",
+              "description": "Nombre truncado en la extracción; completar el texto literal desde la fuente oficial."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "men-condiciones-calidad",
+      "domain": "men",
+      "name": "Condiciones de calidad para el registro calificado",
+      "name_en": "Quality conditions for qualified registration",
+      "node_types": [
+        {
+          "code": "grupo",
+          "name": "Grupo de condiciones",
+          "name_en": "Condition group",
+          "level": 0
+        },
+        {
+          "code": "condicion",
+          "name": "Condición de calidad",
+          "name_en": "Quality condition",
+          "level": 1
+        }
+      ],
+      "versions": [
+        {
+          "label": "decreto-1330-2019",
+          "description": "Condiciones institucionales y de programa del Decreto 1330 de 2019 (compilado en el Decreto 1075 de 2015). No incluye los parámetros de evaluación de la resolución reglamentaria, cuyo estado jurídico está por verificar. Pendiente de validación.",
+          "description_en": "Institutional and program conditions of Decree 1330 of 2019 (compiled in Decree 1075 of 2015). Excludes the evaluation parameters of the implementing resolution, whose legal status is unverified. Pending validation.",
+          "instruments": [
+            "decreto-1330-2019"
+          ],
+          "nodes": [
+            {
+              "code": "CI",
+              "type": "grupo",
+              "name": "Condiciones institucionales",
+              "name_en": "Institutional conditions",
+              "position": 1,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.1.1 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP",
+              "type": "grupo",
+              "name": "Condiciones de programa",
+              "name_en": "Program conditions",
+              "position": 2,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.1 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CI1",
+              "type": "condicion",
+              "parent": "CI",
+              "name": "Mecanismos de selección y evaluación de estudiantes y profesores",
+              "position": 1,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.1.2 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CI2",
+              "type": "condicion",
+              "parent": "CI",
+              "name": "Estructura administrativa y académica",
+              "position": 2,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.1.3 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CI3",
+              "type": "condicion",
+              "parent": "CI",
+              "name": "Cultura de la autoevaluación",
+              "position": 3,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.1.4 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CI4",
+              "type": "condicion",
+              "parent": "CI",
+              "name": "Programa de egresados",
+              "position": 4,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.1.5 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CI5",
+              "type": "condicion",
+              "parent": "CI",
+              "name": "Modelo de bienestar",
+              "position": 5,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.1.6 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CI6",
+              "type": "condicion",
+              "parent": "CI",
+              "name": "Recursos suficientes para garantizar el cumplimiento de las metas",
+              "position": 6,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.1.7 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP1",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Denominación",
+              "position": 1,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.2 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP2",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Justificación",
+              "position": 2,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.3 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP3",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Aspectos curriculares",
+              "position": 3,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.4 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP4",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Organización de actividades académicas y proceso formativo",
+              "position": 4,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.5 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP5",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Investigación, innovación y/o creación artística y cultural",
+              "position": 5,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.6 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP6",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Relación con el sector externo",
+              "position": 6,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.7 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP7",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Profesores",
+              "position": 7,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.8 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP8",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Medios educativos",
+              "position": 8,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.9 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
+            },
+            {
+              "code": "CP9",
+              "type": "condicion",
+              "parent": "CP",
+              "name": "Infraestructura física y tecnológica",
+              "position": 9,
+              "source": "decreto-1330-2019",
+              "source_reference": "Decreto 1075 de 2015, art. 2.5.3.2.3.2.10 (sustituido por el Decreto 1330 de 2019)",
+              "description": "Numeración y denominación por verificar contra el texto oficial vigente (modificaciones del Decreto 529 de 2024)."
             }
           ]
         }

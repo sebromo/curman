@@ -740,3 +740,50 @@ class VerificationEvent(AppendOnlyModel):
 
     def __str__(self) -> str:
         return f"{self.from_status} → {self.to_status}"
+
+
+class ResolutionRecord(AppendOnlyModel):
+    """A stored applicability answer: the question, the answer and its full basis, as computed at
+    that moment. Later changes to rules or statuses never alter it (append-only)."""
+
+    process_type = models.ForeignKey(ProcessType, on_delete=models.PROTECT, related_name="+")
+    reference_date = models.DateField()
+    as_of = models.DateField()
+    subject_kind = models.CharField(max_length=20, choices=SubjectKind.choices)
+    date_basis = models.CharField(max_length=20, choices=DateBasis.choices)
+    include_unvalidated = models.BooleanField(default=False)
+    min_verification = models.CharField(max_length=40)
+    outcome = models.CharField(max_length=20)
+    version = models.ForeignKey(
+        FrameworkVersion, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    provisional = models.BooleanField(default=False)
+    interpretive = models.BooleanField(default=False)
+    subject_reference = models.CharField(
+        max_length=200, blank=True, help_text=_("What the question was about, e.g. a program.")
+    )
+    purpose = models.TextField(blank=True)
+    snapshot = models.JSONField(help_text=_("Full engine answer at the time it was recorded."))
+    recorded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-recorded_at", "-id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(
+                    outcome__in=["resolved", "choice_required", "ambiguous", "no_rule"]
+                ),
+                name="regulatory_resolution_outcome_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(outcome="resolved", version__isnull=False)
+                | ~models.Q(outcome="resolved"),
+                name="regulatory_resolution_resolved_has_version",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.process_type_id} {self.reference_date} → {self.outcome}"

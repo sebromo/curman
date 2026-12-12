@@ -14,6 +14,16 @@ Resolution, in order:
    Results that rely on such content are flagged ``provisional``; results whose decisive rules
    are institutional interpretations (not direct readings of the text) are flagged
    ``interpretive``.
+   The **legal status** of the rule's source instrument is also checked, as of the date the
+   question is asked (``as_of``, default today — not the reference date, because transitional
+   provisions of a newer instrument legitimately govern processes filed before it existed): a
+   source not yet in force (``source_not_yet_in_force``) or already repealed/superseded
+   (``source_no_longer_in_force``) is excluded. A repealed/superseded source without a recorded
+   end date is excluded as ``source_end_date_unknown``, and an unverified legal status is
+   reported in ``warnings``. With ``include_unvalidated`` these rules are kept but flagged
+   ``provisional``. Transitional provisions are rules whose source is the *newer* instrument, so
+   they keep working after the old one is repealed; rules grounded only on a repealed instrument
+   need a person to confirm what still applies.
 3. Mandatory rules win. The lowest priority number decides; if two mandatory rules with that
    priority point to different versions the result is ``ambiguous``.
 4. Without mandatory rules, optional rules pointing to one version resolve to it; several
@@ -23,9 +33,13 @@ Resolution, in order:
 from dataclasses import dataclass, field
 from datetime import date
 
+from django.utils import timezone
+
 from .models import (
     ApplicabilityRule,
     FrameworkVersion,
+    LegalStatus,
+    RegulatoryInstrument,
     RuleBasis,
     RuleEffect,
     SubjectKind,
@@ -59,6 +73,8 @@ class Resolution:
     provisional: bool = False
     interpretive: bool = False
     pinned_version_id: int | None = None
+    warnings: list[str] = field(default_factory=list)
+    as_of: date | None = None
 
     @property
     def pinned_differs(self) -> bool | None:
@@ -73,6 +89,20 @@ def _covers(rule: ApplicabilityRule, reference: date) -> bool:
     )
 
 
+def legal_status_problem(source: RegulatoryInstrument, reference: date) -> str | None:
+    """Why the source instrument cannot ground a rule as of ``reference`` (None if it can)."""
+    if source.effective_from is not None and reference < source.effective_from:
+        return "source_not_yet_in_force"
+    if source.legal_status in (LegalStatus.REPEALED, LegalStatus.SUPERSEDED):
+        if source.effective_until is None:
+            return "source_end_date_unknown"
+        if reference > source.effective_until:
+            return "source_no_longer_in_force"
+    elif source.effective_until is not None and reference > source.effective_until:
+        return "source_no_longer_in_force"
+    return None
+
+
 def resolve(
     *,
     process_type_code: str,
@@ -81,7 +111,9 @@ def resolve(
     date_basis: str = "filing_date",
     include_unvalidated: bool = False,
     pinned_version_id: int | None = None,
+    as_of: date | None = None,
 ) -> Resolution:
+    as_of = as_of or timezone.localdate()
     rules = list(
         ApplicabilityRule.objects.filter(
             is_active=True,
@@ -93,10 +125,14 @@ def resolve(
     considered: list[ApplicabilityRule] = []
     excluded: list[Exclusion] = []
     provisional = False
+    warnings: set[str] = set()
     for rule in rules:
         if not _covers(rule, reference_date):
             continue
         reasons = []
+        legal = legal_status_problem(rule.source_instrument, as_of)
+        if legal:
+            reasons.append(legal)
         if not meets_verification_standard(rule.verification_status):
             reasons.append("rule_not_validated")
         if not meets_verification_standard(rule.source_instrument.verification_status):
@@ -107,6 +143,8 @@ def resolve(
             excluded.extend(Exclusion(rule, reason) for reason in reasons[:1])
             continue
         provisional = provisional or bool(reasons)
+        if rule.source_instrument.legal_status == LegalStatus.UNVERIFIED:
+            warnings.add("source_legal_status_unverified")
         considered.append(rule)
 
     result = Resolution(
@@ -115,6 +153,8 @@ def resolve(
         excluded=excluded,
         provisional=provisional,
         pinned_version_id=pinned_version_id,
+        warnings=sorted(warnings),
+        as_of=as_of,
     )
     mandatory = [r for r in considered if r.effect == RuleEffect.MANDATORY]
     if mandatory:
@@ -151,3 +191,38 @@ def _distinct_versions(rules: list[ApplicabilityRule]) -> list[FrameworkVersion]
     for rule in rules:
         seen.setdefault(rule.framework_version_id, rule.framework_version)
     return list(seen.values())
+
+
+def _rule_ref(rule: ApplicabilityRule) -> dict[str, object]:
+    return {
+        "id": rule.pk,
+        "code": rule.code,
+        "framework_version_id": rule.framework_version_id,
+        "effect": rule.effect,
+        "priority": rule.priority,
+        "basis": rule.basis,
+        "verification_status": rule.verification_status,
+        "source_instrument_id": rule.source_instrument_id,
+        "source_reference": rule.source_reference,
+    }
+
+
+def _version_ref(version: FrameworkVersion) -> dict[str, object]:
+    return {"id": version.pk, "label": str(version), "status": version.status}
+
+
+def snapshot(result: Resolution) -> dict[str, object]:
+    """A JSON-safe, self-contained copy of an answer, for permanent records."""
+    return {
+        "outcome": result.outcome,
+        "version": _version_ref(result.version) if result.version else None,
+        "effect": result.effect,
+        "decisive_rules": [_rule_ref(r) for r in result.decisive_rules],
+        "options": [_version_ref(v) for v in result.options],
+        "considered": [_rule_ref(r) for r in result.considered],
+        "excluded": [{"rule": _rule_ref(e.rule), "reason": e.reason} for e in result.excluded],
+        "provisional": result.provisional,
+        "interpretive": result.interpretive,
+        "warnings": result.warnings,
+        "as_of": result.as_of.isoformat() if result.as_of else None,
+    }

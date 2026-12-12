@@ -3,8 +3,9 @@
 Every write checks permissions with ``access_control.services.require`` and is audited.
 """
 
-from datetime import timedelta
+from datetime import date, timedelta
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.utils import timezone
@@ -14,11 +15,14 @@ from apps.access_control.services import require
 from apps.audit import services as audit
 from apps.identity.models import User
 
+from . import applicability
 from .models import (
     ApplicabilityRule,
     FrameworkNode,
     FrameworkVersion,
+    ProcessType,
     RegulatoryInstrument,
+    ResolutionRecord,
     VerificationEvent,
     VerificationStatus,
     VersionStatus,
@@ -174,3 +178,61 @@ def set_rule_active(*, rule_id: int, is_active: bool, notes: str, actor: User) -
         changes={"is_active": is_active, "notes": notes},
     )
     return rule
+
+
+RECORD_PERMISSION = "regulatory_framework.add_resolutionrecord"
+
+
+@transaction.atomic
+def record_resolution(
+    *,
+    process_type_code: str,
+    reference_date: date,
+    subject_kind: str,
+    date_basis: str,
+    include_unvalidated: bool,
+    actor: User,
+    as_of: date | None = None,
+    subject_reference: str = "",
+    purpose: str = "",
+    check_permission: bool = True,
+) -> ResolutionRecord:
+    """Compute an applicability answer and keep it, with its full basis, permanently.
+
+    ``check_permission=False`` is for other modules' services that already authorized the
+    operation (e.g. pinning a framework version when a quality process is created)."""
+    if check_permission:
+        require(actor, RECORD_PERMISSION)
+    process_type = ProcessType.objects.get(code=process_type_code)
+    result = applicability.resolve(
+        process_type_code=process_type_code,
+        reference_date=reference_date,
+        subject_kind=subject_kind,
+        date_basis=date_basis,
+        include_unvalidated=include_unvalidated,
+        as_of=as_of,
+    )
+    record = ResolutionRecord.objects.create(
+        process_type=process_type,
+        reference_date=reference_date,
+        as_of=result.as_of or timezone.localdate(),
+        subject_kind=subject_kind,
+        date_basis=date_basis,
+        include_unvalidated=include_unvalidated,
+        min_verification=settings.REGULATORY_MIN_VERIFICATION,
+        outcome=result.outcome,
+        version=result.version,
+        provisional=result.provisional,
+        interpretive=result.interpretive,
+        subject_reference=subject_reference,
+        purpose=purpose,
+        snapshot=applicability.snapshot(result),
+        recorded_by=actor,
+    )
+    audit.record(
+        actor=actor,
+        action="regulatory.record_resolution",
+        entity=record,
+        changes={"outcome": record.outcome, "version": record.version_id},
+    )
+    return record

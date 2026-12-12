@@ -141,6 +141,8 @@ describe("RegulatoryPage", () => {
             interpretive: false,
             pinned_version_id: null,
             pinned_differs: null,
+            warnings: ["source_legal_status_unverified"],
+            as_of: "2027-03-01",
           },
         }),
     });
@@ -153,6 +155,7 @@ describe("RegulatoryPage", () => {
 
     expect(await screen.findByText("Versión determinada")).toBeVisible();
     expect(screen.getByText(/Resultado provisional/)).toBeVisible();
+    expect(screen.getByText(/estado jurídico de alguna norma fuente/)).toBeVisible();
     expect(screen.getByText(/acuerdo-01-2025/, { selector: "p" })).toBeVisible();
   });
 });

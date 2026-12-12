@@ -9,6 +9,7 @@ router.register("versions", views.VersionViewSet, basename="framework-version")
 router.register("nodes", views.NodeViewSet, basename="framework-node")
 router.register("process-types", views.ProcessTypeViewSet, basename="process-type")
 router.register("rules", views.RuleViewSet, basename="applicability-rule")
+router.register("resolutions", views.ResolutionRecordViewSet, basename="resolution-record")
 router.register("imports", views.ImportBatchViewSet, basename="regulatory-import")
 router.register(
     "verification-events", views.VerificationEventViewSet, basename="verification-event"

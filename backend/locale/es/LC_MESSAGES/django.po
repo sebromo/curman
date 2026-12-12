@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 13:04-0500\n"
+"POT-Creation-Date: 2026-12-12 13:19-0500\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -122,7 +122,7 @@ msgstr "Una versión curricular publicada es inmutable."
 msgid "Only draft versions can be published."
 msgstr "Solo las versiones en borrador pueden publicarse."
 
-#: apps/curriculum/services.py:26 apps/regulatory_framework/services.py:78
+#: apps/curriculum/services.py:26 apps/regulatory_framework/services.py:82
 msgid "An effective date is required to publish."
 msgstr "Se requiere una fecha de vigencia para publicar."
 
@@ -130,7 +130,7 @@ msgstr "Se requiere una fecha de vigencia para publicar."
 msgid "A curriculum version needs at least one course."
 msgstr "Una versión curricular requiere al menos un curso."
 
-#: apps/curriculum/services.py:33 apps/regulatory_framework/services.py:87
+#: apps/curriculum/services.py:33 apps/regulatory_framework/services.py:91
 msgid "Only a published version can be superseded."
 msgstr "Solo una versión publicada puede ser sustituida."
 
@@ -614,6 +614,10 @@ msgstr "Publicar las versiones seleccionadas"
 msgid "You are not allowed to do this."
 msgstr "No tiene permiso para realizar esta acción."
 
+#: apps/regulatory_framework/editorial.py:100
+msgid "Content edited; it must be validated again."
+msgstr "Contenido editado; debe validarse de nuevo."
+
 #: apps/regulatory_framework/importer.py:164
 #, python-format
 msgid "Locked record differs from the dataset: %s"
@@ -958,6 +962,14 @@ msgstr "Aplicada"
 msgid "No changes (already imported)"
 msgstr "Sin cambios (ya importado)"
 
+#: apps/regulatory_framework/models.py:763
+msgid "What the question was about, e.g. a program."
+msgstr "Sobre qué se hizo la consulta, p. ej. un programa."
+
+#: apps/regulatory_framework/models.py:766
+msgid "Full engine answer at the time it was recorded."
+msgstr "Respuesta completa del motor en el momento del registro."
+
 #: apps/regulatory_framework/selectors.py:87
 #, python-format
 msgid "The version must be at least “%(level)s” to be published."
@@ -978,39 +990,39 @@ msgstr "La versión debe citar al menos un instrumento fuente."
 msgid "Source instruments below “%(level)s”: %(names)s."
 msgstr "Instrumentos fuente que no alcanzan «%(level)s»: %(names)s."
 
-#: apps/regulatory_framework/services.py:43
+#: apps/regulatory_framework/services.py:47
 msgid "Only draft versions can be submitted for review."
 msgstr "Solo las versiones en borrador pueden enviarse a revisión."
 
-#: apps/regulatory_framework/services.py:55
+#: apps/regulatory_framework/services.py:59
 msgid "Explain why the version is returned to draft."
 msgstr "Explique por qué la versión vuelve a borrador."
 
-#: apps/regulatory_framework/services.py:58
+#: apps/regulatory_framework/services.py:62
 msgid "Only versions in review can be returned to draft."
 msgstr "Solo las versiones en revisión pueden volver a borrador."
 
-#: apps/regulatory_framework/services.py:76
+#: apps/regulatory_framework/services.py:80
 msgid "Only versions in review can be published."
 msgstr "Solo las versiones en revisión pueden publicarse."
 
-#: apps/regulatory_framework/services.py:130
+#: apps/regulatory_framework/services.py:134
 msgid "Unknown verification status."
 msgstr "Estado de verificación desconocido."
 
-#: apps/regulatory_framework/services.py:136
+#: apps/regulatory_framework/services.py:140
 msgid "A justification is required to change a verification status."
 msgstr "Se requiere una justificación para cambiar un estado de verificación."
 
-#: apps/regulatory_framework/services.py:139
+#: apps/regulatory_framework/services.py:143
 msgid "Unknown target."
 msgstr "Destino desconocido."
 
-#: apps/regulatory_framework/services.py:143
+#: apps/regulatory_framework/services.py:147
 msgid "The record already has this verification status."
 msgstr "El registro ya tiene este estado de verificación."
 
-#: apps/regulatory_framework/services.py:166
+#: apps/regulatory_framework/services.py:170
 msgid "Explain why the rule is activated or deactivated."
 msgstr "Explique por qué se activa o desactiva la regla."
 

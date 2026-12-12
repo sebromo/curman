@@ -14,6 +14,7 @@ from .models import (
     ProcessType,
     RegulatoryFramework,
     RegulatoryInstrument,
+    ResolutionRecord,
     SubjectKind,
     VerificationEvent,
     VerificationStatus,
@@ -78,6 +79,7 @@ class RegulatoryInstrumentSerializer(serializers.ModelSerializer[RegulatoryInstr
             "outgoing_relations",
             "incoming_relations",
         ]
+        read_only_fields = ["verification_status"]
 
 
 class FrameworkNodeTypeSerializer(serializers.ModelSerializer[FrameworkNodeType]):
@@ -133,6 +135,7 @@ class FrameworkVersionSerializer(serializers.ModelSerializer[FrameworkVersion]):
             "pending_node_count",
             "publication_blockers",
         ]
+        read_only_fields = ["status", "verification_status", "published_at", "published_by"]
 
     def get_publication_blockers(self, obj: FrameworkVersion) -> list[str]:
         """Why the version cannot be published yet (empty when ready or already published)."""
@@ -164,6 +167,7 @@ class FrameworkNodeSerializer(serializers.ModelSerializer[FrameworkNode]):
             "source_reference",
             "verification_status",
         ]
+        read_only_fields = ["verification_status"]
 
     def get_source_label(self, obj: FrameworkNode) -> str:
         return str(obj.source_instrument) if obj.source_instrument_id else ""
@@ -216,6 +220,7 @@ class ApplicabilityRuleSerializer(serializers.ModelSerializer[ApplicabilityRule]
             "verification_status",
             "is_active",
         ]
+        read_only_fields = ["verification_status"]
 
 
 class ImportBatchSerializer(serializers.ModelSerializer[ImportBatch]):
@@ -280,6 +285,7 @@ class ResolveQuerySerializer(serializers.Serializer[Any]):
     date_basis = serializers.ChoiceField(choices=DateBasis.choices, default=DateBasis.FILING_DATE)
     include_unvalidated = serializers.BooleanField(default=False)
     pinned_version = serializers.IntegerField(required=False)
+    as_of = serializers.DateField(required=False)
 
 
 class ApplicabilityExclusionSerializer(serializers.Serializer[Any]):
@@ -301,3 +307,41 @@ class ApplicabilityResolutionSerializer(serializers.Serializer[Any]):
     interpretive = serializers.BooleanField()
     pinned_version_id = serializers.IntegerField(allow_null=True)
     pinned_differs = serializers.BooleanField(allow_null=True)
+    warnings = serializers.ListField(child=serializers.CharField())
+    as_of = serializers.DateField()
+
+
+class ResolutionRecordSerializer(serializers.ModelSerializer[ResolutionRecord]):
+    process_type_code = serializers.CharField(source="process_type.code", read_only=True)
+    version_label = serializers.CharField(source="version.__str__", read_only=True, default=None)
+    recorded_by_username = serializers.CharField(source="recorded_by.username", read_only=True)
+
+    class Meta:
+        model = ResolutionRecord
+        fields = [
+            "id",
+            "process_type",
+            "process_type_code",
+            "reference_date",
+            "as_of",
+            "subject_kind",
+            "date_basis",
+            "include_unvalidated",
+            "min_verification",
+            "outcome",
+            "version",
+            "version_label",
+            "provisional",
+            "interpretive",
+            "subject_reference",
+            "purpose",
+            "snapshot",
+            "recorded_by_username",
+            "recorded_at",
+        ]
+        read_only_fields = fields
+
+
+class RecordResolutionRequestSerializer(ResolveQuerySerializer):
+    subject_reference = serializers.CharField(max_length=200, required=False, default="")
+    purpose = serializers.CharField(required=False, default="", allow_blank=True)

@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useAccess } from "@/app/AccessContext";
 import { ApiError, apiRequest } from "@/shared/api/client";
 
-import { BASE } from "./api";
+import { BASE, RECORD_PERMISSION } from "./api";
 import type { Page, ProcessType, Resolution, Rule } from "./api";
 
 const SUBJECTS = ["program", "institution", "any"] as const;
@@ -29,6 +30,9 @@ export default function ApplicabilityPanel() {
   const [result, setResult] = useState<Resolution | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [question, setQuestion] = useState<Record<string, string | boolean> | null>(null);
+  const [recorded, setRecorded] = useState(false);
+  const { can } = useAccess();
 
   useEffect(() => {
     let cancelled = false;
@@ -53,13 +57,32 @@ export default function ApplicabilityPanel() {
     params.set("include_unvalidated", form.get("include_unvalidated") !== null ? "true" : "false");
     setBusy(true);
     setError(null);
+    setRecorded(false);
     try {
       setResult(await apiRequest<Resolution>(`${BASE}/rules/resolve/?${params.toString()}`));
+      setQuestion({
+        ...Object.fromEntries(params.entries()),
+        include_unvalidated: params.get("include_unvalidated") === "true",
+      });
     } catch (failure) {
       setResult(null);
       setError(failure instanceof ApiError ? failure.message : tc("errors.generic"));
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function record() {
+    if (!question) return;
+    setError(null);
+    try {
+      await apiRequest(`${BASE}/resolutions/record/`, {
+        method: "POST",
+        body: { ...question, as_of: result?.as_of },
+      });
+      setRecorded(true);
+    } catch (failure) {
+      setError(failure instanceof ApiError ? failure.message : tc("errors.generic"));
     }
   }
 
@@ -126,6 +149,11 @@ export default function ApplicabilityPanel() {
               {t("resolve.interpretive")}
             </p>
           )}
+          {result.warnings.map((warning) => (
+            <p className="warning" role="note" key={warning}>
+              {t(`enums.warning.${warning}`, warning)}
+            </p>
+          ))}
           {result.version && (
             <p>
               {t("resolve.version", {
@@ -171,6 +199,14 @@ export default function ApplicabilityPanel() {
             </>
           )}
           {result.outcome === "no_rule" && <p>{t("resolve.noRuleHelp")}</p>}
+          {can(RECORD_PERMISSION) &&
+            (recorded ? (
+              <p role="status">{t("resolve.recorded")}</p>
+            ) : (
+              <button type="button" onClick={() => void record()}>
+                {t("resolve.record")}
+              </button>
+            ))}
         </div>
       )}
     </section>

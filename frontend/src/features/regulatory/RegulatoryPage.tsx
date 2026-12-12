@@ -25,6 +25,17 @@ import {
   verify,
 } from "./components";
 
+const DOCUMENT_TYPES = [
+  "law",
+  "decree",
+  "resolution",
+  "agreement",
+  "circular",
+  "guideline",
+  "other",
+] as const;
+const LEGAL_STATUSES = ["unverified", "in_force", "superseded", "repealed"] as const;
+
 type Decision =
   | { kind: "verify"; target: VerifyTarget; id: number; label: string }
   | { kind: "return"; id: number; label: string };
@@ -117,6 +128,42 @@ export default function RegulatoryPage() {
         title={t("sections.instruments")}
         endpoint={`${BASE}/instruments/`}
         refreshKey={refresh}
+        createPermission="regulatory_framework.add_regulatoryinstrument"
+        fields={[
+          {
+            name: "issuing_authority",
+            label: t("columns.authority"),
+            type: "text",
+            required: true,
+          },
+          {
+            name: "document_type",
+            label: t("columns.documentType"),
+            type: "select",
+            required: true,
+            options: DOCUMENT_TYPES.map((value) => ({
+              value,
+              label: t(`enums.documentType.${value}`),
+            })),
+          },
+          { name: "number", label: t("columns.number"), type: "text" },
+          { name: "year", label: t("columns.year"), type: "number" },
+          { name: "official_name", label: t("columns.officialName"), type: "text", required: true },
+          { name: "issue_date", label: t("columns.issueDate"), type: "date" },
+          { name: "effective_from", label: t("columns.effectiveFrom"), type: "date" },
+          { name: "effective_until", label: t("columns.effectiveUntil"), type: "date" },
+          {
+            name: "legal_status",
+            label: t("columns.legalStatus"),
+            type: "select",
+            options: LEGAL_STATUSES.map((value) => ({
+              value,
+              label: t(`enums.legalStatus.${value}`),
+            })),
+          },
+          { name: "source_url", label: t("columns.sourceUrl"), type: "text" },
+          { name: "provenance_notes", label: t("columns.provenance"), type: "textarea" },
+        ]}
         columns={[
           { key: "citation", label: t("columns.citation") },
           { key: "official_name", label: t("columns.officialName") },
@@ -242,6 +289,38 @@ export default function RegulatoryPage() {
           { key: "is_active", label: t("columns.active") },
         ]}
         rowActions={[askVerify("rule", "code")]}
+      />
+
+      <ResourceList
+        title={t("sections.resolutions")}
+        endpoint={`${BASE}/resolutions/`}
+        refreshKey={refresh}
+        columns={[
+          { key: "process_type_code", label: t("columns.processType") },
+          {
+            key: "reference_date",
+            label: t("columns.referenceDate"),
+            render: dayCell("reference_date"),
+          },
+          { key: "subject_reference", label: t("columns.subjectReference") },
+          {
+            key: "outcome",
+            label: t("columns.outcome"),
+            render: enumCell("outcome", "outcome"),
+          },
+          { key: "version_label", label: t("columns.version") },
+          {
+            key: "provisional",
+            label: t("columns.provisional"),
+            render: (row) => (row.provisional ? t("columns.yes") : ""),
+          },
+          { key: "recorded_by_username", label: t("columns.recordedBy") },
+          {
+            key: "recorded_at",
+            label: t("columns.recordedAt"),
+            render: (row) => (text(row.recorded_at) ? format.dateTime(text(row.recorded_at)) : ""),
+          },
+        ]}
       />
 
       <ResourceList

@@ -5,7 +5,8 @@
     "instruments": "Instrumentos normativos",
     "versions": "Versiones de los marcos",
     "rules": "Reglas de aplicabilidad",
-    "imports": "Historial de importaciones"
+    "imports": "Historial de importaciones",
+    "resolutions": "Respuestas registradas"
   },
   "columns": {
     "citation": "Referencia",
@@ -31,7 +32,22 @@
     "importedAt": "Fecha de importación",
     "readiness": "Para publicar",
     "ready": "Lista",
-    "basis": "Fundamento"
+    "basis": "Fundamento",
+    "documentType": "Tipo de documento",
+    "number": "Número",
+    "year": "Año",
+    "issueDate": "Fecha de expedición",
+    "effectiveUntil": "Vigente hasta",
+    "sourceUrl": "URL de la fuente oficial",
+    "provenance": "Procedencia (fuentes consultadas)",
+    "processType": "Trámite",
+    "referenceDate": "Fecha de referencia",
+    "subjectReference": "Sobre qué",
+    "outcome": "Resultado",
+    "provisional": "Provisional",
+    "yes": "Sí",
+    "recordedBy": "Registró",
+    "recordedAt": "Fecha de registro"
   },
   "actions": {
     "details": "Procedencia",
@@ -81,7 +97,9 @@
     "excluded": "Reglas excluidas",
     "ruleSource": "({{source}}, {{reference}})",
     "noRuleHelp": "Ninguna regla vigente cubre este caso.",
-    "interpretive": "El resultado se apoya en una interpretación institucional (no en una lectura directa del texto normativo). Requiere respaldo jurídico."
+    "interpretive": "El resultado se apoya en una interpretación institucional (no en una lectura directa del texto normativo). Requiere respaldo jurídico.",
+    "record": "Registrar esta respuesta",
+    "recorded": "Respuesta registrada con su fundamento."
   },
   "enums": {
     "verification": {
@@ -138,7 +156,10 @@
     "exclusion": {
       "rule_not_validated": "regla no validada",
       "source_not_validated": "instrumento fuente no validado",
-      "version_not_published": "versión no publicada"
+      "version_not_published": "versión no publicada",
+      "source_not_yet_in_force": "la norma fuente aún no está vigente",
+      "source_no_longer_in_force": "la norma fuente ya no está vigente",
+      "source_end_date_unknown": "la norma fuente fue derogada o sustituida y no tiene fecha de fin registrada"
     },
     "importStatus": {
       "applied": "Aplicada",
@@ -147,6 +168,18 @@
     "basis": {
       "text": "Lectura directa del texto",
       "interpretation": "Interpretación institucional"
+    },
+    "warning": {
+      "source_legal_status_unverified": "El estado jurídico de alguna norma fuente no ha sido verificado."
+    },
+    "documentType": {
+      "law": "Ley",
+      "decree": "Decreto",
+      "resolution": "Resolución",
+      "agreement": "Acuerdo",
+      "circular": "Circular",
+      "guideline": "Lineamiento",
+      "other": "Otro"
     }
   }
 }

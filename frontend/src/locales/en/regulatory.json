@@ -5,7 +5,8 @@
     "instruments": "Regulatory instruments",
     "versions": "Framework versions",
     "rules": "Applicability rules",
-    "imports": "Import history"
+    "imports": "Import history",
+    "resolutions": "Recorded answers"
   },
   "columns": {
     "citation": "Reference",
@@ -31,7 +32,22 @@
     "importedAt": "Imported at",
     "readiness": "Publication readiness",
     "ready": "Ready",
-    "basis": "Basis"
+    "basis": "Basis",
+    "documentType": "Document type",
+    "number": "Number",
+    "year": "Year",
+    "issueDate": "Issue date",
+    "effectiveUntil": "Effective until",
+    "sourceUrl": "Official source URL",
+    "provenance": "Provenance (sources consulted)",
+    "processType": "Procedure",
+    "referenceDate": "Reference date",
+    "subjectReference": "About",
+    "outcome": "Outcome",
+    "provisional": "Provisional",
+    "yes": "Yes",
+    "recordedBy": "Recorded by",
+    "recordedAt": "Recorded at"
   },
   "actions": {
     "details": "Provenance",
@@ -81,7 +97,9 @@
     "excluded": "Excluded rules",
     "ruleSource": "({{source}}, {{reference}})",
     "noRuleHelp": "No current rule covers this case.",
-    "interpretive": "The result relies on an institutional interpretation (not a direct reading of the regulatory text). It needs legal backing."
+    "interpretive": "The result relies on an institutional interpretation (not a direct reading of the regulatory text). It needs legal backing.",
+    "record": "Record this answer",
+    "recorded": "Answer recorded with its basis."
   },
   "enums": {
     "verification": {
@@ -138,7 +156,10 @@
     "exclusion": {
       "rule_not_validated": "rule not validated",
       "source_not_validated": "source instrument not validated",
-      "version_not_published": "version not published"
+      "version_not_published": "version not published",
+      "source_not_yet_in_force": "the source instrument is not in force yet",
+      "source_no_longer_in_force": "the source instrument is no longer in force",
+      "source_end_date_unknown": "the source instrument was repealed or superseded and has no recorded end date"
     },
     "importStatus": {
       "applied": "Applied",
@@ -147,6 +168,18 @@
     "basis": {
       "text": "Direct reading of the text",
       "interpretation": "Institutional interpretation"
+    },
+    "warning": {
+      "source_legal_status_unverified": "The legal status of a source instrument has not been verified."
+    },
+    "documentType": {
+      "law": "Law",
+      "decree": "Decree",
+      "resolution": "Resolution",
+      "agreement": "Agreement",
+      "circular": "Circular",
+      "guideline": "Guideline",
+      "other": "Other"
     }
   }
 }

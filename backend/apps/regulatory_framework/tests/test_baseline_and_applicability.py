@@ -91,7 +91,7 @@ class TestBaselineImport:
         for model in (RegulatoryInstrument, FrameworkVersion, FrameworkNode, ApplicabilityRule):
             assert not model.objects.exclude(verification_status=PENDING).exists()
         assert set(FrameworkVersion.objects.values_list("status", flat=True)) == {"draft"}
-        assert FrameworkNode.objects.filter(version__label="acuerdo-01-2025").count() == 24
+        assert FrameworkNode.objects.filter(version__label="acuerdo-01-2025").count() == 116
         batch = ImportBatch.objects.get()
         assert batch.status == ImportStatus.APPLIED
         assert batch.imported_by == importer
@@ -257,7 +257,7 @@ class TestVerification:
         validate(steward, "version", new)
         validate_sources(steward, new)
         services.submit_for_review(version_id=new.pk, actor=steward)
-        with pytest.raises(ValidationError, match="12"):
+        with pytest.raises(ValidationError, match="63"):
             services.publish_version(version_id=new.pk, actor=steward)
         services.return_to_draft(version_id=new.pk, actor=steward, notes="Validar factores")
         assert version("cna-programas", "acuerdo-01-2025").status == VersionStatus.DRAFT
@@ -435,3 +435,73 @@ class TestApplicability:
         result = resolve("2026-03-01", include_unvalidated=True)
         assert result.outcome == applicability.CHOICE_REQUIRED
         assert len(result.options) == 2
+
+
+class TestLegalStatus:
+    """The rule's source must be in force on the date the question is asked (``as_of``)."""
+
+    @pytest.fixture(autouse=True)
+    def _load(self, baseline: dict[str, Any], importer: User) -> None:
+        run(baseline, importer)
+
+    def test_source_not_yet_in_force_is_excluded(self) -> None:
+        result = resolve("2027-03-01", as_of=datetime.date(2025, 1, 1), include_unvalidated=False)
+        assert {e.reason for e in result.excluded} == {"source_not_yet_in_force"}
+        preview = resolve("2027-03-01", as_of=datetime.date(2025, 1, 1), include_unvalidated=True)
+        assert preview.outcome == applicability.RESOLVED and preview.provisional
+
+    def test_repealed_source_stops_grounding_rules_after_its_end_date(self) -> None:
+        source = RegulatoryInstrument.objects.get(number="01", year=2025)
+        RegulatoryInstrument.objects.filter(pk=source.pk).update(
+            legal_status="repealed", effective_until=datetime.date(2030, 12, 31)
+        )
+        assert resolve("2027-03-01", as_of=datetime.date(2030, 6, 1), include_unvalidated=True)
+        later = resolve("2027-03-01", as_of=datetime.date(2031, 1, 1))
+        assert {e.reason for e in later.excluded} == {"source_no_longer_in_force"}
+
+    def test_repealed_source_without_end_date_needs_review(self) -> None:
+        source = RegulatoryInstrument.objects.get(number="01", year=2025)
+        RegulatoryInstrument.objects.filter(pk=source.pk).update(
+            legal_status="superseded", effective_until=None
+        )
+        result = resolve("2027-03-01", as_of=datetime.date(2027, 3, 1))
+        assert {e.reason for e in result.excluded} == {"source_end_date_unknown"}
+
+    def test_unverified_legal_status_is_warned(self) -> None:
+        result = resolve("2027-03-01", as_of=datetime.date(2027, 3, 1), include_unvalidated=True)
+        assert "source_legal_status_unverified" in result.warnings
+        assert result.as_of == datetime.date(2027, 3, 1)
+
+
+class TestDatasetStructure:
+    @pytest.fixture(autouse=True)
+    def _load(self, baseline: dict[str, Any], importer: User) -> None:
+        run(baseline, importer)
+
+    def test_characteristics_hang_from_their_factors(self) -> None:
+        programs = version("cna-programas", "acuerdo-01-2025")
+        chars = FrameworkNode.objects.filter(version=programs, node_type__code="caracteristica")
+        assert chars.count() == 51
+        assert chars.get(code="C51").parent is not None
+        assert chars.get(code="C51").parent.code == "F12"  # type: ignore[union-attr]
+        institutions = version("cna-instituciones", "acuerdo-01-2025")
+        assert (
+            FrameworkNode.objects.filter(
+                version=institutions, node_type__code="caracteristica"
+            ).count()
+            == 41
+        )
+
+    def test_truncated_names_are_flagged_for_completion(self) -> None:
+        truncated = FrameworkNode.objects.filter(name__endswith="…")
+        assert truncated.exists()
+        assert not truncated.exclude(description__icontains="truncado").exists()
+
+    def test_men_quality_conditions_are_loaded_pending(self) -> None:
+        men = version("men-condiciones-calidad", "decreto-1330-2019")
+        nodes = FrameworkNode.objects.filter(version=men)
+        assert nodes.filter(node_type__code="grupo").count() == 2
+        assert nodes.filter(node_type__code="condicion", parent__code="CI").count() == 6
+        assert nodes.filter(node_type__code="condicion", parent__code="CP").count() == 9
+        assert not nodes.exclude(verification_status=PENDING).exists()
+        assert men.status == VersionStatus.DRAFT

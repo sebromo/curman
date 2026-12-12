@@ -92,7 +92,7 @@ baseline for a complete example.
 ## Applicability engine (`applicability.py`)
 
 `resolve(process_type_code, reference_date, subject_kind, date_basis, include_unvalidated,
-pinned_version_id)` interprets the active rules:
+pinned_version_id, as_of)` interprets the active rules:
 
 1. Candidates: same process type and date basis, subject equal or `any`, reference date inside
    the rule's range.
@@ -101,6 +101,13 @@ pinned_version_id)` interprets the active rules:
    standard or its version is not published/superseded — unless `include_unvalidated` is set, in
    which case the result is flagged **provisional**. Results whose decisive rules are
    institutional interpretations are flagged **interpretive**.
+   **Legal status:** the rule's source instrument must be in force on `as_of` (the date the
+   question is asked, default today). It is *not* checked against the reference date, because
+   transitional provisions of a newer instrument legitimately govern processes filed before it
+   existed. Reasons: `source_not_yet_in_force`, `source_no_longer_in_force` (repealed/superseded,
+   or past its `effective_until`), `source_end_date_unknown` (repealed/superseded without an end
+   date — someone must record it). An `unverified` legal status adds the warning
+   `source_legal_status_unverified`.
 3. Mandatory rules win; the lowest priority number decides; two decisive rules pointing to
    different versions give `ambiguous`.
 4. Optional rules only: one version resolves; several give `choice_required`.
@@ -109,15 +116,25 @@ pinned_version_id)` interprets the active rules:
 When a pinned version is supplied, the result reports whether the current answer differs; it never
 changes the pin (processes keep the version they started with).
 
+**Recorded answers** (`ResolutionRecord`, append-only): `POST resolutions/record/` (permission
+`add_resolutionrecord`) computes the answer and stores the question, the answer, the verification
+standard in force and a self-contained snapshot of every rule considered or excluded. Later rule
+or status changes never alter a record. Quality processes record the answer they used when they
+pin a version.
+
 ## API (`/api/v1/regulatory/`, module `regulatory_framework`, institution-wide scope)
 
 Read: `instruments/` (with sources and relations), `frameworks/`, `versions/` (with node counts) and
-`versions/{id}/tree/`, `nodes/`, `process-types/`, `rules/`, `rules/resolve/`, `imports/`,
-`verification-events/`. Actions: `POST …/{id}/verify/` on instruments, versions, nodes and rules
+`versions/{id}/tree/`, `nodes/`, `process-types/`, `rules/`, `rules/resolve/`, `resolutions/`,
+`imports/`, `verification-events/`. **Editing** (`POST`/`PATCH` on instruments, frameworks,
+versions, nodes, rules and process types, with the model's add/change permission) goes through
+`editorial.save_content`: verification and publication fields are never writable; editing content
+that was validated returns it to `pending_validation` and appends a verification event; the model
+guards still refuse edits to published versions, their structure and validated rules (create a new
+rule and deactivate the old one). Actions: `POST …/{id}/verify/` on instruments, versions, nodes and rules
 (`validate_content`), `versions/{id}/submit/` and `return-to-draft/` (`change_frameworkversion`),
 `versions/{id}/publish/` (`publish_frameworkversion`), `rules/{id}/set-active/`
-(`change_applicabilityrule`). Content is corrected through dataset imports or the Django admin
-(draft/pending records only). The default role `regulatory_steward` holds every module permission
+(`change_applicabilityrule`). The default role `regulatory_steward` holds every module permission
 except `verify_officially`, which is granted explicitly to whoever the institution designates.
 
 The **Regulatory framework** screen lists instruments (with a provenance panel), versions (with
@@ -125,9 +142,10 @@ structure, validation, review and publication actions), applicability rules, an 
 check and the import history. Each value shows its verification status, and pending content is
 labelled as not official.
 
-## Bundled baseline (`data/baseline-co.json`, dataset version 2026-12-12)
+## Bundled baseline (`data/baseline-co.json`, dataset version 2026-12-12.3)
 
-Researched on 2026-12-12 (dataset version 2026-12-12.2 adds confirmed metadata and rule bases).
+Researched on 2026-12-12 (2026-12-12.2 adds confirmed metadata and rule bases; 2026-12-12.3 adds
+characteristics, MEN quality conditions and derived end dates of the repealed CESU agreements).
 Official texts of Res. 15224/2020, Res. 2265/2023 and Decreto 529/2024 could not be retrieved
 (official PDFs unavailable, TLS error on Función Pública); their metadata stays as recorded. **Everything is `pending_validation`.** Sources are recorded per
 instrument; several were read only in non-official copies (marked `secondary_copy`).
@@ -144,8 +162,22 @@ instrument; several were read only in non-official copies (marked `secondary_cop
 | Acuerdo CESU 04 de 2022 | Official title and publication (27 Jul 2022) from the MEN page; issue date unconfirmed (approved 1 Jul, compilation says 14 Jul) | Amended Acuerdo 02 de 2020; repealed by Acuerdo 01 de 2025 |
 | Acuerdo CESU 01 de 2025 | 26 May 2025 (some analyses say 30 May), D.O. 53.131 (28 May 2025) | New model; program factors (art. 12) and institutional factors (art. 25) loaded |
 
-Structure loaded: the 12 program factors and 12 institutional factors of Acuerdo 01 de 2025 (no
-characteristics or aspects). The Acuerdo 02 de 2020 versions exist without structure.
+Structure loaded: the 12 program factors with their 51 characteristics (art. 13) and the 12
+institutional factors with their 41 characteristics (art. 26) of Acuerdo 01 de 2025, numbered
+globally as in the agreement and extracted from a non-official copy. Long names were truncated
+during extraction: those end in "…" and carry a note to complete the literal text from the
+official source. No aspects or weights. The Acuerdo 02 de 2020 versions exist without structure.
+
+MEN: framework `men-condiciones-calidad`, version `decreto-1330-2019`, with the 6 institutional
+and 9 program quality conditions of Decreto 1330 de 2019 (compiled in Decreto 1075 de 2015,
+arts. 2.5.3.2.3.1.x and 2.5.3.2.3.2.x). Article numbering and names must be checked against the
+current official text (Decreto 529 de 2024 amended the chapter). The evaluation parameters of the
+implementing resolution are **not** loaded (its legal status is unclear), and **no applicability
+rules** are loaded for MEN procedures, so the engine answers `no_rule` for them until rules are
+validated and loaded.
+
+The end date of Acuerdos CESU 02 de 2020 and 04 de 2022 (2025-05-28) is **derived** from the entry
+into force of Acuerdo 01 de 2025, which repeals them; it is marked as such in the provenance.
 
 Applicability rules loaded (from Acuerdo 01 de 2025, arts. 68 and 72, for programs and
 institutions): the new model applies to initial-conditions requests filed from 2026-01-01,
@@ -157,8 +189,8 @@ entry into force (2025-05-29) and each art. 68 date has no rule**: the engine an
 until the institution decides, with legal advice, how that period is handled.
 
 Not loaded and not verified: the CNA guidelines reportedly approved by the CESU on 16 Dec 2025;
-CNA procedure guidance (2026); characteristics/aspects of both models; MEN quality conditions;
-MEN pre-filing transition rules; Ley 30 de 1992, Ley 1188 de 2008 and other instruments.
+CNA procedure guidance (2026); aspects and weights of both models; MEN evaluation parameters;
+MEN applicability and pre-filing transition rules; Ley 30 de 1992, Ley 1188 de 2008 and other instruments.
 
 ## Open decisions (need institutional or legal validation)
 
@@ -171,7 +203,8 @@ MEN pre-filing transition rules; Ley 30 de 1992, Ley 1188 de 2008 and other inst
 ## Not implemented yet
 
 - Upload of official source documents (only URLs are recorded; evidence storage could hold them).
-- Characteristics, aspects, weights and scoring configuration for the loaded models.
-- Processes pinning a framework version (they arrive with the process modules).
-- Editing regulatory content through the SPA (corrections go through datasets or the Django admin).
+- Aspects, weights and scoring configuration for the loaded models (scoring is configured in the
+  evaluation engine per institution).
+- Editing forms in the SPA exist for instruments only; other content is edited through the API,
+  datasets or the Django admin.
 - Impact analysis between versions and formal approval records beyond the verification history.

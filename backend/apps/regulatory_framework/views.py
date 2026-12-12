@@ -1,24 +1,27 @@
-"""Read API for the regulatory framework plus its governance actions (review, validation,
-publication, rule activation). Content is created and corrected through dataset imports and the
-Django admin; publication and validation only through the services used here."""
+"""API for the regulatory framework: content editing (``editorial.save_content``), governance
+actions (review, validation, publication, rule activation) and the applicability engine.
+Validation and publication only through the services used here."""
 
 from typing import Any, ClassVar
 
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import models
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers
 from rest_framework.decorators import action
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.access_control.drf import ScopedReadOnlyViewSet
+from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet, convert_errors
 
-from . import applicability, selectors, services
+from . import applicability, editorial, selectors, services
 from .models import (
     ApplicabilityRule,
     FrameworkNode,
     ImportBatch,
     ProcessType,
     RegulatoryFramework,
+    ResolutionRecord,
     VerificationEvent,
 )
 from .serializers import (
@@ -29,8 +32,10 @@ from .serializers import (
     FrameworkVersionSerializer,
     ImportBatchSerializer,
     ProcessTypeSerializer,
+    RecordResolutionRequestSerializer,
     RegulatoryFrameworkSerializer,
     RegulatoryInstrumentSerializer,
+    ResolutionRecordSerializer,
     ResolveQuerySerializer,
     ReviewNotesSerializer,
     RuleActiveRequestSerializer,
@@ -40,6 +45,28 @@ from .serializers import (
 
 MODULE = "regulatory_framework"
 VALIDATE = services.VALIDATE_PERMISSION
+
+
+class EditorialMixin:
+    """Create/update through ``editorial.save_content`` (permission, re-validation, audit)."""
+
+    def _save(self, serializer: Any, instance: models.Model | None) -> None:
+        try:
+            obj = editorial.save_content(
+                model=self.queryset.model,  # type: ignore[attr-defined]
+                instance=instance,
+                data=dict(serializer.validated_data),
+                actor=self.actor,  # type: ignore[attr-defined]
+            )
+        except DjangoValidationError as exc:
+            raise convert_errors(exc) from exc
+        serializer.instance = obj
+
+    def perform_create(self, serializer: Any) -> None:
+        self._save(serializer, None)
+
+    def perform_update(self, serializer: Any) -> None:
+        self._save(serializer, serializer.instance)
 
 
 class VerifyMixin:
@@ -62,7 +89,7 @@ class VerifyMixin:
         return Response(VerificationEventSerializer(event).data)
 
 
-class InstrumentViewSet(VerifyMixin, ScopedReadOnlyViewSet):
+class InstrumentViewSet(EditorialMixin, VerifyMixin, ScopedViewSet):
     module_code = MODULE
     queryset = selectors.instruments()
     serializer_class = RegulatoryInstrumentSerializer
@@ -78,7 +105,7 @@ class InstrumentViewSet(VerifyMixin, ScopedReadOnlyViewSet):
     action_permissions = {"verify": VALIDATE}
 
 
-class FrameworkViewSet(ScopedReadOnlyViewSet):
+class FrameworkViewSet(EditorialMixin, ScopedViewSet):
     module_code = MODULE
     queryset = RegulatoryFramework.objects.prefetch_related("node_types")
     serializer_class = RegulatoryFrameworkSerializer
@@ -86,7 +113,7 @@ class FrameworkViewSet(ScopedReadOnlyViewSet):
     filter_fields = ("domain",)
 
 
-class VersionViewSet(VerifyMixin, ScopedReadOnlyViewSet):
+class VersionViewSet(EditorialMixin, VerifyMixin, ScopedViewSet):
     module_code = MODULE
     queryset = selectors.versions()
     serializer_class = FrameworkVersionSerializer
@@ -132,7 +159,7 @@ class VersionViewSet(VerifyMixin, ScopedReadOnlyViewSet):
         return Response(selectors.version_tree(self.get_object()))
 
 
-class NodeViewSet(VerifyMixin, ScopedReadOnlyViewSet):
+class NodeViewSet(EditorialMixin, VerifyMixin, ScopedViewSet):
     module_code = MODULE
     queryset = FrameworkNode.objects.select_related("node_type", "source_instrument")
     serializer_class = FrameworkNodeSerializer
@@ -142,7 +169,7 @@ class NodeViewSet(VerifyMixin, ScopedReadOnlyViewSet):
     action_permissions = {"verify": VALIDATE}
 
 
-class ProcessTypeViewSet(ScopedReadOnlyViewSet):
+class ProcessTypeViewSet(EditorialMixin, ScopedViewSet):
     module_code = MODULE
     queryset = ProcessType.objects.all()
     serializer_class = ProcessTypeSerializer
@@ -150,7 +177,7 @@ class ProcessTypeViewSet(ScopedReadOnlyViewSet):
     filter_fields = ("domain", "is_active")
 
 
-class RuleViewSet(VerifyMixin, ScopedReadOnlyViewSet):
+class RuleViewSet(EditorialMixin, VerifyMixin, ScopedViewSet):
     module_code = MODULE
     queryset = ApplicabilityRule.objects.select_related(
         "process_type", "framework_version__framework", "source_instrument"
@@ -192,6 +219,7 @@ class RuleViewSet(VerifyMixin, ScopedReadOnlyViewSet):
             OpenApiParameter("date_basis", str),
             OpenApiParameter("include_unvalidated", bool),
             OpenApiParameter("pinned_version", int),
+            OpenApiParameter("as_of", str, description="YYYY-MM-DD; default today"),
         ],
         responses=ApplicabilityResolutionSerializer,
     )
@@ -210,6 +238,7 @@ class RuleViewSet(VerifyMixin, ScopedReadOnlyViewSet):
             date_basis=data["date_basis"],
             include_unvalidated=data["include_unvalidated"],
             pinned_version_id=data.get("pinned_version"),
+            as_of=data.get("as_of"),
         )
         version_ids = {r.framework_version_id for r in result.considered}
         version_ids |= {e.rule.framework_version_id for e in result.excluded}
@@ -232,3 +261,37 @@ class VerificationEventViewSet(ScopedReadOnlyViewSet):
     queryset = VerificationEvent.objects.select_related("actor")
     serializer_class = VerificationEventSerializer
     filter_fields = ("instrument", "version", "node", "rule", "to_status")
+
+
+class ResolutionRecordViewSet(ScopedReadOnlyViewSet):
+    """Stored applicability answers. POST computes the current answer and keeps it."""
+
+    module_code = MODULE
+    queryset = ResolutionRecord.objects.select_related("process_type", "version", "recorded_by")
+    serializer_class = ResolutionRecordSerializer
+    filter_fields = ("process_type", "outcome", "version", "subject_kind")
+    search_fields = ("subject_reference", "purpose")
+    action_permissions = {"record": services.RECORD_PERMISSION}
+
+    @extend_schema(
+        request=RecordResolutionRequestSerializer, responses={201: ResolutionRecordSerializer}
+    )
+    @action(detail=False, methods=["post"])
+    def record(self, request: Request) -> Response:
+        body = RecordResolutionRequestSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data: dict[str, Any] = body.validated_data
+        if not ProcessType.objects.filter(code=data["process_type"]).exists():
+            raise serializers.ValidationError({"process_type": ["Unknown process type."]})
+        record = services.record_resolution(
+            process_type_code=data["process_type"],
+            reference_date=data["reference_date"],
+            subject_kind=data["subject_kind"],
+            date_basis=data["date_basis"],
+            include_unvalidated=data["include_unvalidated"],
+            as_of=data.get("as_of"),
+            subject_reference=data["subject_reference"],
+            purpose=data["purpose"],
+            actor=self.actor,
+        )
+        return Response(ResolutionRecordSerializer(record).data, status=201)

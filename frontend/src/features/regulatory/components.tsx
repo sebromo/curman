@@ -171,7 +171,7 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
             <dd>{t(`enums.legalStatus.${data.legal_status ?? "unverified"}`)}</dd>
             <dt>{t("columns.verification")}</dt>
             <dd>
-              <VerificationBadge status={data.verification_status ?? "pending_validation"} />
+              <VerificationBadge status={data.verification_status} />
             </dd>
             <dt>{t("detail.issueDate")}</dt>
             <dd>{day(data.issue_date)}</dd>
