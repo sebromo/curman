@@ -96,12 +96,14 @@ class TestModuleRegistry:
     def test_dependencies_are_enforced_in_both_directions(self, admin: User) -> None:
         with pytest.raises((PermissionDenied, ValidationError)):
             services.disable_module(code="evidence", actor=admin)  # improvement_plans depends on it
+        services.disable_module(code="quality_processes", actor=admin)
         services.disable_module(code="improvement_plans", actor=admin)
         services.disable_module(code="evidence", actor=admin)
         with pytest.raises((PermissionDenied, ValidationError)):
             services.enable_module(code="improvement_plans", actor=admin)
         services.enable_module(code="evidence", actor=admin)
         services.enable_module(code="improvement_plans", actor=admin)
+        services.enable_module(code="quality_processes", actor=admin)
 
     def test_foundational_modules_cannot_be_disabled(self, admin: User) -> None:
         with pytest.raises((PermissionDenied, ValidationError)):
@@ -115,6 +117,7 @@ class TestModuleRegistry:
         item = EvidenceItem.objects.create(name="E", responsible_unit=faculty, created_by=admin)
         client = client_for(admin)
         assert client.get("/api/v1/evidence/items/").status_code == 200
+        services.disable_module(code="quality_processes", actor=admin)
         services.disable_module(code="improvement_plans", actor=admin)
         assert client.post("/api/v1/modules/evidence/disable/").status_code == 200
         assert client.get("/api/v1/evidence/items/").status_code == 403

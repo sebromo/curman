@@ -77,10 +77,13 @@ class UnitReorganizationSerializer(serializers.ModelSerializer[UnitReorganizatio
 
 
 class PersonSerializer(serializers.ModelSerializer[Person]):
+    full_name = serializers.CharField(source="__str__", read_only=True)
+
     class Meta:
         model = Person
         fields = [
             "id",
+            "full_name",
             "person_type",
             "first_name",
             "last_name",

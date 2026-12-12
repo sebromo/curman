@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
@@ -103,3 +105,69 @@ def close_plan(*, plan_id: int, actor: User) -> ImprovementPlan:
     plan.save(update_fields=["status"])
     audit.record(actor=actor, action="plan.close", entity=plan)
     return plan
+
+
+# --- Public functions used by other modules (quality processes, learning outcomes…) ----------
+
+
+@transaction.atomic
+def create_plan(
+    *,
+    title: str,
+    origin: str,
+    origin_reference: str,
+    responsible_unit_id: int,
+    start_date: Any,
+    end_date: Any,
+    actor: User,
+    description: str = "",
+) -> ImprovementPlan:
+    from apps.organization.models import OrganizationalUnit
+
+    unit = OrganizationalUnit.objects.get(pk=responsible_unit_id)
+    require(actor, "improvement_plans.add_improvementplan", unit)
+    plan = ImprovementPlan(
+        title=title,
+        description=description,
+        origin=origin,
+        origin_reference=origin_reference[:300],
+        responsible_unit=unit,
+        start_date=start_date,
+        end_date=end_date,
+        created_by=actor,
+    )
+    plan.full_clean()
+    plan.save()
+    audit.record(actor=actor, action="create", entity=plan, changes=audit.snapshot(plan))
+    return plan
+
+
+@transaction.atomic
+def add_action(
+    *,
+    plan_id: int,
+    description: str,
+    deadline: Any,
+    actor: User,
+    priority: str = "medium",
+    responsible_person_id: int | None = None,
+) -> ImprovementAction:
+    plan = (
+        ImprovementPlan.objects.select_for_update()
+        .select_related("responsible_unit")
+        .get(pk=plan_id)
+    )
+    require(actor, "improvement_plans.add_improvementaction", plan.responsible_unit)
+    if plan.status in (PlanStatus.CLOSED, PlanStatus.CANCELLED):
+        raise ValidationError(_("Actions cannot be added to a closed or cancelled plan."))
+    action = ImprovementAction(
+        plan=plan,
+        description=description,
+        deadline=deadline,
+        priority=priority,
+        responsible_person_id=responsible_person_id,
+    )
+    action.full_clean()
+    action.save()
+    audit.record(actor=actor, action="create", entity=action, changes=audit.snapshot(action))
+    return action

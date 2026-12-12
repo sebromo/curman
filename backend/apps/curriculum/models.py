@@ -2,26 +2,25 @@ from typing import Any
 
 from django.conf import settings
 from django.db import models, transaction
-from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _l
+from django.utils.translation import gettext_lazy as _
 
 from common.immutability import LockedRecordError, ensure_parent_editable
 
 
 class Level(models.TextChoices):
-    TECHNICAL = "technical", _l("Technical")
-    TECHNOLOGICAL = "technological", _l("Technological")
-    UNDERGRADUATE = "undergraduate", _l("Undergraduate")
-    SPECIALIZATION = "specialization", _l("Specialization")
-    MASTERS = "masters", _l("Master's")
-    DOCTORATE = "doctorate", _l("Doctorate")
+    TECHNICAL = "technical", _("Technical")
+    TECHNOLOGICAL = "technological", _("Technological")
+    UNDERGRADUATE = "undergraduate", _("Undergraduate")
+    SPECIALIZATION = "specialization", _("Specialization")
+    MASTERS = "masters", _("Master's")
+    DOCTORATE = "doctorate", _("Doctorate")
 
 
 class Modality(models.TextChoices):
-    ON_SITE = "on_site", _l("On-site")
-    VIRTUAL = "virtual", _l("Virtual")
-    BLENDED = "blended", _l("Blended")
-    DISTANCE = "distance", _l("Distance")
+    ON_SITE = "on_site", _("On-site")
+    VIRTUAL = "virtual", _("Virtual")
+    BLENDED = "blended", _("Blended")
+    DISTANCE = "distance", _("Distance")
 
 
 class AcademicProgram(models.Model):
@@ -47,9 +46,9 @@ class AcademicProgram(models.Model):
 
 
 class VersionStatus(models.TextChoices):
-    DRAFT = "draft", _l("Draft")
-    PUBLISHED = "published", _l("Published")
-    SUPERSEDED = "superseded", _l("Superseded")
+    DRAFT = "draft", _("Draft")
+    PUBLISHED = "published", _("Published")
+    SUPERSEDED = "superseded", _("Superseded")
 
 
 class CurriculumVersion(models.Model):
@@ -150,8 +149,8 @@ class Course(models.Model):
 
 
 class ReviewStatus(models.TextChoices):
-    OPEN = "open", _l("Open")
-    CLOSED = "closed", _l("Closed")
+    OPEN = "open", _("Open")
+    CLOSED = "closed", _("Closed")
 
 
 class CurricularReview(models.Model):

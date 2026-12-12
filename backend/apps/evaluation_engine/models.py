@@ -4,21 +4,20 @@ from typing import Any
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
-from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _l
+from django.utils.translation import gettext_lazy as _
 
 from common.immutability import LockedRecordError, ensure_parent_editable
 
 
 class ModelStatus(models.TextChoices):
-    DRAFT = "draft", _l("Draft")
-    PUBLISHED = "published", _l("Published")
+    DRAFT = "draft", _("Draft")
+    PUBLISHED = "published", _("Published")
 
 
 class MissingPolicy(models.TextChoices):
-    IGNORE = "ignore", _l("Ignore missing scores and redistribute weights")
-    ZERO = "zero", _l("Treat missing scores as the scale minimum")
-    ERROR = "error", _l("Reject calculation when scores are missing")
+    IGNORE = "ignore", _("Ignore missing scores and redistribute weights")
+    ZERO = "zero", _("Treat missing scores as the scale minimum")
+    ERROR = "error", _("Reject calculation when scores are missing")
 
 
 class EvaluationModel(models.Model):
@@ -135,8 +134,8 @@ class EvaluationCriterion(models.Model):
 
 
 class EvaluationStatus(models.TextChoices):
-    OPEN = "open", _l("Open")
-    CLOSED = "closed", _l("Closed")
+    OPEN = "open", _("Open")
+    CLOSED = "closed", _("Closed")
 
 
 class Evaluation(models.Model):

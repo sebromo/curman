@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "apps.curriculum",
     "apps.learning_outcomes",
     "apps.improvement_plans",
+    "apps.quality_processes",
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -164,6 +165,10 @@ SPECTACULAR_SETTINGS = {
         "ImprovementActionStatusEnum": "apps.improvement_plans.models.ActionStatus",
         "EvidenceVerificationStatusEnum": "apps.evidence.models.VerificationStatus",
         "RegulatoryVerificationStatusEnum": "apps.regulatory_framework.models.VerificationStatus",
+        "QualityProcessStatusEnum": "apps.quality_processes.models.ProcessStatus",
+        "QualityDecisionOutcomeEnum": "apps.quality_processes.models.DecisionOutcome",
+        "QualitySubjectKindEnum": "apps.quality_processes.models.SubjectKind",
+        "RegulatorySubjectKindEnum": "apps.regulatory_framework.models.SubjectKind",
     },
 }
 

@@ -104,6 +104,21 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         requires=("organization", "evidence"),
         view_permission="improvement_plans.view_improvementplan",
     ),
+    ModuleDefinition(
+        "quality_processes",
+        "Procesos de calidad",
+        "Quality processes",
+        "Autoevaluación, acreditación en alta calidad y registro calificado",
+        requires=(
+            "organization",
+            "regulatory_framework",
+            "curriculum",
+            "evidence",
+            "evaluation_engine",
+            "improvement_plans",
+        ),
+        view_permission="quality_processes.view_qualityprocess",
+    ),
 )
 
 BY_CODE = {d.code: d for d in DEFINITIONS}

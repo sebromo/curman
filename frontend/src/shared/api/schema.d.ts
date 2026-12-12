@@ -1750,6 +1750,306 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/quality/findings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_findings_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_findings_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/findings/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_findings_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_quality_findings_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_quality_findings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/participants/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_participants_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_participants_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/participants/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_participants_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_quality_participants_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_quality_participants_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/processes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_processes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_quality_processes_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_quality_processes_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/decision/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_processes_decision_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/dossier/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_dossier_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/evaluation-model/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_processes_evaluation_model_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/history/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_history_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/improvement-plan/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_processes_improvement_plan_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/map-requirements/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_processes_map_requirements_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/pin-version/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_processes_pin_version_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/readiness/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_readiness_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/transition/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_processes_transition_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/requirements/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_requirements_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/requirements/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_requirements_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_quality_requirements_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_quality_requirements_partial_update"];
+        trace?: never;
+    };
     "/api/v1/regulatory/frameworks/": {
         parameters: {
             query?: never;
@@ -2528,7 +2828,7 @@ export interface components {
             reason: string;
         };
         ApplicabilityResolution: {
-            outcome: components["schemas"]["OutcomeEnum"];
+            outcome: components["schemas"]["ApplicabilityResolutionOutcomeEnum"];
             version: components["schemas"]["FrameworkVersion"] | null;
             effect: string;
             decisive_rules: components["schemas"]["ApplicabilityRule"][];
@@ -2543,6 +2843,14 @@ export interface components {
             /** Format: date */
             as_of: string;
         };
+        /**
+         * @description * `resolved` - resolved
+         *     * `choice_required` - choice_required
+         *     * `ambiguous` - ambiguous
+         *     * `no_rule` - no_rule
+         * @enum {string}
+         */
+        ApplicabilityResolutionOutcomeEnum: "resolved" | "choice_required" | "ambiguous" | "no_rule";
         ApplicabilityRule: {
             readonly id: number;
             /** Código */
@@ -2551,7 +2859,7 @@ export interface components {
             readonly process_type_code: string;
             framework_version: number;
             readonly version_label: string;
-            subject_kind?: components["schemas"]["SubjectKindEnum"];
+            subject_kind?: components["schemas"]["RegulatorySubjectKindEnum"];
             date_basis?: components["schemas"]["DateBasisEnum"];
             /** Format: date */
             applies_from?: string | null;
@@ -2580,7 +2888,7 @@ export interface components {
             code: string;
             process_type: number;
             framework_version: number;
-            subject_kind?: components["schemas"]["SubjectKindEnum"];
+            subject_kind?: components["schemas"]["RegulatorySubjectKindEnum"];
             date_basis?: components["schemas"]["DateBasisEnum"];
             /** Format: date */
             applies_from?: string | null;
@@ -2684,7 +2992,7 @@ export interface components {
             committee: number;
             person: number;
             /** @default member */
-            role: components["schemas"]["RoleEnum"];
+            role: components["schemas"]["CommitteeMembershipRoleEnum"];
             responsibilities?: string;
             /** Format: date */
             start_date: string;
@@ -2695,13 +3003,21 @@ export interface components {
             committee: number;
             person: number;
             /** @default member */
-            role: components["schemas"]["RoleEnum"];
+            role: components["schemas"]["CommitteeMembershipRoleEnum"];
             responsibilities?: string;
             /** Format: date */
             start_date: string;
             /** Format: date */
             end_date?: string | null;
         };
+        /**
+         * @description * `member` - Miembro
+         *     * `chair` - Presidencia / coordinación
+         *     * `secretary` - Secretaría
+         *     * `advisor` - Asesor
+         * @enum {string}
+         */
+        CommitteeMembershipRoleEnum: "member" | "chair" | "secretary" | "advisor";
         CommitteeRequest: {
             name: string;
             name_en?: string;
@@ -2763,6 +3079,9 @@ export interface components {
             hours?: number;
             prerequisites?: number[];
         };
+        CreatedId: {
+            id: number;
+        };
         Criterion: {
             readonly id: number;
             model: number;
@@ -2799,6 +3118,17 @@ export interface components {
          * @enum {string}
          */
         DateBasisEnum: "filing_date" | "process_start_date";
+        DecisionRequestRequest: {
+            outcome: components["schemas"]["QualityDecisionOutcomeEnum"];
+            resolution_number?: string;
+            /** Format: date */
+            resolution_date: string;
+            valid_years?: number | null;
+            /** Format: date */
+            valid_until?: string | null;
+            notes?: string;
+            recommendations?: string[];
+        };
         /**
          * @description * `law` - Ley
          *     * `decree` - Decreto
@@ -2860,6 +3190,9 @@ export interface components {
             /** Format: date-time */
             readonly published_at: string | null;
             readonly published_by: number | null;
+        };
+        EvaluationModelChoiceRequest: {
+            model: number;
         };
         EvaluationModelRequest: {
             code: string;
@@ -2969,6 +3302,57 @@ export interface components {
             verified_by?: number | null;
             /** Format: date-time */
             verified_at?: string | null;
+        };
+        ExternalDecision: {
+            readonly id: number;
+            outcome: components["schemas"]["QualityDecisionOutcomeEnum"];
+            resolution_number?: string;
+            /** Format: date */
+            resolution_date: string;
+            valid_years?: number | null;
+            /** Format: date */
+            valid_until?: string | null;
+            notes?: string;
+            /** Format: date-time */
+            readonly recorded_at: string;
+        };
+        ExternalDecisionRequest: {
+            outcome: components["schemas"]["QualityDecisionOutcomeEnum"];
+            resolution_number?: string;
+            /** Format: date */
+            resolution_date: string;
+            valid_years?: number | null;
+            /** Format: date */
+            valid_until?: string | null;
+            notes?: string;
+        };
+        Finding: {
+            readonly id: number;
+            process: number;
+            requirement?: number | null;
+            readonly requirement_code: string | null;
+            kind: components["schemas"]["FindingKindEnum"];
+            source?: components["schemas"]["SourceEnum"];
+            description: string;
+            readonly improvement_plan: number | null;
+            readonly improvement_action: number | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `strength` - Fortaleza
+         *     * `weakness` - Debilidad / oportunidad de mejora
+         *     * `recommendation` - Recomendación externa
+         *     * `observation` - Observación
+         * @enum {string}
+         */
+        FindingKindEnum: "strength" | "weakness" | "recommendation" | "observation";
+        FindingRequest: {
+            process: number;
+            requirement?: number | null;
+            kind: components["schemas"]["FindingKindEnum"];
+            source?: components["schemas"]["SourceEnum"];
+            description: string;
         };
         FrameworkNode: {
             readonly id: number;
@@ -3137,6 +3521,14 @@ export interface components {
          * @enum {string}
          */
         ImprovementActionStatusEnum: "pending" | "in_progress" | "completed" | "verified" | "cancelled";
+        ImprovementPlanRequestRequest: {
+            findings: number[];
+            title: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+        };
         /**
          * @description * `draft` - Borrador
          *     * `active` - Activo
@@ -3228,12 +3620,6 @@ export interface components {
             accessed_on?: string | null;
             notes?: string;
         };
-        /**
-         * @description * `rap` - Program learning outcome (RAP)
-         *     * `raa` - Course learning outcome (RAA)
-         * @enum {string}
-         */
-        KindEnum: "rap" | "raa";
         LanguageRequest: {
             preferred_language: components["schemas"]["PreferredLanguageEnum"];
         };
@@ -3255,12 +3641,12 @@ export interface components {
             is_active?: boolean;
         };
         /**
-         * @description * `technical` - Technical
-         *     * `technological` - Technological
-         *     * `undergraduate` - Undergraduate
-         *     * `specialization` - Specialization
-         *     * `masters` - Master's
-         *     * `doctorate` - Doctorate
+         * @description * `technical` - Técnico profesional
+         *     * `technological` - Tecnológico
+         *     * `undergraduate` - Universitario (pregrado)
+         *     * `specialization` - Especialización
+         *     * `masters` - Maestría
+         *     * `doctorate` - Doctorado
          * @enum {string}
          */
         LevelEnum: "technical" | "technological" | "undergraduate" | "specialization" | "masters" | "doctorate";
@@ -3280,6 +3666,9 @@ export interface components {
             /** Format: binary */
             file: string;
         };
+        Mapped: {
+            created: number;
+        };
         Mapping: {
             readonly id: number;
             raa: number;
@@ -3292,17 +3681,17 @@ export interface components {
             level: number;
         };
         /**
-         * @description * `ignore` - Ignore missing scores and redistribute weights
-         *     * `zero` - Treat missing scores as the scale minimum
-         *     * `error` - Reject calculation when scores are missing
+         * @description * `ignore` - Ignorar puntajes faltantes y redistribuir los pesos
+         *     * `zero` - Tratar los puntajes faltantes como el mínimo de la escala
+         *     * `error` - Rechazar el cálculo si faltan puntajes
          * @enum {string}
          */
         MissingPolicyEnum: "ignore" | "zero" | "error";
         /**
-         * @description * `on_site` - On-site
+         * @description * `on_site` - Presencial
          *     * `virtual` - Virtual
-         *     * `blended` - Blended
-         *     * `distance` - Distance
+         *     * `blended` - Híbrida
+         *     * `distance` - A distancia
          * @enum {string}
          */
         ModalityEnum: "on_site" | "virtual" | "blended" | "distance";
@@ -3319,7 +3708,7 @@ export interface components {
             view_permission: string;
         };
         /**
-         * @description * `open` - Open
+         * @description * `open` - Abierta
          *     * `closed` - Cerrado
          * @enum {string}
          */
@@ -3365,7 +3754,7 @@ export interface components {
         Outcome: {
             readonly id: number;
             curriculum_version: number;
-            kind: components["schemas"]["KindEnum"];
+            kind: components["schemas"]["OutcomeKindEnum"];
             code: string;
             description: string;
             description_en?: string;
@@ -3373,16 +3762,14 @@ export interface components {
             is_active?: boolean;
         };
         /**
-         * @description * `resolved` - resolved
-         *     * `choice_required` - choice_required
-         *     * `ambiguous` - ambiguous
-         *     * `no_rule` - no_rule
+         * @description * `rap` - Resultado de aprendizaje del programa (RAP)
+         *     * `raa` - Resultado de aprendizaje de la asignatura (RAA)
          * @enum {string}
          */
-        OutcomeEnum: "resolved" | "choice_required" | "ambiguous" | "no_rule";
+        OutcomeKindEnum: "rap" | "raa";
         OutcomeRequest: {
             curriculum_version: number;
-            kind: components["schemas"]["KindEnum"];
+            kind: components["schemas"]["OutcomeKindEnum"];
             code: string;
             description: string;
             description_en?: string;
@@ -3629,6 +4016,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["EvidenceVersion"][];
         };
+        PaginatedFindingList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Finding"][];
+        };
         PaginatedFrameworkNodeList: {
             /** @example 123 */
             count: number;
@@ -3764,6 +4166,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Outcome"][];
         };
+        PaginatedParticipantList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Participant"][];
+        };
         PaginatedPersonList: {
             /** @example 123 */
             count: number;
@@ -3824,6 +4241,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Program"][];
         };
+        PaginatedQualityProcessList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["QualityProcess"][];
+        };
         PaginatedRegulatoryFrameworkList: {
             /** @example 123 */
             count: number;
@@ -3853,6 +4285,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["RegulatoryInstrument"][];
+        };
+        PaginatedRequirementList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Requirement"][];
         };
         PaginatedResolutionRecordList: {
             /** @example 123 */
@@ -3944,6 +4391,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Score"][];
         };
+        PaginatedStatusChangeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["StatusChange"][];
+        };
         PaginatedUnitReorganizationList: {
             /** @example 123 */
             count: number;
@@ -4019,6 +4481,38 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Version"][];
         };
+        Participant: {
+            readonly id: number;
+            process: number;
+            person: number;
+            readonly person_label: string;
+            role: components["schemas"]["ParticipantRoleEnum"];
+            responsibilities?: string;
+            /** Format: date */
+            start_date?: string | null;
+            /** Format: date */
+            end_date?: string | null;
+        };
+        ParticipantRequest: {
+            process: number;
+            person: number;
+            role: components["schemas"]["ParticipantRoleEnum"];
+            responsibilities?: string;
+            /** Format: date */
+            start_date?: string | null;
+            /** Format: date */
+            end_date?: string | null;
+        };
+        /**
+         * @description * `coordinator` - Coordinación
+         *     * `member` - Integrante del comité
+         *     * `evaluator` - Evaluador
+         *     * `reviewer` - Revisor
+         *     * `informant` - Informante (estudiantes, egresados, empleadores…)
+         *     * `external_peer` - Par externo
+         * @enum {string}
+         */
+        ParticipantRoleEnum: "coordinator" | "member" | "evaluator" | "reviewer" | "informant" | "external_peer";
         PasswordChangeRequest: {
             current_password: string;
             new_password: string;
@@ -4087,7 +4581,7 @@ export interface components {
             code?: string;
             process_type?: number;
             framework_version?: number;
-            subject_kind?: components["schemas"]["SubjectKindEnum"];
+            subject_kind?: components["schemas"]["RegulatorySubjectKindEnum"];
             date_basis?: components["schemas"]["DateBasisEnum"];
             /** Format: date */
             applies_from?: string | null;
@@ -4130,7 +4624,7 @@ export interface components {
             committee?: number;
             person?: number;
             /** @default member */
-            role: components["schemas"]["RoleEnum"];
+            role: components["schemas"]["CommitteeMembershipRoleEnum"];
             responsibilities?: string;
             /** Format: date */
             start_date?: string;
@@ -4204,6 +4698,13 @@ export interface components {
             valid_until?: string | null;
             is_active?: boolean;
         };
+        PatchedFindingRequest: {
+            process?: number;
+            requirement?: number | null;
+            kind?: components["schemas"]["FindingKindEnum"];
+            source?: components["schemas"]["SourceEnum"];
+            description?: string;
+        };
         PatchedFrameworkNodeRequest: {
             version?: number;
             node_type?: number;
@@ -4268,12 +4769,22 @@ export interface components {
         };
         PatchedOutcomeRequest: {
             curriculum_version?: number;
-            kind?: components["schemas"]["KindEnum"];
+            kind?: components["schemas"]["OutcomeKindEnum"];
             code?: string;
             description?: string;
             description_en?: string;
             course?: number | null;
             is_active?: boolean;
+        };
+        PatchedParticipantRequest: {
+            process?: number;
+            person?: number;
+            role?: components["schemas"]["ParticipantRoleEnum"];
+            responsibilities?: string;
+            /** Format: date */
+            start_date?: string | null;
+            /** Format: date */
+            end_date?: string | null;
         };
         PatchedPersonRequest: {
             person_type?: components["schemas"]["PersonTypeEnum"];
@@ -4321,6 +4832,31 @@ export interface components {
             unit?: number;
             description?: string;
             is_active?: boolean;
+        };
+        PatchedQualityProcessRequest: {
+            /** Tipo */
+            kind?: components["schemas"]["QualityProcessKindEnum"];
+            /** @description El trámite externo (obligatorio para acreditación y registro calificado). */
+            process_type?: number | null;
+            /** Sujeto */
+            subject_kind?: components["schemas"]["QualitySubjectKindEnum"];
+            program?: number | null;
+            responsible_unit?: number;
+            period?: number | null;
+            /** Nombre */
+            name?: string;
+            /** Descripción */
+            description?: string;
+            /**
+             * Fecha de referencia
+             * Format: date
+             * @description Fecha prevista o real de radicación; determina la versión aplicable del marco.
+             */
+            reference_date?: string | null;
+            /** Format: date */
+            planned_start?: string | null;
+            /** Format: date */
+            planned_end?: string | null;
         };
         PatchedRegulatoryFrameworkRequest: {
             /** Código */
@@ -4390,6 +4926,12 @@ export interface components {
              */
             provenance_notes?: string;
         };
+        PatchedRequirementRequest: {
+            status?: components["schemas"]["RequirementStatusEnum"];
+            responsible?: number | null;
+            notes?: string;
+            not_applicable_reason?: string;
+        };
         PatchedReviewRequest: {
             program?: number;
             version?: number | null;
@@ -4427,6 +4969,7 @@ export interface components {
         };
         Person: {
             readonly id: number;
+            readonly full_name: string;
             person_type: components["schemas"]["PersonTypeEnum"];
             first_name: string;
             last_name: string;
@@ -4453,6 +4996,13 @@ export interface components {
          * @enum {string}
          */
         PersonTypeEnum: "teacher" | "academic_director" | "program_coordinator" | "department_director" | "administrative" | "academic_support" | "other";
+        PinVersionRequest: {
+            version?: number | null;
+            /** @default  */
+            reason: string;
+            /** @default false */
+            include_unvalidated: boolean;
+        };
         Plan: {
             readonly id: number;
             title: string;
@@ -4555,6 +5105,129 @@ export interface components {
             /** @default  */
             note: string;
         };
+        /**
+         * @description * `granted` - Otorgado
+         *     * `renewed` - Renovado
+         *     * `denied` - Negado
+         *     * `other` - Otro (ver notas)
+         * @enum {string}
+         */
+        QualityDecisionOutcomeEnum: "granted" | "renewed" | "denied" | "other";
+        QualityProcess: {
+            readonly id: number;
+            /** Tipo */
+            kind: components["schemas"]["QualityProcessKindEnum"];
+            /** @description El trámite externo (obligatorio para acreditación y registro calificado). */
+            process_type?: number | null;
+            readonly process_type_code: string | null;
+            /** Sujeto */
+            subject_kind: components["schemas"]["QualitySubjectKindEnum"];
+            program?: number | null;
+            readonly program_label: string | null;
+            responsible_unit?: number;
+            readonly unit_label: string;
+            period?: number | null;
+            /** Nombre */
+            name: string;
+            /** Descripción */
+            description?: string;
+            /**
+             * Fecha de referencia
+             * Format: date
+             * @description Fecha prevista o real de radicación; determina la versión aplicable del marco.
+             */
+            reference_date?: string | null;
+            /** Format: date */
+            planned_start?: string | null;
+            /** Format: date */
+            planned_end?: string | null;
+            readonly framework_version: number | null;
+            readonly framework_version_label: string | null;
+            readonly pin_resolution: number | null;
+            /** @description La versión fijada no está publicada o la respuesta fue provisional. */
+            readonly pin_provisional: boolean;
+            readonly pin_reason: string;
+            readonly evaluation_model: number | null;
+            readonly evaluation_model_label: string | null;
+            readonly evaluation: number | null;
+            readonly status: components["schemas"]["QualityProcessStatusEnum"];
+            /** Format: date */
+            readonly submitted_on: string | null;
+            /** Número de radicado */
+            readonly external_reference: string;
+            readonly decision: components["schemas"]["ExternalDecision"] | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `self_evaluation` - Autoevaluación
+         *     * `accreditation` - Acreditación en alta calidad (CNA)
+         *     * `qualified_registration` - Registro calificado (MEN)
+         * @enum {string}
+         */
+        QualityProcessKindEnum: "self_evaluation" | "accreditation" | "qualified_registration";
+        QualityProcessRequest: {
+            /** Tipo */
+            kind: components["schemas"]["QualityProcessKindEnum"];
+            /** @description El trámite externo (obligatorio para acreditación y registro calificado). */
+            process_type?: number | null;
+            /** Sujeto */
+            subject_kind: components["schemas"]["QualitySubjectKindEnum"];
+            program?: number | null;
+            responsible_unit?: number;
+            period?: number | null;
+            /** Nombre */
+            name: string;
+            /** Descripción */
+            description?: string;
+            /**
+             * Fecha de referencia
+             * Format: date
+             * @description Fecha prevista o real de radicación; determina la versión aplicable del marco.
+             */
+            reference_date?: string | null;
+            /** Format: date */
+            planned_start?: string | null;
+            /** Format: date */
+            planned_end?: string | null;
+        };
+        /**
+         * @description * `draft` - Borrador
+         *     * `planning` - Planeación
+         *     * `active` - Activo
+         *     * `evidence_collection` - Recolección de evidencias
+         *     * `evaluation` - Evaluación
+         *     * `consolidation` - Consolidación
+         *     * `review` - Revisión
+         *     * `approved` - Aprobado
+         *     * `submitted` - Radicado (trámite externo)
+         *     * `closed` - Cerrado
+         *     * `archived` - Archivado
+         *     * `cancelled` - Cancelado
+         * @enum {string}
+         */
+        QualityProcessStatusEnum: "draft" | "planning" | "active" | "evidence_collection" | "evaluation" | "consolidation" | "review" | "approved" | "submitted" | "closed" | "archived" | "cancelled";
+        /**
+         * @description * `program` - Programa académico
+         *     * `institution` - Institución
+         * @enum {string}
+         */
+        QualitySubjectKindEnum: "program" | "institution";
+        Readiness: {
+            requirement_count: number;
+            by_status: {
+                [key: string]: number;
+            };
+            /** Format: double */
+            ready_percent: number | null;
+            without_evidence: string[];
+            with_unverified_evidence: string[];
+            findings: {
+                [key: string]: number;
+            };
+            pin_provisional: boolean;
+            transitions: components["schemas"]["TransitionOption"][];
+        };
         ReasonRequest: {
             /** @default  */
             reason: string;
@@ -4571,7 +5244,7 @@ export interface components {
             /** Format: date */
             reference_date: string;
             /** @default any */
-            subject_kind: components["schemas"]["SubjectKindEnum"];
+            subject_kind: components["schemas"]["RegulatorySubjectKindEnum"];
             /** @default filing_date */
             date_basis: components["schemas"]["DateBasisEnum"];
             /** @default false */
@@ -4730,6 +5403,13 @@ export interface components {
             provenance_notes?: string;
         };
         /**
+         * @description * `program` - Programa académico
+         *     * `institution` - Institución
+         *     * `any` - Cualquiera
+         * @enum {string}
+         */
+        RegulatorySubjectKindEnum: "program" | "institution" | "any";
+        /**
          * @description * `pending_validation` - Pendiente de validación
          *     * `institutionally_validated` - Validado institucionalmente
          *     * `officially_verified` - Verificado oficialmente
@@ -4747,6 +5427,36 @@ export interface components {
          * @enum {string}
          */
         RelationTypeEnum: "amends" | "repeals" | "replaces" | "supersedes" | "implements" | "develops" | "references";
+        Requirement: {
+            readonly id: number;
+            readonly process: number;
+            readonly framework_node: number;
+            readonly parent: number | null;
+            readonly code: string;
+            readonly name: string;
+            readonly depth: number;
+            readonly position: number;
+            status?: components["schemas"]["RequirementStatusEnum"];
+            responsible?: number | null;
+            notes?: string;
+            not_applicable_reason?: string;
+            /** @default 0 */
+            readonly evidence_count: number;
+        };
+        RequirementRequest: {
+            status?: components["schemas"]["RequirementStatusEnum"];
+            responsible?: number | null;
+            notes?: string;
+            not_applicable_reason?: string;
+        };
+        /**
+         * @description * `not_started` - Sin iniciar
+         *     * `in_progress` - En progreso
+         *     * `ready` - Listo
+         *     * `not_applicable` - No aplica
+         * @enum {string}
+         */
+        RequirementStatusEnum: "not_started" | "in_progress" | "ready" | "not_applicable";
         ResolutionRecord: {
             readonly id: number;
             readonly process_type: number;
@@ -4755,13 +5465,13 @@ export interface components {
             readonly reference_date: string;
             /** Format: date */
             readonly as_of: string;
-            readonly subject_kind: components["schemas"]["SubjectKindEnum"];
+            readonly subject_kind: components["schemas"]["RegulatorySubjectKindEnum"];
             readonly date_basis: components["schemas"]["DateBasisEnum"];
             readonly include_unvalidated: boolean;
             readonly min_verification: string;
             readonly outcome: string;
             readonly version: number | null;
-            readonly version_label: string;
+            readonly version_label: string | null;
             readonly provisional: boolean;
             readonly interpretive: boolean;
             /** @description Sobre qué se hizo la consulta, p. ej. un programa. */
@@ -4851,14 +5561,6 @@ export interface components {
             /** Format: date */
             end_date?: string | null;
         };
-        /**
-         * @description * `member` - Miembro
-         *     * `chair` - Presidencia / coordinación
-         *     * `secretary` - Secretaría
-         *     * `advisor` - Asesor
-         * @enum {string}
-         */
-        RoleEnum: "member" | "chair" | "secretary" | "advisor";
         RoleRequest: {
             code: string;
             name: string;
@@ -4902,19 +5604,41 @@ export interface components {
             user: components["schemas"]["User"] | null;
         };
         /**
+         * @description * `self_evaluation` - Autoevaluación
+         *     * `peer_visit` - Visita de pares
+         *     * `external_decision` - Decisión externa
+         * @enum {string}
+         */
+        SourceEnum: "self_evaluation" | "peer_visit" | "external_decision";
+        /**
          * @description * `official_instrument` - Instrumento normativo oficial
          *     * `official_guidance` - Interpretación u orientación oficial
          *     * `institutional_interpretation` - Interpretación institucional
          * @enum {string}
          */
         SourceKindEnum: "official_instrument" | "official_guidance" | "institutional_interpretation";
-        /**
-         * @description * `program` - Programa académico
-         *     * `institution` - Institución
-         *     * `any` - Cualquiera
-         * @enum {string}
-         */
-        SubjectKindEnum: "program" | "institution" | "any";
+        StatusChange: {
+            readonly id: number;
+            from_status: components["schemas"]["QualityProcessStatusEnum"];
+            to_status: components["schemas"]["QualityProcessStatusEnum"];
+            notes?: string;
+            readonly actor_username: string;
+            /** Format: date-time */
+            readonly occurred_at: string;
+        };
+        TransitionOption: {
+            to: string;
+            blockers: string[];
+        };
+        TransitionRequest: {
+            to_status: components["schemas"]["QualityProcessStatusEnum"];
+            /** @default  */
+            notes: string;
+            /** Format: date */
+            submitted_on?: string | null;
+            /** @default  */
+            external_reference: string;
+        };
         UnitReorganization: {
             readonly id: number;
             unit: number;
@@ -8966,6 +9690,692 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserPersonLink"];
+                };
+            };
+        };
+    };
+    v1_quality_findings_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedFindingList"];
+                };
+            };
+        };
+    };
+    v1_quality_findings_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FindingRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Finding"];
+                };
+            };
+        };
+    };
+    v1_quality_findings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este finding. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Finding"];
+                };
+            };
+        };
+    };
+    v1_quality_findings_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este finding. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FindingRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Finding"];
+                };
+            };
+        };
+    };
+    v1_quality_findings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este finding. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFindingRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Finding"];
+                };
+            };
+        };
+    };
+    v1_quality_participants_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedParticipantList"];
+                };
+            };
+        };
+    };
+    v1_quality_participants_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ParticipantRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Participant"];
+                };
+            };
+        };
+    };
+    v1_quality_participants_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este participant. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Participant"];
+                };
+            };
+        };
+    };
+    v1_quality_participants_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este participant. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ParticipantRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Participant"];
+                };
+            };
+        };
+    };
+    v1_quality_participants_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este participant. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedParticipantRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Participant"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedQualityProcessList"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QualityProcessRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QualityProcessRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedQualityProcessRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_decision_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExternalDecision"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_dossier_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    v1_quality_processes_evaluation_model_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvaluationModelChoiceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_history_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedStatusChangeList"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_improvement_plan_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImprovementPlanRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedId"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_map_requirements_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Mapped"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_pin_version_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PinVersionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_readiness_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Readiness"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_transition_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransitionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_requirements_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRequirementList"];
+                };
+            };
+        };
+    };
+    v1_quality_requirements_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este requirement. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Requirement"];
+                };
+            };
+        };
+    };
+    v1_quality_requirements_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este requirement. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RequirementRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Requirement"];
+                };
+            };
+        };
+    };
+    v1_quality_requirements_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este requirement. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRequirementRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Requirement"];
                 };
             };
         };

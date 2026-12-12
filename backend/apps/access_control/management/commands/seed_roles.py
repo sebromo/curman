@@ -20,6 +20,7 @@ ROLES: dict[str, tuple[str, str, dict[str, str]]] = {
             "evidence": "*",
             "evaluation_engine": "*",
             "improvement_plans": "*",
+            "quality_processes": "*",
             "curriculum": "view add change",
             "learning_outcomes": "view add change",
             "organization": "view",
@@ -44,6 +45,7 @@ ROLES: dict[str, tuple[str, str, dict[str, str]]] = {
         {
             "evidence": "view add change",
             "improvement_plans": "view add change",
+            "quality_processes": "view add change transition",
             "curriculum": "view add change",
             "learning_outcomes": "view add change",
             "organization": "view",
@@ -53,7 +55,12 @@ ROLES: dict[str, tuple[str, str, dict[str, str]]] = {
     "evaluator": (
         "Evaluador",
         "Evaluator",
-        {"evaluation_engine": "view change", "evidence": "view add", "organization": "view"},
+        {
+            "evaluation_engine": "view change",
+            "evidence": "view add",
+            "organization": "view",
+            "quality_processes": "view",
+        },
     ),
     "reviewer": (
         "Revisor de solo lectura",

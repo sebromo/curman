@@ -1,0 +1,147 @@
+{
+  "title": "Procesos de calidad",
+  "intro": "Autoevaluación, acreditación en alta calidad (CNA) y registro calificado (MEN). CurMan prepara y documenta los procesos; la radicación ante el CNA o el MEN se hace en sus sistemas y aquí solo se registra.",
+  "kind": {
+    "self_evaluation": "Autoevaluación",
+    "accreditation": "Acreditación en alta calidad",
+    "qualified_registration": "Registro calificado"
+  },
+  "subject": {
+    "program": "Programa académico",
+    "institution": "Institución"
+  },
+  "status": {
+    "draft": "Borrador",
+    "planning": "Planeación",
+    "active": "Activo",
+    "evidence_collection": "Recolección de evidencias",
+    "evaluation": "Evaluación",
+    "consolidation": "Consolidación",
+    "review": "Revisión",
+    "approved": "Aprobado",
+    "submitted": "Radicado",
+    "closed": "Cerrado",
+    "archived": "Archivado",
+    "cancelled": "Cancelado"
+  },
+  "requirementStatus": {
+    "not_started": "Sin iniciar",
+    "in_progress": "En curso",
+    "ready": "Listo",
+    "not_applicable": "No aplica"
+  },
+  "findingKind": {
+    "strength": "Fortaleza",
+    "weakness": "Debilidad / oportunidad de mejora",
+    "recommendation": "Recomendación externa",
+    "observation": "Observación"
+  },
+  "role": {
+    "coordinator": "Coordinación",
+    "member": "Integrante del comité",
+    "evaluator": "Evaluador",
+    "reviewer": "Revisor",
+    "informant": "Informante (estudiantes, egresados, empleadores…)",
+    "external_peer": "Par externo"
+  },
+  "outcome": {
+    "granted": "Otorgado",
+    "renewed": "Renovado",
+    "denied": "Negado",
+    "other": "Otro"
+  },
+  "columns": {
+    "name": "Nombre",
+    "kind": "Tipo",
+    "subject": "Sujeto",
+    "program": "Programa",
+    "unit": "Unidad responsable",
+    "status": "Estado",
+    "version": "Versión del marco",
+    "referenceDate": "Fecha de referencia (radicación)",
+    "procedure": "Trámite",
+    "description": "Descripción",
+    "evaluationModel": "Modelo de evaluación",
+    "externalReference": "Radicado",
+    "code": "Código",
+    "evidence": "Evidencias",
+    "person": "Persona",
+    "role": "Rol",
+    "responsibilities": "Responsabilidades",
+    "requirement": "Requisito",
+    "plan": "Plan de mejoramiento"
+  },
+  "actions": {
+    "open": "Abrir",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "cancel": "Cancelar"
+  },
+  "sections": {
+    "requirements": "Requisitos del marco",
+    "participants": "Participantes",
+    "findings": "Hallazgos",
+    "history": "Historial de estados"
+  },
+  "version": {
+    "title": "Versión del marco",
+    "help": "Sin versión manual se usa la respuesta del motor de aplicabilidad para la fecha de referencia, que queda registrada. Elegir otra versión exige justificación. Una versión no publicada deja el proceso en estado provisional y bloquea su aprobación.",
+    "manual": "Versión (identificador, opcional)",
+    "reason": "Justificación",
+    "includeUnvalidated": "Admitir contenido pendiente de validación (provisional)",
+    "pin": "Fijar versión",
+    "none": "Sin fijar",
+    "provisional": "(provisional)"
+  },
+  "readiness": {
+    "title": "Preparación",
+    "summary": "{{total}} requisitos; {{percent}} % listos.",
+    "withoutEvidence_one": "{{count}} requisito aplicable no tiene evidencias.",
+    "withoutEvidence_other": "{{count}} requisitos aplicables no tienen evidencias.",
+    "withoutEvidence_many": "{{count}} requisitos aplicables no tienen evidencias.",
+    "unverifiedEvidence_one": "{{count}} requisito tiene evidencias sin verificar.",
+    "unverifiedEvidence_other": "{{count}} requisitos tienen evidencias sin verificar.",
+    "unverifiedEvidence_many": "{{count}} requisitos tienen evidencias sin verificar."
+  },
+  "transitions": {
+    "title": "Siguiente paso",
+    "to": "Pasar a «{{status}}»",
+    "notes": "Motivo",
+    "submittedOn": "Fecha de radicación",
+    "externalReference": "Número de radicado",
+    "noExternalFiling": "La radicación ante el CNA o el MEN se hace fuera de CurMan; aquí se registra la fecha y el número."
+  },
+  "requirements": {
+    "map": "Cargar requisitos de la versión fijada",
+    "statusFor": "Estado de {{code}}",
+    "naReason": "¿Por qué no aplica?"
+  },
+  "plan": {
+    "title": "Crear plan de mejoramiento",
+    "help": "Indique los números de los hallazgos (debilidades o recomendaciones) separados por comas; cada uno se convierte en una acción.",
+    "findings": "Hallazgos",
+    "name": "Título del plan",
+    "start": "Inicio",
+    "end": "Fin",
+    "create": "Crear plan"
+  },
+  "decision": {
+    "title": "Decisión de la autoridad",
+    "outcome": "Decisión",
+    "number": "Número de resolución",
+    "date": "Fecha de la resolución",
+    "years": "Vigencia (años)",
+    "until": "Vigente hasta",
+    "recommendations": "Recomendaciones (una por línea)",
+    "notes": "Notas",
+    "save": "Registrar decisión",
+    "recorded": "Decisión registrada: {{outcome}}, resolución {{number}} del {{date}}."
+  },
+  "history": {
+    "empty": "Sin cambios de estado."
+  },
+  "errors": {
+    "failed": "No fue posible completar la operación.",
+    "load": "No fue posible cargar el proceso."
+  }
+}

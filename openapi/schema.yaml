@@ -4073,6 +4073,745 @@ paths:
               schema:
                 $ref: '#/components/schemas/UserPersonLink'
           description: ''
+  /api/v1/quality/findings/:
+    get:
+      operationId: v1_quality_findings_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFindingList'
+          description: ''
+    post:
+      operationId: v1_quality_findings_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FindingRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Finding'
+          description: ''
+  /api/v1/quality/findings/{id}/:
+    get:
+      operationId: v1_quality_findings_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este finding.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Finding'
+          description: ''
+    put:
+      operationId: v1_quality_findings_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este finding.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FindingRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Finding'
+          description: ''
+    patch:
+      operationId: v1_quality_findings_partial_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este finding.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFindingRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Finding'
+          description: ''
+  /api/v1/quality/participants/:
+    get:
+      operationId: v1_quality_participants_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedParticipantList'
+          description: ''
+    post:
+      operationId: v1_quality_participants_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ParticipantRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Participant'
+          description: ''
+  /api/v1/quality/participants/{id}/:
+    get:
+      operationId: v1_quality_participants_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este participant.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Participant'
+          description: ''
+    put:
+      operationId: v1_quality_participants_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este participant.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ParticipantRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Participant'
+          description: ''
+    patch:
+      operationId: v1_quality_participants_partial_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este participant.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedParticipantRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Participant'
+          description: ''
+  /api/v1/quality/processes/:
+    get:
+      operationId: v1_quality_processes_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedQualityProcessList'
+          description: ''
+    post:
+      operationId: v1_quality_processes_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QualityProcessRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityProcess'
+          description: ''
+  /api/v1/quality/processes/{id}/:
+    get:
+      operationId: v1_quality_processes_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityProcess'
+          description: ''
+    put:
+      operationId: v1_quality_processes_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QualityProcessRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityProcess'
+          description: ''
+    patch:
+      operationId: v1_quality_processes_partial_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedQualityProcessRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityProcess'
+          description: ''
+  /api/v1/quality/processes/{id}/decision/:
+    post:
+      operationId: v1_quality_processes_decision_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalDecision'
+          description: ''
+  /api/v1/quality/processes/{id}/dossier/:
+    get:
+      operationId: v1_quality_processes_dossier_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/quality/processes/{id}/evaluation-model/:
+    post:
+      operationId: v1_quality_processes_evaluation_model_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluationModelChoiceRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityProcess'
+          description: ''
+  /api/v1/quality/processes/{id}/history/:
+    get:
+      operationId: v1_quality_processes_history_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStatusChangeList'
+          description: ''
+  /api/v1/quality/processes/{id}/improvement-plan/:
+    post:
+      operationId: v1_quality_processes_improvement_plan_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImprovementPlanRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatedId'
+          description: ''
+  /api/v1/quality/processes/{id}/map-requirements/:
+    post:
+      operationId: v1_quality_processes_map_requirements_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapped'
+          description: ''
+  /api/v1/quality/processes/{id}/pin-version/:
+    post:
+      operationId: v1_quality_processes_pin_version_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PinVersionRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityProcess'
+          description: ''
+  /api/v1/quality/processes/{id}/readiness/:
+    get:
+      operationId: v1_quality_processes_readiness_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+          description: ''
+  /api/v1/quality/processes/{id}/transition/:
+    post:
+      operationId: v1_quality_processes_transition_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityProcess'
+          description: ''
+  /api/v1/quality/requirements/:
+    get:
+      operationId: v1_quality_requirements_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRequirementList'
+          description: ''
+  /api/v1/quality/requirements/{id}/:
+    get:
+      operationId: v1_quality_requirements_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este requirement.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Requirement'
+          description: ''
+    put:
+      operationId: v1_quality_requirements_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este requirement.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequirementRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Requirement'
+          description: ''
+    patch:
+      operationId: v1_quality_requirements_partial_update
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este requirement.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRequirementRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Requirement'
+          description: ''
   /api/v1/regulatory/frameworks/:
     get:
       operationId: v1_regulatory_frameworks_list
@@ -5917,7 +6656,7 @@ components:
       type: object
       properties:
         outcome:
-          $ref: '#/components/schemas/OutcomeEnum'
+          $ref: '#/components/schemas/ApplicabilityResolutionOutcomeEnum'
         version:
           allOf:
           - $ref: '#/components/schemas/FrameworkVersion'
@@ -5971,6 +6710,18 @@ components:
       - provisional
       - version
       - warnings
+    ApplicabilityResolutionOutcomeEnum:
+      enum:
+      - resolved
+      - choice_required
+      - ambiguous
+      - no_rule
+      type: string
+      description: |-
+        * `resolved` - resolved
+        * `choice_required` - choice_required
+        * `ambiguous` - ambiguous
+        * `no_rule` - no_rule
     ApplicabilityRule:
       type: object
       properties:
@@ -5993,7 +6744,7 @@ components:
           type: string
           readOnly: true
         subject_kind:
-          $ref: '#/components/schemas/SubjectKindEnum'
+          $ref: '#/components/schemas/RegulatorySubjectKindEnum'
         date_basis:
           $ref: '#/components/schemas/DateBasisEnum'
         applies_from:
@@ -6063,7 +6814,7 @@ components:
         framework_version:
           type: integer
         subject_kind:
-          $ref: '#/components/schemas/SubjectKindEnum'
+          $ref: '#/components/schemas/RegulatorySubjectKindEnum'
         date_basis:
           $ref: '#/components/schemas/DateBasisEnum'
         applies_from:
@@ -6318,7 +7069,7 @@ components:
           type: integer
         role:
           allOf:
-          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/CommitteeMembershipRoleEnum'
           default: member
         responsibilities:
           type: string
@@ -6343,7 +7094,7 @@ components:
           type: integer
         role:
           allOf:
-          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/CommitteeMembershipRoleEnum'
           default: member
         responsibilities:
           type: string
@@ -6358,6 +7109,18 @@ components:
       - committee
       - person
       - start_date
+    CommitteeMembershipRoleEnum:
+      enum:
+      - member
+      - chair
+      - secretary
+      - advisor
+      type: string
+      description: |-
+        * `member` - Miembro
+        * `chair` - Presidencia / coordinación
+        * `secretary` - Secretaría
+        * `advisor` - Asesor
     CommitteeRequest:
       type: object
       properties:
@@ -6520,6 +7283,13 @@ components:
       - code
       - name
       - version
+    CreatedId:
+      type: object
+      properties:
+        id:
+          type: integer
+      required:
+      - id
     Criterion:
       type: object
       properties:
@@ -6610,6 +7380,36 @@ components:
       description: |-
         * `filing_date` - Fecha de radicación
         * `process_start_date` - Fecha de inicio del proceso
+    DecisionRequestRequest:
+      type: object
+      properties:
+        outcome:
+          $ref: '#/components/schemas/QualityDecisionOutcomeEnum'
+        resolution_number:
+          type: string
+          maxLength: 60
+        resolution_date:
+          type: string
+          format: date
+        valid_years:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        valid_until:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+        recommendations:
+          type: array
+          items:
+            type: string
+            minLength: 1
+      required:
+      - outcome
+      - resolution_date
     DocumentTypeEnum:
       enum:
       - law
@@ -6760,6 +7560,13 @@ components:
       - published_at
       - published_by
       - status
+    EvaluationModelChoiceRequest:
+      type: object
+      properties:
+        model:
+          type: integer
+      required:
+      - model
     EvaluationModelRequest:
       type: object
       properties:
@@ -7044,6 +7851,138 @@ components:
       - size
       - uploaded_at
       - uploaded_by
+    ExternalDecision:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        outcome:
+          $ref: '#/components/schemas/QualityDecisionOutcomeEnum'
+        resolution_number:
+          type: string
+          maxLength: 60
+        resolution_date:
+          type: string
+          format: date
+        valid_years:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        valid_until:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+        recorded_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - id
+      - outcome
+      - recorded_at
+      - resolution_date
+    ExternalDecisionRequest:
+      type: object
+      properties:
+        outcome:
+          $ref: '#/components/schemas/QualityDecisionOutcomeEnum'
+        resolution_number:
+          type: string
+          maxLength: 60
+        resolution_date:
+          type: string
+          format: date
+        valid_years:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        valid_until:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+      required:
+      - outcome
+      - resolution_date
+    Finding:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        process:
+          type: integer
+        requirement:
+          type: integer
+          nullable: true
+        requirement_code:
+          type: string
+          readOnly: true
+          nullable: true
+        kind:
+          $ref: '#/components/schemas/FindingKindEnum'
+        source:
+          $ref: '#/components/schemas/SourceEnum'
+        description:
+          type: string
+        improvement_plan:
+          type: integer
+          readOnly: true
+          nullable: true
+        improvement_action:
+          type: integer
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - description
+      - id
+      - improvement_action
+      - improvement_plan
+      - kind
+      - process
+      - requirement_code
+    FindingKindEnum:
+      enum:
+      - strength
+      - weakness
+      - recommendation
+      - observation
+      type: string
+      description: |-
+        * `strength` - Fortaleza
+        * `weakness` - Debilidad / oportunidad de mejora
+        * `recommendation` - Recomendación externa
+        * `observation` - Observación
+    FindingRequest:
+      type: object
+      properties:
+        process:
+          type: integer
+        requirement:
+          type: integer
+          nullable: true
+        kind:
+          $ref: '#/components/schemas/FindingKindEnum'
+        source:
+          $ref: '#/components/schemas/SourceEnum'
+        description:
+          type: string
+          minLength: 1
+      required:
+      - description
+      - kind
+      - process
     FrameworkNode:
       type: object
       properties:
@@ -7460,6 +8399,29 @@ components:
         * `completed` - Completada, pendiente de verificación
         * `verified` - Verificada
         * `cancelled` - Cancelado
+    ImprovementPlanRequestRequest:
+      type: object
+      properties:
+        findings:
+          type: array
+          items:
+            type: integer
+          minItems: 1
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+      required:
+      - end_date
+      - findings
+      - start_date
+      - title
     ImprovementPlanStatusEnum:
       enum:
       - draft
@@ -7667,14 +8629,6 @@ components:
       required:
       - access_kind
       - url
-    KindEnum:
-      enum:
-      - rap
-      - raa
-      type: string
-      description: |-
-        * `rap` - Program learning outcome (RAP)
-        * `raa` - Course learning outcome (RAA)
     LanguageRequest:
       type: object
       properties:
@@ -7732,12 +8686,12 @@ components:
       - doctorate
       type: string
       description: |-
-        * `technical` - Technical
-        * `technological` - Technological
-        * `undergraduate` - Undergraduate
-        * `specialization` - Specialization
-        * `masters` - Master's
-        * `doctorate` - Doctorate
+        * `technical` - Técnico profesional
+        * `technological` - Tecnológico
+        * `undergraduate` - Universitario (pregrado)
+        * `specialization` - Especialización
+        * `masters` - Maestría
+        * `doctorate` - Doctorado
     LevelRequest:
       type: object
       properties:
@@ -7785,6 +8739,13 @@ components:
           format: binary
       required:
       - file
+    Mapped:
+      type: object
+      properties:
+        created:
+          type: integer
+      required:
+      - created
     Mapping:
       type: object
       properties:
@@ -7822,9 +8783,9 @@ components:
       - error
       type: string
       description: |-
-        * `ignore` - Ignore missing scores and redistribute weights
-        * `zero` - Treat missing scores as the scale minimum
-        * `error` - Reject calculation when scores are missing
+        * `ignore` - Ignorar puntajes faltantes y redistribuir los pesos
+        * `zero` - Tratar los puntajes faltantes como el mínimo de la escala
+        * `error` - Rechazar el cálculo si faltan puntajes
     ModalityEnum:
       enum:
       - on_site
@@ -7833,10 +8794,10 @@ components:
       - distance
       type: string
       description: |-
-        * `on_site` - On-site
+        * `on_site` - Presencial
         * `virtual` - Virtual
-        * `blended` - Blended
-        * `distance` - Distance
+        * `blended` - Híbrida
+        * `distance` - A distancia
     Module:
       type: object
       properties:
@@ -7881,7 +8842,7 @@ components:
       - closed
       type: string
       description: |-
-        * `open` - Open
+        * `open` - Abierta
         * `closed` - Cerrado
     OrganizationalUnit:
       type: object
@@ -7986,7 +8947,7 @@ components:
         curriculum_version:
           type: integer
         kind:
-          $ref: '#/components/schemas/KindEnum'
+          $ref: '#/components/schemas/OutcomeKindEnum'
         code:
           type: string
           maxLength: 40
@@ -8005,25 +8966,21 @@ components:
       - description
       - id
       - kind
-    OutcomeEnum:
+    OutcomeKindEnum:
       enum:
-      - resolved
-      - choice_required
-      - ambiguous
-      - no_rule
+      - rap
+      - raa
       type: string
       description: |-
-        * `resolved` - resolved
-        * `choice_required` - choice_required
-        * `ambiguous` - ambiguous
-        * `no_rule` - no_rule
+        * `rap` - Resultado de aprendizaje del programa (RAP)
+        * `raa` - Resultado de aprendizaje de la asignatura (RAA)
     OutcomeRequest:
       type: object
       properties:
         curriculum_version:
           type: integer
         kind:
-          $ref: '#/components/schemas/KindEnum'
+          $ref: '#/components/schemas/OutcomeKindEnum'
         code:
           type: string
           minLength: 1
@@ -8411,6 +9368,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/EvidenceVersion'
+    PaginatedFindingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
     PaginatedFrameworkNodeList:
       type: object
       required:
@@ -8618,6 +9598,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Outcome'
+    PaginatedParticipantList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Participant'
     PaginatedPersonList:
       type: object
       required:
@@ -8710,6 +9713,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Program'
+    PaginatedQualityProcessList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/QualityProcess'
     PaginatedRegulatoryFrameworkList:
       type: object
       required:
@@ -8756,6 +9782,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/RegulatoryInstrument'
+    PaginatedRequirementList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Requirement'
     PaginatedResolutionRecordList:
       type: object
       required:
@@ -8894,6 +9943,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Score'
+    PaginatedStatusChangeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusChange'
     PaginatedUnitReorganizationList:
       type: object
       required:
@@ -9009,6 +10081,76 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Version'
+    Participant:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        process:
+          type: integer
+        person:
+          type: integer
+        person_label:
+          type: string
+          readOnly: true
+        role:
+          $ref: '#/components/schemas/ParticipantRoleEnum'
+        responsibilities:
+          type: string
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - id
+      - person
+      - person_label
+      - process
+      - role
+    ParticipantRequest:
+      type: object
+      properties:
+        process:
+          type: integer
+        person:
+          type: integer
+        role:
+          $ref: '#/components/schemas/ParticipantRoleEnum'
+        responsibilities:
+          type: string
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - person
+      - process
+      - role
+    ParticipantRoleEnum:
+      enum:
+      - coordinator
+      - member
+      - evaluator
+      - reviewer
+      - informant
+      - external_peer
+      type: string
+      description: |-
+        * `coordinator` - Coordinación
+        * `member` - Integrante del comité
+        * `evaluator` - Evaluador
+        * `reviewer` - Revisor
+        * `informant` - Informante (estudiantes, egresados, empleadores…)
+        * `external_peer` - Par externo
     PasswordChangeRequest:
       type: object
       properties:
@@ -9150,7 +10292,7 @@ components:
         framework_version:
           type: integer
         subject_kind:
-          $ref: '#/components/schemas/SubjectKindEnum'
+          $ref: '#/components/schemas/RegulatorySubjectKindEnum'
         date_basis:
           $ref: '#/components/schemas/DateBasisEnum'
         applies_from:
@@ -9235,7 +10377,7 @@ components:
           type: integer
         role:
           allOf:
-          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/CommitteeMembershipRoleEnum'
           default: member
         responsibilities:
           type: string
@@ -9418,6 +10560,21 @@ components:
           nullable: true
         is_active:
           type: boolean
+    PatchedFindingRequest:
+      type: object
+      properties:
+        process:
+          type: integer
+        requirement:
+          type: integer
+          nullable: true
+        kind:
+          $ref: '#/components/schemas/FindingKindEnum'
+        source:
+          $ref: '#/components/schemas/SourceEnum'
+        description:
+          type: string
+          minLength: 1
     PatchedFrameworkNodeRequest:
       type: object
       properties:
@@ -9556,7 +10713,7 @@ components:
         curriculum_version:
           type: integer
         kind:
-          $ref: '#/components/schemas/KindEnum'
+          $ref: '#/components/schemas/OutcomeKindEnum'
         code:
           type: string
           minLength: 1
@@ -9571,6 +10728,25 @@ components:
           nullable: true
         is_active:
           type: boolean
+    PatchedParticipantRequest:
+      type: object
+      properties:
+        process:
+          type: integer
+        person:
+          type: integer
+        role:
+          $ref: '#/components/schemas/ParticipantRoleEnum'
+        responsibilities:
+          type: string
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
     PatchedPersonRequest:
       type: object
       properties:
@@ -9681,6 +10857,53 @@ components:
           type: string
         is_active:
           type: boolean
+    PatchedQualityProcessRequest:
+      type: object
+      properties:
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/QualityProcessKindEnum'
+          title: Tipo
+        process_type:
+          type: integer
+          nullable: true
+          description: El trámite externo (obligatorio para acreditación y registro
+            calificado).
+        subject_kind:
+          allOf:
+          - $ref: '#/components/schemas/QualitySubjectKindEnum'
+          title: Sujeto
+        program:
+          type: integer
+          nullable: true
+        responsible_unit:
+          type: integer
+        period:
+          type: integer
+          nullable: true
+        name:
+          type: string
+          minLength: 1
+          title: Nombre
+          maxLength: 300
+        description:
+          type: string
+          title: Descripción
+        reference_date:
+          type: string
+          format: date
+          nullable: true
+          title: Fecha de referencia
+          description: Fecha prevista o real de radicación; determina la versión aplicable
+            del marco.
+        planned_start:
+          type: string
+          format: date
+          nullable: true
+        planned_end:
+          type: string
+          format: date
+          nullable: true
     PatchedRegulatoryFrameworkRequest:
       type: object
       properties:
@@ -9791,6 +11014,18 @@ components:
           type: string
           title: Notas de procedencia
           description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
+    PatchedRequirementRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/RequirementStatusEnum'
+        responsible:
+          type: integer
+          nullable: true
+        notes:
+          type: string
+        not_applicable_reason:
+          type: string
     PatchedReviewRequest:
       type: object
       properties:
@@ -9885,6 +11120,9 @@ components:
         id:
           type: integer
           readOnly: true
+        full_name:
+          type: string
+          readOnly: true
         person_type:
           $ref: '#/components/schemas/PersonTypeEnum'
         first_name:
@@ -9907,6 +11145,7 @@ components:
           type: boolean
       required:
       - first_name
+      - full_name
       - id
       - last_name
       - person_type
@@ -9957,6 +11196,18 @@ components:
         * `administrative` - Personal administrativo
         * `academic_support` - Personal de apoyo académico
         * `other` - Otro
+    PinVersionRequest:
+      type: object
+      properties:
+        version:
+          type: integer
+          nullable: true
+        reason:
+          type: string
+          default: ''
+        include_unvalidated:
+          type: boolean
+          default: false
     Plan:
       type: object
       properties:
@@ -10204,6 +11455,289 @@ components:
           default: ''
       required:
       - progress
+    QualityDecisionOutcomeEnum:
+      enum:
+      - granted
+      - renewed
+      - denied
+      - other
+      type: string
+      description: |-
+        * `granted` - Otorgado
+        * `renewed` - Renovado
+        * `denied` - Negado
+        * `other` - Otro (ver notas)
+    QualityProcess:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/QualityProcessKindEnum'
+          title: Tipo
+        process_type:
+          type: integer
+          nullable: true
+          description: El trámite externo (obligatorio para acreditación y registro
+            calificado).
+        process_type_code:
+          type: string
+          readOnly: true
+          nullable: true
+        subject_kind:
+          allOf:
+          - $ref: '#/components/schemas/QualitySubjectKindEnum'
+          title: Sujeto
+        program:
+          type: integer
+          nullable: true
+        program_label:
+          type: string
+          readOnly: true
+          nullable: true
+        responsible_unit:
+          type: integer
+        unit_label:
+          type: string
+          readOnly: true
+        period:
+          type: integer
+          nullable: true
+        name:
+          type: string
+          title: Nombre
+          maxLength: 300
+        description:
+          type: string
+          title: Descripción
+        reference_date:
+          type: string
+          format: date
+          nullable: true
+          title: Fecha de referencia
+          description: Fecha prevista o real de radicación; determina la versión aplicable
+            del marco.
+        planned_start:
+          type: string
+          format: date
+          nullable: true
+        planned_end:
+          type: string
+          format: date
+          nullable: true
+        framework_version:
+          type: integer
+          readOnly: true
+          nullable: true
+        framework_version_label:
+          type: string
+          readOnly: true
+          nullable: true
+        pin_resolution:
+          type: integer
+          readOnly: true
+          nullable: true
+        pin_provisional:
+          type: boolean
+          readOnly: true
+          description: La versión fijada no está publicada o la respuesta fue provisional.
+        pin_reason:
+          type: string
+          readOnly: true
+        evaluation_model:
+          type: integer
+          readOnly: true
+          nullable: true
+        evaluation_model_label:
+          type: string
+          readOnly: true
+          nullable: true
+        evaluation:
+          type: integer
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/QualityProcessStatusEnum'
+          readOnly: true
+        submitted_on:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        external_reference:
+          type: string
+          readOnly: true
+          title: Número de radicado
+        decision:
+          allOf:
+          - $ref: '#/components/schemas/ExternalDecision'
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - decision
+      - evaluation
+      - evaluation_model
+      - evaluation_model_label
+      - external_reference
+      - framework_version
+      - framework_version_label
+      - id
+      - kind
+      - name
+      - pin_provisional
+      - pin_reason
+      - pin_resolution
+      - process_type_code
+      - program_label
+      - status
+      - subject_kind
+      - submitted_on
+      - unit_label
+    QualityProcessKindEnum:
+      enum:
+      - self_evaluation
+      - accreditation
+      - qualified_registration
+      type: string
+      description: |-
+        * `self_evaluation` - Autoevaluación
+        * `accreditation` - Acreditación en alta calidad (CNA)
+        * `qualified_registration` - Registro calificado (MEN)
+    QualityProcessRequest:
+      type: object
+      properties:
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/QualityProcessKindEnum'
+          title: Tipo
+        process_type:
+          type: integer
+          nullable: true
+          description: El trámite externo (obligatorio para acreditación y registro
+            calificado).
+        subject_kind:
+          allOf:
+          - $ref: '#/components/schemas/QualitySubjectKindEnum'
+          title: Sujeto
+        program:
+          type: integer
+          nullable: true
+        responsible_unit:
+          type: integer
+        period:
+          type: integer
+          nullable: true
+        name:
+          type: string
+          minLength: 1
+          title: Nombre
+          maxLength: 300
+        description:
+          type: string
+          title: Descripción
+        reference_date:
+          type: string
+          format: date
+          nullable: true
+          title: Fecha de referencia
+          description: Fecha prevista o real de radicación; determina la versión aplicable
+            del marco.
+        planned_start:
+          type: string
+          format: date
+          nullable: true
+        planned_end:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - kind
+      - name
+      - subject_kind
+    QualityProcessStatusEnum:
+      enum:
+      - draft
+      - planning
+      - active
+      - evidence_collection
+      - evaluation
+      - consolidation
+      - review
+      - approved
+      - submitted
+      - closed
+      - archived
+      - cancelled
+      type: string
+      description: |-
+        * `draft` - Borrador
+        * `planning` - Planeación
+        * `active` - Activo
+        * `evidence_collection` - Recolección de evidencias
+        * `evaluation` - Evaluación
+        * `consolidation` - Consolidación
+        * `review` - Revisión
+        * `approved` - Aprobado
+        * `submitted` - Radicado (trámite externo)
+        * `closed` - Cerrado
+        * `archived` - Archivado
+        * `cancelled` - Cancelado
+    QualitySubjectKindEnum:
+      enum:
+      - program
+      - institution
+      type: string
+      description: |-
+        * `program` - Programa académico
+        * `institution` - Institución
+    Readiness:
+      type: object
+      properties:
+        requirement_count:
+          type: integer
+        by_status:
+          type: object
+          additionalProperties:
+            type: integer
+        ready_percent:
+          type: number
+          format: double
+          nullable: true
+        without_evidence:
+          type: array
+          items:
+            type: string
+        with_unverified_evidence:
+          type: array
+          items:
+            type: string
+        findings:
+          type: object
+          additionalProperties:
+            type: integer
+        pin_provisional:
+          type: boolean
+        transitions:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransitionOption'
+      required:
+      - by_status
+      - findings
+      - pin_provisional
+      - ready_percent
+      - requirement_count
+      - transitions
+      - with_unverified_evidence
+      - without_evidence
     ReasonRequest:
       type: object
       properties:
@@ -10237,7 +11771,7 @@ components:
           format: date
         subject_kind:
           allOf:
-          - $ref: '#/components/schemas/SubjectKindEnum'
+          - $ref: '#/components/schemas/RegulatorySubjectKindEnum'
           default: any
         date_basis:
           allOf:
@@ -10536,6 +12070,16 @@ components:
       - document_type
       - issuing_authority
       - official_name
+    RegulatorySubjectKindEnum:
+      enum:
+      - program
+      - institution
+      - any
+      type: string
+      description: |-
+        * `program` - Programa académico
+        * `institution` - Institución
+        * `any` - Cualquiera
     RegulatoryVerificationStatusEnum:
       enum:
       - pending_validation
@@ -10564,6 +12108,81 @@ components:
         * `implements` - Implementa
         * `develops` - Desarrolla
         * `references` - Referencia
+    Requirement:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        process:
+          type: integer
+          readOnly: true
+        framework_node:
+          type: integer
+          readOnly: true
+        parent:
+          type: integer
+          readOnly: true
+          nullable: true
+        code:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        depth:
+          type: integer
+          readOnly: true
+        position:
+          type: integer
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/RequirementStatusEnum'
+        responsible:
+          type: integer
+          nullable: true
+        notes:
+          type: string
+        not_applicable_reason:
+          type: string
+        evidence_count:
+          type: integer
+          readOnly: true
+          default: 0
+      required:
+      - code
+      - depth
+      - evidence_count
+      - framework_node
+      - id
+      - name
+      - parent
+      - position
+      - process
+    RequirementRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/RequirementStatusEnum'
+        responsible:
+          type: integer
+          nullable: true
+        notes:
+          type: string
+        not_applicable_reason:
+          type: string
+    RequirementStatusEnum:
+      enum:
+      - not_started
+      - in_progress
+      - ready
+      - not_applicable
+      type: string
+      description: |-
+        * `not_started` - Sin iniciar
+        * `in_progress` - En progreso
+        * `ready` - Listo
+        * `not_applicable` - No aplica
     ResolutionRecord:
       type: object
       properties:
@@ -10586,7 +12205,7 @@ components:
           readOnly: true
         subject_kind:
           allOf:
-          - $ref: '#/components/schemas/SubjectKindEnum'
+          - $ref: '#/components/schemas/RegulatorySubjectKindEnum'
           readOnly: true
         date_basis:
           allOf:
@@ -10608,6 +12227,7 @@ components:
         version_label:
           type: string
           readOnly: true
+          nullable: true
         provisional:
           type: boolean
           readOnly: true
@@ -10859,18 +12479,6 @@ components:
       required:
       - role
       - user
-    RoleEnum:
-      enum:
-      - member
-      - chair
-      - secretary
-      - advisor
-      type: string
-      description: |-
-        * `member` - Miembro
-        * `chair` - Presidencia / coordinación
-        * `secretary` - Secretaría
-        * `advisor` - Asesor
     RoleRequest:
       type: object
       properties:
@@ -10978,6 +12586,16 @@ components:
       required:
       - authenticated
       - user
+    SourceEnum:
+      enum:
+      - self_evaluation
+      - peer_visit
+      - external_decision
+      type: string
+      description: |-
+        * `self_evaluation` - Autoevaluación
+        * `peer_visit` - Visita de pares
+        * `external_decision` - Decisión externa
     SourceKindEnum:
       enum:
       - official_instrument
@@ -10988,16 +12606,61 @@ components:
         * `official_instrument` - Instrumento normativo oficial
         * `official_guidance` - Interpretación u orientación oficial
         * `institutional_interpretation` - Interpretación institucional
-    SubjectKindEnum:
-      enum:
-      - program
-      - institution
-      - any
-      type: string
-      description: |-
-        * `program` - Programa académico
-        * `institution` - Institución
-        * `any` - Cualquiera
+    StatusChange:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        from_status:
+          $ref: '#/components/schemas/QualityProcessStatusEnum'
+        to_status:
+          $ref: '#/components/schemas/QualityProcessStatusEnum'
+        notes:
+          type: string
+        actor_username:
+          type: string
+          readOnly: true
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actor_username
+      - from_status
+      - id
+      - occurred_at
+      - to_status
+    TransitionOption:
+      type: object
+      properties:
+        to:
+          type: string
+        blockers:
+          type: array
+          items:
+            type: string
+      required:
+      - blockers
+      - to
+    TransitionRequest:
+      type: object
+      properties:
+        to_status:
+          $ref: '#/components/schemas/QualityProcessStatusEnum'
+        notes:
+          type: string
+          default: ''
+        submitted_on:
+          type: string
+          format: date
+          nullable: true
+        external_reference:
+          type: string
+          default: ''
+          maxLength: 120
+      required:
+      - to_status
     UnitReorganization:
       type: object
       properties:

@@ -61,6 +61,8 @@ interface Props {
   pageSize?: number;
   /** Increment to force a reload after changes made elsewhere. */
   refreshKey?: number;
+  /** Values always added to the create payload (e.g. the parent record's id). */
+  fixedValues?: Row;
 }
 
 export function display(value: unknown): string {
@@ -154,6 +156,7 @@ export default function ResourceList({
   rowActions,
   pageSize = 10,
   refreshKey = 0,
+  fixedValues,
 }: Props) {
   const { t } = useTranslation();
   const { can } = useAccess();
@@ -207,7 +210,7 @@ export default function ResourceList({
     try {
       await apiRequest(endpoint.split("?")[0] ?? endpoint, {
         method: "POST",
-        body: buildPayload(new FormData(event.currentTarget), fields),
+        body: { ...buildPayload(new FormData(event.currentTarget), fields), ...fixedValues },
       });
       setShowForm(false);
       reload();

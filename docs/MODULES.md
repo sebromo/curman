@@ -17,7 +17,8 @@ dependencies and the foundational flag). "Foundational" modules cannot be disabl
 | `evaluation_engine` | functional | Versioned evaluation models and weighted criteria, evaluations, scores, immutable calculation snapshots, controlled recalculation | organization, regulatory_framework |
 | `curriculum` | functional | Programs, curriculum versions (immutable once published), courses/prerequisites, version comparison, curricular reviews | organization |
 | `learning_outcomes` | functional | RAP/RAA, configurable contribution levels, mappings, assessments, coverage/gap report | curriculum |
-| `improvement_plans` | functional | Plans, actions, progress history, verification (needs linked evidence), overdue/summary selectors | organization, evidence |
+| `improvement_plans` | functional | Plans, actions, progress history, verification (needs linked evidence), overdue/summary selectors; public `create_plan`/`add_action` services | organization, evidence |
+| `quality_processes` | functional | Self-evaluation, CNA accreditation and MEN qualified-registration processes: lifecycle with guarded transitions and history, framework-version pin with recorded applicability answer, requirements mapped from the pinned version (evidence attached per requirement), participants, findings, readiness, submission dossier, external decision and recommendations, improvement plans from findings. See [QUALITY-PROCESSES.md](QUALITY-PROCESSES.md) | organization, regulatory_framework, curriculum, evidence, evaluation_engine, improvement_plans |
 | `common` (not a module) | support | Liveness/readiness endpoints, request-id middleware, exception handler, immutability helper | — |
 
 `identity` deliberately has no institutional-person model: accounts and people are separate
@@ -25,11 +26,9 @@ concepts linked only through `organization.UserPersonLink`.
 
 ## Planned (not implemented)
 
-Self-evaluation, high-quality accreditation and qualified-registration *processes* (workflows,
-applicability rules), surveys, indicators and reporting/exports, SIS/LMS integrations,
-notifications, institutional configuration screens, and validated regulatory content (the bundled
-baseline is pending validation; characteristics/aspects of the CNA models and MEN quality
-conditions are not loaded). See "Known limitations" in `docs/ARCHITECTURE.md`.
+Surveys, indicators and reporting/exports, SIS/LMS integrations, notifications, and validated
+regulatory content (the bundled baseline is pending validation; no MEN applicability rules, no
+aspects or weights of the CNA models). See "Known limitations" in `docs/ARCHITECTURE.md`.
 
 ## Rules for adding a module
 

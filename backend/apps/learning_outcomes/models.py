@@ -3,8 +3,7 @@ from typing import Any
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
-from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _l
+from django.utils.translation import gettext_lazy as _
 
 from common.immutability import ensure_parent_editable
 
@@ -28,8 +27,8 @@ class ContributionLevel(models.Model):
 
 
 class Kind(models.TextChoices):
-    RAP = "rap", _l("Program learning outcome (RAP)")
-    RAA = "raa", _l("Course learning outcome (RAA)")
+    RAP = "rap", _("Program learning outcome (RAP)")
+    RAA = "raa", _("Course learning outcome (RAA)")
 
 
 class LearningOutcome(models.Model):

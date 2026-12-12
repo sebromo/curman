@@ -1,0 +1,145 @@
+{
+  "title": "Quality processes",
+  "intro": "Self-evaluation, high-quality accreditation (CNA) and qualified registration (MEN). CurMan prepares and documents the processes; filing with the CNA or MEN happens in their systems and is only recorded here.",
+  "kind": {
+    "self_evaluation": "Self-evaluation",
+    "accreditation": "High-quality accreditation",
+    "qualified_registration": "Qualified registration"
+  },
+  "subject": {
+    "program": "Academic program",
+    "institution": "Institution"
+  },
+  "status": {
+    "draft": "Draft",
+    "planning": "Planning",
+    "active": "Active",
+    "evidence_collection": "Evidence collection",
+    "evaluation": "Evaluation",
+    "consolidation": "Consolidation",
+    "review": "Review",
+    "approved": "Approved",
+    "submitted": "Filed",
+    "closed": "Closed",
+    "archived": "Archived",
+    "cancelled": "Cancelled"
+  },
+  "requirementStatus": {
+    "not_started": "Not started",
+    "in_progress": "In progress",
+    "ready": "Ready",
+    "not_applicable": "Not applicable"
+  },
+  "findingKind": {
+    "strength": "Strength",
+    "weakness": "Weakness / improvement opportunity",
+    "recommendation": "External recommendation",
+    "observation": "Observation"
+  },
+  "role": {
+    "coordinator": "Coordinator",
+    "member": "Committee member",
+    "evaluator": "Evaluator",
+    "reviewer": "Reviewer",
+    "informant": "Informant (students, graduates, employers…)",
+    "external_peer": "External peer"
+  },
+  "outcome": {
+    "granted": "Granted",
+    "renewed": "Renewed",
+    "denied": "Denied",
+    "other": "Other"
+  },
+  "columns": {
+    "name": "Name",
+    "kind": "Kind",
+    "subject": "Subject",
+    "program": "Program",
+    "unit": "Responsible unit",
+    "status": "Status",
+    "version": "Framework version",
+    "referenceDate": "Reference (filing) date",
+    "procedure": "Procedure",
+    "description": "Description",
+    "evaluationModel": "Evaluation model",
+    "externalReference": "Filing number",
+    "code": "Code",
+    "evidence": "Evidence",
+    "person": "Person",
+    "role": "Role",
+    "responsibilities": "Responsibilities",
+    "requirement": "Requirement",
+    "plan": "Improvement plan"
+  },
+  "actions": {
+    "open": "Open",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "sections": {
+    "requirements": "Framework requirements",
+    "participants": "Participants",
+    "findings": "Findings",
+    "history": "Status history"
+  },
+  "version": {
+    "title": "Framework version",
+    "help": "Without a manual version, the applicability engine's answer for the reference date is used and recorded. Choosing another version requires a justification. An unpublished version makes the process provisional and blocks its approval.",
+    "manual": "Version (identifier, optional)",
+    "reason": "Justification",
+    "includeUnvalidated": "Allow content pending validation (provisional)",
+    "pin": "Pin version",
+    "none": "Not pinned",
+    "provisional": "(provisional)"
+  },
+  "readiness": {
+    "title": "Readiness",
+    "summary": "{{total}} requirements; {{percent}} % ready.",
+    "withoutEvidence_one": "{{count}} applicable requirement has no evidence.",
+    "withoutEvidence_other": "{{count}} applicable requirements have no evidence.",
+    "unverifiedEvidence_one": "{{count}} requirement has unverified evidence.",
+    "unverifiedEvidence_other": "{{count}} requirements have unverified evidence."
+  },
+  "transitions": {
+    "title": "Next step",
+    "to": "Move to “{{status}}”",
+    "notes": "Reason",
+    "submittedOn": "Filing date",
+    "externalReference": "Filing number",
+    "noExternalFiling": "Filing with the CNA or MEN happens outside CurMan; record the date and number here."
+  },
+  "requirements": {
+    "map": "Load requirements of the pinned version",
+    "statusFor": "Status of {{code}}",
+    "naReason": "Why does it not apply?"
+  },
+  "plan": {
+    "title": "Create improvement plan",
+    "help": "Enter the numbers of the findings (weaknesses or recommendations) separated by commas; each becomes an action.",
+    "findings": "Findings",
+    "name": "Plan title",
+    "start": "Start",
+    "end": "End",
+    "create": "Create plan"
+  },
+  "decision": {
+    "title": "Authority decision",
+    "outcome": "Decision",
+    "number": "Resolution number",
+    "date": "Resolution date",
+    "years": "Validity (years)",
+    "until": "Valid until",
+    "recommendations": "Recommendations (one per line)",
+    "notes": "Notes",
+    "save": "Record decision",
+    "recorded": "Decision recorded: {{outcome}}, resolution {{number}} of {{date}}."
+  },
+  "history": {
+    "empty": "No status changes."
+  },
+  "errors": {
+    "failed": "The operation could not be completed.",
+    "load": "The process could not be loaded."
+  }
+}

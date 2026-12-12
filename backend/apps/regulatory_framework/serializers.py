@@ -313,7 +313,9 @@ class ApplicabilityResolutionSerializer(serializers.Serializer[Any]):
 
 class ResolutionRecordSerializer(serializers.ModelSerializer[ResolutionRecord]):
     process_type_code = serializers.CharField(source="process_type.code", read_only=True)
-    version_label = serializers.CharField(source="version.__str__", read_only=True, default=None)
+    version_label = serializers.CharField(
+        source="version.__str__", read_only=True, default=None, allow_null=True
+    )
     recorded_by_username = serializers.CharField(source="recorded_by.username", read_only=True)
 
     class Meta:
