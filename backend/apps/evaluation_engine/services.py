@@ -19,7 +19,10 @@ from .models import (
     EvaluationResult,
     EvaluationScore,
     EvaluationStatus,
+    EvaluatorAssignment,
     ModelStatus,
+    ResultBand,
+    ScaleLevel,
 )
 
 
@@ -43,13 +46,43 @@ def validate_model_weights(model: EvaluationModel) -> list[str]:
     return problems
 
 
+def validate_scale(model: EvaluationModel) -> list[str]:
+    """Problems with the optional discrete levels and result bands of a model."""
+    problems = []
+    for level in model.levels.all():
+        if not model.scale_min <= level.value <= model.scale_max:
+            problems.append(
+                _("Scale level %(value)s is outside the scale %(min)s to %(max)s.")
+                % {"value": level.value, "min": model.scale_min, "max": model.scale_max}
+            )
+    previous: ResultBand | None = None
+    for band in model.bands.order_by("min_value"):
+        if band.min_value < model.scale_min or band.max_value > model.scale_max:
+            problems.append(
+                _("Result band %(code)s is outside the scale %(min)s to %(max)s.")
+                % {"code": band.code, "min": model.scale_min, "max": model.scale_max}
+            )
+        if previous is not None and band.min_value <= previous.max_value:
+            problems.append(
+                _("Result bands %(a)s and %(b)s overlap.") % {"a": previous.code, "b": band.code}
+            )
+        previous = band
+    return problems
+
+
+def band_for(bands: list[ResultBand], total: Decimal | None) -> ResultBand | None:
+    if total is None:
+        return None
+    return next((b for b in bands if b.min_value <= total <= b.max_value), None)
+
+
 @transaction.atomic
 def publish_model(*, model_id: int, actor: User) -> EvaluationModel:
     require(actor, "evaluation_engine.publish_evaluationmodel")
     model = EvaluationModel.objects.select_for_update().get(pk=model_id)
     if model.status != ModelStatus.DRAFT:
         raise ValidationError(_("Only draft models can be published."))
-    problems = validate_model_weights(model)
+    problems = validate_model_weights(model) + validate_scale(model)
     if problems:
         raise ValidationError(problems)
     model.status = ModelStatus.PUBLISHED
@@ -91,6 +124,23 @@ def new_model_version(*, model_id: int, actor: User) -> EvaluationModel:
             weight=c.weight,
             position=c.position,
             framework_node=c.framework_node,
+        )
+    for level in source.levels.all():
+        ScaleLevel.objects.create(
+            model=draft,
+            value=level.value,
+            label=level.label,
+            label_en=level.label_en,
+            description=level.description,
+        )
+    for band in source.bands.all():
+        ResultBand.objects.create(
+            model=draft,
+            code=band.code,
+            label=band.label,
+            label_en=band.label_en,
+            min_value=band.min_value,
+            max_value=band.max_value,
         )
     audit.record(actor=actor, action="evaluation.new_version", entity=draft)
     return draft
@@ -139,12 +189,16 @@ def record_score(
         raise ValidationError(_("The criterion does not belong to the evaluation's model."))
     if criterion.children.exists():
         raise ValidationError(_("Only leaf criteria can be scored."))
-    if (
-        applicable
-        and value is not None
-        and not evaluation.model.scale_min <= value <= evaluation.model.scale_max
-    ):
-        raise ValidationError(_("The value is outside the model's scale."))
+    _ensure_assigned(evaluation, criterion, actor)
+    if applicable and value is not None:
+        if not evaluation.model.scale_min <= value <= evaluation.model.scale_max:
+            raise ValidationError(_("The value is outside the model's scale."))
+        levels = list(evaluation.model.levels.values_list("value", flat=True))
+        if levels and value not in levels:
+            raise ValidationError(
+                _("The value must be one of the scale levels: %(levels)s.")
+                % {"levels": ", ".join(str(v) for v in levels)}
+            )
     score, _created = EvaluationScore.objects.update_or_create(
         evaluation=evaluation,
         criterion=criterion,
@@ -162,6 +216,77 @@ def record_score(
         changes={"criterion": criterion.code, "value": str(value), "applicable": applicable},
     )
     return score
+
+
+def _ensure_assigned(evaluation: Evaluation, criterion: EvaluationCriterion, actor: User) -> None:
+    active = evaluation.assignments.filter(is_active=True)
+    if not active.exists():
+        return  # no assignments: anyone with change permission on the unit may score
+    covered: set[int | None] = {None}
+    node: EvaluationCriterion | None = criterion
+    while node is not None:
+        covered.add(node.pk)
+        node = node.parent
+    ids = list(active.filter(evaluator=actor).values_list("criterion_id", flat=True))
+    if not any(cid in covered for cid in ids):
+        raise ValidationError(_("You are not assigned to evaluate this criterion."))
+
+
+@transaction.atomic
+def assign_evaluator(
+    *, evaluation_id: int, evaluator_id: int, criterion_id: int | None, actor: User
+) -> EvaluatorAssignment:
+    evaluation = (
+        Evaluation.objects.select_for_update().select_related("subject_unit").get(pk=evaluation_id)
+    )
+    require(actor, "evaluation_engine.assign_evaluator", evaluation.subject_unit)
+    if evaluation.status != EvaluationStatus.OPEN:
+        raise ValidationError(_("The evaluation is closed."))
+    evaluator = User.objects.get(pk=evaluator_id)
+    if not evaluator.is_active:
+        raise ValidationError(_("Inactive users cannot be assigned."))
+    from apps.access_control.services import has_permission
+
+    if not has_permission(
+        evaluator, "evaluation_engine.change_evaluation", evaluation.subject_unit
+    ):
+        raise ValidationError(_("The user has no permission to score evaluations for this unit."))
+    criterion = None
+    if criterion_id is not None:
+        criterion = EvaluationCriterion.objects.get(pk=criterion_id)
+        if criterion.model_id != evaluation.model_id:
+            raise ValidationError(_("The criterion does not belong to the evaluation's model."))
+    if EvaluatorAssignment.objects.filter(
+        evaluation=evaluation, evaluator=evaluator, criterion=criterion, is_active=True
+    ).exists():
+        raise ValidationError(_("This assignment already exists."))
+    assignment = EvaluatorAssignment.objects.create(
+        evaluation=evaluation, evaluator=evaluator, criterion=criterion, assigned_by=actor
+    )
+    audit.record(
+        actor=actor,
+        action="evaluation.assign",
+        entity=assignment,
+        changes={"evaluator": evaluator.username, "criterion": criterion and criterion.code},
+    )
+    return assignment
+
+
+@transaction.atomic
+def end_assignment(*, assignment_id: int, actor: User) -> EvaluatorAssignment:
+    assignment = (
+        EvaluatorAssignment.objects.select_for_update()
+        .select_related("evaluation__subject_unit")
+        .get(pk=assignment_id)
+    )
+    require(actor, "evaluation_engine.assign_evaluator", assignment.evaluation.subject_unit)
+    if not assignment.is_active:
+        raise ValidationError(_("The assignment has already ended."))
+    assignment.is_active = False
+    assignment.ended_at = timezone.now()
+    assignment.save(update_fields=["is_active", "ended_at"])
+    audit.record(actor=actor, action="evaluation.unassign", entity=assignment)
+    return assignment
 
 
 def _compute(evaluation: Evaluation) -> tuple[calculation.CalculationOutput, dict[str, Any]]:
@@ -213,6 +338,19 @@ def _compute(evaluation: Evaluation) -> tuple[calculation.CalculationOutput, dic
             }
             for k, s in scores.items()
         ],
+        "levels": [
+            {"value": str(lv.value), "label": lv.label, "description": lv.description}
+            for lv in model.levels.all()
+        ],
+        "bands": [
+            {
+                "code": b.code,
+                "label": b.label,
+                "min": str(b.min_value),
+                "max": str(b.max_value),
+            }
+            for b in model.bands.all()
+        ],
         "nodes": calculation.explain(output, model.decimals),
     }
     return output, snapshot
@@ -228,6 +366,8 @@ def _store_result(
         else calculation.quantize(output.total, evaluation.model.decimals)
     )
     snapshot["total"] = None if total is None else str(total)
+    band = band_for(list(evaluation.model.bands.all()), total)
+    snapshot["band"] = None if band is None else {"code": band.code, "label": band.label}
     sequence = (
         evaluation.results.order_by("-sequence").values_list("sequence", flat=True).first() or 0
     ) + 1

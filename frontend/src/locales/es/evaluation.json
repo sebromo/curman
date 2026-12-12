@@ -20,7 +20,75 @@
     "scaleMin": "Escala mínima",
     "scaleMax": "Escala máxima",
     "model": "Modelo publicado",
-    "subjectUnit": "Unidad evaluada"
+    "subjectUnit": "Unidad evaluada",
+    "description": "Descripción",
+    "decimals": "Decimales del resultado",
+    "missingPolicy": "Puntajes faltantes"
   },
-  "actions": { "publish": "Publicar", "calculate": "Calcular", "close": "Cerrar" }
+  "actions": {
+    "publish": "Publicar",
+    "calculate": "Calcular",
+    "close": "Cerrar",
+    "open": "Abrir",
+    "newVersion": "Nueva versión",
+    "closePanel": "Cerrar panel"
+  },
+  "intro": "Los modelos son versionados: una versión publicada queda inmutable y las evaluaciones conservan la versión, los pesos y los insumos exactos usados en cada cálculo. Ver la metodología en la documentación.",
+  "enums": {
+    "modelStatus": {
+      "draft": "Borrador",
+      "published": "Publicado"
+    },
+    "evaluationStatus": {
+      "open": "Abierta",
+      "closed": "Cerrada"
+    },
+    "missingPolicy": {
+      "ignore": "Ignorar y redistribuir pesos",
+      "zero": "Tomar como el mínimo de la escala",
+      "error": "Impedir el cálculo"
+    }
+  },
+  "model": {
+    "locked": "Versión publicada: su estructura no se puede modificar. Cree una nueva versión para cambiarla.",
+    "criteria": "Criterios",
+    "parent": "Criterio padre",
+    "weight": "Peso (%)",
+    "levels": "Niveles de la escala",
+    "value": "Valor",
+    "label": "Etiqueta",
+    "description": "Descriptor",
+    "bands": "Bandas de interpretación del resultado",
+    "min": "Desde",
+    "max": "Hasta"
+  },
+  "detail": {
+    "loadFailed": "No fue posible cargar la evaluación.",
+    "saveFailed": "No fue posible guardar.",
+    "loading": "Cargando…",
+    "noCriteria": "El modelo no tiene criterios calificables.",
+    "progress": "{{done}} de {{total}} criterios calificados ({{percent}}).",
+    "missing": "Faltan: {{codes}}.",
+    "value": "Valor",
+    "valueFor": "Valor de {{name}}",
+    "applicable": "Aplica",
+    "applicableFor": "{{name}} aplica",
+    "narrative": "Juicio",
+    "narrativeFor": "Juicio sobre {{name}}",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "assignments": "Evaluadores asignados",
+    "evaluator": "Evaluador",
+    "scope": "Criterio",
+    "allCriteria": "Todos los criterios",
+    "active": "Activa",
+    "ended": "Finalizada",
+    "end": "Finalizar",
+    "band": "Interpretación",
+    "yes": "Sí",
+    "no": "No",
+    "reason": "Motivo",
+    "calculatedAt": "Calculado",
+    "saveFor": "Guardar {{name}}"
+  }
 }

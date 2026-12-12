@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 13:51-0500\n"
+"POT-Creation-Date: 2026-12-12 14:00-0500\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -174,11 +174,11 @@ msgstr "Cambio de estado no válido."
 msgid "A published curriculum version is immutable."
 msgstr "Una versión curricular publicada es inmutable."
 
-#: apps/curriculum/models.py:152 apps/evaluation_engine/models.py:137
+#: apps/curriculum/models.py:152 apps/evaluation_engine/models.py:204
 msgid "Open"
 msgstr "Abierta"
 
-#: apps/curriculum/models.py:153 apps/evaluation_engine/models.py:138
+#: apps/curriculum/models.py:153 apps/evaluation_engine/models.py:205
 #: apps/improvement_plans/models.py:19 apps/quality_processes/models.py:37
 msgid "Closed"
 msgstr "Cerrado"
@@ -231,61 +231,104 @@ msgstr "Un modelo de evaluación publicado es inmutable."
 msgid "The parent criterion belongs to a different model."
 msgstr "El criterio superior pertenece a otro modelo."
 
-#: apps/evaluation_engine/models.py:210
+#: apps/evaluation_engine/models.py:311
 msgid "Calculation results are immutable."
 msgstr "Los resultados de cálculo son inmutables."
 
-#: apps/evaluation_engine/models.py:214
+#: apps/evaluation_engine/models.py:315
 msgid "Calculation results cannot be deleted."
 msgstr "Los resultados de cálculo no pueden eliminarse."
 
-#: apps/evaluation_engine/services.py:31
+#: apps/evaluation_engine/services.py:34
 msgid "The model has no criteria."
 msgstr "El modelo no tiene criterios."
 
-#: apps/evaluation_engine/services.py:38
+#: apps/evaluation_engine/services.py:41
 msgid "top level"
 msgstr "nivel superior"
 
-#: apps/evaluation_engine/services.py:40
+#: apps/evaluation_engine/services.py:43
 #, python-format
 msgid "Weights under %(where)s sum to %(total)s, expected 100."
 msgstr "Los pesos bajo %(where)s suman %(total)s; se esperaba 100."
 
-#: apps/evaluation_engine/services.py:51
+#: apps/evaluation_engine/services.py:55
+#, python-format
+msgid "Scale level %(value)s is outside the scale %(min)s to %(max)s."
+msgstr "El nivel %(value)s está fuera de la escala de %(min)s a %(max)s."
+
+#: apps/evaluation_engine/services.py:62
+#, python-format
+msgid "Result band %(code)s is outside the scale %(min)s to %(max)s."
+msgstr "La banda %(code)s está fuera de la escala de %(min)s a %(max)s."
+
+#: apps/evaluation_engine/services.py:67
+#, python-format
+msgid "Result bands %(a)s and %(b)s overlap."
+msgstr "Las bandas %(a)s y %(b)s se superponen."
+
+#: apps/evaluation_engine/services.py:84
 msgid "Only draft models can be published."
 msgstr "Solo los modelos en borrador pueden publicarse."
 
-#: apps/evaluation_engine/services.py:105
+#: apps/evaluation_engine/services.py:155
 msgid "Evaluations require a published model."
 msgstr "Las evaluaciones requieren un modelo publicado."
 
-#: apps/evaluation_engine/services.py:136
+#: apps/evaluation_engine/services.py:186
+#: apps/evaluation_engine/services.py:244
 msgid "The evaluation is closed."
 msgstr "La evaluación está cerrada."
 
-#: apps/evaluation_engine/services.py:139
+#: apps/evaluation_engine/services.py:189
+#: apps/evaluation_engine/services.py:258
 msgid "The criterion does not belong to the evaluation's model."
 msgstr "El criterio no pertenece al modelo de la evaluación."
 
-#: apps/evaluation_engine/services.py:141
+#: apps/evaluation_engine/services.py:191
 msgid "Only leaf criteria can be scored."
 msgstr "Solo los criterios de último nivel pueden calificarse."
 
-#: apps/evaluation_engine/services.py:147
+#: apps/evaluation_engine/services.py:195
 msgid "The value is outside the model's scale."
 msgstr "El valor está fuera de la escala del modelo."
 
-#: apps/evaluation_engine/services.py:185
+#: apps/evaluation_engine/services.py:199
+#, python-format
+msgid "The value must be one of the scale levels: %(levels)s."
+msgstr "El valor debe ser uno de los niveles de la escala: %(levels)s."
+
+#: apps/evaluation_engine/services.py:232
+msgid "You are not assigned to evaluate this criterion."
+msgstr "Usted no está asignado para evaluar este criterio."
+
+#: apps/evaluation_engine/services.py:247
+msgid "Inactive users cannot be assigned."
+msgstr "No se pueden asignar usuarios inactivos."
+
+#: apps/evaluation_engine/services.py:253
+msgid "The user has no permission to score evaluations for this unit."
+msgstr ""
+"El usuario no tiene permiso para calificar evaluaciones de esta unidad."
+
+#: apps/evaluation_engine/services.py:262
+msgid "This assignment already exists."
+msgstr "Esta asignación ya existe."
+
+#: apps/evaluation_engine/services.py:284
+msgid "The assignment has already ended."
+msgstr "La asignación ya finalizó."
+
+#: apps/evaluation_engine/services.py:310
 #, python-format
 msgid "Missing scores: %(codes)s."
 msgstr "Faltan calificaciones: %(codes)s."
 
-#: apps/evaluation_engine/services.py:256
+#: apps/evaluation_engine/services.py:396
 msgid "A reason is required to recalculate a closed evaluation."
 msgstr "Se requiere un motivo para recalcular una evaluación cerrada."
 
-#: apps/evaluation_engine/services.py:278
+#: apps/evaluation_engine/services.py:418
 msgid "The evaluation is already closed."
 msgstr "La evaluación ya está cerrada."
 

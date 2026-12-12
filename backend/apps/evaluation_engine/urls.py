@@ -10,13 +10,16 @@ from rest_framework.routers import DefaultRouter
 
 from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet
 
-from . import services
+from . import selectors, services
 from .models import (
     Evaluation,
     EvaluationCriterion,
     EvaluationModel,
     EvaluationResult,
     EvaluationScore,
+    EvaluatorAssignment,
+    ResultBand,
+    ScaleLevel,
 )
 
 MODULE = "evaluation_engine"
@@ -59,6 +62,56 @@ class CriterionSerializer(serializers.ModelSerializer[EvaluationCriterion]):
             "position",
             "framework_node",
         ]
+
+
+class ScaleLevelSerializer(serializers.ModelSerializer[ScaleLevel]):
+    class Meta:
+        model = ScaleLevel
+        fields = ["id", "model", "value", "label", "label_en", "description"]
+
+
+class ResultBandSerializer(serializers.ModelSerializer[ResultBand]):
+    class Meta:
+        model = ResultBand
+        fields = ["id", "model", "code", "label", "label_en", "min_value", "max_value"]
+
+
+class AssignmentSerializer(serializers.ModelSerializer[EvaluatorAssignment]):
+    evaluator_username = serializers.CharField(source="evaluator.username", read_only=True)
+    criterion_code = serializers.CharField(
+        source="criterion.code", read_only=True, default=None, allow_null=True
+    )
+
+    class Meta:
+        model = EvaluatorAssignment
+        fields = [
+            "id",
+            "evaluation",
+            "evaluator",
+            "evaluator_username",
+            "criterion",
+            "criterion_code",
+            "is_active",
+            "assigned_by",
+            "assigned_at",
+            "ended_at",
+        ]
+        read_only_fields = ["is_active", "assigned_by", "assigned_at", "ended_at"]
+
+
+class EvaluatorCountSerializer(serializers.Serializer[None]):
+    evaluator = serializers.CharField()
+    count = serializers.IntegerField()
+
+
+class ProgressSerializer(serializers.Serializer[None]):
+    leaf_count = serializers.IntegerField()
+    scored = serializers.IntegerField()
+    not_applicable = serializers.IntegerField()
+    missing = serializers.ListField(child=serializers.CharField())
+    percent = serializers.FloatField()
+    by_evaluator = EvaluatorCountSerializer(many=True)
+    active_assignments = serializers.IntegerField()
 
 
 class EvaluationSerializer(serializers.ModelSerializer[Evaluation]):
@@ -107,6 +160,12 @@ class ReasonSerializer(serializers.Serializer[None]):
 
 
 class ResultSerializer(serializers.ModelSerializer[EvaluationResult]):
+    band_label = serializers.SerializerMethodField()
+
+    def get_band_label(self, obj: EvaluationResult) -> str | None:
+        band = obj.snapshot.get("band") if isinstance(obj.snapshot, dict) else None
+        return band.get("label") if isinstance(band, dict) else None
+
     class Meta:
         model = EvaluationResult
         fields = [
@@ -114,6 +173,7 @@ class ResultSerializer(serializers.ModelSerializer[EvaluationResult]):
             "evaluation",
             "sequence",
             "total",
+            "band_label",
             "snapshot",
             "is_final",
             "reason",
@@ -161,6 +221,68 @@ class CriterionViewSet(ScopedViewSet):
     }
 
 
+_MODEL_PARTS_PERMISSIONS = {
+    "create": "evaluation_engine.add_evaluationmodel",
+    "update": "evaluation_engine.change_evaluationmodel",
+    "partial_update": "evaluation_engine.change_evaluationmodel",
+    "list": "evaluation_engine.view_evaluationmodel",
+    "retrieve": "evaluation_engine.view_evaluationmodel",
+}
+
+
+class ScaleLevelViewSet(ScopedViewSet):
+    """Discrete levels of a draft model's scale; frozen once the model is published."""
+
+    module_code = MODULE
+    queryset = ScaleLevel.objects.all()
+    serializer_class = ScaleLevelSerializer
+    filter_fields = ("model",)
+    action_permissions = _MODEL_PARTS_PERMISSIONS
+
+
+class ResultBandViewSet(ScopedViewSet):
+    """Qualitative bands of a draft model; frozen once the model is published."""
+
+    module_code = MODULE
+    queryset = ResultBand.objects.all()
+    serializer_class = ResultBandSerializer
+    filter_fields = ("model",)
+    action_permissions = _MODEL_PARTS_PERMISSIONS
+
+
+class AssignmentViewSet(ScopedViewSet):
+    module_code = MODULE
+    queryset = EvaluatorAssignment.objects.select_related(
+        "evaluation__subject_unit", "evaluator", "criterion"
+    )
+    serializer_class = AssignmentSerializer
+    unit_field = "evaluation__subject_unit"
+    filter_fields = ("evaluation", "evaluator", "is_active")
+    http_method_names = ["get", "post", "head", "options"]
+    action_permissions = {
+        "create": "evaluation_engine.assign_evaluator",
+        "end": "evaluation_engine.assign_evaluator",
+        "list": "evaluation_engine.view_evaluation",
+        "retrieve": "evaluation_engine.view_evaluation",
+    }
+
+    def perform_create(self, serializer: Any) -> None:
+        d = serializer.validated_data
+        criterion = d.get("criterion")
+        serializer.instance = services.assign_evaluator(
+            evaluation_id=d["evaluation"].pk,
+            evaluator_id=d["evaluator"].pk,
+            criterion_id=criterion.pk if criterion else None,
+            actor=self.actor,
+        )
+
+    @extend_schema(request=None, responses=AssignmentSerializer)
+    @action(detail=True, methods=["post"])
+    def end(self, request: Request, pk: str | None = None) -> Response:
+        assignment = services.end_assignment(assignment_id=self.get_object().pk, actor=self.actor)
+        return Response(self.get_serializer(assignment).data)
+
+
 class EvaluationViewSet(ScopedViewSet):
     module_code = MODULE
     queryset = Evaluation.objects.select_related("model", "subject_unit")
@@ -173,7 +295,13 @@ class EvaluationViewSet(ScopedViewSet):
         "score": "evaluation_engine.change_evaluation",
         "calculate": "evaluation_engine.change_evaluation",
         "close": "evaluation_engine.close_evaluation",
+        "progress": "evaluation_engine.view_evaluation",
     }
+
+    @extend_schema(responses=ProgressSerializer)
+    @action(detail=True, methods=["get"])
+    def progress(self, request: Request, pk: str | None = None) -> Response:
+        return Response(selectors.progress(self.get_object()))
 
     def perform_create(self, serializer: Any) -> None:
         d = serializer.validated_data
@@ -244,6 +372,9 @@ class ResultViewSet(ScopedReadOnlyViewSet):
 router = DefaultRouter()
 router.register("models", EvaluationModelViewSet, basename="evaluation-model")
 router.register("criteria", CriterionViewSet, basename="evaluation-criterion")
+router.register("levels", ScaleLevelViewSet, basename="evaluation-level")
+router.register("bands", ResultBandViewSet, basename="evaluation-band")
+router.register("assignments", AssignmentViewSet, basename="evaluation-assignment")
 router.register("evaluations", EvaluationViewSet, basename="evaluation")
 router.register("scores", ScoreViewSet, basename="evaluation-score")
 router.register("results", ResultViewSet, basename="evaluation-result")

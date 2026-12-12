@@ -20,7 +20,75 @@
     "scaleMin": "Scale minimum",
     "scaleMax": "Scale maximum",
     "model": "Published model",
-    "subjectUnit": "Evaluated unit"
+    "subjectUnit": "Evaluated unit",
+    "description": "Description",
+    "decimals": "Result decimals",
+    "missingPolicy": "Missing scores"
   },
-  "actions": { "publish": "Publish", "calculate": "Calculate", "close": "Close" }
+  "actions": {
+    "publish": "Publish",
+    "calculate": "Calculate",
+    "close": "Close",
+    "open": "Open",
+    "newVersion": "New version",
+    "closePanel": "Close panel"
+  },
+  "intro": "Models are versioned: a published version is immutable and evaluations keep the exact version, weights and inputs used in every calculation. See the methodology in the documentation.",
+  "enums": {
+    "modelStatus": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "evaluationStatus": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "missingPolicy": {
+      "ignore": "Ignore and redistribute weights",
+      "zero": "Treat as the scale minimum",
+      "error": "Block the calculation"
+    }
+  },
+  "model": {
+    "locked": "Published version: its structure cannot be changed. Create a new version to change it.",
+    "criteria": "Criteria",
+    "parent": "Parent criterion",
+    "weight": "Weight (%)",
+    "levels": "Scale levels",
+    "value": "Value",
+    "label": "Label",
+    "description": "Descriptor",
+    "bands": "Result interpretation bands",
+    "min": "From",
+    "max": "To"
+  },
+  "detail": {
+    "loadFailed": "Could not load the evaluation.",
+    "saveFailed": "Could not save.",
+    "loading": "Loading…",
+    "noCriteria": "The model has no scorable criteria.",
+    "progress": "{{done}} of {{total}} criteria scored ({{percent}}).",
+    "missing": "Missing: {{codes}}.",
+    "value": "Value",
+    "valueFor": "Value for {{name}}",
+    "applicable": "Applies",
+    "applicableFor": "{{name}} applies",
+    "narrative": "Judgement",
+    "narrativeFor": "Judgement on {{name}}",
+    "save": "Save",
+    "saved": "Saved",
+    "assignments": "Assigned evaluators",
+    "evaluator": "Evaluator",
+    "scope": "Criterion",
+    "allCriteria": "All criteria",
+    "active": "Active",
+    "ended": "Ended",
+    "end": "End",
+    "band": "Interpretation",
+    "yes": "Yes",
+    "no": "No",
+    "reason": "Reason",
+    "calculatedAt": "Calculated",
+    "saveFor": "Save {{name}}"
+  }
 }

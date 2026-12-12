@@ -919,6 +919,225 @@ paths:
               schema:
                 $ref: '#/components/schemas/Version'
           description: ''
+  /api/v1/evaluation/assignments/:
+    get:
+      operationId: v1_evaluation_assignments_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAssignmentList'
+          description: ''
+    post:
+      operationId: v1_evaluation_assignments_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignmentRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+          description: ''
+  /api/v1/evaluation/assignments/{id}/:
+    get:
+      operationId: v1_evaluation_assignments_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este evaluator assignment.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+          description: ''
+  /api/v1/evaluation/assignments/{id}/end/:
+    post:
+      operationId: v1_evaluation_assignments_end_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este evaluator assignment.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+          description: ''
+  /api/v1/evaluation/bands/:
+    get:
+      operationId: v1_evaluation_bands_list
+      description: Qualitative bands of a draft model; frozen once the model is published.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResultBandList'
+          description: ''
+    post:
+      operationId: v1_evaluation_bands_create
+      description: Qualitative bands of a draft model; frozen once the model is published.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResultBandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultBand'
+          description: ''
+  /api/v1/evaluation/bands/{id}/:
+    get:
+      operationId: v1_evaluation_bands_retrieve
+      description: Qualitative bands of a draft model; frozen once the model is published.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este result band.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultBand'
+          description: ''
+    put:
+      operationId: v1_evaluation_bands_update
+      description: Qualitative bands of a draft model; frozen once the model is published.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este result band.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResultBandRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultBand'
+          description: ''
+    patch:
+      operationId: v1_evaluation_bands_partial_update
+      description: Qualitative bands of a draft model; frozen once the model is published.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este result band.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedResultBandRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultBand'
+          description: ''
   /api/v1/evaluation/criteria/:
     get:
       operationId: v1_evaluation_criteria_list
@@ -1171,6 +1390,29 @@ paths:
               schema:
                 $ref: '#/components/schemas/Result'
           description: ''
+  /api/v1/evaluation/evaluations/{id}/progress/:
+    get:
+      operationId: v1_evaluation_evaluations_progress_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este evaluation.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+          description: ''
   /api/v1/evaluation/evaluations/{id}/score/:
     post:
       operationId: v1_evaluation_evaluations_score_create
@@ -1199,6 +1441,134 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Score'
+          description: ''
+  /api/v1/evaluation/levels/:
+    get:
+      operationId: v1_evaluation_levels_list
+      description: Discrete levels of a draft model's scale; frozen once the model
+        is published.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedScaleLevelList'
+          description: ''
+    post:
+      operationId: v1_evaluation_levels_create
+      description: Discrete levels of a draft model's scale; frozen once the model
+        is published.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScaleLevelRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScaleLevel'
+          description: ''
+  /api/v1/evaluation/levels/{id}/:
+    get:
+      operationId: v1_evaluation_levels_retrieve
+      description: Discrete levels of a draft model's scale; frozen once the model
+        is published.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este scale level.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScaleLevel'
+          description: ''
+    put:
+      operationId: v1_evaluation_levels_update
+      description: Discrete levels of a draft model's scale; frozen once the model
+        is published.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este scale level.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScaleLevelRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScaleLevel'
+          description: ''
+    patch:
+      operationId: v1_evaluation_levels_partial_update
+      description: Discrete levels of a draft model's scale; frozen once the model
+        is published.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este scale level.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedScaleLevelRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScaleLevel'
           description: ''
   /api/v1/evaluation/models/:
     get:
@@ -7162,6 +7532,65 @@ components:
       - method
       - outcome
       - period
+    Assignment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        evaluation:
+          type: integer
+        evaluator:
+          type: integer
+        evaluator_username:
+          type: string
+          readOnly: true
+        criterion:
+          type: integer
+          nullable: true
+        criterion_code:
+          type: string
+          readOnly: true
+          nullable: true
+        is_active:
+          type: boolean
+          readOnly: true
+          default: true
+        assigned_by:
+          type: integer
+          readOnly: true
+        assigned_at:
+          type: string
+          format: date-time
+          readOnly: true
+        ended_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - assigned_at
+      - assigned_by
+      - criterion_code
+      - ended_at
+      - evaluation
+      - evaluator
+      - evaluator_username
+      - id
+      - is_active
+    AssignmentRequest:
+      type: object
+      properties:
+        evaluation:
+          type: integer
+        evaluator:
+          type: integer
+        criterion:
+          type: integer
+          nullable: true
+      required:
+      - evaluation
+      - evaluator
     AuditRecord:
       type: object
       properties:
@@ -7835,6 +8264,16 @@ components:
       - model
       - name
       - subject_unit
+    EvaluatorCount:
+      type: object
+      properties:
+        evaluator:
+          type: string
+        count:
+          type: integer
+      required:
+      - count
+      - evaluator
     EvidenceCategory:
       type: object
       properties:
@@ -9416,6 +9855,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Assessment'
+    PaginatedAssignmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Assignment'
     PaginatedAuditRecordList:
       type: object
       required:
@@ -10152,6 +10614,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ResolutionRecord'
+    PaginatedResultBandList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResultBand'
     PaginatedResultList:
       type: object
       required:
@@ -10244,6 +10729,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Role'
+    PaginatedScaleLevelList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScaleLevel'
     PaginatedScoreList:
       type: object
       required:
@@ -11392,6 +11900,31 @@ components:
           type: string
         not_applicable_reason:
           type: string
+    PatchedResultBandRequest:
+      type: object
+      properties:
+        model:
+          type: integer
+        code:
+          type: string
+          minLength: 1
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        label:
+          type: string
+          minLength: 1
+          maxLength: 200
+        label_en:
+          type: string
+          maxLength: 200
+        min_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        max_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
     PatchedReviewRequest:
       type: object
       properties:
@@ -11445,6 +11978,24 @@ components:
             type: string
             minLength: 1
           writeOnly: true
+    PatchedScaleLevelRequest:
+      type: object
+      properties:
+        model:
+          type: integer
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        label:
+          type: string
+          minLength: 1
+          maxLength: 200
+        label_en:
+          type: string
+          maxLength: 200
+        description:
+          type: string
     PatchedUnitTypeRequest:
       type: object
       properties:
@@ -11809,6 +12360,36 @@ components:
       - modality
       - name
       - unit
+    Progress:
+      type: object
+      properties:
+        leaf_count:
+          type: integer
+        scored:
+          type: integer
+        not_applicable:
+          type: integer
+        missing:
+          type: array
+          items:
+            type: string
+        percent:
+          type: number
+          format: double
+        by_evaluator:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvaluatorCount'
+        active_assignments:
+          type: integer
+      required:
+      - active_assignments
+      - by_evaluator
+      - leaf_count
+      - missing
+      - not_applicable
+      - percent
+      - scored
     ProgressRequest:
       type: object
       properties:
@@ -12654,6 +13235,10 @@ components:
           format: decimal
           pattern: ^-?\d{0,6}(?:\.\d{0,4})?$
           nullable: true
+        band_label:
+          type: string
+          nullable: true
+          readOnly: true
         snapshot: {}
         is_final:
           type: boolean
@@ -12666,12 +13251,77 @@ components:
           format: date-time
           readOnly: true
       required:
+      - band_label
       - calculated_at
       - calculated_by
       - evaluation
       - id
       - sequence
       - snapshot
+    ResultBand:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        model:
+          type: integer
+        code:
+          type: string
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        label:
+          type: string
+          maxLength: 200
+        label_en:
+          type: string
+          maxLength: 200
+        min_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        max_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+      required:
+      - code
+      - id
+      - label
+      - max_value
+      - min_value
+      - model
+    ResultBandRequest:
+      type: object
+      properties:
+        model:
+          type: integer
+        code:
+          type: string
+          minLength: 1
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        label:
+          type: string
+          minLength: 1
+          maxLength: 200
+        label_en:
+          type: string
+          maxLength: 200
+        min_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+        max_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+      required:
+      - code
+      - label
+      - max_value
+      - min_value
+      - model
     Review:
       type: object
       properties:
@@ -12883,6 +13533,53 @@ components:
       required:
       - is_active
       - notes
+    ScaleLevel:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        model:
+          type: integer
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        label:
+          type: string
+          maxLength: 200
+        label_en:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+      required:
+      - id
+      - label
+      - model
+      - value
+    ScaleLevelRequest:
+      type: object
+      properties:
+        model:
+          type: integer
+        value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        label:
+          type: string
+          minLength: 1
+          maxLength: 200
+        label_en:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+      required:
+      - label
+      - model
+      - value
     ScopeTypeEnum:
       enum:
       - institution

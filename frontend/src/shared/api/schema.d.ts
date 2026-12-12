@@ -467,6 +467,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/evaluation/assignments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_evaluation_assignments_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_evaluation_assignments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evaluation/assignments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_evaluation_assignments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evaluation/assignments/{id}/end/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_evaluation_assignments_end_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evaluation/bands/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Qualitative bands of a draft model; frozen once the model is published. */
+        get: operations["v1_evaluation_bands_list"];
+        put?: never;
+        /** @description Qualitative bands of a draft model; frozen once the model is published. */
+        post: operations["v1_evaluation_bands_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evaluation/bands/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Qualitative bands of a draft model; frozen once the model is published. */
+        get: operations["v1_evaluation_bands_retrieve"];
+        /** @description Qualitative bands of a draft model; frozen once the model is published. */
+        put: operations["v1_evaluation_bands_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Qualitative bands of a draft model; frozen once the model is published. */
+        patch: operations["v1_evaluation_bands_partial_update"];
+        trace?: never;
+    };
     "/api/v1/evaluation/criteria/": {
         parameters: {
             query?: never;
@@ -573,6 +662,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/evaluation/evaluations/{id}/progress/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_evaluation_evaluations_progress_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/evaluation/evaluations/{id}/score/": {
         parameters: {
             query?: never;
@@ -588,6 +694,43 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evaluation/levels/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Discrete levels of a draft model's scale; frozen once the model is published. */
+        get: operations["v1_evaluation_levels_list"];
+        put?: never;
+        /** @description Discrete levels of a draft model's scale; frozen once the model is published. */
+        post: operations["v1_evaluation_levels_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evaluation/levels/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Discrete levels of a draft model's scale; frozen once the model is published. */
+        get: operations["v1_evaluation_levels_retrieve"];
+        /** @description Discrete levels of a draft model's scale; frozen once the model is published. */
+        put: operations["v1_evaluation_levels_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Discrete levels of a draft model's scale; frozen once the model is published. */
+        patch: operations["v1_evaluation_levels_partial_update"];
         trace?: never;
     };
     "/api/v1/evaluation/models/": {
@@ -3019,6 +3162,26 @@ export interface components {
             result?: string | null;
             observations?: string;
         };
+        Assignment: {
+            readonly id: number;
+            evaluation: number;
+            evaluator: number;
+            readonly evaluator_username: string;
+            criterion?: number | null;
+            readonly criterion_code: string | null;
+            /** @default true */
+            readonly is_active: boolean;
+            readonly assigned_by: number;
+            /** Format: date-time */
+            readonly assigned_at: string;
+            /** Format: date-time */
+            readonly ended_at: string | null;
+        };
+        AssignmentRequest: {
+            evaluation: number;
+            evaluator: number;
+            criterion?: number | null;
+        };
         AuditRecord: {
             readonly id: number;
             /** Format: date-time */
@@ -3292,6 +3455,10 @@ export interface components {
             name: string;
             period?: string;
             subject_unit: number;
+        };
+        EvaluatorCount: {
+            evaluator: string;
+            count: number;
         };
         EvidenceCategory: {
             readonly id: number;
@@ -3963,6 +4130,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Assessment"][];
         };
+        PaginatedAssignmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Assignment"][];
+        };
         PaginatedAuditRecordList: {
             /** @example 123 */
             count: number;
@@ -4443,6 +4625,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["ResolutionRecord"][];
         };
+        PaginatedResultBandList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ResultBand"][];
+        };
         PaginatedResultList: {
             /** @example 123 */
             count: number;
@@ -4502,6 +4699,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Role"][];
+        };
+        PaginatedScaleLevelList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ScaleLevel"][];
         };
         PaginatedScoreList: {
             /** @example 123 */
@@ -5081,6 +5293,16 @@ export interface components {
             notes?: string;
             not_applicable_reason?: string;
         };
+        PatchedResultBandRequest: {
+            model?: number;
+            code?: string;
+            label?: string;
+            label_en?: string;
+            /** Format: decimal */
+            min_value?: string;
+            /** Format: decimal */
+            max_value?: string;
+        };
         PatchedReviewRequest: {
             program?: number;
             version?: number | null;
@@ -5101,6 +5323,14 @@ export interface components {
             name_en?: string;
             description?: string;
             permission_codes?: string[];
+        };
+        PatchedScaleLevelRequest: {
+            model?: number;
+            /** Format: decimal */
+            value?: string;
+            label?: string;
+            label_en?: string;
+            description?: string;
         };
         PatchedUnitTypeRequest: {
             code?: string;
@@ -5248,6 +5478,16 @@ export interface components {
             unit: number;
             description?: string;
             is_active?: boolean;
+        };
+        Progress: {
+            leaf_count: number;
+            scored: number;
+            not_applicable: number;
+            missing: string[];
+            /** Format: double */
+            percent: number;
+            by_evaluator: components["schemas"]["EvaluatorCount"][];
+            active_assignments: number;
         };
         ProgressRequest: {
             progress: number;
@@ -5638,12 +5878,34 @@ export interface components {
             sequence: number;
             /** Format: decimal */
             total?: string | null;
+            readonly band_label: string | null;
             snapshot: unknown;
             is_final?: boolean;
             reason?: string;
             calculated_by: number;
             /** Format: date-time */
             readonly calculated_at: string;
+        };
+        ResultBand: {
+            readonly id: number;
+            model: number;
+            code: string;
+            label: string;
+            label_en?: string;
+            /** Format: decimal */
+            min_value: string;
+            /** Format: decimal */
+            max_value: string;
+        };
+        ResultBandRequest: {
+            model: number;
+            code: string;
+            label: string;
+            label_en?: string;
+            /** Format: decimal */
+            min_value: string;
+            /** Format: decimal */
+            max_value: string;
         };
         Review: {
             readonly id: number;
@@ -5720,6 +5982,23 @@ export interface components {
         RuleActiveRequestRequest: {
             is_active: boolean;
             notes: string;
+        };
+        ScaleLevel: {
+            readonly id: number;
+            model: number;
+            /** Format: decimal */
+            value: string;
+            label: string;
+            label_en?: string;
+            description?: string;
+        };
+        ScaleLevelRequest: {
+            model: number;
+            /** Format: decimal */
+            value: string;
+            label: string;
+            label_en?: string;
+            description?: string;
         };
         /**
          * @description * `institution` - Toda la institución
@@ -6847,6 +7126,218 @@ export interface operations {
             };
         };
     };
+    v1_evaluation_assignments_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssignmentList"];
+                };
+            };
+        };
+    };
+    v1_evaluation_assignments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignmentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignment"];
+                };
+            };
+        };
+    };
+    v1_evaluation_assignments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evaluator assignment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignment"];
+                };
+            };
+        };
+    };
+    v1_evaluation_assignments_end_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evaluator assignment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignment"];
+                };
+            };
+        };
+    };
+    v1_evaluation_bands_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedResultBandList"];
+                };
+            };
+        };
+    };
+    v1_evaluation_bands_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResultBandRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultBand"];
+                };
+            };
+        };
+    };
+    v1_evaluation_bands_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este result band. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultBand"];
+                };
+            };
+        };
+    };
+    v1_evaluation_bands_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este result band. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResultBandRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultBand"];
+                };
+            };
+        };
+    };
+    v1_evaluation_bands_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este result band. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedResultBandRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultBand"];
+                };
+            };
+        };
+    };
     v1_evaluation_criteria_list: {
         parameters: {
             query?: {
@@ -7085,6 +7576,28 @@ export interface operations {
             };
         };
     };
+    v1_evaluation_evaluations_progress_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evaluation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
+                };
+            };
+        };
+    };
     v1_evaluation_evaluations_score_create: {
         parameters: {
             query?: never;
@@ -7107,6 +7620,127 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Score"];
+                };
+            };
+        };
+    };
+    v1_evaluation_levels_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedScaleLevelList"];
+                };
+            };
+        };
+    };
+    v1_evaluation_levels_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScaleLevelRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScaleLevel"];
+                };
+            };
+        };
+    };
+    v1_evaluation_levels_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este scale level. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScaleLevel"];
+                };
+            };
+        };
+    };
+    v1_evaluation_levels_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este scale level. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScaleLevelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScaleLevel"];
+                };
+            };
+        };
+    };
+    v1_evaluation_levels_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este scale level. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedScaleLevelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScaleLevel"];
                 };
             };
         };

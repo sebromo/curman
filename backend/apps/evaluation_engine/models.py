@@ -133,6 +133,73 @@ class EvaluationCriterion(models.Model):
         return super().delete(*args, **kwargs)
 
 
+class ScaleLevel(models.Model):
+    """Optional discrete level of a model's rating scale (e.g. 1 to 5 with descriptors).
+
+    When a model defines levels, scores must be one of their values. The descriptors are
+    institutional data: nothing in the code assumes how many levels exist or what they mean.
+    """
+
+    model = models.ForeignKey(EvaluationModel, on_delete=models.PROTECT, related_name="levels")
+    value = models.DecimalField(max_digits=8, decimal_places=2)
+    label = models.CharField(max_length=200)
+    label_en = models.CharField(max_length=200, blank=True)
+    description = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["model", "value"]
+        constraints = [
+            models.UniqueConstraint(fields=["model", "value"], name="eval_level_unique_value")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.value} {self.label}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_parent_editable(EvaluationModel, self.model_id)
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        ensure_parent_editable(EvaluationModel, self.model_id)
+        return super().delete(*args, **kwargs)
+
+
+class ResultBand(models.Model):
+    """Qualitative interpretation of a total (e.g. "se cumple plenamente"), configured per model.
+
+    Bands are inclusive ranges on the model's scale and must not overlap. Their wording and cut
+    points are an institutional/regulatory decision recorded as data, never hardcoded.
+    """
+
+    model = models.ForeignKey(EvaluationModel, on_delete=models.PROTECT, related_name="bands")
+    code = models.SlugField(max_length=40)
+    label = models.CharField(max_length=200)
+    label_en = models.CharField(max_length=200, blank=True)
+    min_value = models.DecimalField(max_digits=8, decimal_places=4)
+    max_value = models.DecimalField(max_digits=8, decimal_places=4)
+
+    class Meta:
+        ordering = ["model", "min_value"]
+        constraints = [
+            models.UniqueConstraint(fields=["model", "code"], name="eval_band_unique_code"),
+            models.CheckConstraint(
+                condition=models.Q(max_value__gte=models.F("min_value")),
+                name="eval_band_ordered",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.label
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_parent_editable(EvaluationModel, self.model_id)
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        ensure_parent_editable(EvaluationModel, self.model_id)
+        return super().delete(*args, **kwargs)
+
+
 class EvaluationStatus(models.TextChoices):
     OPEN = "open", _("Open")
     CLOSED = "closed", _("Closed")
@@ -159,6 +226,7 @@ class Evaluation(models.Model):
         permissions = [
             ("close_evaluation", "Can close evaluations"),
             ("recalculate_evaluation", "Can recalculate closed evaluations"),
+            ("assign_evaluator", "Can assign evaluators"),
         ]
 
     def __str__(self) -> str:
@@ -179,6 +247,39 @@ class EvaluationScore(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["evaluation", "criterion"], name="eval_score_unique")
+        ]
+
+
+class EvaluatorAssignment(models.Model):
+    """Who may score an evaluation. Without criterion, the assignment covers every criterion;
+    with one, it covers that criterion and its descendants. Once an evaluation has any active
+    assignment, only assigned evaluators can record scores. Assignments are deactivated, never
+    deleted, so the record of who was responsible survives.
+    """
+
+    evaluation = models.ForeignKey(Evaluation, on_delete=models.PROTECT, related_name="assignments")
+    evaluator = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    criterion = models.ForeignKey(
+        EvaluationCriterion, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    is_active = models.BooleanField(default=True)
+    assigned_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    assigned_at = models.DateTimeField(auto_now_add=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["evaluation", "assigned_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["evaluation", "evaluator", "criterion"],
+                condition=models.Q(is_active=True),
+                nulls_distinct=False,
+                name="eval_assignment_unique_active",
+            )
         ]
 
 
