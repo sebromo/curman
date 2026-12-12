@@ -28,7 +28,10 @@
     "active": "Active",
     "dataset": "Dataset",
     "importedBy": "Imported by",
-    "importedAt": "Imported at"
+    "importedAt": "Imported at",
+    "readiness": "Publication readiness",
+    "ready": "Ready",
+    "basis": "Basis"
   },
   "actions": {
     "details": "Provenance",
@@ -77,7 +80,8 @@
     "decisive": "Decisive rules",
     "excluded": "Excluded rules",
     "ruleSource": "({{source}}, {{reference}})",
-    "noRuleHelp": "No current rule covers this case."
+    "noRuleHelp": "No current rule covers this case.",
+    "interpretive": "The result relies on an institutional interpretation (not a direct reading of the regulatory text). It needs legal backing."
   },
   "enums": {
     "verification": {
@@ -132,12 +136,17 @@
       "no_rule": "No applicable rule"
     },
     "exclusion": {
-      "rule_pending_validation": "rule pending validation",
+      "rule_not_validated": "rule not validated",
+      "source_not_validated": "source instrument not validated",
       "version_not_published": "version not published"
     },
     "importStatus": {
       "applied": "Applied",
       "unchanged": "No changes"
+    },
+    "basis": {
+      "text": "Direct reading of the text",
+      "interpretation": "Institutional interpretation"
     }
   }
 }

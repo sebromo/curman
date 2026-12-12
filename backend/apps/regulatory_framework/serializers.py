@@ -17,7 +17,9 @@ from .models import (
     SubjectKind,
     VerificationEvent,
     VerificationStatus,
+    VersionStatus,
 )
+from .selectors import publication_blockers
 
 
 class InstrumentSourceSerializer(serializers.ModelSerializer[InstrumentSource]):
@@ -106,6 +108,7 @@ class FrameworkVersionSerializer(serializers.ModelSerializer[FrameworkVersion]):
     framework_name = serializers.CharField(source="framework.name", read_only=True)
     node_count = serializers.IntegerField(read_only=True)
     pending_node_count = serializers.IntegerField(read_only=True)
+    publication_blockers = serializers.SerializerMethodField()
 
     class Meta:
         model = FrameworkVersion
@@ -128,7 +131,14 @@ class FrameworkVersionSerializer(serializers.ModelSerializer[FrameworkVersion]):
             "published_by",
             "node_count",
             "pending_node_count",
+            "publication_blockers",
         ]
+
+    def get_publication_blockers(self, obj: FrameworkVersion) -> list[str]:
+        """Why the version cannot be published yet (empty when ready or already published)."""
+        if obj.status not in (VersionStatus.DRAFT, VersionStatus.IN_REVIEW):
+            return []
+        return publication_blockers(obj)
 
 
 class FrameworkNodeSerializer(serializers.ModelSerializer[FrameworkNode]):
@@ -200,6 +210,7 @@ class ApplicabilityRuleSerializer(serializers.ModelSerializer[ApplicabilityRule]
             "source_instrument",
             "source_label",
             "source_reference",
+            "basis",
             "notes",
             "notes_en",
             "verification_status",
@@ -287,5 +298,6 @@ class ApplicabilityResolutionSerializer(serializers.Serializer[Any]):
     considered = ApplicabilityRuleSerializer(many=True)
     excluded = ApplicabilityExclusionSerializer(many=True)
     provisional = serializers.BooleanField()
+    interpretive = serializers.BooleanField()
     pinned_version_id = serializers.IntegerField(allow_null=True)
     pinned_differs = serializers.BooleanField(allow_null=True)

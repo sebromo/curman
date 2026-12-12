@@ -116,6 +116,12 @@ def test_validation_and_publication_workflow(
         format="json",
     )
     assert response.status_code == 200, response.json()
+    for instrument in version.instruments.all():
+        client.post(
+            f"{BASE}/instruments/{instrument.pk}/verify/",
+            {"to_status": "institutionally_validated", "notes": "Cotejado"},
+            format="json",
+        )
     assert client.post(f"{BASE}/versions/{version.pk}/submit/").json()["status"] == "in_review"
     published = client.post(f"{BASE}/versions/{version.pk}/publish/").json()
     assert published["status"] == "published"
@@ -149,7 +155,7 @@ def test_resolve_endpoint(
         },
     ).json()
     assert official["outcome"] == "no_rule"
-    assert official["excluded"][0]["reason"] == "rule_pending_validation"
+    assert official["excluded"][0]["reason"] == "rule_not_validated"
 
     preview = client.get(
         f"{BASE}/rules/resolve/",

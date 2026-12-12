@@ -23,9 +23,11 @@ from .models import (
     VerificationStatus,
     VersionStatus,
 )
+from .selectors import publication_blockers
 
 PUBLISH_PERMISSION = "regulatory_framework.publish_frameworkversion"
 VALIDATE_PERMISSION = "regulatory_framework.validate_content"
+OFFICIAL_PERMISSION = "regulatory_framework.verify_officially"
 CHANGE_VERSION_PERMISSION = "regulatory_framework.change_frameworkversion"
 
 
@@ -72,18 +74,11 @@ def publish_version(*, version_id: int, actor: User) -> FrameworkVersion:
     version = _lock_version(version_id)
     if version.status != VersionStatus.IN_REVIEW:
         raise ValidationError(_("Only versions in review can be published."))
-    if version.verification_status == VerificationStatus.PENDING_VALIDATION:
-        raise ValidationError(_("The content must be validated before publication."))
     if version.effective_from is None:
         raise ValidationError(_("An effective date is required to publish."))
-    pending_nodes = version.nodes.filter(
-        verification_status=VerificationStatus.PENDING_VALIDATION
-    ).count()
-    if pending_nodes:
-        raise ValidationError(
-            _("%(count)s structure elements are still pending validation.")
-            % {"count": pending_nodes}
-        )
+    problems = publication_blockers(version)
+    if problems:
+        raise ValidationError(problems)
 
     previous = version.supersedes
     if previous is not None:
@@ -133,6 +128,10 @@ def set_verification_status(
     require(actor, VALIDATE_PERMISSION)
     if to_status not in VerificationStatus.values:
         raise ValidationError(_("Unknown verification status."))
+    if to_status == VerificationStatus.OFFICIALLY_VERIFIED:
+        # Confirming legal authenticity and validity is a separate responsibility from
+        # validating the institution's reading of a document.
+        require(actor, OFFICIAL_PERMISSION)
     if not notes.strip():
         raise ValidationError(_("A justification is required to change a verification status."))
     model = _TARGETS.get(target)

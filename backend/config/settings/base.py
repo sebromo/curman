@@ -118,6 +118,13 @@ STORAGES = {
 EVIDENCE_MAX_BYTES = env.int("CURMAN_EVIDENCE_MAX_BYTES", default=20 * 1024 * 1024)
 PRIVATE_STORAGE_ROOT = Path(env("CURMAN_PRIVATE_STORAGE_ROOT", default=str(REPO_ROOT / "private")))
 
+# Minimum verification level that regulatory content (versions, structure, source instruments,
+# applicability rules) needs to be published or to decide applicability officially:
+# "institutionally_validated" or "officially_verified". An institutional decision.
+REGULATORY_MIN_VERIFICATION = env(
+    "CURMAN_REGULATORY_MIN_VERIFICATION", default="institutionally_validated"
+)
+
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"

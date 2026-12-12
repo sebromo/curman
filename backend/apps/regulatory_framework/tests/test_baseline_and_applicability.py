@@ -70,6 +70,17 @@ def version(framework: str, label: str) -> FrameworkVersion:
     return FrameworkVersion.objects.get(framework__code=framework, label=label)
 
 
+def validate(actor: User, target: str, record: Any, status: str = VALIDATED) -> None:
+    services.set_verification_status(
+        target=target, target_id=record.pk, to_status=status, notes="Revisado", actor=actor
+    )
+
+
+def validate_sources(actor: User, v: FrameworkVersion) -> None:
+    for instrument in v.instruments.all():
+        validate(actor, "instrument", instrument)
+
+
 class TestBaselineImport:
     def test_everything_is_pending_and_nothing_is_published(
         self, baseline: dict[str, Any], importer: User
@@ -237,21 +248,61 @@ class TestVerification:
     ) -> None:
         run(baseline, importer)
         v = version("cna-programas", "acuerdo-02-2020")
-        services.set_verification_status(
-            target="version", target_id=v.pk, to_status=VALIDATED, notes="ok", actor=steward
-        )
+        validate(steward, "version", v)
+        validate_sources(steward, v)
         services.submit_for_review(version_id=v.pk, actor=steward)
         services.publish_version(version_id=v.pk, actor=steward)  # no nodes loaded
 
         new = version("cna-programas", "acuerdo-01-2025")
-        services.set_verification_status(
-            target="version", target_id=new.pk, to_status=VALIDATED, notes="ok", actor=steward
-        )
+        validate(steward, "version", new)
+        validate_sources(steward, new)
         services.submit_for_review(version_id=new.pk, actor=steward)
         with pytest.raises(ValidationError, match="12"):
             services.publish_version(version_id=new.pk, actor=steward)
         services.return_to_draft(version_id=new.pk, actor=steward, notes="Validar factores")
         assert version("cna-programas", "acuerdo-01-2025").status == VersionStatus.DRAFT
+
+    def test_publication_requires_validated_source_instruments(
+        self, baseline: dict[str, Any], importer: User, steward: User
+    ) -> None:
+        run(baseline, importer)
+        v = version("cna-programas", "acuerdo-02-2020")
+        validate(steward, "version", v)
+        validate(steward, "instrument", v.instruments.get(number="02"))
+        services.submit_for_review(version_id=v.pk, actor=steward)
+        with pytest.raises(ValidationError) as error:
+            services.publish_version(version_id=v.pk, actor=steward)
+        assert "04" in " ".join(error.value.messages)  # Acuerdo 04 de 2022 is still pending
+        validate(steward, "instrument", v.instruments.get(number="04"))
+        services.publish_version(version_id=v.pk, actor=steward)
+
+    def test_configured_standard_can_require_official_verification(
+        self, baseline: dict[str, Any], importer: User, steward: User, settings: Any
+    ) -> None:
+        run(baseline, importer)
+        v = version("cna-programas", "acuerdo-02-2020")
+        validate(steward, "version", v)
+        validate_sources(steward, v)
+        services.submit_for_review(version_id=v.pk, actor=steward)
+        settings.REGULATORY_MIN_VERIFICATION = "officially_verified"
+        with pytest.raises(ValidationError):
+            services.publish_version(version_id=v.pk, actor=steward)
+
+    def test_official_verification_needs_its_own_permission(
+        self,
+        baseline: dict[str, Any],
+        importer: User,
+        steward: User,
+        grant: Callable[..., Any],
+    ) -> None:
+        run(baseline, importer)
+        instrument = RegulatoryInstrument.objects.get(number="1330")
+        with pytest.raises(PermissionDenied):
+            validate(steward, "instrument", instrument, VerificationStatus.OFFICIALLY_VERIFIED)
+        grant(steward, ["regulatory_framework.verify_officially"])
+        validate(steward, "instrument", instrument, VerificationStatus.OFFICIALLY_VERIFIED)
+        instrument.refresh_from_db()
+        assert instrument.verification_status == VerificationStatus.OFFICIALLY_VERIFIED
 
     def test_validated_rule_is_frozen_and_never_deleted(
         self, baseline: dict[str, Any], importer: User, steward: User
@@ -291,7 +342,7 @@ class TestApplicability:
     def test_unvalidated_content_is_never_applied_by_default(self) -> None:
         result = resolve("2027-03-01")
         assert result.outcome == applicability.NO_RULE
-        assert {e.reason for e in result.excluded} == {"rule_pending_validation"}
+        assert {e.reason for e in result.excluded} == {"rule_not_validated"}
 
     def test_provisional_preview_follows_the_transition_dates(self) -> None:
         new = resolve("2027-03-01", include_unvalidated=True)
@@ -312,19 +363,38 @@ class TestApplicability:
 
     def test_validated_and_published_content_resolves_officially(self, steward: User) -> None:
         v = version("cna-programas", "acuerdo-02-2020")
-        services.set_verification_status(
-            target="version", target_id=v.pk, to_status=VALIDATED, notes="ok", actor=steward
-        )
+        validate(steward, "version", v)
+        validate_sources(steward, v)
         services.submit_for_review(version_id=v.pk, actor=steward)
         services.publish_version(version_id=v.pk, actor=steward)
         rule = ApplicabilityRule.objects.get(code="cna-acreditacion-program-a02-2020-radicadas")
-        services.set_verification_status(
-            target="rule", target_id=rule.pk, to_status=VALIDATED, notes="ok", actor=steward
-        )
+        validate(steward, "rule", rule)
+
+        # The rule's own source (Acuerdo 01 de 2025) is still pending: no official answer.
+        pending_source = resolve("2024-06-01")
+        assert pending_source.outcome == applicability.NO_RULE
+        assert [e.reason for e in pending_source.excluded] == ["source_not_validated"]
+
+        validate(steward, "instrument", rule.source_instrument)
         result = resolve("2024-06-01")
         assert result.outcome == applicability.RESOLVED
         assert result.version == v
         assert not result.provisional
+        assert result.interpretive  # the art. 72 cut-off date is an interpretation
+
+    def test_textual_rules_are_not_flagged_as_interpretation(self) -> None:
+        result = resolve("2027-03-01", include_unvalidated=True)
+        assert result.decisive_rules[0].basis == "text"
+        assert not result.interpretive
+
+    def test_historical_pin_survives_a_newer_applicable_version(self) -> None:
+        old = version("cna-programas", "acuerdo-02-2020")
+        # A process filed before the new agreement keeps its version: no difference reported.
+        same = resolve("2025-03-01", include_unvalidated=True, pinned_version_id=old.pk)
+        assert same.pinned_differs is False
+        # Re-resolving at a later date reports the difference; the pin itself is the caller's.
+        later = resolve("2027-03-01", include_unvalidated=True, pinned_version_id=old.pk)
+        assert later.pinned_differs is True
 
     def test_pinned_version_is_compared_not_replaced(self) -> None:
         old = version("cna-programas", "acuerdo-02-2020")

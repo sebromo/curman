@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:05-0500\n"
+"POT-Creation-Date: 2026-12-12 12:27-0500\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -420,14 +420,17 @@ msgstr "En revisión"
 msgid "Published"
 msgstr "Publicado"
 
+msgid "Direct reading of the source text"
+msgstr "Lectura directa del texto de la fuente"
+
+msgid "Institutional interpretation"
+msgstr "Interpretación institucional"
+
 msgid "Official regulatory instrument"
 msgstr "Instrumento normativo oficial"
 
 msgid "Official interpretation or guidance"
 msgstr "Interpretación u orientación oficial"
-
-msgid "Institutional interpretation"
-msgstr "Interpretación institucional"
 
 msgid "Official publisher (issuing authority)"
 msgstr "Publicación oficial (autoridad emisora)"
@@ -567,7 +570,11 @@ msgid "The structure can only be edited while the version is a draft."
 msgstr "La estructura solo puede editarse mientras la versión sea un borrador."
 
 msgid "Lower numbers win when several mandatory rules match."
-msgstr "Los números menores prevalecen cuando coinciden varias reglas obligatorias."
+msgstr ""
+"Los números menores prevalecen cuando coinciden varias reglas obligatorias."
+
+msgid "Whether the rule restates the source text or interprets it."
+msgstr "Indica si la regla reproduce el texto de la fuente o lo interpreta."
 
 #, python-format
 msgid "A validated rule is immutable; changed fields: %(fields)s."
@@ -588,6 +595,21 @@ msgstr "Aplicada"
 msgid "No changes (already imported)"
 msgstr "Sin cambios (ya importado)"
 
+#, python-format
+msgid "The version must be at least “%(level)s” to be published."
+msgstr "La versión debe estar al menos en «%(level)s» para publicarse."
+
+#, python-format
+msgid "%(count)s structure elements are below “%(level)s”: %(codes)s."
+msgstr "%(count)s elementos de la estructura no alcanzan «%(level)s»: %(codes)s."
+
+msgid "The version must cite at least one source instrument."
+msgstr "La versión debe citar al menos un instrumento fuente."
+
+#, python-format
+msgid "Source instruments below “%(level)s”: %(names)s."
+msgstr "Instrumentos fuente que no alcanzan «%(level)s»: %(names)s."
+
 msgid "Only draft versions can be submitted for review."
 msgstr "Solo las versiones en borrador pueden enviarse a revisión."
 
@@ -599,13 +621,6 @@ msgstr "Solo las versiones en revisión pueden volver a borrador."
 
 msgid "Only versions in review can be published."
 msgstr "Solo las versiones en revisión pueden publicarse."
-
-msgid "The content must be validated before publication."
-msgstr "El contenido debe validarse antes de su publicación."
-
-#, python-format
-msgid "%(count)s structure elements are still pending validation."
-msgstr "%(count)s elementos de la estructura siguen pendientes de validación."
 
 msgid "Unknown verification status."
 msgstr "Estado de verificación desconocido."
@@ -626,3 +641,6 @@ msgid "This record can only be changed while its parent is a draft."
 msgstr ""
 "Este registro solo puede modificarse mientras su elemento superior sea un "
 "borrador."
+
+#~ msgid "The content must be validated before publication."
+#~ msgstr "El contenido debe validarse antes de su publicación."

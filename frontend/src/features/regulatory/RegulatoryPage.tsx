@@ -8,7 +8,14 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { Row } from "@/shared/components/ResourceList";
 
 import ApplicabilityPanel from "./ApplicabilityPanel";
-import { BASE, CHANGE_VERSION_PERMISSION, PUBLISH_PERMISSION, VALIDATE_PERMISSION } from "./api";
+import {
+  BASE,
+  CHANGE_VERSION_PERMISSION,
+  OFFICIAL_PERMISSION,
+  PUBLISH_PERMISSION,
+  VALIDATE_PERMISSION,
+  VERIFICATION_STATUSES,
+} from "./api";
 import type { VerifyTarget } from "./api";
 import {
   DecisionForm,
@@ -37,6 +44,9 @@ export default function RegulatoryPage() {
   const [decision, setDecision] = useState<Decision | null>(null);
 
   const canValidate = can(VALIDATE_PERMISSION);
+  const allowedStatuses = VERIFICATION_STATUSES.filter(
+    (status) => status !== "officially_verified" || can(OFFICIAL_PERMISSION),
+  );
   const reload = () => setRefresh((n) => n + 1);
   const enumCell = (group: string, key: string) => (row: Row) =>
     t(`enums.${group}.${text(row[key])}`, text(row[key]));
@@ -70,6 +80,7 @@ export default function RegulatoryPage() {
               : t("decision.returnTitle", { record: decision.label })
           }
           withStatus={decision.kind === "verify"}
+          statuses={allowedStatuses}
           submitLabel={decision.kind === "verify" ? t("actions.validate") : t("actions.return")}
           onSubmit={(notes, status) =>
             decision.kind === "verify"
@@ -143,6 +154,25 @@ export default function RegulatoryPage() {
             render: dayCell("effective_from"),
           },
           {
+            key: "publication_blockers",
+            label: t("columns.readiness"),
+            render: (row) => {
+              const blockers = Array.isArray(row.publication_blockers)
+                ? row.publication_blockers.filter((b): b is string => typeof b === "string")
+                : [];
+              if (row.status !== "draft" && row.status !== "in_review") return "";
+              return blockers.length === 0 ? (
+                t("columns.ready")
+              ) : (
+                <ul className="blockers">
+                  {blockers.map((blocker) => (
+                    <li key={blocker}>{blocker}</li>
+                  ))}
+                </ul>
+              );
+            },
+          },
+          {
             key: "pending_node_count",
             label: t("columns.pendingNodes"),
             render: (row) =>
@@ -207,6 +237,7 @@ export default function RegulatoryPage() {
             render: dayCell("applies_until"),
           },
           { key: "effect", label: t("columns.effect"), render: enumCell("effect", "effect") },
+          { key: "basis", label: t("columns.basis"), render: enumCell("basis", "basis") },
           { key: "verification_status", label: t("columns.verification"), render: badgeCell },
           { key: "is_active", label: t("columns.active") },
         ]}

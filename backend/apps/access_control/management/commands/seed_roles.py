@@ -31,7 +31,9 @@ ROLES: dict[str, tuple[str, str, dict[str, str]]] = {
         "Gestión normativa",
         "Regulatory steward",
         {
-            "regulatory_framework": "*",
+            # Official verification (verify_officially) is deliberately left out: confirming legal
+            # authenticity is a separate responsibility, granted explicitly.
+            "regulatory_framework": "view add change delete validate publish import",
             "organization": "view",
             "audit": "view",
         },

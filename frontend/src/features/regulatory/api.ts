@@ -29,5 +29,6 @@ export interface Page<T> {
 }
 
 export const VALIDATE_PERMISSION = "regulatory_framework.validate_content";
+export const OFFICIAL_PERMISSION = "regulatory_framework.verify_officially";
 export const CHANGE_VERSION_PERMISSION = "regulatory_framework.change_frameworkversion";
 export const PUBLISH_PERMISSION = "regulatory_framework.publish_frameworkversion";

@@ -2114,6 +2114,7 @@ export interface components {
             considered: components["schemas"]["ApplicabilityRule"][];
             excluded: components["schemas"]["ApplicabilityExclusion"][];
             provisional: boolean;
+            interpretive: boolean;
             pinned_version_id: number | null;
             pinned_differs: boolean | null;
         };
@@ -2137,6 +2138,13 @@ export interface components {
             source_instrument: number;
             readonly source_label: string;
             source_reference?: string;
+            /**
+             * @description Indica si la regla reproduce el texto de la fuente o lo interpreta.
+             *
+             *     * `text` - Lectura directa del texto de la fuente
+             *     * `interpretation` - Interpretación institucional
+             */
+            basis?: components["schemas"]["BasisEnum"];
             notes?: string;
             notes_en?: string;
             verification_status?: components["schemas"]["RegulatoryVerificationStatusEnum"];
@@ -2196,6 +2204,12 @@ export interface components {
             context?: string;
             request_id?: string;
         };
+        /**
+         * @description * `text` - Lectura directa del texto de la fuente
+         *     * `interpretation` - Interpretación institucional
+         * @enum {string}
+         */
+        BasisEnum: "text" | "interpretation";
         Committee: {
             readonly id: number;
             name: string;
@@ -2570,6 +2584,8 @@ export interface components {
             readonly published_by: number | null;
             readonly node_count: number;
             readonly pending_node_count: number;
+            /** @description Why the version cannot be published yet (empty when ready or already published). */
+            readonly publication_blockers: string[];
         };
         /**
          * @description * `draft` - Borrador

@@ -4704,6 +4704,8 @@ components:
             $ref: '#/components/schemas/ApplicabilityExclusion'
         provisional:
           type: boolean
+        interpretive:
+          type: boolean
         pinned_version_id:
           type: integer
           nullable: true
@@ -4715,6 +4717,7 @@ components:
       - decisive_rules
       - effect
       - excluded
+      - interpretive
       - options
       - outcome
       - pinned_differs
@@ -4770,6 +4773,14 @@ components:
         source_reference:
           type: string
           maxLength: 200
+        basis:
+          allOf:
+          - $ref: '#/components/schemas/BasisEnum'
+          description: |-
+            Indica si la regla reproduce el texto de la fuente o lo interpreta.
+
+            * `text` - Lectura directa del texto de la fuente
+            * `interpretation` - Interpretación institucional
         notes:
           type: string
         notes_en:
@@ -4936,6 +4947,14 @@ components:
       - entity_id
       - entity_type
       - id
+    BasisEnum:
+      enum:
+      - text
+      - interpretation
+      type: string
+      description: |-
+        * `text` - Lectura directa del texto de la fuente
+        * `interpretation` - Interpretación institucional
     Committee:
       type: object
       properties:
@@ -5883,6 +5902,13 @@ components:
         pending_node_count:
           type: integer
           readOnly: true
+        publication_blockers:
+          type: array
+          items:
+            type: string
+          description: Why the version cannot be published yet (empty when ready or
+            already published).
+          readOnly: true
       required:
       - framework
       - framework_code
@@ -5891,6 +5917,7 @@ components:
       - label
       - node_count
       - pending_node_count
+      - publication_blockers
       - published_at
       - published_by
     FrameworkVersionStatusEnum:

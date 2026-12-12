@@ -46,6 +46,8 @@ function useLoad<T>(
 
 interface DecisionFormProps {
   title: string;
+  /** Verification statuses the user may choose (official verification needs its own grant). */
+  statuses?: readonly string[];
   /** Show the verification-status selector (validation); otherwise only notes are asked. */
   withStatus: boolean;
   submitLabel: string;
@@ -56,6 +58,7 @@ interface DecisionFormProps {
 /** A justified decision (validation, return to draft): notes are always required. */
 export function DecisionForm({
   title,
+  statuses = VERIFICATION_STATUSES,
   withStatus,
   submitLabel,
   onSubmit,
@@ -91,7 +94,7 @@ export function DecisionForm({
             <label htmlFor="decision-status">{t("decision.status")}</label>
             <select id="decision-status" name="to_status" required defaultValue="">
               <option value="" />
-              {VERIFICATION_STATUSES.map((status) => (
+              {statuses.map((status) => (
                 <option key={status} value={status}>
                   {t(`enums.verification.${status}`)}
                 </option>

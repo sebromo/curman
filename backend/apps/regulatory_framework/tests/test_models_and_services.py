@@ -218,6 +218,7 @@ class TestVersionGovernance:
             verification_status=VerificationStatus.OFFICIALLY_VERIFIED,
             supersedes=draft_version,
         )
+        successor.instruments.set(draft_version.instruments.all())
         services.submit_for_review(version_id=successor.pk, actor=publisher)
         services.publish_version(version_id=successor.pk, actor=publisher)
 

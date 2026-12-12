@@ -1,7 +1,7 @@
 {
   "dataset": {
     "code": "co-baseline",
-    "version": "2026-12-12",
+    "version": "2026-12-12.2",
     "description": "Línea base regulatoria inicial (CNA/CESU/MEN). Todo el contenido está pendiente de validación institucional y jurídica."
   },
   "instruments": [
@@ -74,7 +74,7 @@
       "publication_date": "2024-04-29",
       "gazette_reference": "Diario Oficial No. 52.742 de 29 de abril de 2024",
       "source_url": "https://www.mineducacion.gov.co/1780/articles-400474_decreto_0529_abril_2024.pdf",
-      "provenance_notes": "Fecha y Diario Oficial según la copia del Gestor Normativo de Función Pública y la nota del Ministerio. Una compilación secundaria indica que su art. 9 derogó la Resolución 2265 de 2023; no confirmado en el texto oficial. Estado legal sin verificar.",
+      "provenance_notes": "Fecha y Diario Oficial según la copia del Gestor Normativo de Función Pública y la nota del Ministerio. Una compilación secundaria indica que su art. 9 derogó la Resolución 2265 de 2023; no confirmado en el texto oficial. Estado legal sin verificar. Intento de consulta del texto oficial el 2026-12-12 sin éxito (PDF del ICFES no disponible; certificado TLS inválido en Función Pública).",
       "sources": [
         {
           "url": "https://www.mineducacion.gov.co/1780/articles-400474_decreto_0529_abril_2024.pdf",
@@ -140,7 +140,7 @@
       "gazette_reference": "Diario Oficial No. 51.416 de 24 de agosto de 2020",
       "legal_status": "repealed",
       "source_url": "https://www.mineducacion.gov.co/1759/w3-article-400477.html",
-      "provenance_notes": "Las compilaciones del ICBF y del ICFES registran su derogatoria por el art. 12 de la Resolución 2265 de 2023 (a partir del 31 de marzo de 2023). Aparecía en la lista inicial del proyecto como 'donde aplique': solo sería relevante para trámites históricos. Verificar.",
+      "provenance_notes": "Las compilaciones del ICBF y del ICFES registran su derogatoria por el art. 12 de la Resolución 2265 de 2023 (a partir del 31 de marzo de 2023). Aparecía en la lista inicial del proyecto como 'donde aplique': solo sería relevante para trámites históricos. Verificar. Intento de consulta del texto oficial el 2026-12-12 sin éxito (PDF del ICFES no disponible; certificado TLS inválido en Función Pública).",
       "sources": [
         {
           "url": "https://www.mineducacion.gov.co/1759/w3-article-400477.html",
@@ -171,7 +171,7 @@
       "publication_date": "2023-02-15",
       "gazette_reference": "Diario Oficial No. 52.309 de 15 de febrero de 2023",
       "source_url": "https://normograma.icfes.gov.co/docs/pdf/resolucion_mineducacion_2265_2023.pdf",
-      "provenance_notes": "Algunas fuentes la describen como modificación parcial de la Resolución 15178 de 2022 (zonas rurales de difícil acceso); otras como la norma de parámetros de condiciones de calidad. Una compilación indica que fue derogada por el Decreto 529 de 2024 (art. 9). Requiere verificación jurídica completa.",
+      "provenance_notes": "Algunas fuentes la describen como modificación parcial de la Resolución 15178 de 2022 (zonas rurales de difícil acceso); otras como la norma de parámetros de condiciones de calidad. Una compilación indica que fue derogada por el Decreto 529 de 2024 (art. 9). Requiere verificación jurídica completa. Intento de consulta del texto oficial el 2026-12-12 sin éxito (PDF del ICFES no disponible; certificado TLS inválido en Función Pública).",
       "sources": [
         {
           "url": "https://normograma.icfes.gov.co/docs/pdf/resolucion_mineducacion_2265_2023.pdf",
@@ -201,7 +201,7 @@
       "effective_from": "2020-07-01",
       "legal_status": "repealed",
       "source_url": "https://www.mineducacion.gov.co/portal/salaprensa/Noticias/399571:El-Consejo-Nacional-de-Educacion-Superior-CESU-actualiza-el-Modelo-de-Acreditacion-en-Alta-Calidad-para-Instituciones-y-Programas-de-Educacion-Superior-en-Colombia-mediante-el-Acuerdo-02-de-2020",
-      "provenance_notes": "Firmado el 1 de julio de 2020 según el Ministerio. Número y fecha del Diario Oficial no verificados. Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial de ese acuerdo); conforme a sus arts. 69-72 sigue rigiendo trámites radicados antes de la entrada en vigor del nuevo acuerdo.",
+      "provenance_notes": "Firmado el 1 de julio de 2020 según el Ministerio; su art. 63 dispone que rige a partir del 1 de julio de 2020 (copia no oficial). Número y fecha del Diario Oficial no encontrados. Su art. 42 fue modificado por el art. 2 del Acuerdo 04 de 2022. Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial); conforme a sus arts. 69-72 sigue rigiendo trámites radicados antes de la entrada en vigor del nuevo acuerdo.",
       "sources": [
         {
           "url": "https://www.mineducacion.gov.co/portal/salaprensa/Noticias/399571:El-Consejo-Nacional-de-Educacion-Superior-CESU-actualiza-el-Modelo-de-Acreditacion-en-Alta-Calidad-para-Instituciones-y-Programas-de-Educacion-Superior-en-Colombia-mediante-el-Acuerdo-02-de-2020",
@@ -225,13 +225,13 @@
       "document_type": "agreement",
       "number": "04",
       "year": 2022,
-      "official_name": "Acuerdo 04 de 2022 del CESU (título completo pendiente de transcripción desde la fuente oficial)",
+      "official_name": "Por el cual se modifican el parágrafo 1 del artículo 26 y el artículo 42 del Acuerdo 02 de 2020 que actualiza el Modelo de Acreditación en Alta Calidad",
       "official_name_en": "CESU Agreement 04 of 2022",
       "summary": "Modifica el parágrafo 1 del artículo 26 y el artículo 42 del Acuerdo 02 de 2020.",
       "summary_en": "Amends paragraph 1 of article 26 and article 42 of Agreement 02 of 2020.",
       "legal_status": "repealed",
       "source_url": "https://www.mineducacion.gov.co/1780/w3-article-411504.html",
-      "provenance_notes": "Fechas discrepantes: aprobado en sesión del 1 de julio de 2022; la copia de Normograma lo fecha el 14 de julio de 2022; el Ministerio lo publica el 27 de julio de 2022. Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial).",
+      "provenance_notes": "Título y fecha (27 de julio de 2022) según la página oficial del Ministerio de Educación. Aprobado en sesión del CESU del 1 de julio de 2022; la copia de Normograma lo fecha el 14 de julio de 2022 (fecha de expedición por confirmar). Derogado por el art. 73 del Acuerdo CESU 01 de 2025 (según copia no oficial).",
       "sources": [
         {
           "url": "https://www.mineducacion.gov.co/1780/w3-article-411504.html",
@@ -247,7 +247,8 @@
           "accessed_on": "2026-12-12",
           "notes": ""
         }
-      ]
+      ],
+      "publication_date": "2022-07-27"
     },
     {
       "key": "acuerdo-cesu-01-2025",
@@ -655,7 +656,8 @@
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 68",
       "notes": "Aplicación gradual del nuevo modelo a partir del 2027-01-01, según copia no oficial del acuerdo.",
-      "notes_en": "Gradual application of the new model from 2027-01-01, per a non-official copy of the agreement."
+      "notes_en": "Gradual application of the new model from 2027-01-01, per a non-official copy of the agreement.",
+      "basis": "text"
     },
     {
       "code": "cna-acreditacion-program-a02-2020-radicadas",
@@ -667,8 +669,9 @@
       "priority": 10,
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 72",
-      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
-      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+      "notes": "Interpretación: el art. 72 remite a las normas vigentes al radicar; la fecha límite (28 de mayo de 2025) se deriva de la publicación en el Diario Oficial del 28 de mayo y de la vigencia «a partir del día siguiente» (art. 73). El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Interpretation: art. 72 refers to the rules in force at filing; the cut-off date (28 May 2025) is derived from publication in the Official Gazette on 28 May and entry into force “the following day” (art. 73). The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision.",
+      "basis": "interpretation"
     },
     {
       "code": "cna-renovacion-acreditacion-program-a01-2025",
@@ -681,7 +684,8 @@
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 68",
       "notes": "Aplicación gradual del nuevo modelo a partir del 2027-06-01, según copia no oficial del acuerdo.",
-      "notes_en": "Gradual application of the new model from 2027-06-01, per a non-official copy of the agreement."
+      "notes_en": "Gradual application of the new model from 2027-06-01, per a non-official copy of the agreement.",
+      "basis": "text"
     },
     {
       "code": "cna-renovacion-acreditacion-program-a02-2020-radicadas",
@@ -693,8 +697,9 @@
       "priority": 10,
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 72",
-      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
-      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+      "notes": "Interpretación: el art. 72 remite a las normas vigentes al radicar; la fecha límite (28 de mayo de 2025) se deriva de la publicación en el Diario Oficial del 28 de mayo y de la vigencia «a partir del día siguiente» (art. 73). El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Interpretation: art. 72 refers to the rules in force at filing; the cut-off date (28 May 2025) is derived from publication in the Official Gazette on 28 May and entry into force “the following day” (art. 73). The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision.",
+      "basis": "interpretation"
     },
     {
       "code": "cna-condiciones-iniciales-program-a01-2025",
@@ -707,7 +712,8 @@
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 68",
       "notes": "Aplicación gradual del nuevo modelo a partir del 2026-01-01, según copia no oficial del acuerdo.",
-      "notes_en": "Gradual application of the new model from 2026-01-01, per a non-official copy of the agreement."
+      "notes_en": "Gradual application of the new model from 2026-01-01, per a non-official copy of the agreement.",
+      "basis": "text"
     },
     {
       "code": "cna-condiciones-iniciales-program-a02-2020-radicadas",
@@ -719,8 +725,9 @@
       "priority": 10,
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 72",
-      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
-      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+      "notes": "Interpretación: el art. 72 remite a las normas vigentes al radicar; la fecha límite (28 de mayo de 2025) se deriva de la publicación en el Diario Oficial del 28 de mayo y de la vigencia «a partir del día siguiente» (art. 73). El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Interpretation: art. 72 refers to the rules in force at filing; the cut-off date (28 May 2025) is derived from publication in the Official Gazette on 28 May and entry into force “the following day” (art. 73). The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision.",
+      "basis": "interpretation"
     },
     {
       "code": "cna-acreditacion-institution-a01-2025",
@@ -733,7 +740,8 @@
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 68",
       "notes": "Aplicación gradual del nuevo modelo a partir del 2027-01-01, según copia no oficial del acuerdo.",
-      "notes_en": "Gradual application of the new model from 2027-01-01, per a non-official copy of the agreement."
+      "notes_en": "Gradual application of the new model from 2027-01-01, per a non-official copy of the agreement.",
+      "basis": "text"
     },
     {
       "code": "cna-acreditacion-institution-a02-2020-radicadas",
@@ -745,8 +753,9 @@
       "priority": 10,
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 72",
-      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
-      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+      "notes": "Interpretación: el art. 72 remite a las normas vigentes al radicar; la fecha límite (28 de mayo de 2025) se deriva de la publicación en el Diario Oficial del 28 de mayo y de la vigencia «a partir del día siguiente» (art. 73). El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Interpretation: art. 72 refers to the rules in force at filing; the cut-off date (28 May 2025) is derived from publication in the Official Gazette on 28 May and entry into force “the following day” (art. 73). The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision.",
+      "basis": "interpretation"
     },
     {
       "code": "cna-renovacion-acreditacion-institution-a01-2025",
@@ -759,7 +768,8 @@
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 68",
       "notes": "Aplicación gradual del nuevo modelo a partir del 2027-06-01, según copia no oficial del acuerdo.",
-      "notes_en": "Gradual application of the new model from 2027-06-01, per a non-official copy of the agreement."
+      "notes_en": "Gradual application of the new model from 2027-06-01, per a non-official copy of the agreement.",
+      "basis": "text"
     },
     {
       "code": "cna-renovacion-acreditacion-institution-a02-2020-radicadas",
@@ -771,8 +781,9 @@
       "priority": 10,
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 72",
-      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
-      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+      "notes": "Interpretación: el art. 72 remite a las normas vigentes al radicar; la fecha límite (28 de mayo de 2025) se deriva de la publicación en el Diario Oficial del 28 de mayo y de la vigencia «a partir del día siguiente» (art. 73). El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Interpretation: art. 72 refers to the rules in force at filing; the cut-off date (28 May 2025) is derived from publication in the Official Gazette on 28 May and entry into force “the following day” (art. 73). The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision.",
+      "basis": "interpretation"
     },
     {
       "code": "cna-condiciones-iniciales-institution-a01-2025",
@@ -785,7 +796,8 @@
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 68",
       "notes": "Aplicación gradual del nuevo modelo a partir del 2026-01-01, según copia no oficial del acuerdo.",
-      "notes_en": "Gradual application of the new model from 2026-01-01, per a non-official copy of the agreement."
+      "notes_en": "Gradual application of the new model from 2026-01-01, per a non-official copy of the agreement.",
+      "basis": "text"
     },
     {
       "code": "cna-condiciones-iniciales-institution-a02-2020-radicadas",
@@ -797,8 +809,9 @@
       "priority": 10,
       "source": "acuerdo-cesu-01-2025",
       "source_reference": "Art. 72",
-      "notes": "Solicitudes radicadas antes de la entrada en vigor del Acuerdo 01 de 2025 se tramitan con las normas vigentes al radicar. El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
-      "notes_en": "Requests filed before Agreement 01 of 2025 entered into force follow the rules in force when filed. The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision."
+      "notes": "Interpretación: el art. 72 remite a las normas vigentes al radicar; la fecha límite (28 de mayo de 2025) se deriva de la publicación en el Diario Oficial del 28 de mayo y de la vigencia «a partir del día siguiente» (art. 73). El periodo entre la entrada en vigor y la fecha del art. 68 no tiene regla: requiere decisión institucional o jurídica.",
+      "notes_en": "Interpretation: art. 72 refers to the rules in force at filing; the cut-off date (28 May 2025) is derived from publication in the Official Gazette on 28 May and entry into force “the following day” (art. 73). The period between entry into force and the art. 68 date has no rule: it needs an institutional or legal decision.",
+      "basis": "interpretation"
     }
   ]
 }

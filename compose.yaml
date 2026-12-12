@@ -12,6 +12,7 @@ x-app-environment: &app-environment
   CURMAN_DB_PORT: "5432"
   CURMAN_ALLOW_INSECURE_HTTP: ${CURMAN_ALLOW_INSECURE_HTTP:-false}
   CURMAN_PRIVATE_STORAGE_ROOT: /app/private
+  CURMAN_REGULATORY_MIN_VERIFICATION: ${CURMAN_REGULATORY_MIN_VERIFICATION:-institutionally_validated}
 
 services:
   db:

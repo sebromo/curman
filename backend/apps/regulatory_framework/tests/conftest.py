@@ -42,12 +42,23 @@ def node_types(framework: RegulatoryFramework) -> list[FrameworkNodeType]:
 
 @pytest.fixture
 def draft_version(framework: RegulatoryFramework) -> FrameworkVersion:
-    return FrameworkVersion.objects.create(
+    version = FrameworkVersion.objects.create(
         framework=framework,
         label="v1",
         effective_from=datetime.date(2026, 1, 1),
         verification_status=VerificationStatus.INSTITUTIONALLY_VALIDATED,
     )
+    version.instruments.add(
+        RegulatoryInstrument.objects.create(
+            issuing_authority="Autoridad validada",
+            document_type="agreement",
+            number="99",
+            year=2025,
+            official_name="Fuente validada",
+            verification_status=VerificationStatus.INSTITUTIONALLY_VALIDATED,
+        )
+    )
+    return version
 
 
 @pytest.fixture

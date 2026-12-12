@@ -3,8 +3,16 @@
 from typing import Any
 
 from django.db.models import Count, Q, QuerySet
+from django.utils.translation import gettext as _
 
-from .models import FrameworkNode, FrameworkVersion, RegulatoryInstrument, VerificationStatus
+from .models import (
+    FrameworkNode,
+    FrameworkVersion,
+    RegulatoryInstrument,
+    VerificationStatus,
+    meets_verification_standard,
+    required_verification,
+)
 
 
 def instruments() -> QuerySet[RegulatoryInstrument]:
@@ -66,3 +74,35 @@ def is_published(version_id: int) -> bool:
     return FrameworkVersion.objects.filter(
         pk=version_id, status__in=["published", "superseded"]
     ).exists()
+
+
+def publication_blockers(version: FrameworkVersion) -> list[str]:
+    """Everything that keeps `version` from meeting the configured verification standard:
+    the version itself, every structure element, its source instruments and the instruments
+    cited by its structure."""
+    level = VerificationStatus(required_verification()).label
+    problems: list[str] = []
+    if not meets_verification_standard(version.verification_status):
+        problems.append(
+            _("The version must be at least “%(level)s” to be published.") % {"level": level}
+        )
+    nodes = list(version.nodes.values_list("code", "verification_status"))
+    weak_nodes = [code for code, status in nodes if not meets_verification_standard(status)]
+    if weak_nodes:
+        problems.append(
+            _("%(count)s structure elements are below “%(level)s”: %(codes)s.")
+            % {"count": len(weak_nodes), "level": level, "codes": ", ".join(weak_nodes[:10])}
+        )
+    if not version.instruments.exists():
+        problems.append(_("The version must cite at least one source instrument."))
+    instruments = RegulatoryInstrument.objects.filter(
+        Q(framework_versions=version)
+        | Q(pk__in=version.nodes.exclude(source_instrument=None).values("source_instrument"))
+    ).distinct()
+    weak = [str(i) for i in instruments if not meets_verification_standard(i.verification_status)]
+    if weak:
+        problems.append(
+            _("Source instruments below “%(level)s”: %(names)s.")
+            % {"level": level, "names": "; ".join(weak)}
+        )
+    return problems

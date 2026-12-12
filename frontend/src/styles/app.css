@@ -274,3 +274,9 @@ textarea {
 .tree li {
   padding: 0.25rem 0;
 }
+
+.blockers {
+  margin: 0;
+  padding-inline-start: 1rem;
+  font-size: 0.85em;
+}

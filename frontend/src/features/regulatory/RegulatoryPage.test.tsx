@@ -33,6 +33,7 @@ const version = {
   effective_from: "2025-05-29",
   node_count: 12,
   pending_node_count: 12,
+  publication_blockers: ["12 elementos de la estructura no alcanzan «Validado institucionalmente»"],
 };
 const rule = {
   id: 1,
@@ -84,6 +85,7 @@ describe("RegulatoryPage", () => {
     expect(screen.getByRole("note")).toHaveTextContent("no es un requisito oficial");
     expect(screen.getAllByText("Pendiente de validación").length).toBeGreaterThan(0);
     expect(await screen.findByText("29 de mayo de 2025")).toBeVisible();
+    expect(screen.getByText(version.publication_blockers[0] ?? "")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Validar" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Publicar" })).not.toBeInTheDocument();
   });
@@ -101,6 +103,8 @@ describe("RegulatoryPage", () => {
     if (!(row instanceof HTMLElement)) throw new Error("row not found");
     await user.click(await within(row).findByRole("button", { name: "Validar" }));
 
+    // Official verification needs its own permission.
+    expect(screen.queryByRole("option", { name: "Verificado oficialmente" })).toBeNull();
     await user.selectOptions(
       screen.getByLabelText("Nuevo estado de verificación"),
       "institutionally_validated",
@@ -134,6 +138,7 @@ describe("RegulatoryPage", () => {
             considered: [rule],
             excluded: [],
             provisional: true,
+            interpretive: false,
             pinned_version_id: null,
             pinned_differs: null,
           },

@@ -31,7 +31,7 @@ framework as **versioned, verified data** interpreted by a generic engine — ne
 | `FrameworkVersion` | A dated version: status, verification status, effective period, supersession, instruments (sources), transitional provisions, publisher and timestamp |
 | `FrameworkNodeType` / `FrameworkNode` | Data-defined hierarchy and its elements, each traceable to a source instrument and reference (article, page) |
 | `ProcessType` | A kind of procedure (e.g. accreditation renewal), by domain |
-| `ApplicabilityRule` | Which version governs a process type, by subject (program/institution/any), date basis (filing date / process start), date range, effect (mandatory/optional), priority, source instrument and reference |
+| `ApplicabilityRule` | Which version governs a process type, by subject (program/institution/any), date basis (filing date / process start), date range, effect (mandatory/optional), priority, source instrument and reference, and **basis**: direct reading of the text or institutional interpretation |
 | `ImportBatch` | Append-only record of each dataset import: file, SHA-256, actor, counts, changes and conflicts |
 | `VerificationEvent` | Append-only history of verification-status changes (from, to, justification, actor, time) |
 
@@ -46,13 +46,23 @@ can be returned to draft with a justification). Verification (`VerificationStatu
   or self-relation; unique version labels, node codes, instrument identities and source URLs; a
   verification event targets exactly one record.
 - A **published version and its structure are immutable** (model guards read the stored status).
-  Publication (`services.publish_version`, transactional, row-locked) requires the version and
-  **every structure element** to be validated, and supersedes the previous version atomically.
+  Publication (`services.publish_version`, transactional, row-locked) supersedes the previous
+  version atomically and requires, at the **configured verification standard**: the version, every
+  structure element, every source instrument cited by the version (at least one) and every
+  instrument cited by its structure. `selectors.publication_blockers` lists what is missing; the
+  API exposes it on each draft/in-review version.
+- **Verification standard** (`CURMAN_REGULATORY_MIN_VERIFICATION`, institutional decision):
+  `institutionally_validated` (default) or `officially_verified`. It governs publication and
+  official applicability answers; an invalid value stops the application at startup.
 - A **validated applicability rule is immutable**: changes need a new rule; the old one is
   deactivated (never deleted), with a justification.
 - Verification changes happen only through `services.set_verification_status`: permission
   `regulatory_framework.validate_content`, a mandatory justification, an appended
-  `VerificationEvent` and an audit record. The admin shows verification status read-only.
+  `VerificationEvent` and an audit record. Marking content **officially verified** additionally
+  needs `regulatory_framework.verify_officially`: validating the institution's reading of a
+  document and confirming its legal authenticity and current validity are separate
+  responsibilities. The admin shows verification status read-only and refuses to edit validated
+  instruments and nodes (return them to pending first, which is recorded).
 - Import and verification history cannot be modified or deleted through the ORM or the admin.
 - Every write service checks permissions with `access_control.services.require` and is audited.
 
@@ -86,9 +96,11 @@ pinned_version_id)` interprets the active rules:
 
 1. Candidates: same process type and date basis, subject equal or `any`, reference date inside
    the rule's range.
-2. Rules pending validation, and rules pointing to versions that are not published/superseded,
-   are **excluded** (and reported with the reason) unless `include_unvalidated` is set; a result
-   that relies on such content is flagged **provisional**.
+2. A rule is **excluded** (reported with the reason `rule_not_validated`, `source_not_validated`
+   or `version_not_published`) when the rule or its source instrument is below the verification
+   standard or its version is not published/superseded — unless `include_unvalidated` is set, in
+   which case the result is flagged **provisional**. Results whose decisive rules are
+   institutional interpretations are flagged **interpretive**.
 3. Mandatory rules win; the lowest priority number decides; two decisive rules pointing to
    different versions give `ambiguous`.
 4. Optional rules only: one version resolves; several give `choice_required`.
@@ -105,7 +117,8 @@ Read: `instruments/` (with sources and relations), `frameworks/`, `versions/` (w
 (`validate_content`), `versions/{id}/submit/` and `return-to-draft/` (`change_frameworkversion`),
 `versions/{id}/publish/` (`publish_frameworkversion`), `rules/{id}/set-active/`
 (`change_applicabilityrule`). Content is corrected through dataset imports or the Django admin
-(draft/pending records only). The default role `regulatory_steward` holds all module permissions.
+(draft/pending records only). The default role `regulatory_steward` holds every module permission
+except `verify_officially`, which is granted explicitly to whoever the institution designates.
 
 The **Regulatory framework** screen lists instruments (with a provenance panel), versions (with
 structure, validation, review and publication actions), applicability rules, an applicability
@@ -114,7 +127,9 @@ labelled as not official.
 
 ## Bundled baseline (`data/baseline-co.json`, dataset version 2026-12-12)
 
-Researched on 2026-12-12. **Everything is `pending_validation`.** Sources are recorded per
+Researched on 2026-12-12 (dataset version 2026-12-12.2 adds confirmed metadata and rule bases).
+Official texts of Res. 15224/2020, Res. 2265/2023 and Decreto 529/2024 could not be retrieved
+(official PDFs unavailable, TLS error on Función Pública); their metadata stays as recorded. **Everything is `pending_validation`.** Sources are recorded per
 instrument; several were read only in non-official copies (marked `secondary_copy`).
 
 | Instrument | Key facts recorded | Notes |
@@ -126,7 +141,7 @@ instrument; several were read only in non-official copies (marked `secondary_cop
 | Resolución 015224 de 2020 | 24 Aug 2020, D.O. 51.416 | Recorded as **repealed** by Res. 2265 de 2023 (per official compilations) |
 | Resolución 002265 de 2023 | D.O. 52.309 (15 Feb 2023) | Sources disagree on its title/scope; possibly repealed by Decreto 529 de 2024 — unconfirmed |
 | Acuerdo CESU 02 de 2020 | 1 Jul 2020 | Repealed by art. 73 of Acuerdo 01 de 2025; still governs requests filed before that took effect |
-| Acuerdo CESU 04 de 2022 | Dates disagree (1, 14 or 27 Jul 2022) | Amended Acuerdo 02 de 2020; repealed by Acuerdo 01 de 2025 |
+| Acuerdo CESU 04 de 2022 | Official title and publication (27 Jul 2022) from the MEN page; issue date unconfirmed (approved 1 Jul, compilation says 14 Jul) | Amended Acuerdo 02 de 2020; repealed by Acuerdo 01 de 2025 |
 | Acuerdo CESU 01 de 2025 | 26 May 2025 (some analyses say 30 May), D.O. 53.131 (28 May 2025) | New model; program factors (art. 12) and institutional factors (art. 25) loaded |
 
 Structure loaded: the 12 program factors and 12 institutional factors of Acuerdo 01 de 2025 (no
@@ -135,7 +150,9 @@ characteristics or aspects). The Acuerdo 02 de 2020 versions exist without struc
 Applicability rules loaded (from Acuerdo 01 de 2025, arts. 68 and 72, for programs and
 institutions): the new model applies to initial-conditions requests filed from 2026-01-01,
 accreditation self-evaluation reports from 2027-01-01 and renewals from 2027-06-01; requests
-filed up to 2025-05-28 (before entry into force) keep Acuerdo 02 de 2020. **The period between
+filed up to 2025-05-28 (before entry into force) keep Acuerdo 02 de 2020. Art. 68 rules are marked
+as direct readings of the text; the art. 72 cut-off date is marked as an interpretation (derived
+from the publication date and the entry-into-force clause). **The period between
 entry into force (2025-05-29) and each art. 68 date has no rule**: the engine answers `no_rule`
 until the institution decides, with legal advice, how that period is handled.
 
@@ -148,8 +165,8 @@ MEN pre-filing transition rules; Ley 30 de 1992, Ley 1188 de 2008 and other inst
 - How to treat the gap periods described above (the engine will not decide them).
 - Whether published versions of the same framework may have overlapping effective periods
   (legitimate during transitions; no constraint is enforced yet).
-- Which person or body may set `officially_verified` versus `institutionally_validated`
-  (today both need the same permission).
+- Who holds `verify_officially`, and whether the verification standard should be raised to
+  `officially_verified` (configurable today; default `institutionally_validated`).
 
 ## Not implemented yet
 

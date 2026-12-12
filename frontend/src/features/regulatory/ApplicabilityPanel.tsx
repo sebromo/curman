@@ -121,6 +121,11 @@ export default function ApplicabilityPanel() {
               {t("resolve.provisional")}
             </p>
           )}
+          {result.interpretive && (
+            <p className="warning" role="note">
+              {t("resolve.interpretive")}
+            </p>
+          )}
           {result.version && (
             <p>
               {t("resolve.version", {

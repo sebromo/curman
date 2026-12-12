@@ -45,6 +45,7 @@ from .models import (
     RegulatoryFramework,
     RegulatoryInstrument,
     RelationType,
+    RuleBasis,
     RuleEffect,
     SourceKind,
     SubjectKind,
@@ -404,6 +405,7 @@ def _import_version(
     supersedes = None
     if item.get("supersedes"):
         supersedes = _ref(known, f"{framework.code}:{item['supersedes']}", f"{where}.supersedes")
+    is_new = not FrameworkVersion.objects.filter(framework=framework, label=label).exists()
     version = _upsert(
         report,
         FrameworkVersion,
@@ -425,7 +427,8 @@ def _import_version(
     if wanted != current:
         if _version_editable(version):
             version.instruments.set(wanted)
-            report.note("version_instruments", key, "updated")
+            if not is_new:
+                report.note("version_instruments", key, "updated")
         else:
             report.conflict("version_instruments", key, _("Locked version has other sources."))
 
@@ -493,6 +496,7 @@ RULE_FIELDS = {
     "priority",
     "source",
     "source_reference",
+    "basis",
     "notes",
     "notes_en",
 }
@@ -534,6 +538,9 @@ def _import_rules(
                     instruments, _req(item, "source", where), f"{where}.source"
                 ).pk,
                 "source_reference": item.get("source_reference", ""),
+                "basis": _choice(
+                    item.get("basis", RuleBasis.INTERPRETATION), RuleBasis, f"{where}.basis"
+                ),
                 "notes": item.get("notes", ""),
                 "notes_en": item.get("notes_en", ""),
             },

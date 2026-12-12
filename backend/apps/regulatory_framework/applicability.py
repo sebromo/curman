@@ -8,8 +8,12 @@ Resolution, in order:
 
 1. Candidate rules: active, same process type and date basis, subject kind equal or ``any``,
    reference date inside ``[applies_from, applies_until]`` (open ends allowed).
-2. Unless ``include_unvalidated``: rules pending validation and versions that are not
-   published/superseded are excluded (each exclusion is reported with its reason).
+2. Unless ``include_unvalidated``, a rule is excluded (with its reason) when the rule itself or
+   its source instrument is below the configured verification standard
+   (``CURMAN_REGULATORY_MIN_VERIFICATION``), or its version is not published/superseded.
+   Results that rely on such content are flagged ``provisional``; results whose decisive rules
+   are institutional interpretations (not direct readings of the text) are flagged
+   ``interpretive``.
 3. Mandatory rules win. The lowest priority number decides; if two mandatory rules with that
    priority point to different versions the result is ``ambiguous``.
 4. Without mandatory rules, optional rules pointing to one version resolve to it; several
@@ -22,10 +26,11 @@ from datetime import date
 from .models import (
     ApplicabilityRule,
     FrameworkVersion,
+    RuleBasis,
     RuleEffect,
     SubjectKind,
-    VerificationStatus,
     VersionStatus,
+    meets_verification_standard,
 )
 
 RESOLVED = "resolved"
@@ -52,6 +57,7 @@ class Resolution:
     considered: list[ApplicabilityRule] = field(default_factory=list)
     excluded: list[Exclusion] = field(default_factory=list)
     provisional: bool = False
+    interpretive: bool = False
     pinned_version_id: int | None = None
 
     @property
@@ -90,15 +96,17 @@ def resolve(
     for rule in rules:
         if not _covers(rule, reference_date):
             continue
-        rule_pending = rule.verification_status == VerificationStatus.PENDING_VALIDATION
-        version_unofficial = rule.framework_version.status not in _OFFICIAL_VERSION_STATUSES
-        if not include_unvalidated and rule_pending:
-            excluded.append(Exclusion(rule, "rule_pending_validation"))
+        reasons = []
+        if not meets_verification_standard(rule.verification_status):
+            reasons.append("rule_not_validated")
+        if not meets_verification_standard(rule.source_instrument.verification_status):
+            reasons.append("source_not_validated")
+        if rule.framework_version.status not in _OFFICIAL_VERSION_STATUSES:
+            reasons.append("version_not_published")
+        if reasons and not include_unvalidated:
+            excluded.extend(Exclusion(rule, reason) for reason in reasons[:1])
             continue
-        if not include_unvalidated and version_unofficial:
-            excluded.append(Exclusion(rule, "version_not_published"))
-            continue
-        provisional = provisional or rule_pending or version_unofficial
+        provisional = provisional or bool(reasons)
         considered.append(rule)
 
     result = Resolution(
@@ -121,6 +129,7 @@ def resolve(
         result.outcome = RESOLVED
         result.version = decisive[0].framework_version
         result.effect = RuleEffect.MANDATORY
+        result.interpretive = any(r.basis != RuleBasis.TEXT for r in decisive)
         return result
 
     if considered:
@@ -130,6 +139,7 @@ def resolve(
             result.outcome = RESOLVED
             result.version = options[0]
             result.effect = RuleEffect.OPTIONAL
+            result.interpretive = any(r.basis != RuleBasis.TEXT for r in considered)
         else:
             result.outcome = CHOICE_REQUIRED
             result.options = options

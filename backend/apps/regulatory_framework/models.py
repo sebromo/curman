@@ -14,7 +14,7 @@ from __future__ import annotations
 from typing import Any
 
 from django.conf import settings
-from django.core.exceptions import ValidationError
+from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.db import models, transaction
 from django.utils.translation import gettext_lazy as _
 
@@ -63,6 +63,33 @@ class VersionStatus(models.TextChoices):
     IN_REVIEW = "in_review", _("In review")
     PUBLISHED = "published", _("Published")
     SUPERSEDED = "superseded", _("Superseded")
+
+
+_VERIFICATION_RANK = {
+    "pending_validation": 0,
+    "institutionally_validated": 1,
+    "officially_verified": 2,
+}
+
+
+def required_verification() -> str:
+    """The configured minimum level (settings.REGULATORY_MIN_VERIFICATION)."""
+    level = settings.REGULATORY_MIN_VERIFICATION
+    if level not in ("institutionally_validated", "officially_verified"):
+        raise ImproperlyConfigured(
+            "CURMAN_REGULATORY_MIN_VERIFICATION must be institutionally_validated or "
+            "officially_verified."
+        )
+    return str(level)
+
+
+def meets_verification_standard(status: str) -> bool:
+    return _VERIFICATION_RANK.get(status, -1) >= _VERIFICATION_RANK[required_verification()]
+
+
+class RuleBasis(models.TextChoices):
+    TEXT = "text", _("Direct reading of the source text")
+    INTERPRETATION = "interpretation", _("Institutional interpretation")
 
 
 class SourceKind(models.TextChoices):
@@ -520,6 +547,7 @@ _RULE_CONTENT_FIELDS = (
     "priority",
     "source_instrument_id",
     "source_reference",
+    "basis",
 )
 
 
@@ -553,6 +581,12 @@ class ApplicabilityRule(TimestampedModel):
         RegulatoryInstrument, on_delete=models.PROTECT, related_name="applicability_rules"
     )
     source_reference = models.CharField(max_length=200, blank=True)
+    basis = models.CharField(
+        max_length=20,
+        choices=RuleBasis.choices,
+        default=RuleBasis.INTERPRETATION,
+        help_text=_("Whether the rule restates the source text or interprets it."),
+    )
     notes = models.TextField(blank=True)
     notes_en = models.TextField(blank=True)
     verification_status = models.CharField(
@@ -693,7 +727,10 @@ class VerificationEvent(AppendOnlyModel):
 
     class Meta:
         ordering = ["-occurred_at", "-id"]
-        permissions = [("validate_content", "Can validate regulatory content")]
+        permissions = [
+            ("validate_content", "Can validate regulatory content"),
+            ("verify_officially", "Can mark regulatory content as officially verified"),
+        ]
         constraints = [
             models.CheckConstraint(
                 condition=_exactly_one("instrument", "version", "node", "rule"),
