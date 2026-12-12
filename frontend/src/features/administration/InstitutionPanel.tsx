@@ -20,6 +20,10 @@ const TEXT_FIELDS = [
   "website",
 ] as const;
 const COLOR_FIELDS = ["primary_color", "secondary_color"] as const;
+const DEFAULT_COLORS: Record<(typeof COLOR_FIELDS)[number], string> = {
+  primary_color: "#2563eb",
+  secondary_color: "#64748b",
+};
 
 function formText(form: FormData, name: string): string {
   const value = form.get(name);
@@ -119,7 +123,7 @@ export function InstitutionProfileForm() {
               id={`inst-${name}`}
               name={name}
               type="color"
-              defaultValue={profile?.[name] ?? "#0b5d3b"}
+              defaultValue={profile?.[name] ?? DEFAULT_COLORS[name]}
             />
           </div>
         ))}

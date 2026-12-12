@@ -1299,6 +1299,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/learning-outcomes/alignments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Outcome ↔ regulatory node alignments; editable only while the curriculum is a draft. */
+        get: operations["v1_learning_outcomes_alignments_list"];
+        put?: never;
+        /** @description Outcome ↔ regulatory node alignments; editable only while the curriculum is a draft. */
+        post: operations["v1_learning_outcomes_alignments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/alignments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Outcome ↔ regulatory node alignments; editable only while the curriculum is a draft. */
+        get: operations["v1_learning_outcomes_alignments_retrieve"];
+        /** @description Outcome ↔ regulatory node alignments; editable only while the curriculum is a draft. */
+        put: operations["v1_learning_outcomes_alignments_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Outcome ↔ regulatory node alignments; editable only while the curriculum is a draft. */
+        patch: operations["v1_learning_outcomes_alignments_partial_update"];
+        trace?: never;
+    };
     "/api/v1/learning-outcomes/assessments/": {
         parameters: {
             query?: never;
@@ -1447,6 +1484,40 @@ export interface paths {
         patch: operations["v1_learning_outcomes_outcomes_partial_update"];
         trace?: never;
     };
+    "/api/v1/learning-outcomes/outcomes/achievement/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_learning_outcomes_outcomes_achievement_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/outcomes/copy/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_learning_outcomes_outcomes_copy_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/learning-outcomes/outcomes/coverage/": {
         parameters: {
             query?: never;
@@ -1456,6 +1527,23 @@ export interface paths {
         };
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         get: operations["v1_learning_outcomes_outcomes_coverage_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/outcomes/traceability/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_learning_outcomes_outcomes_traceability_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3036,6 +3124,20 @@ export interface components {
             /** @default  */
             observations: string;
         };
+        Alignment: {
+            readonly id: number;
+            outcome: number;
+            readonly outcome_code: string;
+            framework_node: number;
+            readonly node_code: string;
+            readonly node_name: string;
+            rationale?: string;
+        };
+        AlignmentRequest: {
+            outcome: number;
+            framework_node: number;
+            rationale?: string;
+        };
         ApplicabilityExclusion: {
             rule: components["schemas"]["ApplicabilityRule"];
             reason: string;
@@ -3149,6 +3251,8 @@ export interface components {
             method: string;
             /** Format: decimal */
             result?: string | null;
+            students_assessed?: number | null;
+            students_achieved?: number | null;
             observations?: string;
             readonly assessed_by: number;
             /** Format: date-time */
@@ -3160,6 +3264,8 @@ export interface components {
             method: string;
             /** Format: decimal */
             result?: string | null;
+            students_assessed?: number | null;
+            students_achieved?: number | null;
             observations?: string;
         };
         Assignment: {
@@ -3288,6 +3394,16 @@ export interface components {
             is_superuser: boolean;
             permissions: string[];
             modules: components["schemas"]["Module"][];
+        };
+        CopyOutcomesRequest: {
+            from_version: number;
+            to_version: number;
+        };
+        CopySummary: {
+            outcomes: number;
+            mappings: number;
+            alignments: number;
+            skipped: string[];
         };
         Course: {
             readonly id: number;
@@ -4024,6 +4140,11 @@ export interface components {
             description_en?: string;
             course?: number | null;
             is_active?: boolean;
+            /**
+             * Format: decimal
+             * @description Expected achievement on the same scale as assessment results; set by the program.
+             */
+            target?: string | null;
         };
         /**
          * @description * `rap` - Resultado de aprendizaje del programa (RAP)
@@ -4039,6 +4160,11 @@ export interface components {
             description_en?: string;
             course?: number | null;
             is_active?: boolean;
+            /**
+             * Format: decimal
+             * @description Expected achievement on the same scale as assessment results; set by the program.
+             */
+            target?: string | null;
         };
         PaginatedAcademicPeriodList: {
             /** @example 123 */
@@ -4084,6 +4210,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Action"][];
+        };
+        PaginatedAlignmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Alignment"][];
         };
         PaginatedApplicabilityRuleList: {
             /** @example 123 */
@@ -4930,6 +5071,11 @@ export interface components {
             priority?: components["schemas"]["PriorityEnum"];
             observations?: string;
         };
+        PatchedAlignmentRequest: {
+            outcome?: number;
+            framework_node?: number;
+            rationale?: string;
+        };
         PatchedApplicabilityRuleRequest: {
             /** Código */
             code?: string;
@@ -4972,6 +5118,8 @@ export interface components {
             method?: string;
             /** Format: decimal */
             result?: string | null;
+            students_assessed?: number | null;
+            students_achieved?: number | null;
             observations?: string;
         };
         PatchedCommitteeMembershipRequest: {
@@ -5136,6 +5284,11 @@ export interface components {
             description_en?: string;
             course?: number | null;
             is_active?: boolean;
+            /**
+             * Format: decimal
+             * @description Expected achievement on the same scale as assessment results; set by the program.
+             */
+            target?: string | null;
         };
         PatchedParticipantRequest: {
             process?: number;
@@ -8917,6 +9070,127 @@ export interface operations {
             };
         };
     };
+    v1_learning_outcomes_alignments_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAlignmentList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_alignments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlignmentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alignment"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_alignments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este outcome alignment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alignment"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_alignments_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este outcome alignment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlignmentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alignment"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_alignments_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este outcome alignment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAlignmentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alignment"];
+                };
+            };
+        };
+    };
     v1_learning_outcomes_assessments_list: {
         parameters: {
             query?: {
@@ -9401,6 +9675,50 @@ export interface operations {
             };
         };
     };
+    v1_learning_outcomes_outcomes_achievement_retrieve: {
+        parameters: {
+            query: {
+                curriculum_version: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_outcomes_copy_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CopyOutcomesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CopySummary"];
+                };
+            };
+        };
+    };
     v1_learning_outcomes_outcomes_coverage_retrieve: {
         parameters: {
             query: {
@@ -9418,6 +9736,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_outcomes_traceability_retrieve: {
+        parameters: {
+            query: {
+                curriculum_version: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
                 };
             };
         };

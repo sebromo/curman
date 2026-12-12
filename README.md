@@ -1,8 +1,8 @@
 # CurMan
 
-Academic quality-management platform for Institución Universitaria Pascual Bravo: regulatory
-framework management (CNA/MEN), self-evaluation, accreditation, qualified registration, curriculum
-and learning outcomes, evidence, improvement plans, surveys and indicators.
+Organization-agnostic academic quality-management platform for higher-education organizations.
+The Colombian CNA/MEN regulatory baseline is reusable reference data; each organization configures
+its own institutional profile, branding, unit types and organizational hierarchy.
 
 > **Status: early skeleton.** Implemented: platform foundation, audit, module registry,
 > organization/personnel, role-based scoped authorization, evidence, evaluation engine,
@@ -24,7 +24,7 @@ Requirements: Python 3.14, [uv](https://docs.astral.sh/uv/), Node 24+, Docker, G
 ./scripts/setup-env.sh                      # creates .env with generated secrets
 uv sync                                     # Python environment in .venv
 (cd frontend && npm ci)                     # frontend dependencies
-docker compose -f compose.yaml -f compose.dev.yaml up -d db   # PostgreSQL on localhost:5433
+docker compose -f compose.yaml -f compose.dev.yaml up -d db db-init  # PostgreSQL on localhost:5433
 (cd backend && ../.venv/bin/python manage.py compilemessages -l es)
 .venv/bin/python backend/manage.py migrate
 .venv/bin/python backend/manage.py seed_roles
@@ -48,10 +48,16 @@ Prettier and Vitest.
 ## Docker deployment
 
 ```bash
-./scripts/setup-env.sh   # then edit CURMAN_PUBLIC_HOST / CURMAN_PUBLIC_ORIGIN in .env
+./scripts/setup-env.sh   # only edit public host/origin when deploying beyond localhost
 docker compose up -d --build
 docker compose run --rm app python manage.py createsuperuser
 ```
+
+The setup script generates the application and PostgreSQL administration passwords. Keep both
+generated database passwords unchanged: `db-init` synchronizes the application role into a fresh
+or existing volume without deleting data. Create the first administrator interactively with Django's
+`createsuperuser` command; there is no public registration flow. Configure the organization's profile
+and unit types after signing in.
 
 See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for details, including HTTPS expectations.
 

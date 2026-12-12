@@ -46,12 +46,12 @@ def test_profile_is_public_and_empty_until_configured() -> None:
 def test_admin_configures_profile_and_it_is_audited(config_admin: User) -> None:
     r = client_for(config_admin).put(
         "/api/v1/organization/institution/",
-        {"name": "Institución Universitaria Pascual Bravo", "short_name": "Pascual Bravo"},
+        {"name": "Example University", "short_name": "Example U."},
         format="json",
     )
     assert r.status_code == 200, r.json()
     public = client_for(None).get("/api/v1/organization/institution/").json()
-    assert public["short_name"] == "Pascual Bravo" and public["has_logo"] is False
+    assert public["short_name"] == "Example U." and public["has_logo"] is False
     assert AuditRecord.objects.filter(entity_type="organization.institutionprofile").exists()
 
 

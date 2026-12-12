@@ -121,4 +121,62 @@ describe("ResourceList", () => {
     await screen.findByText("No hay registros.");
     expect(screen.queryByRole("button", { name: "Crear" })).not.toBeInTheDocument();
   });
+
+  it("loads existing relation choices", async () => {
+    const user = userEvent.setup();
+    const fetchMock = setupRelation([{ id: 8, name: "Program" }]);
+    await user.click(await screen.findByRole("button", { name: "Crear" }));
+    expect(await screen.findByRole("option", { name: "Program" })).toBeVisible();
+    expect(screen.getByLabelText("Tipo")).toBeRequired();
+    expect(
+      fetchMock.mock.calls.some(
+        ([path]) => path === "/api/v1/organization/unit-types/?is_active=true&limit=200",
+      ),
+    ).toBe(true);
+  });
+
+  it("explains how to configure missing relation choices", async () => {
+    const user = userEvent.setup();
+    setupRelation([]);
+    await user.click(await screen.findByRole("button", { name: "Crear" }));
+    expect(
+      await screen.findByText("Configure tipos de unidad antes de crear una unidad."),
+    ).toBeVisible();
+  });
 });
+
+function setupRelation(results: Record<string, unknown>[]) {
+  const fetchMock = mockApi({
+    "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
+    "GET /api/v1/context/": () => ({
+      body: contextFor(["organization.add_organizationalunit"], [moduleInfo("organization")]),
+    }),
+    "GET /api/v1/things/?limit=10&offset=0": () => page([]),
+    "GET /api/v1/organization/unit-types/?is_active=true&limit=200": () => page(results),
+  });
+  render(
+    <MemoryRouter>
+      <AuthProvider>
+        <AccessProvider>
+          <ResourceList
+            title="Unidades"
+            endpoint="/api/v1/things/"
+            createPermission="organization.add_organizationalunit"
+            columns={[{ key: "name", label: "Nombre" }]}
+            fields={[
+              {
+                name: "type",
+                label: "Tipo",
+                type: "relation",
+                required: true,
+                endpoint: "/api/v1/organization/unit-types/?is_active=true",
+                emptyMessage: "Configure tipos de unidad antes de crear una unidad.",
+              },
+            ]}
+          />
+        </AccessProvider>
+      </AuthProvider>
+    </MemoryRouter>,
+  );
+  return fetchMock;
+}

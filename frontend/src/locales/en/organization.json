@@ -1,6 +1,7 @@
 {
   "title": "Organization and personnel",
   "sections": {
+    "unitTypes": "Organizational unit types",
     "units": "Organizational units",
     "people": "People",
     "committees": "Committees and working groups"
@@ -12,14 +13,27 @@
     "firstName": "First name",
     "lastName": "Last name",
     "personType": "Person type",
-    "committeeType": "Committee type"
+    "committeeType": "Committee type",
+    "nameEnglish": "Name (English)"
   },
   "fields": {
     "unitType": "Unit type",
     "parent": "Parent unit",
     "responsibleUnit": "Responsible unit"
   },
-  "actions": { "deactivate": "Deactivate" },
+  "actions": {
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "createUnitType": "Create unit type",
+    "editUnitType": "Edit",
+    "saveUnitType": "Save type",
+    "cancelUnitType": "Cancel"
+  },
+  "state": { "active": "Active", "inactive": "Inactive" },
+  "unitTypes": {
+    "empty": "No organizational unit types exist yet. Create a type here before adding organizational units.",
+    "noActiveTypes": "No active unit types are available. Configure them in Organizational unit types before creating a unit."
+  },
   "enums": {
     "personType": {
       "teacher": "Teacher",

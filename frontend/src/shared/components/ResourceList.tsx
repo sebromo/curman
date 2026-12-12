@@ -36,6 +36,7 @@ export interface FieldDef {
   /** For "relation" fields: list endpoint and the property shown as the option label. */
   endpoint?: string;
   optionLabel?: string;
+  emptyMessage?: string;
 }
 
 export interface RowAction {
@@ -77,33 +78,63 @@ const withQuery = (endpoint: string, params: URLSearchParams) =>
   `${endpoint}${endpoint.includes("?") ? "&" : "?"}${params.toString()}`;
 
 function RelationSelect({ field, id }: { field: FieldDef; id: string }) {
-  const [options, setOptions] = useState<FieldOption[]>([]);
+  const [loaded, setLoaded] = useState<{
+    key: string;
+    options: FieldOption[];
+    error: string | null;
+  } | null>(null);
   const { endpoint, optionLabel = "name" } = field;
+  const { t } = useTranslation();
+  const requestKey = `${endpoint ?? ""}|${optionLabel}`;
   useEffect(() => {
     if (!endpoint) return;
     let cancelled = false;
     apiRequest<Page>(withQuery(endpoint, new URLSearchParams({ limit: "200" })))
       .then((page) => {
         if (!cancelled) {
-          setOptions(
-            page.results.map((r) => ({ value: display(r.id), label: display(r[optionLabel]) })),
-          );
+          setLoaded({
+            key: requestKey,
+            options: page.results.map((r) => ({
+              value: display(r.id),
+              label: display(r[optionLabel]),
+            })),
+            error: null,
+          });
         }
       })
-      .catch(() => undefined);
+      .catch((caught: unknown) => {
+        if (!cancelled) {
+          setLoaded({
+            key: requestKey,
+            options: [],
+            error: caught instanceof ApiError ? caught.message : t("errors.generic"),
+          });
+        }
+      });
     return () => {
       cancelled = true;
     };
-  }, [endpoint, optionLabel]);
+  }, [endpoint, optionLabel, requestKey, t]);
+  const current = loaded?.key === requestKey ? loaded : null;
   return (
-    <select id={id} name={field.name} required={field.required} defaultValue="">
-      <option value="" />
-      {options.map((o) => (
-        <option key={o.value} value={o.value}>
-          {o.label}
-        </option>
-      ))}
-    </select>
+    <>
+      <select id={id} name={field.name} required={field.required} defaultValue="">
+        <option value="" />
+        {current?.options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      {current?.error && (
+        <p className="error" role="alert">
+          {current.error}
+        </p>
+      )}
+      {current && !current.error && current.options.length === 0 && field.emptyMessage && (
+        <p className="muted">{field.emptyMessage}</p>
+      )}
+    </>
   );
 }
 

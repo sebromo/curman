@@ -60,9 +60,10 @@ lazy-loaded. All text comes from translation keys and all value formatting from
 `compose.yaml`: `db` (PostgreSQL 18, volume `db_data`), `migrate` (one-shot `manage.py migrate`,
 run on every `up`), `app` (gunicorn, non-root, volume `private_files` for future evidence files)
 and `web` (Nginx, the only published port). `db` is on an internal network with no host or
-internet access. The PostgreSQL superuser password stays in the `db` container; the application
-connects as an unprivileged role that owns only its database (created once by
-`docker/postgres/init/10-create-app-role.sh`).
+internet access. The PostgreSQL superuser password is used only by the database and one-shot
+`db-init` service. The application connects as an unprivileged role that owns only its database;
+the role and database are idempotently reconciled by `docker/postgres/ensure-app-role.sh`
+without resetting persistent data.
 
 Production settings validate configuration at startup (strong `DJANGO_SECRET_KEY`, explicit
 `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, database password) and enable secure

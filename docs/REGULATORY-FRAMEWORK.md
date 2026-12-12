@@ -2,6 +2,8 @@
 
 Colombian higher-education regulation (CNA, CESU, MEN) changes over time. CurMan therefore treats a
 framework as **versioned, verified data** interpreted by a generic engine — never as rules in code.
+The bundled Colombia baseline is reusable regulatory reference data, not an organization's profile,
+branding or organizational structure; validate its content locally before relying on it.
 
 ## Principles
 

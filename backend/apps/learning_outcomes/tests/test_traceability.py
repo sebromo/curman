@@ -126,6 +126,23 @@ class TestReports:
         assert report["summary"]["below_target"] == ["RAP1"]
         assert report["summary"]["without_target"] == ["RAA1", "RAA2"]
 
+    def test_latest_assessment_uses_assessment_time_not_period_text(
+        self, admin: User, design: dict[str, Any]
+    ) -> None:
+        rap = design["rap"]
+        assess(rap, admin, "2026-2", 40)
+        assess(rap, admin, "2026-10", 90)
+
+        report = selectors.achievement(design["version"].pk)
+        latest = next(row for row in report["outcomes"] if row["code"] == "RAP1")["latest"]
+        assert latest["period"] == "2026-10"
+        assert latest["result"] == "90.00"
+
+        chain = selectors.traceability(design["version"].pk)
+        rap_trace = next(row for row in chain if row["code"] == "RAP1")
+        assert rap_trace["latest"]["period"] == "2026-10"
+        assert rap_trace["latest"]["result"] == "90.00"
+
     def test_traceability_chain(
         self, admin: User, design: dict[str, Any], faculty: OrganizationalUnit
     ) -> None:
@@ -154,6 +171,14 @@ class TestReports:
         raa1 = rap["supporting"][0]
         assert (raa1["course"], raa1["level"], raa1["evidence"]) == ("MAT1", "Alto", 1)
         assert raa1["latest"]["result"] == "80.00"
+
+    def test_traceability_skips_inactive_learning_outcomes(self, design: dict[str, Any]) -> None:
+        LearningOutcome.objects.filter(pk=design["raa2"].pk).update(is_active=False)
+
+        chain = selectors.traceability(design["version"].pk)
+
+        rap = next(row for row in chain if row["code"] == "RAP1")
+        assert [outcome["code"] for outcome in rap["supporting"]] == ["RAA1"]
 
     def test_api(self, admin: User, design: dict[str, Any], client_for: Callable[..., Any]) -> None:
         c = client_for(admin)

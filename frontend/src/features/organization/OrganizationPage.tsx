@@ -4,6 +4,8 @@ import ResourceList from "@/shared/components/ResourceList";
 import type { FieldOption } from "@/shared/components/ResourceList";
 import { apiRequest } from "@/shared/api/client";
 
+import UnitTypesPanel from "./UnitTypesPanel";
+
 const PERSON_TYPES = [
   "teacher",
   "academic_director",
@@ -33,6 +35,7 @@ export default function OrganizationPage() {
   return (
     <>
       <h1>{t("title")}</h1>
+      <UnitTypesPanel />
       <ResourceList
         title={t("sections.units")}
         endpoint="/api/v1/organization/units/"
@@ -49,7 +52,8 @@ export default function OrganizationPage() {
             name: "type",
             label: t("fields.unitType"),
             type: "relation",
-            endpoint: "/api/v1/organization/unit-types/",
+            endpoint: "/api/v1/organization/unit-types/?is_active=true",
+            emptyMessage: t("unitTypes.noActiveTypes"),
             required: true,
           },
           {

@@ -65,7 +65,7 @@ def achievement(version_id: int) -> dict[str, Any]:
     rows: dict[int, dict[str, Any]] = {}
     latest_result: dict[int, Decimal] = {}
     for o in outcomes:
-        history = sorted(o.assessments.all(), key=lambda a: (a.period, a.assessed_at))
+        history = sorted(o.assessments.all(), key=lambda a: (a.assessed_at, a.pk))
         latest = history[-1] if history else None
         if latest is not None and latest.result is not None:
             latest_result[o.pk] = latest.result
@@ -133,13 +133,15 @@ def traceability(version_id: int) -> list[dict[str, Any]]:
             }
         )
     support: dict[int, list[OutcomeMapping]] = defaultdict(list)
-    for m in OutcomeMapping.objects.filter(raa__curriculum_version_id=version_id).select_related(
-        "level"
-    ):
+    for m in OutcomeMapping.objects.filter(
+        raa__curriculum_version_id=version_id,
+        raa_id__in=outcomes,
+        rap_id__in=outcomes,
+    ).select_related("level"):
         support[m.rap_id].append(m)
     latest: dict[int, OutcomeAssessment] = {}
     for a in OutcomeAssessment.objects.filter(outcome_id__in=outcomes).order_by(
-        "period", "assessed_at"
+        "outcome_id", "assessed_at", "pk"
     ):
         latest[a.outcome_id] = a
 

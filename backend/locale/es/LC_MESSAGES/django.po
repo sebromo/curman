@@ -729,6 +729,10 @@ msgstr "Use la acción de reasignación para mover una unidad."
 msgid "The parent unit is inactive."
 msgstr "La unidad superior está inactiva."
 
+#: apps/organization/serializers.py
+msgid "Select an active unit type."
+msgstr "Seleccione un tipo de unidad activo."
+
 #: apps/organization/serializers.py:172
 msgid "The end date must be after the start date."
 msgstr "La fecha de fin debe ser posterior a la fecha de inicio."

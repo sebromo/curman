@@ -1,6 +1,7 @@
 {
   "title": "Organización y personal",
   "sections": {
+    "unitTypes": "Tipos de unidad organizacional",
     "units": "Unidades organizacionales",
     "people": "Personas",
     "committees": "Comités y grupos de trabajo"
@@ -12,14 +13,27 @@
     "firstName": "Nombres",
     "lastName": "Apellidos",
     "personType": "Tipo de persona",
-    "committeeType": "Tipo de comité"
+    "committeeType": "Tipo de comité",
+    "nameEnglish": "Nombre (inglés)"
   },
   "fields": {
     "unitType": "Tipo de unidad",
     "parent": "Unidad superior",
     "responsibleUnit": "Unidad responsable"
   },
-  "actions": { "deactivate": "Desactivar" },
+  "actions": {
+    "deactivate": "Desactivar",
+    "activate": "Activar",
+    "createUnitType": "Crear tipo de unidad",
+    "editUnitType": "Editar",
+    "saveUnitType": "Guardar tipo",
+    "cancelUnitType": "Cancelar"
+  },
+  "state": { "active": "Activo", "inactive": "Inactivo" },
+  "unitTypes": {
+    "empty": "Aún no hay tipos de unidad organizacional. Cree un tipo aquí antes de agregar unidades organizacionales.",
+    "noActiveTypes": "No hay tipos de unidad activos. Configúrelos en Tipos de unidad organizacional antes de crear una unidad."
+  },
   "enums": {
     "personType": {
       "teacher": "Docente",

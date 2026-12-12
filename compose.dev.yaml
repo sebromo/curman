@@ -1,5 +1,5 @@
 # Development override: exposes the database on localhost so Django, pytest and mypy can run
-# outside Docker. Usage: docker compose -f compose.yaml -f compose.dev.yaml up -d db
+# outside Docker. Usage: docker compose -f compose.yaml -f compose.dev.yaml up -d db db-init
 services:
   db:
     environment:
@@ -7,3 +7,6 @@ services:
     networks: [internal, edge]  # published ports require a non-internal network
     ports:
       - "127.0.0.1:${CURMAN_DB_PORT:-5433}:5432"
+  db-init:
+    environment:
+      CURMAN_DB_ALLOW_CREATEDB: "true"

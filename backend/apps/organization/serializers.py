@@ -44,6 +44,13 @@ class OrganizationalUnitSerializer(serializers.ModelSerializer[OrganizationalUni
         read_only_fields = ["path", "is_active"]
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        unit_type = attrs.get("type")
+        if (
+            unit_type is not None
+            and not unit_type.is_active
+            and (self.instance is None or unit_type.pk != self.instance.type_id)
+        ):
+            raise serializers.ValidationError({"type": _("Select an active unit type.")})
         if self.instance and "parent" in attrs and attrs["parent"] != self.instance.parent:
             raise serializers.ValidationError(
                 {"parent": _("Use the reassign action to move a unit.")}

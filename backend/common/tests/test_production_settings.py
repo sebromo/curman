@@ -10,8 +10,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 VALID_ENV = {
     "DJANGO_SETTINGS_MODULE": "config.settings.production",
     "DJANGO_SECRET_KEY": "k" * 60,
-    "DJANGO_ALLOWED_HOSTS": "curman.example.edu.co",
-    "DJANGO_CSRF_TRUSTED_ORIGINS": "https://curman.example.edu.co",
+    "DJANGO_ALLOWED_HOSTS": "quality.example.org",
+    "DJANGO_CSRF_TRUSTED_ORIGINS": "https://quality.example.org",
     "CURMAN_DB_PASSWORD": "not-a-real-password",
 }
 

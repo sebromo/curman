@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: CurMan API
   version: 0.1.0
-  description: Plataforma institucional de gestión de calidad académica.
+  description: Academic quality-management platform API.
 paths:
   /api/health/:
     get:
@@ -2821,6 +2821,134 @@ paths:
               schema:
                 $ref: '#/components/schemas/Plan'
           description: ''
+  /api/v1/learning-outcomes/alignments/:
+    get:
+      operationId: v1_learning_outcomes_alignments_list
+      description: Outcome ↔ regulatory node alignments; editable only while the curriculum
+        is a draft.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAlignmentList'
+          description: ''
+    post:
+      operationId: v1_learning_outcomes_alignments_create
+      description: Outcome ↔ regulatory node alignments; editable only while the curriculum
+        is a draft.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlignmentRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alignment'
+          description: ''
+  /api/v1/learning-outcomes/alignments/{id}/:
+    get:
+      operationId: v1_learning_outcomes_alignments_retrieve
+      description: Outcome ↔ regulatory node alignments; editable only while the curriculum
+        is a draft.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este outcome alignment.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alignment'
+          description: ''
+    put:
+      operationId: v1_learning_outcomes_alignments_update
+      description: Outcome ↔ regulatory node alignments; editable only while the curriculum
+        is a draft.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este outcome alignment.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlignmentRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alignment'
+          description: ''
+    patch:
+      operationId: v1_learning_outcomes_alignments_partial_update
+      description: Outcome ↔ regulatory node alignments; editable only while the curriculum
+        is a draft.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este outcome alignment.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAlignmentRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alignment'
+          description: ''
   /api/v1/learning-outcomes/assessments/:
     get:
       operationId: v1_learning_outcomes_assessments_list
@@ -3333,6 +3461,50 @@ paths:
               schema:
                 $ref: '#/components/schemas/Outcome'
           description: ''
+  /api/v1/learning-outcomes/outcomes/achievement/:
+    get:
+      operationId: v1_learning_outcomes_outcomes_achievement_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: query
+        name: curriculum_version
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+          description: ''
+  /api/v1/learning-outcomes/outcomes/copy/:
+    post:
+      operationId: v1_learning_outcomes_outcomes_copy_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CopyOutcomesRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CopySummary'
+          description: ''
   /api/v1/learning-outcomes/outcomes/coverage/:
     get:
       operationId: v1_learning_outcomes_outcomes_coverage_retrieve
@@ -3354,6 +3526,30 @@ paths:
             application/json:
               schema:
                 type: object
+          description: ''
+  /api/v1/learning-outcomes/outcomes/traceability/:
+    get:
+      operationId: v1_learning_outcomes_outcomes_traceability_retrieve
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: query
+        name: curriculum_version
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
           description: ''
   /api/v1/modules/:
     get:
@@ -7208,6 +7404,46 @@ components:
         observations:
           type: string
           default: ''
+    Alignment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        outcome:
+          type: integer
+        outcome_code:
+          type: string
+          readOnly: true
+        framework_node:
+          type: integer
+        node_code:
+          type: string
+          readOnly: true
+        node_name:
+          type: string
+          readOnly: true
+        rationale:
+          type: string
+      required:
+      - framework_node
+      - id
+      - node_code
+      - node_name
+      - outcome
+      - outcome_code
+    AlignmentRequest:
+      type: object
+      properties:
+        outcome:
+          type: integer
+        framework_node:
+          type: integer
+        rationale:
+          type: string
+      required:
+      - framework_node
+      - outcome
     ApplicabilityExclusion:
       type: object
       properties:
@@ -7492,6 +7728,16 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
+        students_assessed:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        students_achieved:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
         observations:
           type: string
         assessed_by:
@@ -7525,6 +7771,16 @@ components:
           type: string
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        students_assessed:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        students_achieved:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
           nullable: true
         observations:
           type: string
@@ -7828,6 +8084,34 @@ components:
       - modules
       - permissions
       - user
+    CopyOutcomesRequest:
+      type: object
+      properties:
+        from_version:
+          type: integer
+        to_version:
+          type: integer
+      required:
+      - from_version
+      - to_version
+    CopySummary:
+      type: object
+      properties:
+        outcomes:
+          type: integer
+        mappings:
+          type: integer
+        alignments:
+          type: integer
+        skipped:
+          type: array
+          items:
+            type: string
+      required:
+      - alignments
+      - mappings
+      - outcomes
+      - skipped
     Course:
       type: object
       properties:
@@ -9677,6 +9961,13 @@ components:
           nullable: true
         is_active:
           type: boolean
+        target:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+          description: Expected achievement on the same scale as assessment results;
+            set by the program.
       required:
       - code
       - curriculum_version
@@ -9712,6 +10003,13 @@ components:
           nullable: true
         is_active:
           type: boolean
+        target:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+          description: Expected achievement on the same scale as assessment results;
+            set by the program.
       required:
       - code
       - curriculum_version
@@ -9786,6 +10084,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Action'
+    PaginatedAlignmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alignment'
     PaginatedApplicabilityRuleList:
       type: object
       required:
@@ -11133,6 +11454,15 @@ components:
           $ref: '#/components/schemas/PriorityEnum'
         observations:
           type: string
+    PatchedAlignmentRequest:
+      type: object
+      properties:
+        outcome:
+          type: integer
+        framework_node:
+          type: integer
+        rationale:
+          type: string
     PatchedApplicabilityRuleRequest:
       type: object
       properties:
@@ -11220,6 +11550,16 @@ components:
           type: string
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        students_assessed:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        students_achieved:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
           nullable: true
         observations:
           type: string
@@ -11602,6 +11942,13 @@ components:
           nullable: true
         is_active:
           type: boolean
+        target:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+          description: Expected achievement on the same scale as assessment results;
+            set by the program.
     PatchedParticipantRequest:
       type: object
       properties:

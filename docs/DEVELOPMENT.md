@@ -9,24 +9,26 @@ GNU gettext (`msgfmt`, `xgettext`; e.g. `apt install gettext`).
 
 `./scripts/setup-env.sh` copies `.env.example` to `.env` (ignored by Git) with freshly generated
 `DJANGO_SECRET_KEY`, `CURMAN_DB_PASSWORD` and `POSTGRES_PASSWORD`. It never overwrites an existing
-`.env`. Variables:
+`.env`; normally only the public host/origin need to be changed. Variables:
 
 | Variable | Purpose |
 | --- | --- |
 | `DJANGO_SETTINGS_MODULE` | `config.settings.development` locally; Compose sets `production` |
 | `DJANGO_SECRET_KEY` | ≥ 50 random characters (required in production) |
 | `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` | explicit hosts/origins (required in production) |
-| `CURMAN_DB_NAME/USER/PASSWORD/HOST/PORT` | application database role (not a superuser) |
-| `POSTGRES_PASSWORD` | PostgreSQL superuser; only the `db` container receives it |
+| `CURMAN_DB_PASSWORD` | Generated password for the least-privilege application role |
+| `POSTGRES_PASSWORD` | Generated PostgreSQL administration password for database initialization |
+| `CURMAN_DB_HOST/PORT` | Local development connection (Docker uses its internal `db:5432`) |
 | `CURMAN_HTTP_PORT`, `CURMAN_PUBLIC_HOST`, `CURMAN_PUBLIC_ORIGIN` | Docker deployment |
 | `CURMAN_ALLOW_INSECURE_HTTP` | `true` only for local HTTP trials of the Docker stack |
+| `CURMAN_TIME_ZONE` | Django's configured time zone (default `UTC`) |
 
 ## Local development
 
 ```bash
 uv sync                                                        # .venv from uv.lock
 (cd frontend && npm ci)
-docker compose -f compose.yaml -f compose.dev.yaml up -d db    # localhost:5433
+docker compose -f compose.yaml -f compose.dev.yaml up -d db db-init  # localhost:5433
 (cd backend && ../.venv/bin/python manage.py compilemessages -l es)
 .venv/bin/python backend/manage.py migrate
 .venv/bin/python backend/manage.py seed_roles     # default roles (idempotent)
@@ -37,9 +39,10 @@ docker compose -f compose.yaml -f compose.dev.yaml up -d db    # localhost:5433
 (cd frontend && npm run dev)       # Vite proxies /api, /admin, /static to :8000
 ```
 
-The development override creates the application role with `CREATEDB` (pytest needs it for its test
-database) and publishes the database on `127.0.0.1:5433` only. If the database volume already
-existed before that override was used, remove it (`docker compose down -v`) to re-run the init script.
+The development override grants `CREATEDB` to the application role (pytest needs it for its test
+database) and publishes the database on `127.0.0.1:5433` only. The `db-init` service safely
+reconciles the application role and database on an existing volume; never remove a database volume
+to repair credentials.
 
 ## Checks
 
@@ -65,22 +68,32 @@ yet support 7; `openapi-typescript` needs the `overrides` entry in `package.json
 
 ```bash
 ./scripts/setup-env.sh
-# edit .env: CURMAN_PUBLIC_HOST (e.g. curman.example.edu.co) and CURMAN_PUBLIC_ORIGIN (https://…)
+# edit .env only if deploying beyond localhost: set CURMAN_PUBLIC_HOST and CURMAN_PUBLIC_ORIGIN
 docker compose up -d --build
 docker compose run --rm app python manage.py createsuperuser
 docker compose run --rm app python manage.py load_regulatory_dataset --actor <username>
 ```
 
-`docker compose up` first runs the `migrate` service (explicit, one-shot: `migrate` + `seed_roles`), then `app`, then `web`.
-The regulatory dataset is never loaded automatically: an operator runs `load_regulatory_dataset`
-explicitly, naming the responsible user (who needs `regulatory_framework.import_dataset`).
+Compose starts PostgreSQL, runs the idempotent `db-init` role/database reconciliation, then runs the
+`migrate` service (`migrate` + `seed_roles`) before `app` and `web`. The two database passwords are
+generated automatically and should not be edited or configured separately. On a reused volume,
+`db-init` alters only the application role password/permissions and creates the expected database
+if absent; it never drops or resets data. If a password was changed in `.env`, rerun
+`docker compose run --rm db-init` before starting the application.
+
+Create the first administrator interactively with Django `createsuperuser` (username, e-mail and
+password); there is no public administrator registration. After signing in, configure the
+organization's profile and branding, create its unit types, then add its organizational units.
+The bundled Colombian regulatory baseline is reference data, is never loaded automatically, and
+must be institutionally and legally validated before use. An operator may explicitly run
+`load_regulatory_dataset` as an authorized administrator.
 Nginx listens on `CURMAN_HTTP_PORT` (default 8090). Terminate TLS in an institutional reverse proxy
 in front of it (forwarding `X-Forwarded-Proto: https`); production settings redirect plain HTTP and
 set secure cookies. For a local trial over plain HTTP only:
 `CURMAN_ALLOW_INSECURE_HTTP=true docker compose up -d --build`.
 
 The Django admin at `/admin/` is the temporary interface for managing regulatory data until the
-dedicated administration screens exist. Restrict network access to it as institutional policy requires.
+dedicated administration screens exist. Restrict network access to it according to local policy.
 
 Backup/restore procedures and scripts are not implemented yet. Back up the `db_data` and
 `private_files` volumes together once evidence storage exists.

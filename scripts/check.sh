@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs every local quality gate. Requires: .venv (uv sync), frontend dependencies (npm ci),
-# GNU gettext, and the development database (docker compose -f compose.yaml -f compose.dev.yaml up -d db).
+# GNU gettext, and the development database (docker compose -f compose.yaml -f compose.dev.yaml up -d db db-init).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

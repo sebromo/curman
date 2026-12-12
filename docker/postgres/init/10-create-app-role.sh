@@ -10,8 +10,8 @@ if [ "${CURMAN_DB_ALLOW_CREATEDB:-false}" = "true" ]; then
 fi
 
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres \
-  -v app_user="$CURMAN_DB_USER" -v app_password="$CURMAN_DB_PASSWORD" \
-  -v app_db="$CURMAN_DB_NAME" -v role_options="$role_options" <<'SQL'
+  -v app_user=curman -v app_password="$CURMAN_DB_PASSWORD" \
+  -v app_db=curman -v role_options="$role_options" <<'SQL'
 CREATE ROLE :"app_user" :role_options PASSWORD :'app_password';
 CREATE DATABASE :"app_db" OWNER :"app_user" ENCODING 'UTF8';
 SQL

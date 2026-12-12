@@ -74,8 +74,8 @@ TEMPLATES = [
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": env("CURMAN_DB_NAME", default="curman"),
-        "USER": env("CURMAN_DB_USER", default="curman"),
+        "NAME": "curman",
+        "USER": "curman",
         "PASSWORD": env("CURMAN_DB_PASSWORD", default=""),
         "HOST": env("CURMAN_DB_HOST", default="localhost"),
         "PORT": env("CURMAN_DB_PORT", default="5433"),
@@ -104,7 +104,7 @@ LANGUAGES = [
     ("en", "English"),
 ]
 LOCALE_PATHS = [BACKEND_DIR / "locale"]
-TIME_ZONE = "America/Bogota"
+TIME_ZONE = env("CURMAN_TIME_ZONE", default="UTC")
 USE_I18N = True
 USE_TZ = True
 
@@ -177,7 +177,7 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "CurMan API",
-    "DESCRIPTION": "Plataforma institucional de gestión de calidad académica.",
+    "DESCRIPTION": "Academic quality-management platform API.",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],

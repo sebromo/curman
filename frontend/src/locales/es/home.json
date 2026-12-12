@@ -1,6 +1,6 @@
 {
   "title": "Gestión de calidad académica",
-  "welcome": "Plataforma institucional para la autoevaluación, la acreditación, el registro calificado y el mejoramiento continuo.",
+  "welcome": "Una plataforma de gestión de calidad académica para la autoevaluación, la acreditación, el registro calificado y el mejoramiento continuo.",
   "loginPrompt": "Inicie sesión para continuar.",
   "system": {
     "title": "Estado del sistema",
@@ -9,13 +9,12 @@
     "unavailable": "El servicio no está disponible en este momento."
   },
   "formatting": {
-    "title": "Formato regional",
-    "description": "Fechas, números, porcentajes y moneda se presentan según el idioma seleccionado.",
+    "title": "Formato según la configuración regional",
+    "description": "Las fechas y horas usan la zona horaria local; los números y porcentajes siguen el idioma seleccionado.",
     "date": "Fecha",
     "dateTime": "Fecha y hora",
     "number": "Número",
     "percent": "Porcentaje",
-    "currency": "Moneda",
     "plural": "Plural",
     "peopleCount_one": "{{count}} persona evaluadora",
     "peopleCount_many": "{{count}} de personas evaluadoras",

@@ -272,8 +272,8 @@ class InstitutionProfile(Timestamped):
     tax_id = models.CharField(_("tax identification (NIT)"), max_length=30, blank=True)
     city = models.CharField(_("city"), max_length=120, blank=True)
     website = models.URLField(_("website"), blank=True)
-    primary_color = models.CharField(_("primary color"), max_length=7, default="#0B5D3B")
-    secondary_color = models.CharField(_("secondary color"), max_length=7, default="#F2A900")
+    primary_color = models.CharField(_("primary color"), max_length=7, default="#2563EB")
+    secondary_color = models.CharField(_("secondary color"), max_length=7, default="#64748B")
     logo = models.BinaryField(_("logo"), null=True, blank=True, editable=False)
     logo_content_type = models.CharField(max_length=40, blank=True, editable=False)
 

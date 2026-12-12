@@ -14,7 +14,6 @@ type ServiceState = "checking" | "ready" | "unavailable";
 const SAMPLE_DATE = "2026-03-05T15:30:00Z";
 const SAMPLE_NUMBER = 1234567.89;
 const SAMPLE_FRACTION = 0.857;
-const SAMPLE_AMOUNT = 2500000;
 const SAMPLE_COUNT = 1;
 
 function useServiceState(): ServiceState {
@@ -76,8 +75,6 @@ export default function HomePage() {
           <dd>{format.number(SAMPLE_NUMBER, { maximumFractionDigits: 2 })}</dd>
           <dt>{t("formatting.percent")}</dt>
           <dd>{format.percent(SAMPLE_FRACTION)}</dd>
-          <dt>{t("formatting.currency")}</dt>
-          <dd>{format.currency(SAMPLE_AMOUNT)}</dd>
           <dt>{t("formatting.plural")}</dt>
           <dd>{t("formatting.peopleCount", { count: SAMPLE_COUNT })}</dd>
           <dd>{t("formatting.peopleCount", { count: SAMPLE_COUNT + 2 })}</dd>

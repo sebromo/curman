@@ -6,8 +6,9 @@ Documentation in `docs/` describes what is **implemented**; keep it honest when 
 
 ## Purpose and scope
 
-CurMan is the institutional academic quality-management platform of Institución Universitaria
-Pascual Bravo (Colombia). The planned scope: CNA/MEN regulatory framework management,
+CurMan is an organization-agnostic academic quality-management platform. It can be configured for
+different institutions; the bundled CNA/MEN baseline is reusable Colombian regulatory reference
+data, not institution-specific configuration. The planned scope: regulatory framework management,
 self-evaluation, high-quality accreditation, qualified registration (_registro calificado_),
 curriculum and RAP/RAA, evidence, improvement plans, surveys, indicators, a configurable scoring
 engine, SIS/LMS integration, organization/personnel, and central identity/authorization/audit.

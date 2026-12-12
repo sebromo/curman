@@ -5,8 +5,6 @@ x-app-environment: &app-environment
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run scripts/setup-env.sh to create .env}
   DJANGO_ALLOWED_HOSTS: ${CURMAN_PUBLIC_HOST:-localhost},127.0.0.1
   DJANGO_CSRF_TRUSTED_ORIGINS: ${CURMAN_PUBLIC_ORIGIN:-http://localhost:8090}
-  CURMAN_DB_NAME: ${CURMAN_DB_NAME:-curman}
-  CURMAN_DB_USER: ${CURMAN_DB_USER:-curman}
   CURMAN_DB_PASSWORD: ${CURMAN_DB_PASSWORD:?Run scripts/setup-env.sh to create .env}
   CURMAN_DB_HOST: db
   CURMAN_DB_PORT: "5432"
@@ -23,15 +21,16 @@ x-app-environment: &app-environment
   CURMAN_EMAIL_PASSWORD: ${CURMAN_EMAIL_PASSWORD:-}
   CURMAN_EMAIL_USE_TLS: ${CURMAN_EMAIL_USE_TLS:-true}
   CURMAN_EMAIL_FROM: ${CURMAN_EMAIL_FROM:-curman@localhost}
+  CURMAN_TIME_ZONE: ${CURMAN_TIME_ZONE:-UTC}
 
 services:
   db:
     image: postgres:18-alpine
     restart: unless-stopped
     environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup-env.sh to create .env}
-      CURMAN_DB_NAME: ${CURMAN_DB_NAME:-curman}
-      CURMAN_DB_USER: ${CURMAN_DB_USER:-curman}
       CURMAN_DB_PASSWORD: ${CURMAN_DB_PASSWORD:?Run scripts/setup-env.sh to create .env}
     volumes:
       - db_data:/var/lib/postgresql
@@ -43,6 +42,21 @@ services:
       retries: 20
     networks: [internal]
 
+  db-init:
+    image: postgres:18-alpine
+    entrypoint: ["/bin/sh", "/ensure-app-role.sh"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup-env.sh to create .env}
+      CURMAN_DB_PASSWORD: ${CURMAN_DB_PASSWORD:?Run scripts/setup-env.sh to create .env}
+      CURMAN_DB_ALLOW_CREATEDB: "false"
+    volumes:
+      - ./docker/postgres/ensure-app-role.sh:/ensure-app-role.sh:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    networks: [internal]
+
   migrate:
     build:
       context: .
@@ -51,8 +65,8 @@ services:
     command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed_roles"]
     environment: *app-environment
     depends_on:
-      db:
-        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
     restart: "no"
     networks: [internal]
 

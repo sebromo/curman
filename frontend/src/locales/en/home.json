@@ -1,6 +1,6 @@
 {
   "title": "Academic quality management",
-  "welcome": "Institutional platform for self-evaluation, accreditation, qualified registration and continuous improvement.",
+  "welcome": "An academic quality-management platform for self-evaluation, accreditation, qualified registration and continuous improvement.",
   "loginPrompt": "Sign in to continue.",
   "system": {
     "title": "System status",
@@ -9,13 +9,12 @@
     "unavailable": "The service is not available right now."
   },
   "formatting": {
-    "title": "Regional formatting",
-    "description": "Dates, numbers, percentages and currency follow the selected language.",
+    "title": "Locale-aware formatting",
+    "description": "Dates and times use your local time zone; numbers and percentages follow the selected language.",
     "date": "Date",
     "dateTime": "Date and time",
     "number": "Number",
     "percent": "Percentage",
-    "currency": "Currency",
     "plural": "Plural",
     "peopleCount_one": "{{count}} evaluator",
     "peopleCount_other": "{{count}} evaluators"
