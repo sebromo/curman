@@ -12,6 +12,9 @@ import { FEATURES } from "./features";
 // Each feature is a separate chunk, loaded when its route is first visited.
 const HomePage = lazy(() => import("@/features/home/HomePage"));
 const LoginPage = lazy(() => import("@/features/identity/LoginPage"));
+const ForgotPasswordPage = lazy(() => import("@/features/identity/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("@/features/identity/ResetPasswordPage"));
+const AccountPage = lazy(() => import("@/features/identity/AccountPage"));
 
 export default function App() {
   const { t } = useTranslation();
@@ -23,6 +26,9 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route index element={<HomePage />} />
               <Route path="login" element={<LoginPage />} />
+              <Route path="forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="reset-password" element={<ResetPasswordPage />} />
+              <Route path="account" element={<AccountPage />} />
               {FEATURES.map((feature) => (
                 <Route
                   key={feature.path}

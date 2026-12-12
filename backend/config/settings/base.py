@@ -125,6 +125,9 @@ REGULATORY_MIN_VERIFICATION = env(
     "CURMAN_REGULATORY_MIN_VERIFICATION", default="institutionally_validated"
 )
 
+# Sessions end after this many seconds without activity (renewed on every request).
+SESSION_COOKIE_AGE = env.int("CURMAN_SESSION_IDLE_SECONDS", default=2 * 60 * 60)
+SESSION_SAVE_EVERY_REQUEST = True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
@@ -142,7 +145,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 25,
     "EXCEPTION_HANDLER": "common.exceptions.api_exception_handler",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"login": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"login": "10/min", "password_reset": "5/hour"},
 }
 
 SPECTACULAR_SETTINGS = {
@@ -180,3 +183,46 @@ LOGGING = {
     },
     "root": {"handlers": ["console"], "level": env("DJANGO_LOG_LEVEL", default="INFO")},
 }
+
+
+# Shared by all gunicorn workers (throttling, login lockout) without extra infrastructure.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "curman_cache",
+    }
+}
+
+# Login lockout: after this many failed attempts for one username, refuse logins for the window.
+LOGIN_FAILURE_LIMIT = env.int("CURMAN_LOGIN_FAILURE_LIMIT", default=5)
+LOGIN_LOCKOUT_SECONDS = env.int("CURMAN_LOGIN_LOCKOUT_SECONDS", default=15 * 60)
+
+# Public address of the site (password-reset links). The first origin if several are listed.
+PUBLIC_ORIGIN = (
+    env("CURMAN_PUBLIC_ORIGIN", default="http://localhost:5173").split(",")[0].strip().rstrip("/")
+)
+
+# Outgoing e-mail (password reset). Without CURMAN_EMAIL_HOST no e-mail is sent: in production
+# password reset by e-mail is then disabled and administrators set passwords instead.
+_EMAIL_HOST = env("CURMAN_EMAIL_HOST", default="")
+DEFAULT_FROM_EMAIL = env("CURMAN_EMAIL_FROM", default="curman@localhost")
+MAILERS = {
+    "default": (
+        {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": _EMAIL_HOST,
+                "port": env.int("CURMAN_EMAIL_PORT", default=587),
+                "username": env("CURMAN_EMAIL_USER", default=""),
+                "password": env("CURMAN_EMAIL_PASSWORD", default=""),
+                "use_tls": env.bool("CURMAN_EMAIL_USE_TLS", default=True),
+                "timeout": 20,
+            },
+        }
+        if _EMAIL_HOST
+        else {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}
+    )
+}
+EMAIL_HOST_CONFIGURED = bool(_EMAIL_HOST)
+PASSWORD_RESET_ENABLED = EMAIL_HOST_CONFIGURED
+PASSWORD_RESET_TIMEOUT = 60 * 60

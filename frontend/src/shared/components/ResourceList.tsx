@@ -21,7 +21,16 @@ export interface FieldOption {
 export interface FieldDef {
   name: string;
   label: string;
-  type: "text" | "textarea" | "number" | "date" | "checkbox" | "select" | "relation";
+  type:
+    | "text"
+    | "email"
+    | "password"
+    | "textarea"
+    | "number"
+    | "date"
+    | "checkbox"
+    | "select"
+    | "relation";
   required?: boolean;
   options?: FieldOption[];
   /** For "relation" fields: list endpoint and the property shown as the option label. */

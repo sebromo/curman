@@ -39,6 +39,13 @@ class RoleViewSet(ScopedViewSet):
     serializer_class = RoleSerializer
     search_fields = ("name", "code")
 
+    # save_role() checks scope, escalation and audits; skip the generic audit of ScopedViewSet.
+    def perform_create(self, serializer: Any) -> None:
+        serializer.save()
+
+    def perform_update(self, serializer: Any) -> None:
+        serializer.save()
+
 
 class RoleAssignmentViewSet(ScopedViewSet):
     module_code = "access_control"

@@ -4,14 +4,41 @@
     "username": "Usuario",
     "password": "Contraseña",
     "submit": "Ingresar",
-    "submitting": "Ingresando…"
+    "submitting": "Ingresando…",
+    "forgot": "¿Olvidó su contraseña?"
   },
   "validation": {
     "usernameRequired": "Ingrese su nombre de usuario.",
-    "passwordRequired": "Ingrese su contraseña."
+    "passwordRequired": "Ingrese su contraseña.",
+    "passwordMismatch": "Las contraseñas no coinciden."
   },
   "session": {
     "greeting": "Hola, {{name}}",
     "signedInAs": "Sesión iniciada como {{username}}"
+  },
+  "forgot": {
+    "title": "Restablecer contraseña",
+    "help": "Ingrese su nombre de usuario. Si la cuenta tiene un correo registrado, recibirá un enlace válido por una hora.",
+    "submit": "Enviar enlace",
+    "sent": "Si la cuenta existe y tiene un correo registrado, se envió un enlace para restablecer la contraseña.",
+    "back": "Volver al inicio de sesión"
+  },
+  "reset": {
+    "title": "Nueva contraseña",
+    "submit": "Guardar contraseña",
+    "done": "La contraseña se actualizó.",
+    "invalidLink": "El enlace no es válido.",
+    "requestAgain": "Solicitar un nuevo enlace"
+  },
+  "password": {
+    "current": "Contraseña actual",
+    "new": "Nueva contraseña",
+    "confirm": "Confirmar nueva contraseña",
+    "changeTitle": "Cambiar contraseña",
+    "submit": "Cambiar contraseña",
+    "changed": "La contraseña se cambió."
+  },
+  "account": {
+    "title": "Mi cuenta"
   }
 }

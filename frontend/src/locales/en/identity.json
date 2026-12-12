@@ -4,14 +4,41 @@
     "username": "Username",
     "password": "Password",
     "submit": "Sign in",
-    "submitting": "Signing in…"
+    "submitting": "Signing in…",
+    "forgot": "Forgot your password?"
   },
   "validation": {
     "usernameRequired": "Enter your username.",
-    "passwordRequired": "Enter your password."
+    "passwordRequired": "Enter your password.",
+    "passwordMismatch": "The passwords do not match."
   },
   "session": {
     "greeting": "Hello, {{name}}",
     "signedInAs": "Signed in as {{username}}"
+  },
+  "forgot": {
+    "title": "Reset password",
+    "help": "Enter your username. If the account has a registered e-mail, you will receive a link valid for one hour.",
+    "submit": "Send link",
+    "sent": "If the account exists and has a registered e-mail, a password reset link was sent.",
+    "back": "Back to sign in"
+  },
+  "reset": {
+    "title": "New password",
+    "submit": "Save password",
+    "done": "The password was updated.",
+    "invalidLink": "The link is not valid.",
+    "requestAgain": "Request a new link"
+  },
+  "password": {
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "changeTitle": "Change password",
+    "submit": "Change password",
+    "changed": "The password was changed."
+  },
+  "account": {
+    "title": "My account"
   }
 }

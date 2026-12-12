@@ -7,6 +7,7 @@ urlpatterns = [
     path("api/health/", include("common.urls")),
     path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/v1/auth/", include("apps.identity.urls")),
+    path("api/v1/auth/", include("apps.access_control.account_urls")),
     path("api/v1/", include("apps.access_control.urls")),
     path("api/v1/modules/", include("apps.module_registry.urls")),
     path("api/v1/audit/", include("apps.audit.urls")),

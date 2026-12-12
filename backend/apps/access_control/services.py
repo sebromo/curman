@@ -13,7 +13,7 @@ from apps.audit import services as audit
 from apps.identity.models import User
 from apps.organization.models import OrganizationalUnit
 
-from .models import RoleAssignment, ScopeType
+from .models import Role, RoleAssignment, ScopeType
 
 
 def _grants(user: User, perm: str) -> list[RoleAssignment]:
@@ -86,6 +86,33 @@ def permission_codenames(user: User) -> list[str]:
     return sorted(f"{app}.{code}" for app, code in rows)
 
 
+def require_institution_scope(user: Any, perm: str) -> None:
+    """Institution-wide operations need an institution-wide grant (or superuser)."""
+    if not has_institution_scope(user, perm):
+        raise PermissionDenied
+
+
+def _require_holds_role_permissions(
+    actor: User, role: Role, unit: OrganizationalUnit | None
+) -> None:
+    """No privilege escalation: an actor can only hand out permissions it holds over the same
+    scope (institution-wide for institution-wide assignments)."""
+    if actor.is_superuser:
+        return
+    for app, code in role.permissions.values_list("content_type__app_label", "codename"):
+        perm = f"{app}.{code}"
+        allowed = (
+            has_institution_scope(actor, perm)
+            if unit is None
+            else has_permission(actor, perm, unit)
+        )
+        if not allowed:
+            raise PermissionDenied(
+                _("You cannot assign a role with permissions you do not hold: %(perm)s.")
+                % {"perm": perm}
+            )
+
+
 @transaction.atomic
 def assign_role(
     *,
@@ -96,13 +123,22 @@ def assign_role(
     end_date: date | None,
     actor: User,
 ) -> RoleAssignment:
-    require(actor, "access_control.add_roleassignment")
+    perm = "access_control.add_roleassignment"
     unit = OrganizationalUnit.objects.get(pk=scope_unit_id) if scope_unit_id else None
-    if unit is not None:
-        require(actor, "access_control.add_roleassignment", unit)
+    if unit is None:
+        require_institution_scope(actor, perm)
+    else:
+        require(actor, perm, unit)
+    role = Role.objects.get(pk=role_id)
+    _require_holds_role_permissions(actor, role, unit)
+    target = User.objects.select_for_update().get(pk=user_id)
+    if not target.is_active:
+        raise ValidationError(_("Roles cannot be assigned to an inactive account."))
+    if RoleAssignment.objects.active().filter(user=target, role=role, scope_unit=unit).exists():
+        raise ValidationError(_("The user already holds this role in this scope."))
     assignment = RoleAssignment(
-        user_id=user_id,
-        role_id=role_id,
+        user=target,
+        role=role,
         scope_unit=unit,
         assigned_by=actor,
         scope_type=ScopeType.UNIT if unit else ScopeType.INSTITUTION,
@@ -125,12 +161,53 @@ def assign_role(
 @transaction.atomic
 def revoke_assignment(*, assignment_id: int, actor: User) -> RoleAssignment:
     assignment = (
-        RoleAssignment.objects.select_for_update()
+        RoleAssignment.objects.select_for_update(of=("self",))
         .select_related("scope_unit")
         .get(pk=assignment_id)
     )
-    require(actor, "access_control.change_roleassignment", assignment.scope_unit)
+    perm = "access_control.change_roleassignment"
+    if assignment.scope_unit is None:
+        require_institution_scope(actor, perm)
+    else:
+        require(actor, perm, assignment.scope_unit)
+    if not assignment.is_active:
+        raise ValidationError(_("The assignment is already revoked."))
     assignment.is_active = False
     assignment.save(update_fields=["is_active"])
     audit.record(actor=actor, action="access.revoke_role", entity=assignment)
     return assignment
+
+
+@transaction.atomic
+def save_role(
+    *, role: Role | None, data: dict[str, Any], permissions: list[Permission], actor: User
+) -> Role:
+    """Roles apply institution-wide, so managing them needs institution scope, and nobody can
+    put into a role a permission they do not hold institution-wide."""
+    perm = "access_control.add_role" if role is None else "access_control.change_role"
+    require_institution_scope(actor, perm)
+    if role is not None and role.is_system and not actor.is_superuser:
+        raise PermissionDenied(_("System roles are maintained by seed_roles."))
+    if not actor.is_superuser:
+        for p in permissions:
+            if not has_institution_scope(actor, f"{p.content_type.app_label}.{p.codename}"):
+                raise PermissionDenied(
+                    _("You cannot grant a permission you do not hold: %(perm)s.")
+                    % {"perm": f"{p.content_type.app_label}.{p.codename}"}
+                )
+    before = audit.snapshot(role) if role is not None else {}
+    target = role or Role()
+    for name, value in data.items():
+        setattr(target, name, value)
+    target.save()
+    target.permissions.set(permissions)
+    audit.record(
+        actor=actor,
+        action="access.save_role",
+        entity=target,
+        changes={
+            **audit.diff(before, audit.snapshot(target)),
+            "permissions": sorted(f"{p.content_type.app_label}.{p.codename}" for p in permissions),
+        },
+    )
+    return target

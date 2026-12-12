@@ -5,6 +5,7 @@ import { useAccess } from "@/app/AccessContext";
 import type { ModuleInfo } from "@/app/AccessContext";
 import { ApiError, apiRequest } from "@/shared/api/client";
 import ResourceList, { display } from "@/shared/components/ResourceList";
+import type { Row } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
 
 export function ModulesPanel() {
@@ -88,6 +89,63 @@ export function ModulesPanel() {
   );
 }
 
+function UsersPanel() {
+  const { t } = useTranslation("administration");
+  const { can } = useAccess();
+  const [refreshKey, setRefreshKey] = useState(0);
+  const canChange = can("identity.change_user");
+  const toggle = (row: Row, action: "activate" | "deactivate") =>
+    apiRequest(`/api/v1/users/${display(row.id)}/${action}/`, { method: "POST" }).then(() => {
+      setRefreshKey((k) => k + 1);
+    });
+
+  return (
+    <ResourceList
+      title={t("sections.users")}
+      endpoint="/api/v1/users/"
+      createPermission="identity.add_user"
+      refreshKey={refreshKey}
+      columns={[
+        { key: "username", label: t("columns.username") },
+        {
+          key: "first_name",
+          label: t("columns.name"),
+          render: (row) => `${display(row.first_name)} ${display(row.last_name)}`.trim(),
+        },
+        { key: "email", label: t("columns.email") },
+        {
+          key: "is_active",
+          label: t("columns.state"),
+          render: (row) => (row.is_active ? t("state.enabled") : t("state.disabled")),
+        },
+      ]}
+      fields={[
+        { name: "username", label: t("columns.username"), type: "text", required: true },
+        { name: "first_name", label: t("columns.firstName"), type: "text" },
+        { name: "last_name", label: t("columns.lastName"), type: "text" },
+        { name: "email", label: t("columns.email"), type: "email" },
+        { name: "password", label: t("columns.initialPassword"), type: "password" },
+      ]}
+      rowActions={
+        canChange
+          ? [
+              {
+                label: t("actions.deactivate"),
+                visible: (row) => row.is_active === true,
+                run: (row) => toggle(row, "deactivate"),
+              },
+              {
+                label: t("actions.activate"),
+                visible: (row) => row.is_active !== true,
+                run: (row) => toggle(row, "activate"),
+              },
+            ]
+          : undefined
+      }
+    />
+  );
+}
+
 export default function AdministrationPage() {
   const { t } = useTranslation("administration");
   const { can } = useAccess();
@@ -97,6 +155,7 @@ export default function AdministrationPage() {
     <>
       <h1>{t("title")}</h1>
       <ModulesPanel />
+      {can("identity.view_user") && <UsersPanel />}
       {can("access_control.view_role") && (
         <ResourceList
           title={t("sections.roles")}

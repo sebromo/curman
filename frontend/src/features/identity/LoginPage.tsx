@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 
 import { ApiError } from "@/shared/api/client";
 
+import { getAuthOptions } from "./api";
 import { useAuth } from "./AuthContext";
 
 interface FieldErrors {
@@ -24,6 +25,19 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [resetEnabled, setResetEnabled] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    getAuthOptions()
+      .then((options) => {
+        if (!cancelled) setResetEnabled(options.password_reset_enabled);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   if (user) return <Navigate to="/" replace />;
 
@@ -95,6 +109,11 @@ export default function LoginPage() {
           {submitting ? t("login.submitting") : t("login.submit")}
         </button>
       </form>
+      {resetEnabled && (
+        <p>
+          <Link to="/forgot-password">{t("login.forgot")}</Link>
+        </p>
+      )}
     </section>
   );
 }

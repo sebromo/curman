@@ -2,7 +2,12 @@
   "title": "Administration",
   "loadFailed": "The operation could not be completed.",
   "modulesHelp": "Disabled modules block new operations; their historical data is kept.",
-  "sections": { "modules": "Modules", "roles": "Roles", "audit": "Audit" },
+  "sections": {
+    "modules": "Modules",
+    "roles": "Roles",
+    "audit": "Audit",
+    "users": "Users"
+  },
   "columns": {
     "module": "Module",
     "requires": "Requires",
@@ -14,8 +19,22 @@
     "when": "Date",
     "actor": "User",
     "action": "Operation",
-    "entity": "Record"
+    "entity": "Record",
+    "username": "Username",
+    "email": "E-mail",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "initialPassword": "Initial password (optional)"
   },
-  "state": { "foundational": "Foundational", "enabled": "Enabled", "disabled": "Disabled" },
-  "actions": { "enable": "Enable", "disable": "Disable" }
+  "state": {
+    "foundational": "Foundational",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
+  },
+  "actions": {
+    "enable": "Enable",
+    "disable": "Disable",
+    "activate": "Reactivate",
+    "deactivate": "Deactivate account"
+  }
 }

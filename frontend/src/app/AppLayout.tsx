@@ -36,9 +36,12 @@ export default function AppLayout() {
             ))}
           {ready &&
             (user ? (
-              <button type="button" className="link" onClick={() => void signOut()}>
-                {t("nav.logout")}
-              </button>
+              <>
+                <Link to="/account">{t("nav.account")}</Link>
+                <button type="button" className="link" onClick={() => void signOut()}>
+                  {t("nav.logout")}
+                </button>
+              </>
             ) : (
               <Link to="/login">{t("nav.login")}</Link>
             ))}

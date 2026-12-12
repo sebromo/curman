@@ -3,7 +3,7 @@
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F403
-from .base import DATABASES, MIDDLEWARE, env
+from .base import DATABASES, MIDDLEWARE, PASSWORD_RESET_ENABLED, PUBLIC_ORIGIN, env
 
 DEBUG = False
 
@@ -48,6 +48,12 @@ def _validate_production_settings() -> None:
         errors.append("DJANGO_CSRF_TRUSTED_ORIGINS must list the public origin(s) of the site.")
     if not DATABASES["default"]["PASSWORD"]:
         errors.append("CURMAN_DB_PASSWORD must be set.")
+    if (
+        PASSWORD_RESET_ENABLED
+        and not ALLOW_INSECURE_HTTP
+        and not PUBLIC_ORIGIN.startswith("https://")
+    ):
+        errors.append("CURMAN_PUBLIC_ORIGIN must be an https:// origin (password-reset links).")
     if errors:
         raise ImproperlyConfigured("Invalid production configuration:\n- " + "\n- ".join(errors))
 

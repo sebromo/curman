@@ -7,11 +7,11 @@ dependencies and the foundational flag). "Foundational" modules cannot be disabl
 
 | Module | Kind | Contents | Depends on |
 | --- | --- | --- | --- |
-| `identity` | foundational | Custom `User` (+ `preferred_language`), session/login/logout/language API | — |
+| `identity` | foundational | Custom `User` (+ `preferred_language`), session/logout/language API, database cache table (throttling, lockout) | — |
 | `audit` | foundational | Append-only `AuditRecord` (ORM guards + PostgreSQL trigger), read API, request correlation id | identity |
 | `module_registry` | foundational | `ModuleState`, enable/disable services with dependency checks, API | audit |
 | `organization` | foundational | Configurable unit types and hierarchy (materialized path), reorganization history, people, appointments, committees, memberships, explicit user↔person links | audit |
-| `access_control` | foundational | Roles (sets of permissions), role assignments scoped to institution or an org subtree, `RoleBackend`, DRF base viewsets, `/context/` endpoint, `seed_roles` | organization, audit, module_registry |
+| `access_control` | foundational | Roles (sets of permissions), role assignments scoped to institution or an org subtree with escalation guards, `RoleBackend`, DRF base viewsets, `/context/` endpoint, `seed_roles`; account workflows (login with lockout, password change/reset, user administration `/users/`) — here rather than in `identity` because they need authorization and audit | organization, audit, module_registry |
 | `regulatory_framework` | foundational | Instruments with provenance (sources consulted), frameworks, versions, node types/nodes, process types, applicability rules and engine, dataset importer (`load_regulatory_dataset`), validation history, review/publication services, read API and screens. A **baseline dataset pending validation** is bundled but never loaded automatically | identity, audit, access_control |
 | `evidence` | functional | Items, immutable file versions (hash, private storage), confidentiality, verification, generic links pinning a version to any record, authorized downloads | organization |
 | `evaluation_engine` | functional | Versioned evaluation models and weighted criteria, evaluations, scores, immutable calculation snapshots, controlled recalculation | organization, regulatory_framework |

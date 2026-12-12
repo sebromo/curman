@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:27-0500\n"
+"POT-Creation-Date: 2026-12-12 12:56-0500\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,633 +14,925 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
 "1 : 2;\n"
 
+#: apps/access_control/account_views.py:71
+msgid "Too many failed attempts. Try again later."
+msgstr "Demasiados intentos fallidos. Inténtelo más tarde."
+
+#: apps/access_control/account_views.py:76
+msgid "The username or password is incorrect."
+msgstr "El nombre de usuario o la contraseña son incorrectos."
+
+#: apps/access_control/accounts.py:81
+msgid "The current password is incorrect."
+msgstr "La contraseña actual es incorrecta."
+
+#: apps/access_control/accounts.py:90
+msgid "Password reset by e-mail is not enabled."
+msgstr "El restablecimiento de contraseña por correo electrónico no está habilitado."
+
+#: apps/access_control/accounts.py:98
+msgid "CurMan password reset"
+msgstr "Restablecimiento de contraseña de CurMan"
+
+#: apps/access_control/accounts.py:100
+#, python-format
+msgid ""
+"A password reset was requested for your CurMan account %(username)s.\n"
+"\n"
+"Open this link within one hour to choose a new password:\n"
+"%(link)s\n"
+"\n"
+"If you did not request it, ignore this message."
+msgstr ""
+"Se solicitó restablecer la contraseña de su cuenta de CurMan %(username)s.\n"
+"\n"
+"Abra este enlace dentro de una hora para elegir una nueva contraseña:\n"
+"%(link)s\n"
+"\n"
+"Si usted no lo solicitó, ignore este mensaje."
+
+#: apps/access_control/accounts.py:113
+msgid "The reset link is invalid or has expired."
+msgstr "El enlace de restablecimiento no es válido o ha vencido."
+
+#: apps/access_control/accounts.py:131
+msgid "Only a superuser can manage a superuser account."
+msgstr "Solo un superusuario puede gestionar una cuenta de superusuario."
+
+#: apps/access_control/accounts.py:139
+msgid "A user with that username already exists."
+msgstr "Ya existe un usuario con ese nombre de usuario."
+
+#: apps/access_control/accounts.py:176
+msgid "You cannot deactivate your own account."
+msgstr "No puede desactivar su propia cuenta."
+
+#: apps/access_control/models.py:34
 msgid "Whole institution"
 msgstr "Toda la institución"
 
+#: apps/access_control/models.py:35
 msgid "Organizational unit and its descendants"
 msgstr "Unidad organizacional y sus dependientes"
 
+#: apps/access_control/services.py:111
+#, python-format
+msgid "You cannot assign a role with permissions you do not hold: %(perm)s."
+msgstr "No puede asignar un rol con permisos que usted no tiene: %(perm)s."
+
+#: apps/access_control/services.py:136
+msgid "Roles cannot be assigned to an inactive account."
+msgstr "No se pueden asignar roles a una cuenta inactiva."
+
+#: apps/access_control/services.py:138
+msgid "The user already holds this role in this scope."
+msgstr "El usuario ya tiene este rol en este ámbito."
+
+#: apps/access_control/services.py:150
 msgid "The end date cannot precede the start date."
 msgstr "La fecha final no puede ser anterior a la fecha inicial."
 
+#: apps/access_control/services.py:174
+msgid "The assignment is already revoked."
+msgstr "La asignación ya está revocada."
+
+#: apps/access_control/services.py:190
+msgid "System roles are maintained by seed_roles."
+msgstr "Los roles del sistema se mantienen con seed_roles."
+
+#: apps/access_control/services.py:195
+#, python-format
+msgid "You cannot grant a permission you do not hold: %(perm)s."
+msgstr "No puede otorgar un permiso que usted no tiene: %(perm)s."
+
+#: apps/audit/models.py:35
 msgid "action"
 msgstr "acción"
 
+#: apps/curriculum/models.py:103 apps/evaluation_engine/models.py:85
 msgid "Invalid status change."
 msgstr "Cambio de estado no válido."
 
+#: apps/curriculum/models.py:117
 msgid "A published curriculum version is immutable."
 msgstr "Una versión curricular publicada es inmutable."
 
+#: apps/curriculum/services.py:24
 msgid "Only draft versions can be published."
 msgstr "Solo las versiones en borrador pueden publicarse."
 
+#: apps/curriculum/services.py:26 apps/regulatory_framework/services.py:78
 msgid "An effective date is required to publish."
 msgstr "Se requiere una fecha de vigencia para publicar."
 
+#: apps/curriculum/services.py:28
 msgid "A curriculum version needs at least one course."
 msgstr "Una versión curricular requiere al menos un curso."
 
+#: apps/curriculum/services.py:33 apps/regulatory_framework/services.py:87
 msgid "Only a published version can be superseded."
 msgstr "Solo una versión publicada puede ser sustituida."
 
+#: apps/curriculum/services.py:50
 msgid "Only published versions can be used as a base."
 msgstr "Solo las versiones publicadas pueden usarse como base."
 
+#: apps/curriculum/services.py:93
 msgid "Prerequisites must belong to the same curriculum version."
 msgstr "Los prerrequisitos deben pertenecer a la misma versión curricular."
 
+#: apps/curriculum/services.py:95
 msgid "A course cannot be its own prerequisite."
 msgstr "Un curso no puede ser su propio prerrequisito."
 
+#: apps/evaluation_engine/models.py:83
 msgid "A published evaluation model is immutable."
 msgstr "Un modelo de evaluación publicado es inmutable."
 
+#: apps/evaluation_engine/models.py:125
 msgid "The parent criterion belongs to a different model."
 msgstr "El criterio superior pertenece a otro modelo."
 
+#: apps/evaluation_engine/models.py:211
 msgid "Calculation results are immutable."
 msgstr "Los resultados de cálculo son inmutables."
 
+#: apps/evaluation_engine/models.py:215
 msgid "Calculation results cannot be deleted."
 msgstr "Los resultados de cálculo no pueden eliminarse."
 
+#: apps/evaluation_engine/services.py:31
 msgid "The model has no criteria."
 msgstr "El modelo no tiene criterios."
 
+#: apps/evaluation_engine/services.py:38
 msgid "top level"
 msgstr "nivel superior"
 
+#: apps/evaluation_engine/services.py:40
 #, python-format
 msgid "Weights under %(where)s sum to %(total)s, expected 100."
 msgstr "Los pesos bajo %(where)s suman %(total)s; se esperaba 100."
 
+#: apps/evaluation_engine/services.py:51
 msgid "Only draft models can be published."
 msgstr "Solo los modelos en borrador pueden publicarse."
 
+#: apps/evaluation_engine/services.py:105
 msgid "Evaluations require a published model."
 msgstr "Las evaluaciones requieren un modelo publicado."
 
+#: apps/evaluation_engine/services.py:136
 msgid "The evaluation is closed."
 msgstr "La evaluación está cerrada."
 
+#: apps/evaluation_engine/services.py:139
 msgid "The criterion does not belong to the evaluation's model."
 msgstr "El criterio no pertenece al modelo de la evaluación."
 
+#: apps/evaluation_engine/services.py:141
 msgid "Only leaf criteria can be scored."
 msgstr "Solo los criterios de último nivel pueden calificarse."
 
+#: apps/evaluation_engine/services.py:147
 msgid "The value is outside the model's scale."
 msgstr "El valor está fuera de la escala del modelo."
 
+#: apps/evaluation_engine/services.py:185
 #, python-format
 msgid "Missing scores: %(codes)s."
 msgstr "Faltan calificaciones: %(codes)s."
 
+#: apps/evaluation_engine/services.py:256
 msgid "A reason is required to recalculate a closed evaluation."
 msgstr "Se requiere un motivo para recalcular una evaluación cerrada."
 
+#: apps/evaluation_engine/services.py:278
 msgid "The evaluation is already closed."
 msgstr "La evaluación ya está cerrada."
 
+#: apps/evidence/models.py:17
 msgid "Internal"
 msgstr "Interna"
 
+#: apps/evidence/models.py:18
 msgid "Restricted"
 msgstr "Restringida"
 
+#: apps/evidence/models.py:19
 msgid "Confidential"
 msgstr "Confidencial"
 
+#: apps/evidence/models.py:23 apps/regulatory_framework/models.py:39
 msgid "Unverified"
 msgstr "Sin verificar"
 
+#: apps/evidence/models.py:24 apps/improvement_plans/models.py:27
 msgid "Verified"
 msgstr "Verificada"
 
+#: apps/evidence/models.py:25
 msgid "Rejected"
 msgstr "Rechazada"
 
+#: apps/evidence/services.py:54
 msgid "This file type is not allowed."
 msgstr "Este tipo de archivo no está permitido."
 
+#: apps/evidence/services.py:56
 msgid "The file is empty or exceeds the size limit."
 msgstr "El archivo está vacío o excede el tamaño máximo."
 
+#: apps/evidence/services.py:62 apps/evidence/services.py:70
 msgid "The file content does not match its extension."
 msgstr "El contenido del archivo no corresponde a su extensión."
 
+#: apps/evidence/services.py:155
 msgid "Unknown target type."
 msgstr "Tipo de destino desconocido."
 
+#: apps/evidence/services.py:158
 msgid "The target record does not exist."
 msgstr "El registro de destino no existe."
 
+#: apps/identity/admin.py:12
 msgid "Preferences"
 msgstr "Preferencias"
 
+#: apps/identity/models.py:15
 msgid "preferred language"
 msgstr "idioma preferido"
 
-msgid "The username or password is incorrect."
-msgstr "El nombre de usuario o la contraseña son incorrectos."
-
+#: apps/improvement_plans/models.py:7
 msgid "Self-evaluation"
 msgstr "Autoevaluación"
 
+#: apps/improvement_plans/models.py:8
 msgid "High-quality accreditation"
 msgstr "Acreditación de alta calidad"
 
+#: apps/improvement_plans/models.py:9
 msgid "Qualified registration"
 msgstr "Registro calificado"
 
+#: apps/improvement_plans/models.py:10
 msgid "Curricular surveillance"
 msgstr "Vigilancia curricular"
 
+#: apps/improvement_plans/models.py:11
 msgid "RAP/RAA evaluation"
 msgstr "Evaluación de RAP/RAA"
 
+#: apps/improvement_plans/models.py:12
 msgid "Institutional indicator"
 msgstr "Indicador institucional"
 
+#: apps/improvement_plans/models.py:13 apps/organization/models.py:104
+#: apps/organization/models.py:164 apps/regulatory_framework/models.py:35
+#: apps/regulatory_framework/models.py:58
 msgid "Other"
 msgstr "Otro"
 
+#: apps/improvement_plans/models.py:17 apps/regulatory_framework/models.py:62
 msgid "Draft"
 msgstr "Borrador"
 
+#: apps/improvement_plans/models.py:18
 msgid "Active"
 msgstr "Activo"
 
+#: apps/improvement_plans/models.py:19
 msgid "Closed"
 msgstr "Cerrado"
 
+#: apps/improvement_plans/models.py:20 apps/improvement_plans/models.py:28
 msgid "Cancelled"
 msgstr "Cancelado"
 
+#: apps/improvement_plans/models.py:24
 msgid "Pending"
 msgstr "Pendiente"
 
+#: apps/improvement_plans/models.py:25
 msgid "In progress"
 msgstr "En progreso"
 
+#: apps/improvement_plans/models.py:26
 msgid "Completed, awaiting verification"
 msgstr "Completada, pendiente de verificación"
 
+#: apps/improvement_plans/models.py:35
 msgid "Low"
 msgstr "Baja"
 
+#: apps/improvement_plans/models.py:36
 msgid "Medium"
 msgstr "Media"
 
+#: apps/improvement_plans/models.py:37
 msgid "High"
 msgstr "Alta"
 
+#: apps/improvement_plans/services.py:34
 msgid "Only draft plans can be activated."
 msgstr "Solo los planes en borrador pueden activarse."
 
+#: apps/improvement_plans/services.py:36
 msgid "A plan needs at least one action."
 msgstr "Un plan requiere al menos una acción."
 
+#: apps/improvement_plans/services.py:48
 msgid "Progress can only be recorded on active plans."
 msgstr "El avance solo puede registrarse en planes activos."
 
+#: apps/improvement_plans/services.py:50
 msgid "The action is already finished."
 msgstr "La acción ya finalizó."
 
+#: apps/improvement_plans/services.py:52
 msgid "Progress must be between 0 and 100."
 msgstr "El avance debe estar entre 0 y 100."
 
+#: apps/improvement_plans/services.py:80
 msgid "Only completed actions can be verified."
 msgstr "Solo las acciones completadas pueden verificarse."
 
+#: apps/improvement_plans/services.py:82
 msgid "Link at least one evidence version before verifying."
 msgstr "Vincule al menos una versión de evidencia antes de verificar."
 
+#: apps/improvement_plans/services.py:97
 msgid "Only active plans can be closed."
 msgstr "Solo los planes activos pueden cerrarse."
 
+#: apps/improvement_plans/services.py:100
 msgid "All actions must be verified or cancelled before closing the plan."
 msgstr ""
 "Todas las acciones deben estar verificadas o canceladas antes de cerrar el "
 "plan."
 
+#: apps/learning_outcomes/models.py:70
 msgid "The course belongs to a different curriculum version."
 msgstr "El curso pertenece a otra versión curricular."
 
+#: apps/learning_outcomes/models.py:93
 msgid "A mapping links a course outcome (RAA) to a program outcome (RAP)."
 msgstr ""
 "Un mapeo vincula un resultado de asignatura (RAA) con un resultado de "
 "programa (RAP)."
 
+#: apps/learning_outcomes/models.py:96
 msgid "Both outcomes must belong to the same curriculum version."
 msgstr "Ambos resultados deben pertenecer a la misma versión curricular."
 
+#: apps/module_registry/services.py:28 apps/module_registry/services.py:44
 msgid "Unknown module."
 msgstr "Módulo desconocido."
 
+#: apps/module_registry/services.py:32
 #, python-format
 msgid "Required modules are disabled: %(modules)s."
 msgstr "Los módulos requeridos están desactivados: %(modules)s."
 
+#: apps/module_registry/services.py:46
 msgid "Foundational modules cannot be disabled."
 msgstr "Los módulos fundamentales no pueden desactivarse."
 
+#: apps/module_registry/services.py:50
 #, python-format
 msgid "Modules that depend on it are still enabled: %(modules)s."
 msgstr "Aún hay módulos activos que dependen de él: %(modules)s."
 
+#: apps/organization/models.py:98
 msgid "Teacher"
 msgstr "Docente"
 
+#: apps/organization/models.py:99
 msgid "Academic director"
 msgstr "Dirección académica"
 
+#: apps/organization/models.py:100
 msgid "Program coordinator"
 msgstr "Coordinación de programa"
 
+#: apps/organization/models.py:101
 msgid "Department director"
 msgstr "Dirección de departamento"
 
+#: apps/organization/models.py:102
 msgid "Administrative staff"
 msgstr "Personal administrativo"
 
+#: apps/organization/models.py:103
 msgid "Academic support staff"
 msgstr "Personal de apoyo académico"
 
+#: apps/organization/models.py:156
 msgid "Academic committee"
 msgstr "Comité académico"
 
+#: apps/organization/models.py:157
 msgid "Curriculum committee"
 msgstr "Comité de currículo"
 
+#: apps/organization/models.py:158
 msgid "Self-evaluation committee"
 msgstr "Comité de autoevaluación"
 
+#: apps/organization/models.py:159
 msgid "Accreditation committee"
 msgstr "Comité de acreditación"
 
+#: apps/organization/models.py:160
 msgid "Quality-assurance group"
 msgstr "Grupo de aseguramiento de la calidad"
 
+#: apps/organization/models.py:161
 msgid "Academic support group"
 msgstr "Grupo de apoyo académico"
 
+#: apps/organization/models.py:162
 msgid "Working group"
 msgstr "Grupo de trabajo"
 
+#: apps/organization/models.py:163
 msgid "Special commission"
 msgstr "Comisión especial"
 
+#: apps/organization/models.py:197
 msgid "Member"
 msgstr "Miembro"
 
+#: apps/organization/models.py:198
 msgid "Chair / coordinator"
 msgstr "Presidencia / coordinación"
 
+#: apps/organization/models.py:199
 msgid "Secretary"
 msgstr "Secretaría"
 
+#: apps/organization/models.py:200
 msgid "Advisor"
 msgstr "Asesor"
 
+#: apps/organization/serializers.py:47
 msgid "Use the reassign action to move a unit."
 msgstr "Use la acción de reasignación para mover una unidad."
 
+#: apps/organization/serializers.py:51
 msgid "The parent unit is inactive."
 msgstr "La unidad superior está inactiva."
 
+#: apps/organization/services.py:26
 msgid "A unit cannot be moved under itself or one of its descendants."
 msgstr ""
 "Una unidad no puede moverse bajo sí misma ni bajo una de sus dependientes."
 
+#: apps/organization/services.py:28
 msgid "The new parent unit is inactive."
 msgstr "La nueva unidad superior está inactiva."
 
+#: apps/organization/services.py:62
 msgid "Deactivate or move the active child units first."
 msgstr "Desactive o mueva primero las unidades dependientes activas."
 
+#: apps/organization/services.py:77
 msgid "This account is already linked to a person."
 msgstr "Esta cuenta ya está vinculada a una persona."
 
+#: apps/organization/services.py:79
 msgid "This person is already linked to an account."
 msgstr "Esta persona ya está vinculada a una cuenta."
 
+#: apps/organization/services.py:96
 msgid "The link has already ended."
 msgstr "El vínculo ya finalizó."
 
+#: apps/regulatory_framework/admin.py:90
 msgid "Submit selected versions for review"
 msgstr "Enviar a revisión las versiones seleccionadas"
 
+#: apps/regulatory_framework/admin.py:94
 msgid "Publish selected versions"
 msgstr "Publicar las versiones seleccionadas"
 
+#: apps/regulatory_framework/admin.py:107
 msgid "You are not allowed to do this."
 msgstr "No tiene permiso para realizar esta acción."
 
+#: apps/regulatory_framework/importer.py:164
 #, python-format
 msgid "Locked record differs from the dataset: %s"
 msgstr "El registro bloqueado difiere del conjunto de datos: %s"
 
+#: apps/regulatory_framework/importer.py:433
 msgid "Locked version has other sources."
 msgstr "La versión bloqueada tiene otras fuentes."
 
+#: apps/regulatory_framework/importer.py:465
 msgid "The version is not a draft."
 msgstr "La versión no es un borrador."
 
+#: apps/regulatory_framework/importer.py:483
 msgid "In the database but not in the dataset."
 msgstr "Está en la base de datos pero no en el conjunto de datos."
 
+#: apps/regulatory_framework/models.py:23
 msgid "Pending validation"
 msgstr "Pendiente de validación"
 
+#: apps/regulatory_framework/models.py:24
 msgid "Institutionally validated"
 msgstr "Validado institucionalmente"
 
+#: apps/regulatory_framework/models.py:25
 msgid "Officially verified"
 msgstr "Verificado oficialmente"
 
+#: apps/regulatory_framework/models.py:29
 msgid "Law"
 msgstr "Ley"
 
+#: apps/regulatory_framework/models.py:30
 msgid "Decree"
 msgstr "Decreto"
 
+#: apps/regulatory_framework/models.py:31
 msgid "Resolution"
 msgstr "Resolución"
 
+#: apps/regulatory_framework/models.py:32
 msgid "Agreement"
 msgstr "Acuerdo"
 
+#: apps/regulatory_framework/models.py:33
 msgid "Circular"
 msgstr "Circular"
 
+#: apps/regulatory_framework/models.py:34
 msgid "Guideline"
 msgstr "Lineamiento"
 
+#: apps/regulatory_framework/models.py:40
 msgid "In force"
 msgstr "Vigente"
 
+#: apps/regulatory_framework/models.py:41
+#: apps/regulatory_framework/models.py:65
 msgid "Superseded"
 msgstr "Sustituido"
 
+#: apps/regulatory_framework/models.py:42
 msgid "Repealed"
 msgstr "Derogado"
 
+#: apps/regulatory_framework/models.py:46
 msgid "Amends"
 msgstr "Modifica"
 
+#: apps/regulatory_framework/models.py:47
 msgid "Repeals"
 msgstr "Deroga"
 
+#: apps/regulatory_framework/models.py:48
 msgid "Replaces"
 msgstr "Reemplaza"
 
+#: apps/regulatory_framework/models.py:49
 msgid "Supersedes"
 msgstr "Sustituye"
 
+#: apps/regulatory_framework/models.py:50
 msgid "Implements"
 msgstr "Implementa"
 
+#: apps/regulatory_framework/models.py:51
 msgid "Develops"
 msgstr "Desarrolla"
 
+#: apps/regulatory_framework/models.py:52
 msgid "References"
 msgstr "Referencia"
 
+#: apps/regulatory_framework/models.py:56
 msgid "CNA - High-quality accreditation"
 msgstr "CNA - Acreditación de alta calidad"
 
+#: apps/regulatory_framework/models.py:57
 msgid "MEN - Qualified registration"
 msgstr "MEN - Registro calificado"
 
+#: apps/regulatory_framework/models.py:63
 msgid "In review"
 msgstr "En revisión"
 
+#: apps/regulatory_framework/models.py:64
 msgid "Published"
 msgstr "Publicado"
 
+#: apps/regulatory_framework/models.py:91
 msgid "Direct reading of the source text"
 msgstr "Lectura directa del texto de la fuente"
 
+#: apps/regulatory_framework/models.py:92
+#: apps/regulatory_framework/models.py:102
 msgid "Institutional interpretation"
 msgstr "Interpretación institucional"
 
+#: apps/regulatory_framework/models.py:98
 msgid "Official regulatory instrument"
 msgstr "Instrumento normativo oficial"
 
+#: apps/regulatory_framework/models.py:99
 msgid "Official interpretation or guidance"
 msgstr "Interpretación u orientación oficial"
 
+#: apps/regulatory_framework/models.py:109
 msgid "Official publisher (issuing authority)"
 msgstr "Publicación oficial (autoridad emisora)"
 
+#: apps/regulatory_framework/models.py:110
 msgid "Official legal compilation"
 msgstr "Compilación normativa oficial"
 
+#: apps/regulatory_framework/models.py:111
 msgid "Secondary copy (non-official)"
 msgstr "Copia secundaria (no oficial)"
 
+#: apps/regulatory_framework/models.py:115
 msgid "Academic program"
 msgstr "Programa académico"
 
+#: apps/regulatory_framework/models.py:116
 msgid "Institution"
 msgstr "Institución"
 
+#: apps/regulatory_framework/models.py:117
 msgid "Any"
 msgstr "Cualquiera"
 
+#: apps/regulatory_framework/models.py:121
 msgid "Filing date"
 msgstr "Fecha de radicación"
 
+#: apps/regulatory_framework/models.py:122
 msgid "Process start date"
 msgstr "Fecha de inicio del proceso"
 
+#: apps/regulatory_framework/models.py:126
 msgid "Mandatory"
 msgstr "Obligatoria"
 
+#: apps/regulatory_framework/models.py:127
 msgid "Optional (institution may choose)"
 msgstr "Opcional (la institución puede elegir)"
 
+#: apps/regulatory_framework/models.py:145
 msgid "issuing authority"
 msgstr "autoridad emisora"
 
+#: apps/regulatory_framework/models.py:147
 msgid "document type"
 msgstr "tipo de documento"
 
+#: apps/regulatory_framework/models.py:149
 msgid "number"
 msgstr "número"
 
+#: apps/regulatory_framework/models.py:150
 msgid "year"
 msgstr "año"
 
+#: apps/regulatory_framework/models.py:151
 msgid "official name"
 msgstr "nombre oficial"
 
+#: apps/regulatory_framework/models.py:153
+#: apps/regulatory_framework/models.py:277
+#: apps/regulatory_framework/models.py:527
 msgid "English translation of the name"
 msgstr "traducción al inglés del nombre"
 
+#: apps/regulatory_framework/models.py:155
 msgid "summary"
 msgstr "resumen"
 
+#: apps/regulatory_framework/models.py:156
 msgid "English translation of the summary"
 msgstr "traducción al inglés del resumen"
 
+#: apps/regulatory_framework/models.py:157
 msgid "issue date"
 msgstr "fecha de expedición"
 
+#: apps/regulatory_framework/models.py:158
 msgid "publication date"
 msgstr "fecha de publicación"
 
+#: apps/regulatory_framework/models.py:160
 msgid "official gazette reference"
 msgstr "referencia del Diario Oficial"
 
+#: apps/regulatory_framework/models.py:162
+#: apps/regulatory_framework/models.py:335
 msgid "effective from"
 msgstr "vigente desde"
 
+#: apps/regulatory_framework/models.py:163
+#: apps/regulatory_framework/models.py:336
 msgid "effective until"
 msgstr "vigente hasta"
 
+#: apps/regulatory_framework/models.py:164
 msgid "official source URL"
 msgstr "URL de la fuente oficial"
 
+#: apps/regulatory_framework/models.py:166
 msgid "source kind"
 msgstr "tipo de fuente"
 
+#: apps/regulatory_framework/models.py:172
 msgid "provenance notes"
 msgstr "notas de procedencia"
 
+#: apps/regulatory_framework/models.py:174
 msgid "What was checked, discrepancies between sources and open questions."
 msgstr "Qué se verificó, discrepancias entre fuentes y preguntas abiertas."
 
+#: apps/regulatory_framework/models.py:177
 msgid "legal status"
 msgstr "estado jurídico"
 
+#: apps/regulatory_framework/models.py:183
+#: apps/regulatory_framework/models.py:330
 msgid "verification status"
 msgstr "estado de verificación"
 
+#: apps/regulatory_framework/models.py:274
+#: apps/regulatory_framework/models.py:524
+#: apps/regulatory_framework/models.py:561
 msgid "code"
 msgstr "código"
 
+#: apps/regulatory_framework/models.py:275
+#: apps/regulatory_framework/models.py:525
 msgid "domain"
 msgstr "dominio"
 
+#: apps/regulatory_framework/models.py:276
+#: apps/regulatory_framework/models.py:526
 msgid "name"
 msgstr "nombre"
 
+#: apps/regulatory_framework/models.py:278
+#: apps/regulatory_framework/models.py:320
+#: apps/regulatory_framework/models.py:528
 msgid "description"
 msgstr "descripción"
 
+#: apps/regulatory_framework/models.py:279
+#: apps/regulatory_framework/models.py:321
 msgid "English translation of the description"
 msgstr "traducción al inglés de la descripción"
 
+#: apps/regulatory_framework/models.py:319
 msgid "version label"
 msgstr "etiqueta de la versión"
 
+#: apps/regulatory_framework/models.py:322
 msgid "transitional provisions"
 msgstr "disposiciones transitorias"
 
+#: apps/regulatory_framework/models.py:399
 #, python-format
 msgid "A %(old)s version cannot become %(new)s."
 msgstr "Una versión en estado %(old)s no puede pasar a %(new)s."
 
+#: apps/regulatory_framework/models.py:412
 #, python-format
 msgid "A published version is immutable; changed fields: %(fields)s."
 msgstr "Una versión publicada es inmutable; campos modificados: %(fields)s."
 
+#: apps/regulatory_framework/models.py:418
 msgid "A published version cannot be deleted."
 msgstr "Una versión publicada no puede eliminarse."
 
+#: apps/regulatory_framework/models.py:432
 msgid "Depth in the hierarchy; 0 is the top level."
 msgstr "Profundidad en la jerarquía; 0 es el nivel superior."
 
+#: apps/regulatory_framework/models.py:468
 msgid "Article, annex, page or section of the source."
 msgstr "Artículo, anexo, página o sección de la fuente."
 
+#: apps/regulatory_framework/models.py:490
 msgid "The node type belongs to a different framework."
 msgstr "El tipo de nodo pertenece a otro marco regulatorio."
 
+#: apps/regulatory_framework/models.py:497
 msgid "The parent node belongs to a different version."
 msgstr "El nodo padre pertenece a otra versión."
 
+#: apps/regulatory_framework/models.py:499
 msgid "A node must be at a deeper level than its parent."
 msgstr "Un nodo debe estar en un nivel más profundo que su nodo padre."
 
+#: apps/regulatory_framework/models.py:517
 msgid "The structure can only be edited while the version is a draft."
 msgstr "La estructura solo puede editarse mientras la versión sea un borrador."
 
+#: apps/regulatory_framework/models.py:578
 msgid "Lower numbers win when several mandatory rules match."
 msgstr ""
 "Los números menores prevalecen cuando coinciden varias reglas obligatorias."
 
+#: apps/regulatory_framework/models.py:588
 msgid "Whether the rule restates the source text or interprets it."
 msgstr "Indica si la regla reproduce el texto de la fuente o lo interpreta."
 
+#: apps/regulatory_framework/models.py:626
 #, python-format
 msgid "A validated rule is immutable; changed fields: %(fields)s."
 msgstr "Una regla validada es inmutable; campos modificados: %(fields)s."
 
+#: apps/regulatory_framework/models.py:632
 msgid "Applicability rules are deactivated, never deleted."
 msgstr "Las reglas de aplicabilidad se desactivan, nunca se eliminan."
 
+#: apps/regulatory_framework/models.py:641
 msgid "History records cannot be modified."
 msgstr "Los registros históricos no pueden modificarse."
 
+#: apps/regulatory_framework/models.py:645
 msgid "History records cannot be deleted."
 msgstr "Los registros históricos no pueden eliminarse."
 
+#: apps/regulatory_framework/models.py:663
 msgid "Applied"
 msgstr "Aplicada"
 
+#: apps/regulatory_framework/models.py:664
 msgid "No changes (already imported)"
 msgstr "Sin cambios (ya importado)"
 
+#: apps/regulatory_framework/selectors.py:87
 #, python-format
 msgid "The version must be at least “%(level)s” to be published."
 msgstr "La versión debe estar al menos en «%(level)s» para publicarse."
 
+#: apps/regulatory_framework/selectors.py:93
 #, python-format
 msgid "%(count)s structure elements are below “%(level)s”: %(codes)s."
-msgstr "%(count)s elementos de la estructura no alcanzan «%(level)s»: %(codes)s."
+msgstr ""
+"%(count)s elementos de la estructura no alcanzan «%(level)s»: %(codes)s."
 
+#: apps/regulatory_framework/selectors.py:97
 msgid "The version must cite at least one source instrument."
 msgstr "La versión debe citar al menos un instrumento fuente."
 
+#: apps/regulatory_framework/selectors.py:105
 #, python-format
 msgid "Source instruments below “%(level)s”: %(names)s."
 msgstr "Instrumentos fuente que no alcanzan «%(level)s»: %(names)s."
 
+#: apps/regulatory_framework/services.py:43
 msgid "Only draft versions can be submitted for review."
 msgstr "Solo las versiones en borrador pueden enviarse a revisión."
 
+#: apps/regulatory_framework/services.py:55
 msgid "Explain why the version is returned to draft."
 msgstr "Explique por qué la versión vuelve a borrador."
 
+#: apps/regulatory_framework/services.py:58
 msgid "Only versions in review can be returned to draft."
 msgstr "Solo las versiones en revisión pueden volver a borrador."
 
+#: apps/regulatory_framework/services.py:76
 msgid "Only versions in review can be published."
 msgstr "Solo las versiones en revisión pueden publicarse."
 
+#: apps/regulatory_framework/services.py:130
 msgid "Unknown verification status."
 msgstr "Estado de verificación desconocido."
 
+#: apps/regulatory_framework/services.py:136
 msgid "A justification is required to change a verification status."
 msgstr "Se requiere una justificación para cambiar un estado de verificación."
 
+#: apps/regulatory_framework/services.py:139
 msgid "Unknown target."
 msgstr "Destino desconocido."
 
+#: apps/regulatory_framework/services.py:143
 msgid "The record already has this verification status."
 msgstr "El registro ya tiene este estado de verificación."
 
+#: apps/regulatory_framework/services.py:166
 msgid "Explain why the rule is activated or deactivated."
 msgstr "Explique por qué se activa o desactiva la regla."
 
+#: common/immutability.py:19
 msgid "This record can only be changed while its parent is a draft."
 msgstr ""
 "Este registro solo puede modificarse mientras su elemento superior sea un "
 "borrador."
-
-#~ msgid "The content must be validated before publication."
-#~ msgstr "El contenido debe validarse antes de su publicación."

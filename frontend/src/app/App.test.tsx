@@ -156,7 +156,7 @@ describe("signing in", () => {
     expect(await screen.findByText("Enter your username.")).toBeVisible();
 
     await waitFor(() => {
-      expect(fetchMock.mock.calls.every(([path]) => path === "/api/v1/auth/session/")).toBe(true);
+      expect(fetchMock.mock.calls.some(([path]) => path === "/api/v1/auth/login/")).toBe(false);
     });
   });
 });

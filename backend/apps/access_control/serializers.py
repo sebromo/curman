@@ -8,6 +8,7 @@ from apps.module_registry.definitions import DEFINITIONS
 from apps.module_registry.urls import ModuleSerializer
 
 from .models import Role, RoleAssignment
+from .services import save_role
 
 APP_LABELS = {d.code for d in DEFINITIONS}
 
@@ -43,16 +44,26 @@ class RoleSerializer(serializers.ModelSerializer[Role]):
 
     def create(self, validated_data: dict[str, Any]) -> Role:
         codes = validated_data.pop("permission_codes", [])
-        role = super().create(validated_data)
-        role.permissions.set(permissions_for(codes))
-        return role
+        return save_role(
+            role=None,
+            data=validated_data,
+            permissions=permissions_for(codes),
+            actor=self.context["request"].user,
+        )
 
     def update(self, instance: Role, validated_data: dict[str, Any]) -> Role:
         codes = validated_data.pop("permission_codes", None)
-        role = super().update(instance, validated_data)
-        if codes is not None:
-            role.permissions.set(permissions_for(codes))
-        return role
+        perms = (
+            permissions_for(codes)
+            if codes is not None
+            else list(instance.permissions.select_related("content_type"))
+        )
+        return save_role(
+            role=instance,
+            data=validated_data,
+            permissions=perms,
+            actor=self.context["request"].user,
+        )
 
 
 class RoleAssignmentSerializer(serializers.ModelSerializer[RoleAssignment]):

@@ -1,0 +1,281 @@
+"""Login lockout, password change/reset, and user administration (API + services)."""
+
+import re
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+from django.core import mail
+from django.core.cache import cache
+from django.test import override_settings
+from rest_framework.test import APIClient
+
+from apps.audit.models import AuditRecord
+from apps.identity.models import User
+from apps.organization.models import OrganizationalUnit
+
+pytestmark = pytest.mark.django_db
+
+PASSWORD = "A-strong-password-1"
+NEW_PASSWORD = "Another-strong-pass-2"
+
+
+@pytest.fixture(autouse=True)
+def _clear_cache() -> None:
+    cache.clear()
+
+
+def login(client: APIClient, username: str, password: str) -> Any:
+    return client.post(
+        "/api/v1/auth/login/", {"username": username, "password": password}, format="json"
+    )
+
+
+@pytest.fixture
+def ana() -> User:
+    return User.objects.create_user("ana", password=PASSWORD, email="ana@example.org")
+
+
+# --- Login and lockout -------------------------------------------------------------------
+
+
+def test_login_is_audited_without_password(ana: User) -> None:
+    assert login(APIClient(), "ana", PASSWORD).status_code == 200
+    record = AuditRecord.objects.get(action="login")
+    assert record.actor == ana
+    assert PASSWORD not in str(record.changes)
+
+
+@override_settings(LOGIN_FAILURE_LIMIT=3)
+def test_lockout_after_repeated_failures(ana: User) -> None:
+    client = APIClient()
+    for _ in range(3):
+        assert login(client, "ana", "wrong").status_code == 400
+    # Even the right password is refused while locked.
+    assert login(client, "ana", PASSWORD).status_code == 429
+    assert AuditRecord.objects.filter(action="login_failed").count() == 3
+    assert AuditRecord.objects.filter(action="login_locked").exists()
+    cache.clear()
+    assert login(client, "ana", PASSWORD).status_code == 200
+
+
+@override_settings(LOGIN_FAILURE_LIMIT=3)
+def test_success_resets_failure_counter(ana: User) -> None:
+    client = APIClient()
+    login(client, "ana", "wrong")
+    login(client, "ana", "wrong")
+    assert login(client, "ana", PASSWORD).status_code == 200
+    login(client, "ana", "wrong")
+    login(client, "ana", "wrong")
+    assert login(client, "ana", PASSWORD).status_code == 200
+
+
+def test_inactive_user_cannot_login(ana: User) -> None:
+    ana.is_active = False
+    ana.save()
+    assert login(APIClient(), "ana", PASSWORD).status_code == 400
+
+
+def test_deactivation_ends_existing_session(ana: User) -> None:
+    client = APIClient()
+    login(client, "ana", PASSWORD)
+    assert client.get("/api/v1/auth/session/").json()["authenticated"] is True
+    User.objects.filter(pk=ana.pk).update(is_active=False)
+    assert client.get("/api/v1/auth/session/").json()["authenticated"] is False
+
+
+# --- Password change ---------------------------------------------------------------------
+
+
+def test_password_change_keeps_session(ana: User) -> None:
+    client = APIClient()
+    login(client, "ana", PASSWORD)
+    r = client.post(
+        "/api/v1/auth/password/",
+        {"current_password": PASSWORD, "new_password": NEW_PASSWORD},
+        format="json",
+    )
+    assert r.status_code == 204
+    assert client.get("/api/v1/auth/session/").json()["authenticated"] is True
+    ana.refresh_from_db()
+    assert ana.check_password(NEW_PASSWORD)
+
+
+def test_password_change_rejects_wrong_current_and_weak_new(ana: User) -> None:
+    client = APIClient()
+    login(client, "ana", PASSWORD)
+    r = client.post(
+        "/api/v1/auth/password/",
+        {"current_password": "nope", "new_password": NEW_PASSWORD},
+        format="json",
+    )
+    assert r.status_code == 400 and "current_password" in r.json()
+    r = client.post(
+        "/api/v1/auth/password/",
+        {"current_password": PASSWORD, "new_password": "123"},
+        format="json",
+    )
+    assert r.status_code == 400
+
+
+def test_password_change_requires_authentication() -> None:
+    r = APIClient().post(
+        "/api/v1/auth/password/", {"current_password": "a", "new_password": "b"}, format="json"
+    )
+    assert r.status_code == 403
+
+
+# --- Password reset ----------------------------------------------------------------------
+
+
+def _link_parts() -> tuple[str, str]:
+    body = str(mail.outbox[-1].body)
+    match = re.search(r"uid=([^&\s]+)&token=([^\s]+)", body)
+    assert match
+    return match.group(1), match.group(2)
+
+
+def test_password_reset_flow(ana: User) -> None:
+    client = APIClient()
+    assert (
+        client.post("/api/v1/auth/password-reset/", {"username": "ana"}, format="json").status_code
+        == 204
+    )
+    assert mail.outbox[-1].to == ["ana@example.org"]
+    uid, token = _link_parts()
+    r = client.post(
+        "/api/v1/auth/password-reset/confirm/",
+        {"uid": uid, "token": token, "new_password": NEW_PASSWORD},
+        format="json",
+    )
+    assert r.status_code == 204
+    # The token is single-use: the password hash changed.
+    r = client.post(
+        "/api/v1/auth/password-reset/confirm/",
+        {"uid": uid, "token": token, "new_password": "Yet-another-pass-3"},
+        format="json",
+    )
+    assert r.status_code == 400
+    assert login(client, "ana", NEW_PASSWORD).status_code == 200
+
+
+def test_password_reset_does_not_reveal_unknown_users() -> None:
+    r = APIClient().post("/api/v1/auth/password-reset/", {"username": "ghost"}, format="json")
+    assert r.status_code == 204
+    assert mail.outbox == []
+
+
+def test_password_reset_rejects_garbage_token(ana: User) -> None:
+    r = APIClient().post(
+        "/api/v1/auth/password-reset/confirm/",
+        {"uid": "!!", "token": "x", "new_password": NEW_PASSWORD},
+        format="json",
+    )
+    assert r.status_code == 400
+
+
+@override_settings(PASSWORD_RESET_ENABLED=False)
+def test_password_reset_disabled_without_email(ana: User) -> None:
+    r = APIClient().post("/api/v1/auth/password-reset/", {"username": "ana"}, format="json")
+    assert r.status_code == 403
+    assert APIClient().get("/api/v1/auth/options/").json()["password_reset_enabled"] is False
+
+
+# --- User administration -----------------------------------------------------------------
+
+USER_ADMIN = ["identity.view_user", "identity.add_user", "identity.change_user"]
+
+
+@pytest.fixture
+def user_admin(make_user: Callable[..., User], grant: Callable[..., Any]) -> User:
+    u = make_user("user-admin")
+    grant(u, USER_ADMIN)
+    return u
+
+
+def client_for(user: User) -> APIClient:
+    c = APIClient()
+    c.force_authenticate(user)
+    return c
+
+
+def test_admin_creates_user_without_password(user_admin: User) -> None:
+    r = client_for(user_admin).post(
+        "/api/v1/users/",
+        {"username": "luis", "first_name": "Luis", "email": "luis@example.org"},
+        format="json",
+    )
+    assert r.status_code == 201, r.json()
+    created = User.objects.get(username="luis")
+    assert not created.has_usable_password()
+    assert r.json()["has_usable_password"] is False
+    assert AuditRecord.objects.filter(action="create", entity_id=str(created.pk)).exists()
+
+
+def test_create_rejects_duplicate_username_case_insensitive(user_admin: User, ana: User) -> None:
+    r = client_for(user_admin).post("/api/v1/users/", {"username": "ANA"}, format="json")
+    assert r.status_code == 400
+
+
+def test_cannot_grant_superuser_through_api(user_admin: User) -> None:
+    r = client_for(user_admin).post(
+        "/api/v1/users/", {"username": "eve", "is_superuser": True}, format="json"
+    )
+    assert r.status_code == 201
+    assert User.objects.get(username="eve").is_superuser is False
+
+
+def test_unit_scoped_admin_cannot_create_users(
+    make_user: Callable[..., User], grant: Callable[..., Any], faculty: OrganizationalUnit
+) -> None:
+    u = make_user("unit-user-admin")
+    grant(u, USER_ADMIN, faculty)
+    r = client_for(u).post("/api/v1/users/", {"username": "x"}, format="json")
+    assert r.status_code == 403
+
+
+def test_user_without_permission_cannot_list(make_user: Callable[..., User]) -> None:
+    assert client_for(make_user("nobody")).get("/api/v1/users/").status_code == 403
+
+
+def test_deactivate_and_activate(user_admin: User, ana: User) -> None:
+    c = client_for(user_admin)
+    assert c.post(f"/api/v1/users/{ana.pk}/deactivate/").json()["is_active"] is False
+    assert AuditRecord.objects.filter(action="deactivate").exists()
+    assert login(APIClient(), "ana", PASSWORD).status_code == 400
+    assert c.post(f"/api/v1/users/{ana.pk}/activate/").json()["is_active"] is True
+
+
+def test_cannot_deactivate_self(user_admin: User) -> None:
+    r = client_for(user_admin).post(f"/api/v1/users/{user_admin.pk}/deactivate/")
+    assert r.status_code == 400
+
+
+def test_non_superuser_cannot_touch_superuser(user_admin: User) -> None:
+    root = User.objects.create_superuser("root", password=PASSWORD)
+    c = client_for(user_admin)
+    assert c.post(f"/api/v1/users/{root.pk}/deactivate/").status_code == 403
+    assert (
+        c.post(
+            f"/api/v1/users/{root.pk}/set-password/", {"new_password": NEW_PASSWORD}, format="json"
+        ).status_code
+        == 403
+    )
+
+
+def test_admin_sets_password(user_admin: User, ana: User) -> None:
+    r = client_for(user_admin).post(
+        f"/api/v1/users/{ana.pk}/set-password/", {"new_password": NEW_PASSWORD}, format="json"
+    )
+    assert r.status_code == 204
+    assert login(APIClient(), "ana", NEW_PASSWORD).status_code == 200
+    assert AuditRecord.objects.filter(action="password_set_by_admin").exists()
+
+
+def test_update_user_fields(user_admin: User, ana: User) -> None:
+    r = client_for(user_admin).patch(
+        f"/api/v1/users/{ana.pk}/", {"last_name": "Pérez", "username": "renamed"}, format="json"
+    )
+    assert r.status_code == 200
+    ana.refresh_from_db()
+    assert ana.last_name == "Pérez" and ana.username == "ana"

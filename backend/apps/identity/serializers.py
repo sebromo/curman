@@ -15,10 +15,5 @@ class SessionSerializer(serializers.Serializer[None]):
     user = UserSerializer(allow_null=True)
 
 
-class LoginSerializer(serializers.Serializer[None]):
-    username = serializers.CharField()
-    password = serializers.CharField(trim_whitespace=False, style={"input_type": "password"})
-
-
 class LanguageSerializer(serializers.Serializer[None]):
     preferred_language = serializers.ChoiceField(choices=Language.choices)

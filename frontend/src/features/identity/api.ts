@@ -18,3 +18,27 @@ export const saveLanguagePreference = (preferredLanguage: Language): Promise<Use
     method: "PUT",
     body: { preferred_language: preferredLanguage },
   });
+
+export type AuthOptions = components["schemas"]["AuthOptions"];
+
+export const getAuthOptions = (): Promise<AuthOptions> =>
+  apiRequest<AuthOptions>("/api/v1/auth/options/");
+
+export const changePassword = (currentPassword: string, newPassword: string): Promise<undefined> =>
+  apiRequest<undefined>("/api/v1/auth/password/", {
+    method: "POST",
+    body: { current_password: currentPassword, new_password: newPassword },
+  });
+
+export const requestPasswordReset = (username: string): Promise<undefined> =>
+  apiRequest<undefined>("/api/v1/auth/password-reset/", { method: "POST", body: { username } });
+
+export const confirmPasswordReset = (
+  uid: string,
+  token: string,
+  newPassword: string,
+): Promise<undefined> =>
+  apiRequest<undefined>("/api/v1/auth/password-reset/confirm/", {
+    method: "POST",
+    body: { uid, token, new_password: newPassword },
+  });
