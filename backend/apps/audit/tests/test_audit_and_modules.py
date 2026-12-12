@@ -98,11 +98,13 @@ class TestModuleRegistry:
             services.disable_module(code="evidence", actor=admin)  # improvement_plans depends on it
         services.disable_module(code="quality_processes", actor=admin)
         services.disable_module(code="improvement_plans", actor=admin)
+        services.disable_module(code="indicators", actor=admin)
         services.disable_module(code="evidence", actor=admin)
         with pytest.raises((PermissionDenied, ValidationError)):
             services.enable_module(code="improvement_plans", actor=admin)
         services.enable_module(code="evidence", actor=admin)
         services.enable_module(code="improvement_plans", actor=admin)
+        services.enable_module(code="indicators", actor=admin)
         services.enable_module(code="quality_processes", actor=admin)
 
     def test_foundational_modules_cannot_be_disabled(self, admin: User) -> None:
@@ -119,6 +121,7 @@ class TestModuleRegistry:
         assert client.get("/api/v1/evidence/items/").status_code == 200
         services.disable_module(code="quality_processes", actor=admin)
         services.disable_module(code="improvement_plans", actor=admin)
+        services.disable_module(code="indicators", actor=admin)
         assert client.post("/api/v1/modules/evidence/disable/").status_code == 200
         assert client.get("/api/v1/evidence/items/").status_code == 403
         assert EvidenceItem.objects.filter(pk=item.pk).exists()
