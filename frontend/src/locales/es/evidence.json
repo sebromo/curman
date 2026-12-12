@@ -1,7 +1,11 @@
 {
   "title": "Evidencias",
   "uploadFailed": "No fue posible cargar el archivo.",
-  "sections": { "items": "Evidencias", "versions": "Versiones de archivos" },
+  "sections": {
+    "items": "Evidencias",
+    "versions": "Versiones de archivos",
+    "categories": "Categorías de evidencia"
+  },
   "columns": {
     "name": "Nombre",
     "confidentiality": "Confidencialidad",
@@ -12,15 +16,59 @@
     "file": "Archivo",
     "status": "Verificación",
     "uploadedAt": "Cargado",
-    "download": "Descarga"
+    "download": "Descarga",
+    "category": "Categoría",
+    "validUntil": "Vigente hasta",
+    "code": "Código",
+    "active": "Activa"
   },
-  "fields": { "description": "Descripción", "responsibleUnit": "Unidad responsable" },
-  "actions": { "download": "Descargar", "verify": "Verificar" },
+  "fields": {
+    "description": "Descripción",
+    "responsibleUnit": "Unidad responsable",
+    "validFrom": "Vigente desde",
+    "nameEn": "Nombre en inglés (no oficial)"
+  },
+  "actions": {
+    "download": "Descargar",
+    "verify": "Verificar",
+    "usages": "Usos",
+    "review": "Revisión",
+    "deactivate": "Desactivar"
+  },
   "enums": {
     "confidentiality": {
       "internal": "Interna",
       "restricted": "Restringida",
       "confidential": "Confidencial"
+    },
+    "status": {
+      "unverified": "Sin verificar",
+      "verified": "Verificada",
+      "rejected": "Rechazada"
     }
+  },
+  "expired": "Vencida",
+  "yes": "Sí",
+  "no": "No",
+  "review": {
+    "title": "Revisión de {{label}}",
+    "close": "Cerrar",
+    "notes": "Observaciones",
+    "notesHint": "Las observaciones son obligatorias para rechazar o para cambiar una decisión previa.",
+    "approve": "Verificar",
+    "reject": "Rechazar",
+    "history": "Historial de revisiones",
+    "loading": "Cargando…",
+    "empty": "Sin revisiones registradas.",
+    "loadFailed": "No fue posible cargar el historial.",
+    "failed": "No fue posible registrar la revisión."
+  },
+  "usages": {
+    "title": "Usos de {{label}}",
+    "empty": "Esta evidencia no está vinculada a ningún registro.",
+    "loadFailed": "No fue posible cargar los usos.",
+    "target": "Registro",
+    "purpose": "Propósito",
+    "linkedAt": "Vinculada"
   }
 }

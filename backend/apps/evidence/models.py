@@ -3,6 +3,7 @@ from typing import Any
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import ValidationError
 from django.core.files.storage import FileSystemStorage
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -25,11 +26,30 @@ class VerificationStatus(models.TextChoices):
     REJECTED = "rejected", _("Rejected")
 
 
+class EvidenceCategory(models.Model):
+    """Institution-defined classification of evidence (configuration, not code)."""
+
+    code = models.SlugField(max_length=60, unique=True)
+    name = models.CharField(max_length=200)
+    name_en = models.CharField(max_length=200, blank=True)
+    description = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name_plural = "evidence categories"
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class EvidenceItem(models.Model):
     name = models.CharField(max_length=300)
     description = models.TextField(blank=True)
     document_type = models.CharField(max_length=80, blank=True)
-    category = models.CharField(max_length=80, blank=True)
+    category = models.ForeignKey(
+        EvidenceCategory, on_delete=models.PROTECT, null=True, blank=True, related_name="items"
+    )
     source = models.CharField(max_length=200, blank=True)
     period = models.CharField(max_length=40, blank=True)
     responsible_unit = models.ForeignKey(
@@ -87,6 +107,7 @@ class EvidenceVersion(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, related_name="+"
     )
     verified_at = models.DateTimeField(null=True)
+    review_notes = models.TextField(blank=True)
 
     class Meta:
         ordering = ["item", "-number"]
@@ -128,3 +149,28 @@ class EvidenceLink(models.Model):
 
     def target_label(self) -> Any:
         return str(self.target) if self.target is not None else ""
+
+
+class EvidenceReview(models.Model):
+    """Append-only history of verification decisions on a version."""
+
+    version = models.ForeignKey(EvidenceVersion, on_delete=models.PROTECT, related_name="reviews")
+    decision = models.CharField(max_length=20, choices=VerificationStatus.choices)
+    notes = models.TextField(blank=True)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    occurred_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-occurred_at", "-id"]
+        default_permissions = ("view",)
+
+    def __str__(self) -> str:
+        return f"{self.version} {self.decision}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise ValidationError(_("History records cannot be modified."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("History records cannot be deleted."))

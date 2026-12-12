@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 13:33-0500\n"
+"POT-Creation-Date: 2026-12-12 13:51-0500\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -289,49 +289,95 @@ msgstr "Se requiere un motivo para recalcular una evaluación cerrada."
 msgid "The evaluation is already closed."
 msgstr "La evaluación ya está cerrada."
 
-#: apps/evidence/models.py:17
-msgid "Internal"
-msgstr "Interna"
-
-#: apps/evidence/models.py:18
-msgid "Restricted"
-msgstr "Restringida"
-
-#: apps/evidence/models.py:19
-msgid "Confidential"
-msgstr "Confidencial"
-
-#: apps/evidence/models.py:23 apps/regulatory_framework/models.py:39
-msgid "Unverified"
-msgstr "Sin verificar"
-
-#: apps/evidence/models.py:24 apps/improvement_plans/models.py:27
-msgid "Verified"
-msgstr "Verificada"
-
-#: apps/evidence/models.py:25
-msgid "Rejected"
-msgstr "Rechazada"
-
-#: apps/evidence/services.py:54
-msgid "This file type is not allowed."
-msgstr "Este tipo de archivo no está permitido."
-
-#: apps/evidence/services.py:56
-msgid "The file is empty or exceeds the size limit."
-msgstr "El archivo está vacío o excede el tamaño máximo."
-
-#: apps/evidence/services.py:62 apps/evidence/services.py:70
+#: apps/evidence/content_checks.py:24 apps/evidence/services.py:65
 msgid "The file content does not match its extension."
 msgstr "El contenido del archivo no corresponde a su extensión."
 
-#: apps/evidence/services.py:155
+#: apps/evidence/content_checks.py:52
+msgid ""
+"PDF files with scripts, launch actions or embedded files are not accepted."
+msgstr ""
+"No se aceptan archivos PDF con scripts, acciones de ejecución o archivos "
+"incrustados."
+
+#: apps/evidence/content_checks.py:59
+msgid "The PDF file is incomplete or damaged."
+msgstr "El archivo PDF está incompleto o dañado."
+
+#: apps/evidence/content_checks.py:72
+msgid "The document has too many internal parts."
+msgstr "El documento tiene demasiadas partes internas."
+
+#: apps/evidence/content_checks.py:78
+msgid "Documents with macros are not accepted."
+msgstr "No se aceptan documentos con macros."
+
+#: apps/evidence/content_checks.py:84
+msgid "The document expands to an unsafe size."
+msgstr "El documento se expande a un tamaño inseguro."
+
+#: apps/evidence/models.py:18
+msgid "Internal"
+msgstr "Interna"
+
+#: apps/evidence/models.py:19
+msgid "Restricted"
+msgstr "Restringida"
+
+#: apps/evidence/models.py:20
+msgid "Confidential"
+msgstr "Confidencial"
+
+#: apps/evidence/models.py:24 apps/regulatory_framework/models.py:39
+msgid "Unverified"
+msgstr "Sin verificar"
+
+#: apps/evidence/models.py:25 apps/improvement_plans/models.py:27
+msgid "Verified"
+msgstr "Verificada"
+
+#: apps/evidence/models.py:26
+msgid "Rejected"
+msgstr "Rechazada"
+
+#: apps/evidence/models.py:172 apps/quality_processes/models.py:194
+#: apps/regulatory_framework/models.py:641
+msgid "History records cannot be modified."
+msgstr "Los registros históricos no pueden modificarse."
+
+#: apps/evidence/models.py:176 apps/quality_processes/models.py:198
+#: apps/regulatory_framework/models.py:645
+msgid "History records cannot be deleted."
+msgstr "Los registros históricos no pueden eliminarse."
+
+#: apps/evidence/services.py:57
+msgid "This file type is not allowed."
+msgstr "Este tipo de archivo no está permitido."
+
+#: apps/evidence/services.py:59
+msgid "The file is empty or exceeds the size limit."
+msgstr "El archivo está vacío o excede el tamaño máximo."
+
+#: apps/evidence/services.py:140
+msgid "Explain the decision (required to reject or to change a decision)."
+msgstr ""
+"Explique la decisión (obligatorio para rechazar o para cambiar una decisión)."
+
+#: apps/evidence/services.py:147
+msgid "Evidence cannot be verified by the person who uploaded it."
+msgstr "La evidencia no puede ser verificada por la persona que la cargó."
+
+#: apps/evidence/services.py:171
 msgid "Unknown target type."
 msgstr "Tipo de destino desconocido."
 
-#: apps/evidence/services.py:158
+#: apps/evidence/services.py:174
 msgid "The target record does not exist."
 msgstr "El registro de destino no existe."
+
+#: apps/evidence/views.py:71
+msgid "This category is no longer in use."
+msgstr "Esta categoría ya no está en uso."
 
 #: apps/identity/admin.py:12
 msgid "Preferences"
@@ -766,14 +812,6 @@ msgstr "La versión fijada no está publicada o la respuesta fue provisional."
 #: apps/quality_processes/models.py:133
 msgid "external filing reference"
 msgstr "número de radicado"
-
-#: apps/quality_processes/models.py:194 apps/regulatory_framework/models.py:641
-msgid "History records cannot be modified."
-msgstr "Los registros históricos no pueden modificarse."
-
-#: apps/quality_processes/models.py:198 apps/regulatory_framework/models.py:645
-msgid "History records cannot be deleted."
-msgstr "Los registros históricos no pueden eliminarse."
 
 #: apps/quality_processes/models.py:205
 #, python-format

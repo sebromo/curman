@@ -13,7 +13,7 @@ from apps.identity.models import User
 from apps.organization.models import OrganizationalUnit
 
 pytestmark = pytest.mark.django_db
-PDF = b"%PDF-1.7\n" + b"x" * 100
+PDF = b"%PDF-1.7\n" + b"x" * 100 + b"\n%%EOF\n"
 ITEMS = "/api/v1/evidence/items/"
 
 

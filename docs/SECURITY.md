@@ -55,6 +55,26 @@ public origin while e-mail reset is on. They enable secure cookies, HSTS and HTT
 `CURMAN_ALLOW_INSECURE_HTTP=true` (local trials only). Uploaded files are stored privately and
 served only through authorized endpoints. API errors never include stack traces or SQL.
 
+## Evidence uploads
+
+Every upload passes `apps/evidence/services.validate_upload`: extension allow-list
+(`ALLOWED_TYPES`), size limit (`CURMAN_EVIDENCE_MAX_BYTES`), magic-byte check, then
+content inspection in `apps/evidence/content_checks.py`:
+
+- PDF: refused if it declares JavaScript, launch actions, embedded files, rich media or XFA forms,
+  or lacks an end-of-file marker (truncated).
+- DOCX/XLSX: must be a valid zip package with `[Content_Types].xml` and the part matching the
+  extension; macro projects (`vbaProject.bin`) are refused; entry count
+  (`CURMAN_EVIDENCE_MAX_ZIP_ENTRIES`), total uncompressed size (`CURMAN_EVIDENCE_MAX_UNZIPPED_BYTES`) and
+  compression ratio are bounded against decompression bombs.
+- PNG/JPEG: header structure is checked. TXT/CSV: must be valid UTF-8 without NUL bytes.
+
+This is structural inspection, not antivirus scanning. Files are stored outside the web root
+(`CURMAN_PRIVATE_STORAGE_ROOT`) under random names with their SHA-256 recorded, and downloaded only through the authorized endpoint with
+`Content-Disposition: attachment`. Verification is a reasoned decision: rejecting or reversing a
+decision requires notes, every decision is kept in an append-only review history, and by default
+the uploader cannot verify their own file (`CURMAN_EVIDENCE_SEPARATE_VERIFIER`).
+
 ## Known limitations
 
 - No multi-factor authentication and no institutional single sign-on (an external identity
@@ -62,3 +82,4 @@ served only through authorized endpoints. API errors never include stack traces 
 - The lockout is per username; a distributed attack across many usernames is limited only by the
   per-client throttle.
 - No absolute session lifetime beyond the idle timeout.
+- Uploaded files are not scanned by an antivirus engine; content inspection is structural only.

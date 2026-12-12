@@ -725,6 +725,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/evidence/categories/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Categories are institution-wide configuration; deactivate instead of deleting. */
+        get: operations["v1_evidence_categories_list"];
+        put?: never;
+        /** @description Categories are institution-wide configuration; deactivate instead of deleting. */
+        post: operations["v1_evidence_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evidence/categories/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Categories are institution-wide configuration; deactivate instead of deleting. */
+        get: operations["v1_evidence_categories_retrieve"];
+        /** @description Categories are institution-wide configuration; deactivate instead of deleting. */
+        put: operations["v1_evidence_categories_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Categories are institution-wide configuration; deactivate instead of deleting. */
+        patch: operations["v1_evidence_categories_partial_update"];
+        trace?: never;
+    };
     "/api/v1/evidence/items/": {
         parameters: {
             query?: never;
@@ -773,6 +810,23 @@ export interface paths {
         put?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         post: operations["v1_evidence_items_upload_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evidence/items/{id}/usages/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_evidence_items_usages_list"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -854,6 +908,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["v1_evidence_versions_download_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evidence/versions/{id}/reviews/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_evidence_versions_reviews_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3223,12 +3293,28 @@ export interface components {
             period?: string;
             subject_unit: number;
         };
+        EvidenceCategory: {
+            readonly id: number;
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
+        };
+        EvidenceCategoryRequest: {
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
+        };
         EvidenceItem: {
             readonly id: number;
             name: string;
             description?: string;
             document_type?: string;
-            category?: string;
+            category?: number | null;
+            readonly category_label: string | null;
             source?: string;
             period?: string;
             responsible_unit: number;
@@ -3242,12 +3328,13 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
             readonly version_count: number;
+            readonly is_expired: boolean;
         };
         EvidenceItemRequest: {
             name: string;
             description?: string;
             document_type?: string;
-            category?: string;
+            category?: number | null;
             source?: string;
             period?: string;
             responsible_unit: number;
@@ -3278,6 +3365,15 @@ export interface components {
             target_id: number;
             purpose?: string;
         };
+        EvidenceReview: {
+            readonly id: number;
+            version: number;
+            decision: components["schemas"]["EvidenceVerificationStatusEnum"];
+            notes?: string;
+            readonly actor_username: string;
+            /** Format: date-time */
+            readonly occurred_at: string;
+        };
         /**
          * @description * `unverified` - Sin verificar
          *     * `verified` - Verificada
@@ -3302,6 +3398,7 @@ export interface components {
             verified_by?: number | null;
             /** Format: date-time */
             verified_at?: string | null;
+            review_notes?: string;
         };
         ExternalDecision: {
             readonly id: number;
@@ -3971,6 +4068,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["EvaluationModel"][];
         };
+        PaginatedEvidenceCategoryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["EvidenceCategory"][];
+        };
         PaginatedEvidenceItemList: {
             /** @example 123 */
             count: number;
@@ -4000,6 +4112,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["EvidenceLink"][];
+        };
+        PaginatedEvidenceReviewList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["EvidenceReview"][];
         };
         PaginatedEvidenceVersionList: {
             /** @example 123 */
@@ -4436,6 +4563,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["UnitType"][];
         };
+        PaginatedUsageList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Usage"][];
+        };
         PaginatedUserPersonLinkList: {
             /** @example 123 */
             count: number;
@@ -4682,11 +4824,18 @@ export interface components {
             /** Format: decimal */
             weight_tolerance?: string;
         };
+        PatchedEvidenceCategoryRequest: {
+            code?: string;
+            name?: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
+        };
         PatchedEvidenceItemRequest: {
             name?: string;
             description?: string;
             document_type?: string;
-            category?: string;
+            category?: number | null;
             source?: string;
             period?: string;
             responsible_unit?: number;
@@ -5669,6 +5818,17 @@ export interface components {
             /** @default  */
             notes: string;
         };
+        Usage: {
+            link_id: number;
+            version: number;
+            target_type: string;
+            target_id: number;
+            target_label: string;
+            purpose: string;
+            linked_by: string;
+            /** Format: date-time */
+            linked_at: string;
+        };
         User: {
             readonly id: number;
             /**
@@ -5751,6 +5911,8 @@ export interface components {
         };
         VersionVerifyRequest: {
             approve: boolean;
+            /** @default  */
+            notes: string;
         };
     };
     responses: never;
@@ -7206,6 +7368,127 @@ export interface operations {
             };
         };
     };
+    v1_evidence_categories_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedEvidenceCategoryList"];
+                };
+            };
+        };
+    };
+    v1_evidence_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidenceCategoryRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceCategory"];
+                };
+            };
+        };
+    };
+    v1_evidence_categories_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence category. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceCategory"];
+                };
+            };
+        };
+    };
+    v1_evidence_categories_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence category. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidenceCategoryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceCategory"];
+                };
+            };
+        };
+    };
+    v1_evidence_categories_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence category. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEvidenceCategoryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceCategory"];
+                };
+            };
+        };
+    };
     v1_evidence_items_list: {
         parameters: {
             query?: {
@@ -7353,6 +7636,33 @@ export interface operations {
             };
         };
     };
+    v1_evidence_items_usages_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence item. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedUsageList"];
+                };
+            };
+        };
+    };
     v1_evidence_links_list: {
         parameters: {
             query?: {
@@ -7486,6 +7796,33 @@ export interface operations {
                 };
                 content: {
                     "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    v1_evidence_versions_reviews_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedEvidenceReviewList"];
                 };
             };
         };

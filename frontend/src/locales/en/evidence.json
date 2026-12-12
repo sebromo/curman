@@ -1,7 +1,11 @@
 {
   "title": "Evidence",
   "uploadFailed": "The file could not be uploaded.",
-  "sections": { "items": "Evidence items", "versions": "File versions" },
+  "sections": {
+    "items": "Evidence items",
+    "versions": "File versions",
+    "categories": "Evidence categories"
+  },
   "columns": {
     "name": "Name",
     "confidentiality": "Confidentiality",
@@ -12,15 +16,59 @@
     "file": "File",
     "status": "Verification",
     "uploadedAt": "Uploaded",
-    "download": "Download"
+    "download": "Download",
+    "category": "Category",
+    "validUntil": "Valid until",
+    "code": "Code",
+    "active": "Active"
   },
-  "fields": { "description": "Description", "responsibleUnit": "Responsible unit" },
-  "actions": { "download": "Download", "verify": "Verify" },
+  "fields": {
+    "description": "Description",
+    "responsibleUnit": "Responsible unit",
+    "validFrom": "Valid from",
+    "nameEn": "English name (unofficial)"
+  },
+  "actions": {
+    "download": "Download",
+    "verify": "Verify",
+    "usages": "Usages",
+    "review": "Review",
+    "deactivate": "Deactivate"
+  },
   "enums": {
     "confidentiality": {
       "internal": "Internal",
       "restricted": "Restricted",
       "confidential": "Confidential"
+    },
+    "status": {
+      "unverified": "Unverified",
+      "verified": "Verified",
+      "rejected": "Rejected"
     }
+  },
+  "expired": "Expired",
+  "yes": "Yes",
+  "no": "No",
+  "review": {
+    "title": "Review of {{label}}",
+    "close": "Close",
+    "notes": "Notes",
+    "notesHint": "Notes are required to reject or to change an earlier decision.",
+    "approve": "Verify",
+    "reject": "Reject",
+    "history": "Review history",
+    "loading": "Loading…",
+    "empty": "No reviews recorded.",
+    "loadFailed": "Could not load the review history.",
+    "failed": "Could not record the review."
+  },
+  "usages": {
+    "title": "Usages of {{label}}",
+    "empty": "This evidence is not linked to any record.",
+    "loadFailed": "Could not load the usages.",
+    "target": "Record",
+    "purpose": "Purpose",
+    "linkedAt": "Linked"
   }
 }

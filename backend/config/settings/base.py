@@ -117,6 +117,13 @@ STORAGES = {
 
 # Private storage for evidence files. It is never served as static or media content.
 EVIDENCE_MAX_BYTES = env.int("CURMAN_EVIDENCE_MAX_BYTES", default=20 * 1024 * 1024)
+# DOCX/XLSX are ZIP packages: limits against decompression bombs.
+EVIDENCE_MAX_UNZIPPED_BYTES = env.int(
+    "CURMAN_EVIDENCE_MAX_UNZIPPED_BYTES", default=200 * 1024 * 1024
+)
+EVIDENCE_MAX_ZIP_ENTRIES = env.int("CURMAN_EVIDENCE_MAX_ZIP_ENTRIES", default=2000)
+# Separation of duties: whoever uploaded a version cannot verify it (institutional decision).
+EVIDENCE_SEPARATE_VERIFIER = env.bool("CURMAN_EVIDENCE_SEPARATE_VERIFIER", default=True)
 PRIVATE_STORAGE_ROOT = Path(env("CURMAN_PRIVATE_STORAGE_ROOT", default=str(REPO_ROOT / "private")))
 
 # Minimum verification level that regulatory content (versions, structure, source instruments,

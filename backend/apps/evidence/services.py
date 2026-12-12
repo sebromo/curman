@@ -4,6 +4,7 @@ import hashlib
 import os
 import re
 import uuid
+from datetime import timedelta
 from typing import Any
 
 from django.apps import apps as django_apps
@@ -19,9 +20,11 @@ from apps.access_control.services import has_permission, require
 from apps.audit import services as audit
 from apps.identity.models import User
 
+from . import content_checks
 from .models import (
     EvidenceItem,
     EvidenceLink,
+    EvidenceReview,
     EvidenceVersion,
     VerificationStatus,
     private_storage,
@@ -60,14 +63,7 @@ def validate_upload(upload: UploadedFile[Any]) -> tuple[str, str]:
     upload.seek(0)
     if magic is not None and not head.startswith(magic):
         raise ValidationError(_("The file content does not match its extension."))
-    if magic is None:
-        try:
-            head.decode("utf-8")
-        except UnicodeDecodeError:
-            try:
-                head[:-3].decode("utf-8")
-            except UnicodeDecodeError as exc:
-                raise ValidationError(_("The file content does not match its extension.")) from exc
+    content_checks.inspect(upload, extension, head)
     return filename, content_type
 
 
@@ -126,24 +122,44 @@ def add_version(
 
 
 @transaction.atomic
-def verify_version(*, version_id: int, approve: bool, actor: User) -> EvidenceVersion:
+def verify_version(
+    *, version_id: int, approve: bool, actor: User, notes: str = ""
+) -> EvidenceVersion:
+    """Approve or reject a version. Rejections, and changing an earlier decision, need notes.
+    Every decision is appended to the review history."""
     version = (
         EvidenceVersion.objects.select_for_update()
         .select_related("item__responsible_unit")
         .get(pk=version_id)
     )
     require(actor, "evidence.verify_evidenceversion", version.item.responsible_unit)
-    version.verification_status = (
-        VerificationStatus.VERIFIED if approve else VerificationStatus.REJECTED
-    )
+    decision = VerificationStatus.VERIFIED if approve else VerificationStatus.REJECTED
+    changing = version.verification_status != VerificationStatus.UNVERIFIED
+    if (not approve or changing) and not notes.strip():
+        raise ValidationError(
+            {"notes": _("Explain the decision (required to reject or to change a decision).")}
+        )
+    if (
+        settings.EVIDENCE_SEPARATE_VERIFIER
+        and version.uploaded_by_id == actor.pk
+        and not actor.is_superuser
+    ):
+        raise ValidationError(_("Evidence cannot be verified by the person who uploaded it."))
+    version.verification_status = decision
     version.verified_by = actor
     version.verified_at = timezone.now()
-    version.save(update_fields=["verification_status", "verified_by", "verified_at"])
+    version.review_notes = notes.strip()
+    version.save(
+        update_fields=["verification_status", "verified_by", "verified_at", "review_notes"]
+    )
+    EvidenceReview.objects.create(
+        version=version, decision=decision, notes=notes.strip(), actor=actor
+    )
     audit.record(
         actor=actor,
         action="evidence.verify",
         entity=version,
-        changes={"status": version.verification_status},
+        changes={"status": version.verification_status, "notes": notes.strip()},
     )
     return version
 
@@ -188,3 +204,33 @@ def link_evidence(
 def links_for_target(target: Any) -> Any:
     ct = ContentType.objects.get_for_model(type(target))
     return EvidenceLink.objects.filter(target_type=ct, target_id=target.pk)
+
+
+def usages(item: EvidenceItem) -> list[dict[str, Any]]:
+    """Where each version of an item is used (reuse across processes, plans, scores…)."""
+    links = (
+        EvidenceLink.objects.filter(version__item=item)
+        .select_related("version", "target_type", "linked_by")
+        .order_by("-linked_at")
+    )
+    return [
+        {
+            "link_id": link.pk,
+            "version": link.version.number,
+            "target_type": f"{link.target_type.app_label}.{link.target_type.model}",
+            "target_id": link.target_id,
+            "target_label": str(link.target_label())[:300],
+            "purpose": link.purpose,
+            "linked_by": link.linked_by.get_username(),
+            "linked_at": link.linked_at.isoformat(),
+        }
+        for link in links
+    ]
+
+
+def expiring_items(days: int) -> Any:
+    """Active items whose validity ends within ``days`` (or has ended)."""
+    limit = timezone.localdate() + timedelta(days=days)
+    return EvidenceItem.objects.filter(
+        is_active=True, valid_until__isnull=False, valid_until__lte=limit
+    )

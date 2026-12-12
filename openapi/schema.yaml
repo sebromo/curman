@@ -1470,6 +1470,134 @@ paths:
               schema:
                 $ref: '#/components/schemas/Score'
           description: ''
+  /api/v1/evidence/categories/:
+    get:
+      operationId: v1_evidence_categories_list
+      description: Categories are institution-wide configuration; deactivate instead
+        of deleting.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEvidenceCategoryList'
+          description: ''
+    post:
+      operationId: v1_evidence_categories_create
+      description: Categories are institution-wide configuration; deactivate instead
+        of deleting.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceCategoryRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceCategory'
+          description: ''
+  /api/v1/evidence/categories/{id}/:
+    get:
+      operationId: v1_evidence_categories_retrieve
+      description: Categories are institution-wide configuration; deactivate instead
+        of deleting.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este evidence category.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceCategory'
+          description: ''
+    put:
+      operationId: v1_evidence_categories_update
+      description: Categories are institution-wide configuration; deactivate instead
+        of deleting.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este evidence category.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceCategoryRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceCategory'
+          description: ''
+    patch:
+      operationId: v1_evidence_categories_partial_update
+      description: Categories are institution-wide configuration; deactivate instead
+        of deleting.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este evidence category.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEvidenceCategoryRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceCategory'
+          description: ''
   /api/v1/evidence/items/:
     get:
       operationId: v1_evidence_items_list
@@ -1627,6 +1755,41 @@ paths:
               schema:
                 $ref: '#/components/schemas/EvidenceVersion'
           description: ''
+  /api/v1/evidence/items/{id}/usages/:
+    get:
+      operationId: v1_evidence_items_usages_list
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este evidence item.
+        required: true
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsageList'
+          description: ''
   /api/v1/evidence/links/:
     get:
       operationId: v1_evidence_links_list
@@ -1769,6 +1932,39 @@ paths:
               schema:
                 type: string
                 format: binary
+          description: ''
+  /api/v1/evidence/versions/{id}/reviews/:
+    get:
+      operationId: v1_evidence_versions_reviews_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este evidence version.
+        required: true
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEvidenceReviewList'
           description: ''
   /api/v1/evidence/versions/{id}/verify/:
     post:
@@ -7639,6 +7835,52 @@ components:
       - model
       - name
       - subject_unit
+    EvidenceCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 200
+        name_en:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - code
+      - id
+      - name
+    EvidenceCategoryRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        name_en:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
     EvidenceItem:
       type: object
       properties:
@@ -7654,8 +7896,12 @@ components:
           type: string
           maxLength: 80
         category:
+          type: integer
+          nullable: true
+        category_label:
           type: string
-          maxLength: 80
+          readOnly: true
+          nullable: true
         source:
           type: string
           maxLength: 200
@@ -7686,9 +7932,14 @@ components:
         version_count:
           type: integer
           readOnly: true
+        is_expired:
+          type: boolean
+          readOnly: true
       required:
+      - category_label
       - created_at
       - id
+      - is_expired
       - name
       - responsible_unit
       - version_count
@@ -7705,8 +7956,8 @@ components:
           type: string
           maxLength: 80
         category:
-          type: string
-          maxLength: 80
+          type: integer
+          nullable: true
         source:
           type: string
           maxLength: 200
@@ -7788,6 +8039,31 @@ components:
       - target_id
       - target_type
       - version
+    EvidenceReview:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        version:
+          type: integer
+        decision:
+          $ref: '#/components/schemas/EvidenceVerificationStatusEnum'
+        notes:
+          type: string
+        actor_username:
+          type: string
+          readOnly: true
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actor_username
+      - decision
+      - id
+      - occurred_at
+      - version
     EvidenceVerificationStatusEnum:
       enum:
       - unverified
@@ -7841,6 +8117,8 @@ components:
           type: string
           format: date-time
           nullable: true
+        review_notes:
+          type: string
       required:
       - content_type
       - id
@@ -9299,6 +9577,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/EvaluationModel'
+    PaginatedEvidenceCategoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvidenceCategory'
     PaginatedEvidenceItemList:
       type: object
       required:
@@ -9345,6 +9646,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/EvidenceLink'
+    PaginatedEvidenceReviewList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvidenceReview'
     PaginatedEvidenceVersionList:
       type: object
       required:
@@ -10012,6 +10336,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UnitType'
+    PaginatedUsageList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Usage'
     PaginatedUserPersonLinkList:
       type: object
       required:
@@ -10522,6 +10869,25 @@ components:
           type: string
           format: decimal
           pattern: ^-?\d{0,2}(?:\.\d{0,4})?$
+    PatchedEvidenceCategoryRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        name_en:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        is_active:
+          type: boolean
     PatchedEvidenceItemRequest:
       type: object
       properties:
@@ -10535,8 +10901,8 @@ components:
           type: string
           maxLength: 80
         category:
-          type: string
-          maxLength: 80
+          type: integer
+          nullable: true
         source:
           type: string
           maxLength: 200
@@ -12742,6 +13108,35 @@ components:
           default: ''
       required:
       - file
+    Usage:
+      type: object
+      properties:
+        link_id:
+          type: integer
+        version:
+          type: integer
+        target_type:
+          type: string
+        target_id:
+          type: integer
+        target_label:
+          type: string
+        purpose:
+          type: string
+        linked_by:
+          type: string
+        linked_at:
+          type: string
+          format: date-time
+      required:
+      - link_id
+      - linked_at
+      - linked_by
+      - purpose
+      - target_id
+      - target_label
+      - target_type
+      - version
     User:
       type: object
       properties:
@@ -12962,6 +13357,9 @@ components:
       properties:
         approve:
           type: boolean
+        notes:
+          type: string
+          default: ''
       required:
       - approve
   securitySchemes:
