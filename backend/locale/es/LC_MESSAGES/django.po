@@ -1,0 +1,217 @@
+# Spanish translation of the CurMan backend messages.
+msgid ""
+msgstr ""
+"Project-Id-Version: CurMan\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 10:40-0500\n"
+"PO-Revision-Date: 2026-12-12 10:45-0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+msgid "Preferences"
+msgstr "Preferencias"
+
+msgid "preferred language"
+msgstr "idioma preferido"
+
+msgid "The username or password is incorrect."
+msgstr "El nombre de usuario o la contraseña son incorrectos."
+
+msgid "Submit selected versions for review"
+msgstr "Enviar a revisión las versiones seleccionadas"
+
+msgid "Publish selected versions"
+msgstr "Publicar las versiones seleccionadas"
+
+msgid "You are not allowed to do this."
+msgstr "No tiene permiso para realizar esta acción."
+
+msgid "Pending validation"
+msgstr "Pendiente de validación"
+
+msgid "Institutionally validated"
+msgstr "Validado institucionalmente"
+
+msgid "Officially verified"
+msgstr "Verificado oficialmente"
+
+msgid "Law"
+msgstr "Ley"
+
+msgid "Decree"
+msgstr "Decreto"
+
+msgid "Resolution"
+msgstr "Resolución"
+
+msgid "Agreement"
+msgstr "Acuerdo"
+
+msgid "Circular"
+msgstr "Circular"
+
+msgid "Guideline"
+msgstr "Lineamiento"
+
+msgid "Other"
+msgstr "Otro"
+
+msgid "Unverified"
+msgstr "Sin verificar"
+
+msgid "In force"
+msgstr "Vigente"
+
+msgid "Superseded"
+msgstr "Sustituido"
+
+msgid "Repealed"
+msgstr "Derogado"
+
+msgid "Amends"
+msgstr "Modifica"
+
+msgid "Repeals"
+msgstr "Deroga"
+
+msgid "Replaces"
+msgstr "Reemplaza"
+
+msgid "Supersedes"
+msgstr "Sustituye"
+
+msgid "Implements"
+msgstr "Implementa"
+
+msgid "Develops"
+msgstr "Desarrolla"
+
+msgid "References"
+msgstr "Referencia"
+
+msgid "CNA - High-quality accreditation"
+msgstr "CNA - Acreditación de alta calidad"
+
+msgid "MEN - Qualified registration"
+msgstr "MEN - Registro calificado"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "In review"
+msgstr "En revisión"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgid "issuing authority"
+msgstr "autoridad emisora"
+
+msgid "document type"
+msgstr "tipo de documento"
+
+msgid "number"
+msgstr "número"
+
+msgid "year"
+msgstr "año"
+
+msgid "official name"
+msgstr "nombre oficial"
+
+msgid "English translation of the name"
+msgstr "traducción al inglés del nombre"
+
+msgid "summary"
+msgstr "resumen"
+
+msgid "English translation of the summary"
+msgstr "traducción al inglés del resumen"
+
+msgid "publication date"
+msgstr "fecha de publicación"
+
+msgid "effective from"
+msgstr "vigente desde"
+
+msgid "effective until"
+msgstr "vigente hasta"
+
+msgid "official source URL"
+msgstr "URL de la fuente oficial"
+
+msgid "legal status"
+msgstr "estado jurídico"
+
+msgid "verification status"
+msgstr "estado de verificación"
+
+msgid "code"
+msgstr "código"
+
+msgid "domain"
+msgstr "dominio"
+
+msgid "name"
+msgstr "nombre"
+
+msgid "description"
+msgstr "descripción"
+
+msgid "English translation of the description"
+msgstr "traducción al inglés de la descripción"
+
+msgid "version label"
+msgstr "etiqueta de la versión"
+
+msgid "transitional provisions"
+msgstr "disposiciones transitorias"
+
+#, python-format
+msgid "A %(old)s version cannot become %(new)s."
+msgstr "Una versión en estado %(old)s no puede pasar a %(new)s."
+
+#, python-format
+msgid "A published version is immutable; changed fields: %(fields)s."
+msgstr "Una versión publicada es inmutable; campos modificados: %(fields)s."
+
+msgid "A published version cannot be deleted."
+msgstr "Una versión publicada no puede eliminarse."
+
+msgid "Depth in the hierarchy; 0 is the top level."
+msgstr "Profundidad en la jerarquía; 0 es el nivel superior."
+
+msgid "Article, annex, page or section of the source."
+msgstr "Artículo, anexo, página o sección de la fuente."
+
+msgid "The node type belongs to a different framework."
+msgstr "El tipo de nodo pertenece a otro marco regulatorio."
+
+msgid "The parent node belongs to a different version."
+msgstr "El nodo padre pertenece a otra versión."
+
+msgid "A node must be at a deeper level than its parent."
+msgstr "Un nodo debe estar en un nivel más profundo que su nodo padre."
+
+msgid "The structure can only be edited while the version is a draft."
+msgstr "La estructura solo puede editarse mientras la versión sea un borrador."
+
+msgid "Only draft versions can be submitted for review."
+msgstr "Solo las versiones en borrador pueden enviarse a revisión."
+
+msgid "Only versions in review can be published."
+msgstr "Solo las versiones en revisión pueden publicarse."
+
+msgid "The content must be validated before publication."
+msgstr "El contenido debe validarse antes de su publicación."
+
+msgid "An effective date is required to publish."
+msgstr "Se requiere una fecha de vigencia para publicar."
+
+msgid "Only a published version can be superseded."
+msgstr "Solo una versión publicada puede ser sustituida."

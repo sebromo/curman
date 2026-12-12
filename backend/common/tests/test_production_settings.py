@@ -1,0 +1,49 @@
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+VALID_ENV = {
+    "DJANGO_SETTINGS_MODULE": "config.settings.production",
+    "DJANGO_SECRET_KEY": "k" * 60,
+    "DJANGO_ALLOWED_HOSTS": "curman.example.edu.co",
+    "DJANGO_CSRF_TRUSTED_ORIGINS": "https://curman.example.edu.co",
+    "CURMAN_DB_PASSWORD": "not-a-real-password",
+}
+
+
+def load_production_settings(**overrides: str) -> subprocess.CompletedProcess[str]:
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("DJANGO_", "CURMAN_"))}
+    env.update(VALID_ENV | overrides)
+    code = "import django.conf as c; print(c.settings.SESSION_COOKIE_SECURE)"
+    return subprocess.run(  # noqa: S603
+        [sys.executable, "-c", code], cwd=BACKEND_DIR, env=env, capture_output=True, text=True
+    )
+
+
+def test_valid_production_configuration_enables_secure_cookies() -> None:
+    result = load_production_settings()
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "True"
+
+
+@pytest.mark.parametrize(
+    ("override", "expected_message"),
+    [
+        ({"DJANGO_SECRET_KEY": "short"}, "DJANGO_SECRET_KEY"),
+        ({"DJANGO_SECRET_KEY": "insecure-" + "x" * 60}, "DJANGO_SECRET_KEY"),
+        ({"DJANGO_ALLOWED_HOSTS": "*"}, "DJANGO_ALLOWED_HOSTS"),
+        ({"DJANGO_CSRF_TRUSTED_ORIGINS": ""}, "DJANGO_CSRF_TRUSTED_ORIGINS"),
+        ({"CURMAN_DB_PASSWORD": ""}, "CURMAN_DB_PASSWORD"),
+    ],
+)
+def test_insecure_production_configuration_is_rejected(
+    override: dict[str, str], expected_message: str
+) -> None:
+    result = load_production_settings(**override)
+    assert result.returncode != 0
+    assert expected_message in result.stderr

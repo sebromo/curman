@@ -1,0 +1,70 @@
+[project]
+name = "curman"
+version = "0.1.0"
+description = "Plataforma institucional de gestión de calidad académica - Institución Universitaria Pascual Bravo"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "django~=6.1.4",
+    "djangorestframework~=3.18.3",
+    "drf-spectacular~=0.30.0",
+    "psycopg[binary]~=3.3.10",
+    "django-environ~=0.14.0",
+    "whitenoise~=6.12",
+    "gunicorn~=27.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest~=9.0",
+    "pytest-django~=4.14",
+    "pytest-cov~=7.0",
+    "ruff~=0.17",
+    "mypy~=2.4",
+    "django-stubs[compatible-mypy]~=6.1",
+    "djangorestframework-stubs[compatible-mypy]~=3.18",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["frontend", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S", "C4", "SIM", "RUF"]
+ignore = ["RUF012", "DJ012"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "common", "config"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]
+"**/migrations/**" = ["E501", "RUF012"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+pythonpath = ["backend"]
+testpaths = ["backend"]
+python_files = ["test_*.py"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["backend"]
+omit = ["*/migrations/*", "*/tests/*", "backend/manage.py"]
+
+[tool.mypy]
+python_version = "3.14"
+mypy_path = "backend"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+strict = true
+exclude = ["/migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["environ", "environ.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"

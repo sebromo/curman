@@ -12,3 +12,43 @@ ENV/
 build/
 dist/
 *.egg-info/
+
+# Environment files (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Django
+backend/staticfiles/
+backend/locale/**/*.mo
+db.sqlite3
+*.log
+/private/
+
+# Tooling caches and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Local data volumes and backups
+pgdata/
+/backups/
+
+# Temporary files
+*.tmp
+*.swp
+.DS_Store
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json

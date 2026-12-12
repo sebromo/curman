@@ -1,0 +1,17 @@
+{
+  "login": {
+    "title": "Sign in",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…"
+  },
+  "validation": {
+    "usernameRequired": "Enter your username.",
+    "passwordRequired": "Enter your password."
+  },
+  "session": {
+    "greeting": "Hello, {{name}}",
+    "signedInAs": "Signed in as {{username}}"
+  }
+}

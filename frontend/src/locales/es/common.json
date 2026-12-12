@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "CurMan",
+    "institution": "Institución Universitaria Pascual Bravo",
+    "tagline": "Plataforma de gestión de calidad académica"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "nav": {
+    "main": "Navegación principal",
+    "home": "Inicio",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "skipToContent": "Saltar al contenido"
+  },
+  "status": {
+    "loading": "Cargando…"
+  },
+  "errors": {
+    "generic": "Ocurrió un error inesperado. Inténtelo de nuevo.",
+    "network": "No fue posible conectar con el servidor."
+  }
+}

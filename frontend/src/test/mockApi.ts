@@ -1,0 +1,44 @@
+import { vi } from "vitest";
+
+export interface MockResponse {
+  status?: number;
+  body?: unknown;
+}
+
+type Handler = (init: RequestInit) => MockResponse;
+
+/** Replaces fetch with a router keyed by "METHOD /path". Unexpected requests fail the test. */
+export function mockApi(routes: Record<string, Handler>) {
+  const fetchMock = vi.fn((path: string, init: RequestInit = {}) => {
+    const key = `${init.method ?? "GET"} ${path}`;
+    const handler = routes[key];
+    if (!handler) return Promise.reject(new Error(`Unexpected request: ${key}`));
+    const { status = 200, body } = handler(init);
+    return Promise.resolve(
+      new Response(status === 204 ? null : JSON.stringify(body), {
+        status,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+export const anonymousSession = { authenticated: false, user: null };
+
+export function sessionFor(preferredLanguage: "es" | "en" = "es") {
+  return {
+    authenticated: true,
+    user: {
+      id: 1,
+      username: "ana",
+      first_name: "Ana",
+      last_name: "",
+      email: "",
+      preferred_language: preferredLanguage,
+    },
+  };
+}
+
+export const readyHealth = { status: "ok" };

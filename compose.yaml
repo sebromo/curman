@@ -1,0 +1,95 @@
+name: curman
+
+x-app-environment: &app-environment
+  DJANGO_SETTINGS_MODULE: config.settings.production
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run scripts/setup-env.sh to create .env}
+  DJANGO_ALLOWED_HOSTS: ${CURMAN_PUBLIC_HOST:-localhost},127.0.0.1
+  DJANGO_CSRF_TRUSTED_ORIGINS: ${CURMAN_PUBLIC_ORIGIN:-http://localhost:8090}
+  CURMAN_DB_NAME: ${CURMAN_DB_NAME:-curman}
+  CURMAN_DB_USER: ${CURMAN_DB_USER:-curman}
+  CURMAN_DB_PASSWORD: ${CURMAN_DB_PASSWORD:?Run scripts/setup-env.sh to create .env}
+  CURMAN_DB_HOST: db
+  CURMAN_DB_PORT: "5432"
+  CURMAN_ALLOW_INSECURE_HTTP: ${CURMAN_ALLOW_INSECURE_HTTP:-false}
+  CURMAN_PRIVATE_STORAGE_ROOT: /app/private
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup-env.sh to create .env}
+      CURMAN_DB_NAME: ${CURMAN_DB_NAME:-curman}
+      CURMAN_DB_USER: ${CURMAN_DB_USER:-curman}
+      CURMAN_DB_PASSWORD: ${CURMAN_DB_PASSWORD:?Run scripts/setup-env.sh to create .env}
+    volumes:
+      - db_data:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]
+
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: curman-app:local
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    environment: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    networks: [internal]
+
+  app:
+    image: curman-app:local
+    restart: unless-stopped
+    environment: *app-environment
+    volumes:
+      - private_files:/app/private
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready/', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    networks: [internal, edge]
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: curman-web:local
+    restart: unless-stopped
+    ports:
+      - "${CURMAN_HTTP_PORT:-8090}:8080"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/nginx-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    networks: [edge]
+
+networks:
+  # Isolated from the host and the internet: the database is reachable only from this network.
+  internal:
+    internal: true
+  edge: {}
+
+volumes:
+  db_data:
+  private_files:
