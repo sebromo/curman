@@ -1,0 +1,84 @@
+// Application shell: Carbon UI Shell header + side navigation, and the main content frame.
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/theme" as *;
+@use "@carbon/react/scss/breakpoint" as *;
+@use "@carbon/react/scss/type" as *;
+
+.cm-skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 9000;
+  padding: $spacing-03 $spacing-05;
+  background: $background;
+  color: $link-primary;
+
+  &:focus {
+    left: $spacing-03;
+    top: $spacing-03;
+    outline: 2px solid $focus;
+  }
+}
+
+.cm-header__institution {
+  @include type-style("label-01");
+  display: none;
+  margin-left: $spacing-03;
+  color: $text-secondary;
+  font-weight: 400;
+
+  @include breakpoint(md) {
+    display: inline;
+  }
+}
+
+.cm-header__logo {
+  height: 1.5rem;
+  width: auto;
+  margin-right: $spacing-03;
+}
+
+.cm-header__language {
+  display: flex;
+  align-items: center;
+  padding: 0 $spacing-03;
+
+  .cds--select-input {
+    min-width: 7rem;
+  }
+}
+
+.cm-header__login {
+  display: flex;
+  align-items: center;
+  padding: 0 $spacing-05;
+  color: $text-on-color;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+}
+
+.cm-content {
+  min-height: 100vh;
+  padding: calc(3rem + var(--cm-page-padding)) var(--cm-page-padding) $spacing-10;
+  background: $background;
+
+  @include breakpoint(lg) {
+    margin-left: var(--cm-side-nav-width);
+  }
+
+  &--no-nav {
+    @include breakpoint(lg) {
+      margin-left: 0;
+    }
+  }
+}
+
+.cm-content__inner {
+  display: grid;
+  gap: var(--cm-section-gap);
+  max-width: var(--cm-content-max-width);
+  margin: 0 auto;
+}

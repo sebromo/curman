@@ -12,6 +12,7 @@ import { createDefinitionVersion, INDICATORS } from "./api";
 import type { IndicatorObservation } from "./api";
 import IndicatorEditor from "./IndicatorEditor";
 import ObservationHistory from "./ObservationHistory";
+import { PageHeader, StatusTag } from "@/design-system";
 
 function isObservation(value: Row): value is Row & IndicatorObservation {
   return (
@@ -90,8 +91,7 @@ export default function IndicatorsPage() {
 
   return (
     <>
-      <h1>{t("title")}</h1>
-      <p className="muted">{t("intro")}</p>
+      <PageHeader title={t("title")} description={t("intro")} />
       {actionError && (
         <p className="error" role="alert">
           {actionError}
@@ -143,7 +143,9 @@ export default function IndicatorsPage() {
           {
             key: "status",
             label: t("columns.status"),
-            render: (row) => t(`status.${display(row.status)}`),
+            render: (row) => (
+              <StatusTag status={display(row.status)} label={t(`status.${display(row.status)}`)} />
+            ),
           },
           {
             key: "observation_count",
@@ -219,6 +221,7 @@ export default function IndicatorsPage() {
             label: t("actions.publish"),
             visible: (row) =>
               row.status === "draft" && can("indicators.publish_indicatordefinition"),
+            confirm: (row) => t("common:confirm.publish", { name: display(row.name) }),
             run: (row) => post(`${INDICATORS}/definitions/${display(row.id)}/publish/`),
           },
           {
@@ -238,6 +241,8 @@ export default function IndicatorsPage() {
               row.status === "published" &&
               row.is_current === true &&
               can("indicators.change_indicatordefinition"),
+            confirm: (row) => t("common:confirm.retire", { name: display(row.name) }),
+            danger: true,
             run: (row) => post(`${INDICATORS}/definitions/${display(row.id)}/retire/`),
           },
         ]}

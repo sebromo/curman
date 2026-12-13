@@ -1,0 +1,104 @@
+{
+  "title": "Learning outcomes",
+  "intro": "Program (RAP) and course (RAA) learning outcomes per curriculum version: mapping, regulatory alignment, recorded assessments and coverage, achievement and traceability reports.",
+  "loading": "Loading…",
+  "emptyVersions": "There are no curriculum versions. Create them first under Curriculum.",
+  "selectVersion": "Select a curriculum version",
+  "readOnly": "This version is not a draft: its outcomes and mappings cannot be changed. Assessments can still be recorded.",
+  "sections": {
+    "outcomes": "Learning outcomes",
+    "mappings": "RAA → RAP mapping",
+    "alignments": "Regulatory framework alignment",
+    "assessments": "Recorded assessments",
+    "levels": "Contribution levels",
+    "reports": "Reports"
+  },
+  "columns": {
+    "code": "Code",
+    "kind": "Type",
+    "description": "Description",
+    "course": "Course",
+    "target": "Target",
+    "active": "Active",
+    "raa": "RAA",
+    "rap": "RAP",
+    "level": "Contribution level",
+    "outcome": "Outcome",
+    "node": "Framework element",
+    "nodeName": "Element name",
+    "rationale": "Rationale",
+    "period": "Period",
+    "method": "Assessment method",
+    "result": "Result",
+    "assessed": "Students assessed",
+    "achieved": "Students who achieved it",
+    "observations": "Observations",
+    "name": "Name",
+    "value": "Value"
+  },
+  "fields": {
+    "curriculumVersion": "Curriculum version",
+    "descriptionEn": "English description (unofficial)",
+    "nameEn": "English name",
+    "courseHint": "RAA only: this version has no courses."
+  },
+  "copy": {
+    "from": "Copy outcomes and mappings from",
+    "submit": "Copy",
+    "done": "Copied {{outcomes}} outcomes and {{mappings}} mappings."
+  },
+  "errors": {
+    "load": "The curriculum versions could not be loaded.",
+    "generic": "The operation could not be completed."
+  },
+  "enums": {
+    "kind": {
+      "rap": "RAP (program)",
+      "raa": "RAA (course)"
+    },
+    "versionStatus": {
+      "draft": "Draft",
+      "published": "Published",
+      "superseded": "Superseded"
+    },
+    "verification": {
+      "pending_validation": "pending validation",
+      "institutionally_validated": "institutionally validated",
+      "officially_verified": "officially verified"
+    }
+  },
+  "reports": {
+    "tabs": {
+      "coverage": "Coverage",
+      "achievement": "Achievement",
+      "traceability": "Traceability"
+    },
+    "loading": "Loading report…",
+    "error": "The report could not be loaded.",
+    "none": "none",
+    "totals": "{{raps}} RAP, {{raas}} RAA and {{mappings}} active mappings.",
+    "matrix": "RAP × RAA contribution matrix",
+    "rap": "RAP",
+    "emptyMatrix": "There are no RAA–RAP mappings yet.",
+    "unmappedRaps": "RAP with no supporting RAA",
+    "singleSupport": "RAP supported by a single RAA",
+    "unmappedRaas": "RAA with no RAP",
+    "coursesWithoutRaa": "Courses without RAA",
+    "achievementNote": "Only recorded results are shown. The indicative value derived from RAA never replaces a direct RAP assessment.",
+    "belowTarget": "Below target",
+    "notAssessedList": "Not assessed",
+    "withoutTarget": "No target set",
+    "emptyOutcomes": "There are no active outcomes in this version.",
+    "latest": "Latest assessment",
+    "met": "Meets target",
+    "indicative": "Indicative from RAA",
+    "history": "Assessments",
+    "yes": "Yes",
+    "no": "No",
+    "notAssessed": "not assessed",
+    "alignedTo": "Aligned with",
+    "noSupport": "No RAA supports this RAP.",
+    "evidence_one": "{{count}} evidence item",
+    "evidence_other": "{{count}} evidence items"
+  }
+}

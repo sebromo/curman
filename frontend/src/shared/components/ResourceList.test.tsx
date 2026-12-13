@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -105,15 +105,30 @@ describe("ResourceList", () => {
     });
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: "Crear" }));
-    await user.type(screen.getByLabelText("Nombre"), "Nueva");
+    await user.type(screen.getByLabelText(/^Nombre/), "Nueva");
     await user.click(screen.getByRole("button", { name: "Guardar" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Este campo es obligatorio.");
+    // The message is shown next to its field; the summary points to the marked fields.
+    expect(await screen.findByText("Este campo es obligatorio.")).toBeVisible();
+    expect(screen.getByLabelText(/^Nombre/)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText("Revise los campos marcados.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Guardar" }));
     await waitFor(() => {
-      expect(screen.queryByLabelText("Nombre")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText(/^Nombre/)).not.toBeInTheDocument();
     });
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
     expect(post?.[1]?.body).toBe('{"name":"Nueva"}');
+  });
+
+  it("marks required fields and checks them before calling the API", async () => {
+    document.cookie = "csrftoken=tok";
+    const fetchMock = setup({ "GET /api/v1/things/?limit=10&offset=0": () => page([]) });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Crear" }));
+    expect(screen.getByText("Los campos marcados con * son obligatorios.")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Guardar" }));
+    expect(await screen.findByText("Este campo es obligatorio.")).toBeVisible();
+    expect(screen.getByLabelText(/^Nombre/)).toHaveAttribute("aria-invalid", "true");
+    expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
   });
 
   it("hides the create form without permission", async () => {
@@ -127,7 +142,7 @@ describe("ResourceList", () => {
     const fetchMock = setupRelation([{ id: 8, name: "Program" }]);
     await user.click(await screen.findByRole("button", { name: "Crear" }));
     expect(await screen.findByRole("option", { name: "Program" })).toBeVisible();
-    expect(screen.getByLabelText("Tipo")).toBeRequired();
+    expect(screen.getByLabelText(/^Tipo/)).toBeRequired();
     expect(
       fetchMock.mock.calls.some(
         ([path]) => path === "/api/v1/organization/unit-types/?is_active=true&limit=200",
@@ -180,3 +195,47 @@ function setupRelation(results: Record<string, unknown>[]) {
   );
   return fetchMock;
 }
+
+describe("ResourceList row actions", () => {
+  it("asks for confirmation before running a sensitive action", async () => {
+    mockApi({
+      "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
+      "GET /api/v1/context/": () => ({ body: contextFor([], [moduleInfo("x")]) }),
+      "GET /api/v1/things/?limit=10&offset=0": () => page([{ id: 1, name: "Modelo A" }]),
+    });
+    const run = vi.fn(() => Promise.resolve());
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <AccessProvider>
+            <ResourceList
+              title="Modelos"
+              endpoint="/api/v1/things/"
+              columns={[{ key: "name", label: "Nombre" }]}
+              rowActions={[
+                {
+                  label: "Publicar",
+                  confirm: (row) => `¿Publicar ${String(row.name)}?`,
+                  run,
+                },
+              ]}
+            />
+          </AccessProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    );
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Publicar" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("¿Publicar Modelo A?")).toBeVisible();
+    expect(run).not.toHaveBeenCalled();
+
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    expect(run).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Publicar" }));
+    const again = await screen.findByRole("dialog");
+    await user.click(within(again).getByRole("button", { name: "Publicar" }));
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+});

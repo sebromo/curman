@@ -8,16 +8,29 @@
     "ready": "El servicio y la base de datos están disponibles.",
     "unavailable": "El servicio no está disponible en este momento."
   },
-  "formatting": {
-    "title": "Formato según la configuración regional",
-    "description": "Las fechas y horas usan la zona horaria local; los números y porcentajes siguen el idioma seleccionado.",
-    "date": "Fecha",
-    "dateTime": "Fecha y hora",
-    "number": "Número",
-    "percent": "Porcentaje",
-    "plural": "Plural",
-    "peopleCount_one": "{{count}} persona evaluadora",
-    "peopleCount_many": "{{count}} de personas evaluadoras",
-    "peopleCount_other": "{{count}} personas evaluadoras"
+  "work": {
+    "title": "Trabajo pendiente",
+    "description": "Cifras de los registros que usted puede consultar. Seleccione una tarjeta para abrir el listado.",
+    "unavailable": "No disponible",
+    "processes": {
+      "label": "Procesos de calidad",
+      "detail": "Procesos registrados en su alcance."
+    },
+    "evidencePending": {
+      "label": "Versiones de evidencia sin verificar",
+      "detail": "Esperan revisión de un responsable."
+    },
+    "actionsOverdue": {
+      "label": "Acciones de mejora vencidas",
+      "detail": "Fecha límite vencida y sin verificar ni cancelar."
+    },
+    "regulatoryPending": {
+      "label": "Normas pendientes de validación",
+      "detail": "Aún no constituyen requisitos oficiales verificados."
+    },
+    "indicators": {
+      "label": "Indicadores publicados",
+      "detail": "Definiciones vigentes disponibles para medición."
+    }
   }
 }

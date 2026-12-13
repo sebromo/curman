@@ -5,7 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import "@/shared/i18n";
 
 import App from "./app/App";
-import "./styles/app.css";
+import "./design-system/styles/index.scss";
 
 const container = document.getElementById("root");
 if (!container) throw new Error("Root element not found");

@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
+import { Button, PasswordInput, TextInput } from "@carbon/react";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 
+import { Notice } from "@/design-system";
 import { ApiError } from "@/shared/api/client";
 
 import { getAuthOptions } from "./api";
@@ -66,48 +68,33 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="card narrow">
+    <section className="cm-auth-panel">
       <h1>{t("login.title")}</h1>
-      <form onSubmit={(event) => void handleSubmit(event)} noValidate>
-        <div className="field">
-          <label htmlFor="username">{t("login.username")}</label>
-          <input
-            id="username"
-            name="username"
-            autoComplete="username"
-            aria-invalid={errors.username ? true : undefined}
-            aria-describedby={errors.username ? "username-error" : undefined}
-          />
-          {errors.username && (
-            <p id="username-error" className="error" role="alert">
-              {errors.username}
-            </p>
-          )}
-        </div>
-        <div className="field">
-          <label htmlFor="password">{t("login.password")}</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            aria-invalid={errors.password ? true : undefined}
-            aria-describedby={errors.password ? "password-error" : undefined}
-          />
-          {errors.password && (
-            <p id="password-error" className="error" role="alert">
-              {errors.password}
-            </p>
-          )}
-        </div>
-        {serverError && (
-          <p className="error" role="alert">
-            {serverError}
-          </p>
-        )}
-        <button type="submit" disabled={submitting}>
+      <form className="cm-form" onSubmit={(event) => void handleSubmit(event)} noValidate>
+        <TextInput
+          id="username"
+          name="username"
+          labelText={t("login.username")}
+          autoComplete="username"
+          invalid={Boolean(errors.username)}
+          invalidText={errors.username}
+          aria-describedby={errors.username ? "username-error-msg" : undefined}
+        />
+        <PasswordInput
+          id="password"
+          name="password"
+          labelText={t("login.password")}
+          autoComplete="current-password"
+          showPasswordLabel={t("password.show")}
+          hidePasswordLabel={t("password.hide")}
+          invalid={Boolean(errors.password)}
+          invalidText={errors.password}
+          aria-describedby={errors.password ? "password-error-msg" : undefined}
+        />
+        {serverError && <Notice>{serverError}</Notice>}
+        <Button type="submit" disabled={submitting}>
           {submitting ? t("login.submitting") : t("login.submit")}
-        </button>
+        </Button>
       </form>
       {resetEnabled && (
         <p>

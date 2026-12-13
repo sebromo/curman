@@ -1,5 +1,6 @@
 from typing import Any
 
+from django.utils.translation import gettext as _
 from drf_spectacular.utils import extend_schema, inline_serializer
 from rest_framework import serializers
 from rest_framework.decorators import action
@@ -70,11 +71,11 @@ class CourseSerializer(serializers.ModelSerializer[Course]):
         for p in attrs.get("prerequisites", []):
             if version is not None and p.version_id != version.pk:
                 raise serializers.ValidationError(
-                    {"prerequisites": "Prerequisites must belong to the same version."}
+                    {"prerequisites": _("Prerequisites must belong to the same version.")}
                 )
             if self.instance and p.pk == self.instance.pk:
                 raise serializers.ValidationError(
-                    {"prerequisites": "A course cannot require itself."}
+                    {"prerequisites": _("A course cannot require itself.")}
                 )
         return attrs
 
@@ -159,7 +160,7 @@ class VersionViewSet(ScopedViewSet):
         """Compares this version with the one it supersedes."""
         new = self.get_object()
         if new.supersedes is None:
-            return Response({"detail": "This version does not supersede another."}, status=400)
+            return Response({"detail": _("This version does not supersede another.")}, status=400)
         return Response(services.compare_versions(new.supersedes, new))
 
 

@@ -209,6 +209,14 @@ class TestReports:
         )
         assert r.status_code == 201, r.json()
         assert r.json()["assessed_by"] == admin.pk
+        listed = c.get(f"/api/v1/learning-outcomes/assessments/?outcome__curriculum_version={v}")
+        assert [a["id"] for a in listed.json()["results"]] == [r.json()["id"]]
+        other = c.get("/api/v1/learning-outcomes/assessments/?outcome__curriculum_version=0")
+        assert other.json()["count"] == 0
+        trace = c.get(
+            f"/api/v1/learning-outcomes/outcomes/traceability/?curriculum_version={v}"
+        ).json()
+        assert isinstance(trace, list) and trace[0]["code"] == "RAP1"
 
     def test_reports_respect_unit_scope(
         self,

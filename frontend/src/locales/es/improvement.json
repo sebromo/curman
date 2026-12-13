@@ -1,8 +1,19 @@
 {
   "title": "Planes de mejoramiento",
   "progressFailed": "No fue posible actualizar el avance.",
-  "sections": { "summary": "Resumen", "plans": "Planes", "actions": "Acciones" },
-  "summary": { "total": "Acciones", "overdue": "Vencidas", "completion": "Verificadas" },
+  "sections": {
+    "summary": "Resumen",
+    "plans": "Planes",
+    "actions": "Acciones"
+  },
+  "summary": {
+    "total": "Acciones",
+    "overdue": "Vencidas",
+    "completion": "Verificadas",
+    "totalHelp": "Acciones de mejoramiento en las unidades que usted puede consultar.",
+    "overdueHelp": "Fecha límite vencida y sin verificar ni cancelar.",
+    "completionHelp": "Acciones verificadas sobre el total. Indica ejecución verificada, no efectividad."
+  },
   "columns": {
     "title": "Título",
     "origin": "Origen",
@@ -34,6 +45,23 @@
       "indicator": "Indicador",
       "other": "Otro"
     },
-    "priority": { "low": "Baja", "medium": "Media", "high": "Alta" }
+    "priority": {
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta"
+    },
+    "planStatus": {
+      "draft": "Borrador",
+      "active": "Activo",
+      "closed": "Cerrado",
+      "cancelled": "Cancelado"
+    },
+    "actionStatus": {
+      "pending": "Pendiente",
+      "in_progress": "En ejecución",
+      "completed": "Ejecutada, por verificar",
+      "verified": "Verificada",
+      "cancelled": "Cancelada"
+    }
   }
 }

@@ -24,6 +24,7 @@ import {
   VersionStructure,
   verify,
 } from "./components";
+import { PageHeader, StatusTag } from "@/design-system";
 
 const DOCUMENT_TYPES = [
   "law",
@@ -61,6 +62,9 @@ export default function RegulatoryPage() {
   const reload = () => setRefresh((n) => n + 1);
   const enumCell = (group: string, key: string) => (row: Row) =>
     t(`enums.${group}.${text(row[key])}`, text(row[key]));
+  const statusCell = (group: string, key: string) => (row: Row) => (
+    <StatusTag status={text(row[key])} label={enumCell(group, key)(row)} />
+  );
   const dayCell = (key: string) => (row: Row) => {
     const value = text(row[key]);
     return value ? format.day(value) : "";
@@ -78,7 +82,7 @@ export default function RegulatoryPage() {
 
   return (
     <>
-      <h1>{t("title")}</h1>
+      <PageHeader title={t("title")} />
       <p className="warning" role="note">
         {t("disclaimer")}
       </p>
@@ -170,7 +174,7 @@ export default function RegulatoryPage() {
           {
             key: "legal_status",
             label: t("columns.legalStatus"),
-            render: enumCell("legalStatus", "legal_status"),
+            render: statusCell("legalStatus", "legal_status"),
           },
           { key: "verification_status", label: t("columns.verification"), render: badgeCell },
         ]}
@@ -193,7 +197,7 @@ export default function RegulatoryPage() {
         columns={[
           { key: "framework_name", label: t("columns.framework") },
           { key: "label", label: t("columns.version") },
-          { key: "status", label: t("columns.status"), render: enumCell("status", "status") },
+          { key: "status", label: t("columns.status"), render: statusCell("status", "status") },
           { key: "verification_status", label: t("columns.verification"), render: badgeCell },
           {
             key: "effective_from",
@@ -331,7 +335,11 @@ export default function RegulatoryPage() {
         columns={[
           { key: "dataset_code", label: t("columns.dataset") },
           { key: "dataset_version", label: t("columns.version") },
-          { key: "status", label: t("columns.status"), render: enumCell("importStatus", "status") },
+          {
+            key: "status",
+            label: t("columns.status"),
+            render: statusCell("importStatus", "status"),
+          },
           { key: "imported_by_username", label: t("columns.importedBy") },
           {
             key: "imported_at",

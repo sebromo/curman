@@ -4,7 +4,15 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import i18n, { LANGUAGE_STORAGE_KEY } from "@/shared/i18n";
-import { anonymousSession, mockApi, readyHealth, sessionFor } from "@/test/mockApi";
+import {
+  anonymousSession,
+  contextFor,
+  mockApi,
+  moduleInfo,
+  readyHealth,
+  sessionFor,
+  findAlert,
+} from "@/test/mockApi";
 
 import App from "./App";
 
@@ -34,7 +42,9 @@ describe("language switching", () => {
       await screen.findByRole("heading", { name: "Gestión de calidad académica" }),
     ).toBeVisible();
     expect(screen.getByRole("link", { name: "Iniciar sesión" })).toBeVisible();
-    expect(screen.getByText(/1\.234\.567,89/)).toBeVisible();
+    expect(
+      await screen.findByText("El servicio y la base de datos están disponibles."),
+    ).toBeVisible();
     expect(document.documentElement.lang).toBe("es");
 
     await user.selectOptions(screen.getByLabelText("Idioma"), "en");
@@ -43,9 +53,7 @@ describe("language switching", () => {
       await screen.findByRole("heading", { name: "Academic quality management" }),
     ).toBeVisible();
     expect(screen.getByRole("link", { name: "Sign in" })).toBeVisible();
-    expect(screen.getByText(/1,234,567\.89/)).toBeVisible();
-    expect(screen.getByText("1 evaluator")).toBeVisible();
-    expect(screen.getByText("3 evaluators")).toBeVisible();
+    expect(await screen.findByText("The service and the database are available.")).toBeVisible();
     expect(document.documentElement.lang).toBe("en");
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe("en");
   });
@@ -100,6 +108,39 @@ describe("language switching", () => {
   });
 });
 
+describe("home dashboard", () => {
+  it("shows real counts only for modules the user may view, linking to their lists", async () => {
+    const fetchMock = mockApi({
+      "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
+      "GET /api/health/ready/": () => ({ body: readyHealth }),
+      "GET /api/v1/context/": () => ({
+        body: contextFor(
+          ["quality_processes.view_qualityprocess", "improvement_plans.view_improvementaction"],
+          [
+            moduleInfo("quality_processes"),
+            moduleInfo("improvement_plans"),
+            moduleInfo("evidence"),
+          ],
+        ),
+      }),
+      "GET /api/v1/quality/processes/?limit=1": () => ({ body: { count: 12345, results: [] } }),
+      "GET /api/v1/improvement-plans/actions/summary/": () => ({
+        body: { total: 9, overdue: 2, completion_rate: 0.5, by_status: {}, by_unit: [] },
+      }),
+    });
+    renderApp();
+
+    const processes = await screen.findByRole("link", { name: /Procesos registrados/ });
+    expect(processes).toHaveAttribute("href", "/quality");
+    expect(await screen.findByText("12.345")).toBeVisible();
+    expect(await screen.findByText("2")).toBeVisible();
+    // Evidence is enabled but the user lacks the permission: no tile and no request.
+    expect(screen.queryByText("Versiones de evidencia sin verificar")).not.toBeInTheDocument();
+    const paths = fetchMock.mock.calls.map(([path]) => path);
+    expect(paths.some((path) => path.startsWith("/api/v1/evidence/"))).toBe(false);
+  });
+});
+
 describe("signing in", () => {
   it("signs in and shows the greeting", async () => {
     document.cookie = "csrftoken=token-abc";
@@ -135,9 +176,7 @@ describe("signing in", () => {
     await user.type(screen.getByLabelText("Contraseña"), "wrong");
     await user.click(screen.getByRole("button", { name: "Ingresar" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "El nombre de usuario o la contraseña son incorrectos.",
-    );
+    expect(await findAlert("El nombre de usuario o la contraseña son incorrectos.")).toBeVisible();
   });
 
   it("validates required fields in the selected language without calling the API", async () => {

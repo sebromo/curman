@@ -1,0 +1,39 @@
+// CurMan theme: Carbon's g10 (light gray) theme with CurMan's brand tokens. Every colour used by
+// components is a semantic token; components never use raw hexadecimal values.
+@use "sass:map";
+@use "@carbon/react/scss/themes";
+
+// CurMan palette — "academic teal". Contrast ratios are against white (#ffffff) and the g10
+// background (#f4f4f4); all text/background pairs meet WCAG 2.2 AA (4.5:1).
+$teal-80: #063745; // 12.9:1 on white
+$teal-70: #0b5c73; // 7.2:1 on white, 6.6:1 on #f4f4f4
+$teal-60: #0b7a99; // 4.8:1 on white — focus ring and interactive borders (3:1 required)
+$teal-20: #b8e0ec;
+$teal-10: #e3f3f8;
+$indigo-60: #4a4fa3; // secondary accent (charts, highlights)
+
+$overrides: (
+  // Brand and interaction
+  background-brand: $teal-70,
+  interactive: $teal-70,
+  border-interactive: $teal-60,
+  focus: $teal-60,
+  focus-inset: #ffffff,
+  highlight: $teal-10,
+  link-primary: $teal-70,
+  link-primary-hover: $teal-80,
+  link-secondary: $teal-80,
+  link-visited: #5a3f8f,
+  button-primary: $teal-70,
+  button-primary-hover: #094c5f,
+  button-primary-active: $teal-80,
+  button-tertiary: $teal-70,
+  button-tertiary-hover: #094c5f,
+  button-tertiary-active: $teal-80,
+  icon-interactive: $teal-70,
+  layer-selected-inverse: $teal-80,
+  background-selected: rgba(11, 92, 115, 0.12),
+  background-selected-hover: rgba(11, 92, 115, 0.2),
+);
+
+$curman: map.merge(themes.$g10, $overrides);

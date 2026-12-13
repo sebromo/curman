@@ -1699,7 +1699,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_learning_outcomes_outcomes_traceability_retrieve"];
+        get: operations["v1_learning_outcomes_outcomes_traceability_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3286,6 +3286,27 @@ export interface components {
             preferred_language?: components["schemas"]["PreferredLanguageEnum"];
             password?: string;
         };
+        Achievement: {
+            outcomes: components["schemas"]["AchievementRow"][];
+            summary: components["schemas"]["AchievementSummary"];
+        };
+        AchievementRow: {
+            id: number;
+            code: string;
+            kind: string;
+            course: string | null;
+            target: string | null;
+            history: components["schemas"]["AssessmentRow"][];
+            latest: components["schemas"]["AssessmentRow"] | null;
+            met: boolean | null;
+            indicative_from_raa: string | null;
+        };
+        AchievementSummary: {
+            assessed: number;
+            not_assessed: string[];
+            below_target: string[];
+            without_target: string[];
+        };
         Action: {
             readonly id: number;
             plan: number;
@@ -3458,6 +3479,15 @@ export interface components {
             students_achieved?: number | null;
             observations?: string;
         };
+        AssessmentRow: {
+            period: string;
+            method: string;
+            result: string | null;
+            students_assessed: number | null;
+            students_achieved: number | null;
+            /** Format: double */
+            achievement_rate: number | null;
+        };
         Assignment: {
             readonly id: number;
             evaluation: number;
@@ -3617,6 +3647,26 @@ export interface components {
             credits?: number;
             hours?: number;
             prerequisites?: number[];
+        };
+        Coverage: {
+            matrix: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
+            unmapped_raps: string[];
+            unmapped_raas: string[];
+            courses_without_raa: string[];
+            rap_support: {
+                [key: string]: number;
+            };
+            single_support_raps: string[];
+            totals: components["schemas"]["CoverageTotals"];
+        };
+        CoverageTotals: {
+            raps: number;
+            raas: number;
+            mappings: number;
         };
         CreatedId: {
             id: number;
@@ -4169,27 +4219,27 @@ export interface components {
         /**
          * @description * `draft` - Borrador
          *     * `published` - Publicado
-         *     * `retired` - Retired
+         *     * `retired` - Retirado
          * @enum {string}
          */
         IndicatorDefinitionStatusEnum: "draft" | "published" | "retired";
         /**
-         * @description * `monthly` - Monthly
-         *     * `quarterly` - Quarterly
-         *     * `semester` - Semester
-         *     * `annual` - Annual
-         *     * `event_based` - Event-based
+         * @description * `monthly` - Mensual
+         *     * `quarterly` - Trimestral
+         *     * `semester` - Semestral
+         *     * `annual` - Anual
+         *     * `event_based` - Por evento
          *     * `other` - Otro
          * @enum {string}
          */
         IndicatorFrequencyEnum: "monthly" | "quarterly" | "semester" | "annual" | "event_based" | "other";
         /**
-         * @description * `count` - Count
-         *     * `percentage` - Percentage
-         *     * `rate` - Rate
-         *     * `average` - Average
-         *     * `ratio` - Ratio
-         *     * `currency` - Currency
+         * @description * `count` - Conteo
+         *     * `percentage` - Porcentaje
+         *     * `rate` - Tasa
+         *     * `average` - Promedio
+         *     * `ratio` - Razón
+         *     * `currency` - Moneda
          * @enum {string}
          */
         IndicatorMeasurementTypeEnum: "count" | "percentage" | "rate" | "average" | "ratio" | "currency";
@@ -4475,7 +4525,7 @@ export interface components {
             is_active?: boolean;
             /**
              * Format: decimal
-             * @description Expected achievement on the same scale as assessment results; set by the program.
+             * @description Logro esperado en la misma escala de los resultados de valoración; lo define el programa.
              */
             target?: string | null;
         };
@@ -4495,7 +4545,7 @@ export interface components {
             is_active?: boolean;
             /**
              * Format: decimal
-             * @description Expected achievement on the same scale as assessment results; set by the program.
+             * @description Logro esperado en la misma escala de los resultados de valoración; lo define el programa.
              */
             target?: string | null;
         };
@@ -5700,7 +5750,7 @@ export interface components {
             is_active?: boolean;
             /**
              * Format: decimal
-             * @description Expected achievement on the same scale as assessment results; set by the program.
+             * @description Logro esperado en la misma escala de los resultados de valoración; lo define el programa.
              */
             target?: string | null;
         };
@@ -6002,9 +6052,9 @@ export interface components {
             previous_process_relation: components["schemas"]["PreviousProcessRelationEnum"];
         };
         /**
-         * @description * `continuity` - Continues a previous process
-         *     * `renewal` - Prepares a renewal
-         *     * `reference` - Uses as reference
+         * @description * `continuity` - Continúa un proceso anterior
+         *     * `renewal` - Prepara una renovación
+         *     * `reference` - Usa como referencia
          * @enum {string}
          */
         PreviousProcessRelationEnum: "continuity" | "renewal" | "reference";
@@ -6660,6 +6710,29 @@ export interface components {
             readonly actor_username: string;
             /** Format: date-time */
             readonly occurred_at: string;
+        };
+        TraceAlignment: {
+            node: string;
+            name: string;
+            framework: string;
+            verification_status: string;
+        };
+        TraceRow: {
+            code: string;
+            description: string;
+            alignments: components["schemas"]["TraceAlignment"][];
+            latest: components["schemas"]["AssessmentRow"] | null;
+            evidence: number;
+            supporting: components["schemas"]["TraceSupport"][];
+        };
+        TraceSupport: {
+            code: string;
+            course: string | null;
+            course_name: string | null;
+            level: string;
+            alignments: components["schemas"]["TraceAlignment"][];
+            latest: components["schemas"]["AssessmentRow"] | null;
+            evidence: number;
         };
         TransitionOption: {
             to: string;
@@ -10432,7 +10505,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": components["schemas"]["Achievement"];
                 };
             };
         };
@@ -10476,12 +10549,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": components["schemas"]["Coverage"];
                 };
             };
         };
     };
-    v1_learning_outcomes_outcomes_traceability_retrieve: {
+    v1_learning_outcomes_outcomes_traceability_list: {
         parameters: {
             query: {
                 curriculum_version: number;
@@ -10497,7 +10570,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>[];
+                    "application/json": components["schemas"]["TraceRow"][];
                 };
             };
         };

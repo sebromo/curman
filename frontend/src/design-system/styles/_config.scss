@@ -1,0 +1,14 @@
+// Carbon configuration for CurMan. Fonts are bundled from @ibm/plex (no CDN request), and only
+// the families the interface uses are emitted.
+@use "@carbon/react/scss/config" with (
+  $font-path: "@ibm/plex",
+  $use-akamai-cdn: false,
+  $css--emit-type-custom-props: true
+);
+@use "@carbon/react/scss/fonts" with (
+  $fonts: (
+    IBM-Plex-Sans: true,
+    IBM-Plex-Mono: false,
+    IBM-Plex-Serif: false,
+  )
+);

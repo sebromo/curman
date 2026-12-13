@@ -9,6 +9,7 @@ import type { Row } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
 
 import { InstitutionProfileForm, PeriodsPanel } from "./InstitutionPanel";
+import { PageHeader } from "@/design-system";
 
 export function ModulesPanel() {
   const { t, i18n } = useTranslation("administration");
@@ -155,7 +156,7 @@ export default function AdministrationPage() {
 
   return (
     <>
-      <h1>{t("title")}</h1>
+      <PageHeader title={t("title")} />
       <ModulesPanel />
       {can("organization.change_institutionprofile") && <InstitutionProfileForm />}
       {can("organization.view_academicperiod") && <PeriodsPanel />}

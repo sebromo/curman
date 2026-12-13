@@ -9,6 +9,7 @@ import { useFormatters } from "@/shared/i18n/format";
 
 import ReviewPanel from "./ReviewPanel";
 import UsagesPanel from "./UsagesPanel";
+import { PageHeader, StatusTag } from "@/design-system";
 
 const CONFIDENTIALITY = ["internal", "restricted", "confidential"];
 
@@ -40,7 +41,7 @@ export default function EvidencePage() {
 
   return (
     <>
-      <h1>{t("title")}</h1>
+      <PageHeader title={t("title")} />
       {uploadError && (
         <p className="error" role="alert">
           {uploadError}
@@ -125,7 +126,12 @@ export default function EvidencePage() {
           {
             key: "verification_status",
             label: t("columns.status"),
-            render: (row) => t(`enums.status.${display(row.verification_status)}`),
+            render: (row) => (
+              <StatusTag
+                status={display(row.verification_status)}
+                label={t(`enums.status.${display(row.verification_status)}`)}
+              />
+            ),
           },
           {
             key: "uploaded_at",

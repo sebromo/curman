@@ -3793,7 +3793,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
+                $ref: '#/components/schemas/Achievement'
           description: ''
   /api/v1/learning-outcomes/outcomes/copy/:
     post:
@@ -3837,11 +3837,11 @@ paths:
           content:
             application/json:
               schema:
-                type: object
+                $ref: '#/components/schemas/Coverage'
           description: ''
   /api/v1/learning-outcomes/outcomes/traceability/:
     get:
-      operationId: v1_learning_outcomes_outcomes_traceability_retrieve
+      operationId: v1_learning_outcomes_outcomes_traceability_list
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
@@ -3861,7 +3861,7 @@ paths:
               schema:
                 type: array
                 items:
-                  type: object
+                  $ref: '#/components/schemas/TraceRow'
           description: ''
   /api/v1/modules/:
     get:
@@ -7719,6 +7719,79 @@ components:
           writeOnly: true
       required:
       - username
+    Achievement:
+      type: object
+      properties:
+        outcomes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AchievementRow'
+        summary:
+          $ref: '#/components/schemas/AchievementSummary'
+      required:
+      - outcomes
+      - summary
+    AchievementRow:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        kind:
+          type: string
+        course:
+          type: string
+          nullable: true
+        target:
+          type: string
+          nullable: true
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentRow'
+        latest:
+          allOf:
+          - $ref: '#/components/schemas/AssessmentRow'
+          nullable: true
+        met:
+          type: boolean
+          nullable: true
+        indicative_from_raa:
+          type: string
+          nullable: true
+      required:
+      - code
+      - course
+      - history
+      - id
+      - indicative_from_raa
+      - kind
+      - latest
+      - met
+      - target
+    AchievementSummary:
+      type: object
+      properties:
+        assessed:
+          type: integer
+        not_assessed:
+          type: array
+          items:
+            type: string
+        below_target:
+          type: array
+          items:
+            type: string
+        without_target:
+          type: array
+          items:
+            type: string
+      required:
+      - assessed
+      - below_target
+      - not_assessed
+      - without_target
     Action:
       type: object
       properties:
@@ -8176,6 +8249,33 @@ components:
       - method
       - outcome
       - period
+    AssessmentRow:
+      type: object
+      properties:
+        period:
+          type: string
+        method:
+          type: string
+        result:
+          type: string
+          nullable: true
+        students_assessed:
+          type: integer
+          nullable: true
+        students_achieved:
+          type: integer
+          nullable: true
+        achievement_rate:
+          type: number
+          format: double
+          nullable: true
+      required:
+      - achievement_rate
+      - method
+      - period
+      - result
+      - students_achieved
+      - students_assessed
     Assignment:
       type: object
       properties:
@@ -8580,6 +8680,58 @@ components:
       - code
       - name
       - version
+    Coverage:
+      type: object
+      properties:
+        matrix:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties:
+              type: string
+        unmapped_raps:
+          type: array
+          items:
+            type: string
+        unmapped_raas:
+          type: array
+          items:
+            type: string
+        courses_without_raa:
+          type: array
+          items:
+            type: string
+        rap_support:
+          type: object
+          additionalProperties:
+            type: integer
+        single_support_raps:
+          type: array
+          items:
+            type: string
+        totals:
+          $ref: '#/components/schemas/CoverageTotals'
+      required:
+      - courses_without_raa
+      - matrix
+      - rap_support
+      - single_support_raps
+      - totals
+      - unmapped_raas
+      - unmapped_raps
+    CoverageTotals:
+      type: object
+      properties:
+        raps:
+          type: integer
+        raas:
+          type: integer
+        mappings:
+          type: integer
+      required:
+      - mappings
+      - raas
+      - raps
     CreatedId:
       type: object
       properties:
@@ -10009,7 +10161,7 @@ components:
       description: |-
         * `draft` - Borrador
         * `published` - Publicado
-        * `retired` - Retired
+        * `retired` - Retirado
     IndicatorFrequencyEnum:
       enum:
       - monthly
@@ -10020,11 +10172,11 @@ components:
       - other
       type: string
       description: |-
-        * `monthly` - Monthly
-        * `quarterly` - Quarterly
-        * `semester` - Semester
-        * `annual` - Annual
-        * `event_based` - Event-based
+        * `monthly` - Mensual
+        * `quarterly` - Trimestral
+        * `semester` - Semestral
+        * `annual` - Anual
+        * `event_based` - Por evento
         * `other` - Otro
     IndicatorMeasurementTypeEnum:
       enum:
@@ -10036,12 +10188,12 @@ components:
       - currency
       type: string
       description: |-
-        * `count` - Count
-        * `percentage` - Percentage
-        * `rate` - Rate
-        * `average` - Average
-        * `ratio` - Ratio
-        * `currency` - Currency
+        * `count` - Conteo
+        * `percentage` - Porcentaje
+        * `rate` - Tasa
+        * `average` - Promedio
+        * `ratio` - Razón
+        * `currency` - Moneda
     IndicatorObservation:
       type: object
       properties:
@@ -10734,8 +10886,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Expected achievement on the same scale as assessment results;
-            set by the program.
+          description: Logro esperado en la misma escala de los resultados de valoración;
+            lo define el programa.
       required:
       - code
       - curriculum_version
@@ -10776,8 +10928,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Expected achievement on the same scale as assessment results;
-            set by the program.
+          description: Logro esperado en la misma escala de los resultados de valoración;
+            lo define el programa.
       required:
       - code
       - curriculum_version
@@ -12859,8 +13011,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Expected achievement on the same scale as assessment results;
-            set by the program.
+          description: Logro esperado en la misma escala de los resultados de valoración;
+            lo define el programa.
     PatchedParticipantRequest:
       type: object
       properties:
@@ -13521,9 +13673,9 @@ components:
       - reference
       type: string
       description: |-
-        * `continuity` - Continues a previous process
-        * `renewal` - Prepares a renewal
-        * `reference` - Uses as reference
+        * `continuity` - Continúa un proceso anterior
+        * `renewal` - Prepara una renovación
+        * `reference` - Usa como referencia
     PriorityEnum:
       enum:
       - low
@@ -15064,6 +15216,81 @@ components:
       - id
       - occurred_at
       - to_status
+    TraceAlignment:
+      type: object
+      properties:
+        node:
+          type: string
+        name:
+          type: string
+        framework:
+          type: string
+        verification_status:
+          type: string
+      required:
+      - framework
+      - name
+      - node
+      - verification_status
+    TraceRow:
+      type: object
+      properties:
+        code:
+          type: string
+        description:
+          type: string
+        alignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/TraceAlignment'
+        latest:
+          allOf:
+          - $ref: '#/components/schemas/AssessmentRow'
+          nullable: true
+        evidence:
+          type: integer
+        supporting:
+          type: array
+          items:
+            $ref: '#/components/schemas/TraceSupport'
+      required:
+      - alignments
+      - code
+      - description
+      - evidence
+      - latest
+      - supporting
+    TraceSupport:
+      type: object
+      properties:
+        code:
+          type: string
+        course:
+          type: string
+          nullable: true
+        course_name:
+          type: string
+          nullable: true
+        level:
+          type: string
+        alignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/TraceAlignment'
+        latest:
+          allOf:
+          - $ref: '#/components/schemas/AssessmentRow'
+          nullable: true
+        evidence:
+          type: integer
+      required:
+      - alignments
+      - code
+      - course
+      - course_name
+      - evidence
+      - latest
+      - level
     TransitionOption:
       type: object
       properties:

@@ -7,6 +7,7 @@ import { apiRequest } from "@/shared/api/client";
 import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { FieldOption, Row } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
+import { KpiTile, PageHeader, StatusTag } from "@/design-system";
 
 interface Summary {
   total: number;
@@ -91,17 +92,25 @@ export default function ImprovementPage() {
 
   return (
     <>
-      <h1>{t("title")}</h1>
+      <PageHeader title={t("title")} />
       {summary && (
-        <section className="card" aria-label={t("sections.summary")}>
-          <dl className="facts">
-            <dt>{t("summary.total")}</dt>
-            <dd>{format.number(summary.total)}</dd>
-            <dt>{t("summary.overdue")}</dt>
-            <dd>{format.number(summary.overdue)}</dd>
-            <dt>{t("summary.completion")}</dt>
-            <dd>{format.percent(summary.completion_rate)}</dd>
-          </dl>
+        <section aria-label={t("sections.summary")} className="cm-kpi-grid">
+          <KpiTile
+            label={t("summary.total")}
+            value={format.number(summary.total)}
+            detail={t("summary.totalHelp")}
+          />
+          <KpiTile
+            label={t("summary.overdue")}
+            value={format.number(summary.overdue)}
+            detail={t("summary.overdueHelp")}
+            attention={summary.overdue > 0}
+          />
+          <KpiTile
+            label={t("summary.completion")}
+            value={format.percent(summary.completion_rate)}
+            detail={t("summary.completionHelp")}
+          />
         </section>
       )}
       <ResourceList
@@ -111,8 +120,21 @@ export default function ImprovementPage() {
         refreshKey={refresh}
         columns={[
           { key: "title", label: t("columns.title") },
-          { key: "origin", label: t("columns.origin") },
-          { key: "status", label: t("columns.status") },
+          {
+            key: "origin",
+            label: t("columns.origin"),
+            render: (row) => t(`enums.origin.${display(row.origin)}`),
+          },
+          {
+            key: "status",
+            label: t("columns.status"),
+            render: (row) => (
+              <StatusTag
+                status={display(row.status)}
+                label={t(`enums.planStatus.${display(row.status)}`)}
+              />
+            ),
+          },
           { key: "end_date", label: t("columns.endDate") },
         ]}
         fields={[
@@ -162,7 +184,16 @@ export default function ImprovementPage() {
         columns={[
           { key: "description", label: t("columns.description") },
           { key: "deadline", label: t("columns.deadline") },
-          { key: "status", label: t("columns.status") },
+          {
+            key: "status",
+            label: t("columns.status"),
+            render: (row) => (
+              <StatusTag
+                status={display(row.status)}
+                label={t(`enums.actionStatus.${display(row.status)}`)}
+              />
+            ),
+          },
           {
             key: "progress",
             label: t("columns.progress"),

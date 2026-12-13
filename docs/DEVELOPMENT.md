@@ -36,7 +36,7 @@ docker compose -f compose.yaml -f compose.dev.yaml up -d db db-init  # localhost
 # optional: load the regulatory baseline (pending validation, nothing is published)
 .venv/bin/python backend/manage.py load_regulatory_dataset --actor <username> [--dry-run]
 .venv/bin/python backend/manage.py runserver
-(cd frontend && npm run dev)       # Vite proxies /api, /admin, /static to :8000
+(cd frontend && npm run dev)       # Vite proxies /api/, /admin/, /static/ to :8000
 ```
 
 The development override grants `CREATEDB` to the application role (pytest needs it for its test
@@ -46,7 +46,9 @@ to repair credentials.
 
 ## Checks
 
-`./scripts/check.sh` runs everything. Individually:
+`./scripts/check.sh` runs everything: Django system check, migrations check, ruff, mypy, pytest,
+OpenAPI freshness, frontend typecheck/ESLint/Prettier/Vitest, a production build, and
+`docker compose config` validation (skipped when Docker is unavailable). Individually:
 
 ```bash
 .venv/bin/ruff check backend && .venv/bin/ruff format --check backend
@@ -63,6 +65,12 @@ views or serializers run `./scripts/generate-api-types.sh` and commit the result
 Python: edit `pyproject.toml`, run `uv lock`, commit `uv.lock`. Frontend: `npm install <pkg>` and
 commit `package-lock.json`. TypeScript is pinned to `~6.0.3` because `typescript-eslint` does not
 yet support 7; `openapi-typescript` needs the `overrides` entry in `package.json` for the same reason.
+
+IBM Carbon packages declare a `postinstall` script that runs the IBM telemetry collector
+(`@ibm/telemetry-js`). The collector only collects when it detects a CI system or a container
+(which includes `docker build`), and does nothing when `IBM_TELEMETRY_DISABLED=true`. CurMan sets
+that variable in `frontend/Dockerfile`; set it in CI as well. It never runs in the browser bundle.
+See [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md).
 
 ## Docker deployment
 

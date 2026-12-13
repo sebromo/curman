@@ -1,0 +1,51 @@
+// CurMan semantic tokens on top of Carbon's. Exposed as CSS custom properties (--cm-*) so
+// components and the runtime institution branding use the same names.
+@use "@carbon/react/scss/spacing" as *;
+@use "@carbon/react/scss/theme" as *;
+@use "@carbon/react/scss/colors";
+@use "theme" as curman;
+
+:root {
+  // The CurMan theme as --cds-* custom properties. Carbon's <Theme> component switches zones
+  // (for example the dark header) through the classes emitted by `zone`.
+  @include theme();
+
+  // CurMan brand overrides, emitted explicitly so they win over Carbon's defaults everywhere
+  // outside an explicit <Theme> zone.
+  @each $key, $value in curman.$overrides {
+    --cds-#{$key}: #{$value};
+  }
+
+  // Layout
+  --cm-content-max-width: 99rem; // 1584px, Carbon's max breakpoint
+  --cm-form-max-width: 40rem;
+  --cm-side-nav-width: 16rem;
+  --cm-page-padding: #{$spacing-07};
+  --cm-section-gap: #{$spacing-07};
+  --cm-radius: 0; // Carbon uses square corners; tiles and tags keep their own shapes
+
+  // Semantic status colours (text/icon), mapped to Carbon support tokens
+  --cm-status-success: #{$support-success};
+  --cm-status-warning: #{$support-warning};
+  --cm-status-error: #{$support-error};
+  --cm-status-info: #{$support-info};
+  --cm-status-neutral: #{$text-secondary};
+
+  // Categorical palette for data visualization (Carbon's accessible 1–8 order, starting with
+  // the CurMan accent so charts match the brand).
+  --cm-chart-1: #0b5c73;
+  --cm-chart-2: #{colors.$purple-60};
+  --cm-chart-3: #{colors.$cyan-50};
+  --cm-chart-4: #{colors.$magenta-70};
+  --cm-chart-5: #{colors.$green-60};
+  --cm-chart-6: #{colors.$red-50};
+  --cm-chart-7: #{colors.$teal-70};
+  --cm-chart-8: #{colors.$blue-80};
+}
+
+@media (max-width: 671px) {
+  :root {
+    --cm-page-padding: #{$spacing-05};
+    --cm-section-gap: #{$spacing-06};
+  }
+}

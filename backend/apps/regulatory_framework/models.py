@@ -211,9 +211,9 @@ class RegulatoryInstrument(TimestampedModel):
         ]
 
     def __str__(self) -> str:
-        label = " ".join(
-            part for part in (self.document_type, self.number, str(self.year or "")) if part
-        )
+        # The type is shown with its translated label (e.g. "Acuerdo"), never the stored code.
+        kind = str(self.get_document_type_display()) if self.document_type else ""
+        label = " ".join(part for part in (kind, self.number, str(self.year or "")) if part)
         return f"{self.issuing_authority} {label}".strip()
 
 

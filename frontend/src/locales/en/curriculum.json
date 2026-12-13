@@ -1,6 +1,11 @@
 {
   "title": "Curriculum",
-  "sections": { "programs": "Academic programs", "versions": "Curriculum versions" },
+  "sections": {
+    "programs": "Academic programs",
+    "versions": "Curriculum versions",
+    "courses": "Courses",
+    "reviews": "Curricular reviews"
+  },
   "columns": {
     "code": "Code",
     "name": "Name",
@@ -10,10 +15,28 @@
     "program": "Program",
     "label": "Version",
     "status": "Status",
-    "effectiveFrom": "Effective from"
+    "effectiveFrom": "Effective from",
+    "version": "Curriculum version",
+    "component": "Component",
+    "term": "Term",
+    "credits": "Credits",
+    "hours": "Hours",
+    "title": "Title",
+    "openedOn": "Opened on",
+    "closedOn": "Closed on"
   },
-  "fields": { "unit": "Responsible unit" },
-  "actions": { "publish": "Publish" },
+  "fields": {
+    "unit": "Responsible unit",
+    "nameEn": "English name",
+    "findings": "Findings",
+    "recommendations": "Recommendations",
+    "decision": "Decision"
+  },
+  "actions": {
+    "publish": "Publish",
+    "newDraft": "New draft",
+    "compare": "Compare with previous"
+  },
   "enums": {
     "level": {
       "technical": "Technical",
@@ -28,6 +51,32 @@
       "virtual": "Virtual",
       "blended": "Blended",
       "distance": "Distance"
+    },
+    "versionStatus": {
+      "draft": "Draft",
+      "published": "Published",
+      "superseded": "Superseded"
+    },
+    "reviewStatus": {
+      "open": "Open",
+      "closed": "Closed"
     }
+  },
+  "draft": {
+    "title": "New draft from {{label}}",
+    "help": "The published version's structure is copied. The published version does not change.",
+    "submit": "Create draft",
+    "cancel": "Cancel"
+  },
+  "compare": {
+    "title": "Changes in {{label}} compared with the previous version",
+    "close": "Close",
+    "added": "Courses added",
+    "removed": "Courses removed",
+    "changed": "Courses changed",
+    "credits": "Total credits"
+  },
+  "errors": {
+    "generic": "The operation could not be completed."
   }
 }

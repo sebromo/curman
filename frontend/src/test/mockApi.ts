@@ -70,3 +70,20 @@ export function contextFor(
     modules,
   };
 }
+
+/**
+ * Finds the alert that contains `text`. Carbon inputs render an empty live region with
+ * role="alert" for their character counters, so "the" alert is ambiguous on form screens.
+ */
+export async function findAlert(text: string | RegExp): Promise<HTMLElement> {
+  const { screen, waitFor } = await import("@testing-library/react");
+  return waitFor(() => {
+    const match = screen
+      .getAllByRole("alert")
+      .find((el) =>
+        typeof text === "string" ? el.textContent.includes(text) : text.test(el.textContent),
+      );
+    if (!match) throw new Error(`No alert containing ${String(text)}`);
+    return match;
+  });
+}

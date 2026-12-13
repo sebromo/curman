@@ -1,0 +1,49 @@
+// CurMan Design System — global stylesheet. Order matters: configuration, theme, Carbon base,
+// the Carbon components CurMan uses (only those, to keep the CSS small), then CurMan layers.
+// When a screen starts using another Carbon component, add its styles here. See
+// docs/DESIGN-SYSTEM.md.
+@use "config";
+@use "theme" as curman;
+@use "@carbon/react/scss/theme" with (
+  $theme: curman.$curman,
+  $fallback: curman.$curman
+);
+@use "@carbon/react/scss/reset";
+@use "@carbon/react/scss/type";
+@use "@carbon/react/scss/layer";
+@use "@carbon/react/scss/layout";
+@use "@carbon/react/scss/zone";
+@use "@carbon/react/scss/components/accordion";
+@use "@carbon/react/scss/components/breadcrumb";
+@use "@carbon/react/scss/components/button";
+@use "@carbon/react/scss/components/checkbox";
+@use "@carbon/react/scss/components/data-table";
+@use "@carbon/react/scss/components/file-uploader";
+@use "@carbon/react/scss/components/form";
+@use "@carbon/react/scss/components/inline-loading";
+@use "@carbon/react/scss/components/link";
+@use "@carbon/react/scss/components/list";
+@use "@carbon/react/scss/components/loading";
+@use "@carbon/react/scss/components/modal";
+@use "@carbon/react/scss/components/notification";
+@use "@carbon/react/scss/components/number-input";
+@use "@carbon/react/scss/components/pagination";
+@use "@carbon/react/scss/components/progress-bar";
+@use "@carbon/react/scss/components/progress-indicator";
+@use "@carbon/react/scss/components/radio-button";
+@use "@carbon/react/scss/components/search";
+@use "@carbon/react/scss/components/select";
+@use "@carbon/react/scss/components/skeleton-styles";
+@use "@carbon/react/scss/components/stack";
+@use "@carbon/react/scss/components/structured-list";
+@use "@carbon/react/scss/components/tabs";
+@use "@carbon/react/scss/components/tag";
+@use "@carbon/react/scss/components/text-area";
+@use "@carbon/react/scss/components/text-input";
+@use "@carbon/react/scss/components/tile";
+@use "@carbon/react/scss/components/toggle";
+@use "@carbon/react/scss/components/tooltip";
+@use "@carbon/react/scss/components/ui-shell";
+@use "tokens";
+@use "shell";
+@use "patterns";

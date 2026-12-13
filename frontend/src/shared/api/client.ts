@@ -2,11 +2,14 @@ import i18n from "@/shared/i18n";
 
 export class ApiError extends Error {
   readonly status: number;
+  /** First validation message per field, as returned by DRF ({"field": ["message"]}). */
+  readonly fields: Record<string, string>;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, fields: Record<string, string> = {}) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.fields = fields;
   }
 }
 
@@ -32,6 +35,17 @@ function extractMessage(body: unknown): string | undefined {
     if (Array.isArray(value) && typeof value[0] === "string") return value[0];
   }
   return undefined;
+}
+
+function extractFields(body: unknown): Record<string, string> {
+  const fields: Record<string, string> = {};
+  if (!isRecord(body)) return fields;
+  for (const [key, value] of Object.entries(body)) {
+    if (key === "detail" || key === "non_field_errors") continue;
+    if (Array.isArray(value) && typeof value[0] === "string") fields[key] = value[0];
+    else if (typeof value === "string") fields[key] = value;
+  }
+  return fields;
 }
 
 export interface RequestOptions {
@@ -72,7 +86,11 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   if (response.status === 204) return undefined as T;
   const body: unknown = await response.json().catch(() => undefined);
   if (!response.ok) {
-    throw new ApiError(response.status, extractMessage(body) ?? i18n.t("errors.generic"));
+    throw new ApiError(
+      response.status,
+      extractMessage(body) ?? i18n.t("errors.generic"),
+      extractFields(body),
+    );
   }
   return body as T;
 }

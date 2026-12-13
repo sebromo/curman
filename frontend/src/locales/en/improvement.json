@@ -1,8 +1,19 @@
 {
   "title": "Improvement plans",
   "progressFailed": "The progress could not be updated.",
-  "sections": { "summary": "Summary", "plans": "Plans", "actions": "Actions" },
-  "summary": { "total": "Actions", "overdue": "Overdue", "completion": "Verified" },
+  "sections": {
+    "summary": "Summary",
+    "plans": "Plans",
+    "actions": "Actions"
+  },
+  "summary": {
+    "total": "Actions",
+    "overdue": "Overdue",
+    "completion": "Verified",
+    "totalHelp": "Improvement actions in the units you can view.",
+    "overdueHelp": "Past their deadline and neither verified nor cancelled.",
+    "completionHelp": "Verified actions over the total. It measures verified execution, not effectiveness."
+  },
   "columns": {
     "title": "Title",
     "origin": "Origin",
@@ -34,6 +45,23 @@
       "indicator": "Indicator",
       "other": "Other"
     },
-    "priority": { "low": "Low", "medium": "Medium", "high": "High" }
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "planStatus": {
+      "draft": "Draft",
+      "active": "Active",
+      "closed": "Closed",
+      "cancelled": "Cancelled"
+    },
+    "actionStatus": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "completed": "Completed, awaiting verification",
+      "verified": "Verified",
+      "cancelled": "Cancelled"
+    }
   }
 }

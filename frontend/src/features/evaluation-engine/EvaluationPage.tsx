@@ -8,6 +8,7 @@ import type { Row } from "@/shared/components/ResourceList";
 import { BASE, post } from "./api";
 import EvaluationDetail from "./EvaluationDetail";
 import ModelDetail from "./ModelDetail";
+import { PageHeader, StatusTag } from "@/design-system";
 
 interface ModelSelection {
   id: number;
@@ -36,8 +37,7 @@ export default function EvaluationPage() {
 
   return (
     <>
-      <h1>{t("title")}</h1>
-      <p className="muted">{t("intro")}</p>
+      <PageHeader title={t("title")} description={t("intro")} />
       <ResourceList
         title={t("sections.models")}
         endpoint={`${BASE}/models/`}
@@ -50,7 +50,12 @@ export default function EvaluationPage() {
           {
             key: "status",
             label: t("columns.status"),
-            render: (row) => t(`enums.modelStatus.${display(row.status)}`),
+            render: (row) => (
+              <StatusTag
+                status={display(row.status)}
+                label={t(`enums.modelStatus.${display(row.status)}`)}
+              />
+            ),
           },
         ]}
         fields={[
@@ -86,6 +91,7 @@ export default function EvaluationPage() {
             label: t("actions.publish"),
             visible: (row) =>
               row.status === "draft" && can("evaluation_engine.publish_evaluationmodel"),
+            confirm: (row) => t("common:confirm.publish", { name: display(row.name) }),
             run: (row) => post(`${BASE}/models/${display(row.id)}/publish/`),
           },
           {
@@ -116,7 +122,12 @@ export default function EvaluationPage() {
           {
             key: "status",
             label: t("columns.status"),
-            render: (row) => t(`enums.evaluationStatus.${display(row.status)}`),
+            render: (row) => (
+              <StatusTag
+                status={display(row.status)}
+                label={t(`enums.evaluationStatus.${display(row.status)}`)}
+              />
+            ),
           },
         ]}
         fields={[
@@ -154,6 +165,7 @@ export default function EvaluationPage() {
           {
             label: t("actions.close"),
             visible: (row) => row.status === "open" && can("evaluation_engine.close_evaluation"),
+            confirm: () => t("common:confirm.closeEvaluation"),
             run: async (row) => {
               await post(`${evaluationPath(row)}/close/`);
               setEvaluation(null);

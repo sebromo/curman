@@ -1,0 +1,104 @@
+{
+  "title": "Resultados de aprendizaje",
+  "intro": "RAP del programa y RAA de los cursos por versión curricular: mapeo, alineación regulatoria, valoraciones registradas e informes de cobertura, logro y trazabilidad.",
+  "loading": "Cargando…",
+  "emptyVersions": "No hay versiones curriculares. Créelas primero en Currículo.",
+  "selectVersion": "Seleccione una versión curricular",
+  "readOnly": "Esta versión no es un borrador: sus resultados y mapeos no se pueden modificar. Las valoraciones sí pueden registrarse.",
+  "sections": {
+    "outcomes": "Resultados de aprendizaje",
+    "mappings": "Mapeo RAA → RAP",
+    "alignments": "Alineación con el marco regulatorio",
+    "assessments": "Valoraciones registradas",
+    "levels": "Niveles de contribución",
+    "reports": "Informes"
+  },
+  "columns": {
+    "code": "Código",
+    "kind": "Tipo",
+    "description": "Descripción",
+    "course": "Curso",
+    "target": "Meta",
+    "active": "Activo",
+    "raa": "RAA",
+    "rap": "RAP",
+    "level": "Nivel de contribución",
+    "outcome": "Resultado",
+    "node": "Elemento del marco",
+    "nodeName": "Nombre del elemento",
+    "rationale": "Justificación",
+    "period": "Periodo",
+    "method": "Método de valoración",
+    "result": "Resultado obtenido",
+    "assessed": "Estudiantes valorados",
+    "achieved": "Estudiantes que alcanzaron",
+    "observations": "Observaciones",
+    "name": "Nombre",
+    "value": "Valor"
+  },
+  "fields": {
+    "curriculumVersion": "Versión curricular",
+    "descriptionEn": "Descripción en inglés (no oficial)",
+    "nameEn": "Nombre en inglés",
+    "courseHint": "Solo para RAA: la versión no tiene cursos."
+  },
+  "copy": {
+    "from": "Copiar resultados y mapeos desde",
+    "submit": "Copiar",
+    "done": "Se copiaron {{outcomes}} resultados y {{mappings}} mapeos."
+  },
+  "errors": {
+    "load": "No fue posible cargar las versiones curriculares.",
+    "generic": "La operación no se pudo completar."
+  },
+  "enums": {
+    "kind": {
+      "rap": "RAP (programa)",
+      "raa": "RAA (curso)"
+    },
+    "versionStatus": {
+      "draft": "Borrador",
+      "published": "Publicada",
+      "superseded": "Reemplazada"
+    },
+    "verification": {
+      "pending_validation": "pendiente de validación",
+      "institutionally_validated": "validado institucionalmente",
+      "officially_verified": "verificado oficialmente"
+    }
+  },
+  "reports": {
+    "tabs": {
+      "coverage": "Cobertura",
+      "achievement": "Logro",
+      "traceability": "Trazabilidad"
+    },
+    "loading": "Cargando informe…",
+    "error": "No fue posible cargar el informe.",
+    "none": "ninguno",
+    "totals": "{{raps}} RAP, {{raas}} RAA y {{mappings}} mapeos activos.",
+    "matrix": "Matriz de contribución RAP × RAA",
+    "rap": "RAP",
+    "emptyMatrix": "Todavía no hay mapeos entre RAA y RAP.",
+    "unmappedRaps": "RAP sin RAA que los soporten",
+    "singleSupport": "RAP soportados por un solo RAA",
+    "unmappedRaas": "RAA sin RAP asociado",
+    "coursesWithoutRaa": "Cursos sin RAA",
+    "achievementNote": "Solo se muestran resultados registrados. El valor indicativo derivado de los RAA nunca reemplaza una valoración directa del RAP.",
+    "belowTarget": "Por debajo de la meta",
+    "notAssessedList": "Sin valoración",
+    "withoutTarget": "Sin meta definida",
+    "emptyOutcomes": "No hay resultados activos en esta versión.",
+    "latest": "Última valoración",
+    "met": "Cumple la meta",
+    "indicative": "Indicativo desde RAA",
+    "history": "Valoraciones",
+    "yes": "Sí",
+    "no": "No",
+    "notAssessed": "sin valoración",
+    "alignedTo": "Alineado con",
+    "noSupport": "Ningún RAA soporta este RAP.",
+    "evidence_one": "{{count}} evidencia",
+    "evidence_other": "{{count}} evidencias"
+  }
+}

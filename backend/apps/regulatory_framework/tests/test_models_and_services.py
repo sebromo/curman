@@ -231,3 +231,12 @@ class TestVersionGovernance:
     def test_a_version_cannot_supersede_itself(self, draft_version: FrameworkVersion) -> None:
         with pytest.raises(IntegrityError), transaction.atomic():
             FrameworkVersion.objects.filter(pk=draft_version.pk).update(supersedes=draft_version)
+
+
+def test_citation_uses_the_translated_instrument_type(instrument: RegulatoryInstrument) -> None:
+    from django.utils import translation
+
+    with translation.override("es"):
+        assert str(instrument) == "Autoridad de prueba Acuerdo 01 2025"
+    with translation.override("en"):
+        assert str(instrument) == "Autoridad de prueba Agreement 01 2025"

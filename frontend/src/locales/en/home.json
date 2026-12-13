@@ -8,15 +8,29 @@
     "ready": "The service and the database are available.",
     "unavailable": "The service is not available right now."
   },
-  "formatting": {
-    "title": "Locale-aware formatting",
-    "description": "Dates and times use your local time zone; numbers and percentages follow the selected language.",
-    "date": "Date",
-    "dateTime": "Date and time",
-    "number": "Number",
-    "percent": "Percentage",
-    "plural": "Plural",
-    "peopleCount_one": "{{count}} evaluator",
-    "peopleCount_other": "{{count}} evaluators"
+  "work": {
+    "title": "Pending work",
+    "description": "Figures for the records you can view. Select a tile to open the list.",
+    "unavailable": "Unavailable",
+    "processes": {
+      "label": "Quality processes",
+      "detail": "Processes registered in your scope."
+    },
+    "evidencePending": {
+      "label": "Unverified evidence versions",
+      "detail": "Awaiting review by a responsible person."
+    },
+    "actionsOverdue": {
+      "label": "Overdue improvement actions",
+      "detail": "Past their deadline and neither verified nor cancelled."
+    },
+    "regulatoryPending": {
+      "label": "Instruments pending validation",
+      "detail": "Not yet verified official requirements."
+    },
+    "indicators": {
+      "label": "Published indicators",
+      "detail": "Current definitions available for measurement."
+    }
   }
 }

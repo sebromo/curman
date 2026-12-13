@@ -1,7 +1,10 @@
+import { Button } from "@carbon/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
+import { useAccess } from "@/app/AccessContext";
+import { KpiTile, Notice, PageHeader, Section } from "@/design-system";
 import { useAuth } from "@/features/identity/AuthContext";
 import { apiRequest } from "@/shared/api/client";
 import type { components } from "@/shared/api/schema";
@@ -10,11 +13,64 @@ import { useFormatters } from "@/shared/i18n/format";
 type HealthStatus = components["schemas"]["HealthStatus"];
 type ServiceState = "checking" | "ready" | "unavailable";
 
-// Fixed sample values: they exist to show locale-aware formatting, not real data.
-const SAMPLE_DATE = "2026-03-05T15:30:00Z";
-const SAMPLE_NUMBER = 1234567.89;
-const SAMPLE_FRACTION = 0.857;
-const SAMPLE_COUNT = 1;
+/**
+ * Each tile answers one question with a count from an existing, scoped list endpoint: the API
+ * returns only records in the user's organizational scope, so the figure is what the user may
+ * see. A tile is requested only when its module is enabled and the user may view it.
+ */
+interface TileDefinition {
+  id: string;
+  moduleCode: string;
+  permission: string;
+  /** Scoped list endpoint whose `count` is the figure (limit=1 keeps the response small). */
+  endpoint: string;
+  /** Alternative: a summary endpoint and the numeric field to read. */
+  field?: string;
+  to: string;
+  attention?: boolean;
+}
+
+const TILES: TileDefinition[] = [
+  {
+    id: "processes",
+    moduleCode: "quality_processes",
+    permission: "quality_processes.view_qualityprocess",
+    endpoint: "/api/v1/quality/processes/?limit=1",
+    to: "/quality",
+  },
+  {
+    id: "evidencePending",
+    moduleCode: "evidence",
+    permission: "evidence.view_evidenceitem",
+    endpoint: "/api/v1/evidence/versions/?verification_status=unverified&limit=1",
+    to: "/evidence",
+    attention: true,
+  },
+  {
+    id: "actionsOverdue",
+    moduleCode: "improvement_plans",
+    permission: "improvement_plans.view_improvementaction",
+    endpoint: "/api/v1/improvement-plans/actions/summary/",
+    field: "overdue",
+    to: "/improvement-plans",
+    attention: true,
+  },
+  {
+    id: "regulatoryPending",
+    moduleCode: "regulatory_framework",
+    permission: "regulatory_framework.view_regulatoryinstrument",
+    endpoint: "/api/v1/regulatory/instruments/?verification_status=pending_validation&limit=1",
+    to: "/regulatory",
+    attention: true,
+  },
+  {
+    id: "indicators",
+    moduleCode: "indicators",
+    permission: "indicators.view_indicatordefinition",
+    endpoint: "/api/v1/indicators/definitions/?status=published&is_current=true&limit=1",
+    to: "/indicators",
+  },
+];
 
 function useServiceState(): ServiceState {
   const [state, setState] = useState<ServiceState>("checking");
@@ -34,52 +90,102 @@ function useServiceState(): ServiceState {
   return state;
 }
 
+type Figures = Record<string, number | "error">;
+
+function useFigures(tiles: TileDefinition[]): Figures {
+  const [figures, setFigures] = useState<Figures>({});
+  const key = tiles.map((tile) => tile.id).join(",");
+  useEffect(() => {
+    let cancelled = false;
+    for (const tile of tiles) {
+      apiRequest<Record<string, unknown>>(tile.endpoint)
+        .then((body) => {
+          const value = body[tile.field ?? "count"];
+          if (!cancelled) {
+            setFigures((current) => ({
+              ...current,
+              [tile.id]: typeof value === "number" ? value : "error",
+            }));
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setFigures((current) => ({ ...current, [tile.id]: "error" }));
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+    // `key` identifies the tile set; the array itself is rebuilt on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return figures;
+}
+
 export default function HomePage() {
   const { t } = useTranslation("home");
   const { t: tIdentity } = useTranslation("identity");
   const { user } = useAuth();
+  const access = useAccess();
   const format = useFormatters();
   const service = useServiceState();
   const displayName = user ? user.first_name || user.username : "";
+  const tiles =
+    user && access.ready
+      ? TILES.filter(
+          (tile) => access.isModuleEnabled(tile.moduleCode) && access.can(tile.permission),
+        )
+      : [];
+  const figures = useFigures(tiles);
 
   return (
     <>
-      <section className="card">
-        <h1>{t("title")}</h1>
-        <p>{t("welcome")}</p>
-        {user ? (
-          <p>{tIdentity("session.greeting", { name: displayName })}</p>
+      <PageHeader
+        title={t("title")}
+        description={t("welcome")}
+        breadcrumbs={[]}
+        actions={
+          user ? undefined : (
+            <Button as={Link} to="/login">
+              {t("loginPrompt")}
+            </Button>
+          )
+        }
+      />
+      {user && <p>{tIdentity("session.greeting", { name: displayName })}</p>}
+
+      {tiles.length > 0 && (
+        <Section title={t("work.title")} description={t("work.description")}>
+          <div className="cm-kpi-grid">
+            {tiles.map((tile) => {
+              const value = figures[tile.id];
+              return (
+                <KpiTile
+                  key={tile.id}
+                  label={t(`work.${tile.id}.label`)}
+                  value={
+                    value === undefined
+                      ? "…"
+                      : value === "error"
+                        ? t("work.unavailable")
+                        : format.number(value)
+                  }
+                  detail={t(`work.${tile.id}.detail`)}
+                  to={tile.to}
+                  attention={Boolean(tile.attention) && typeof value === "number" && value > 0}
+                />
+              );
+            })}
+          </div>
+        </Section>
+      )}
+
+      <Section title={t("system.title")}>
+        {service === "checking" ? (
+          <p role="status">{t("system.checking")}</p>
         ) : (
-          <p>
-            <Link to="/login">{t("loginPrompt")}</Link>
-          </p>
+          <Notice kind={service === "ready" ? "success" : "error"}>{t(`system.${service}`)}</Notice>
         )}
-      </section>
-
-      <section className="card" aria-labelledby="system-title">
-        <h2 id="system-title">{t("system.title")}</h2>
-        <p role="status" className={`status status-${service}`}>
-          {t(`system.${service}`)}
-        </p>
-      </section>
-
-      <section className="card" aria-labelledby="formatting-title">
-        <h2 id="formatting-title">{t("formatting.title")}</h2>
-        <p>{t("formatting.description")}</p>
-        <dl className="facts">
-          <dt>{t("formatting.date")}</dt>
-          <dd>{format.date(SAMPLE_DATE)}</dd>
-          <dt>{t("formatting.dateTime")}</dt>
-          <dd>{format.dateTime(SAMPLE_DATE)}</dd>
-          <dt>{t("formatting.number")}</dt>
-          <dd>{format.number(SAMPLE_NUMBER, { maximumFractionDigits: 2 })}</dd>
-          <dt>{t("formatting.percent")}</dt>
-          <dd>{format.percent(SAMPLE_FRACTION)}</dd>
-          <dt>{t("formatting.plural")}</dt>
-          <dd>{t("formatting.peopleCount", { count: SAMPLE_COUNT })}</dd>
-          <dd>{t("formatting.peopleCount", { count: SAMPLE_COUNT + 2 })}</dd>
-        </dl>
-      </section>
+      </Section>
     </>
   );
 }

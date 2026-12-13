@@ -24,7 +24,17 @@
     "regulatory": "Marco regulatorio",
     "account": "Mi cuenta",
     "quality": "Procesos de calidad",
-    "indicators": "Indicadores"
+    "indicators": "Indicadores",
+    "outcomes": "Resultados de aprendizaje",
+    "breadcrumb": "Ruta de navegación",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "groups": {
+      "quality": "Calidad y autoevaluación",
+      "academic": "Académico",
+      "reference": "Referentes normativos",
+      "administration": "Administración"
+    }
   },
   "status": {
     "loading": "Cargando…"
@@ -46,10 +56,35 @@
     "actions": "Acciones",
     "count_one": "{{count}} registro",
     "count_many": "{{count}} de registros",
-    "count_other": "{{count}} registros"
+    "count_other": "{{count}} registros",
+    "itemsPerPage": "Registros por página:",
+    "pageRange": "de {{total}} páginas",
+    "itemRange": "{{min}}–{{max}} de {{total}}",
+    "pageNumber": "Número de página",
+    "saving": "Guardando…",
+    "confirmTitle": "Confirmar acción",
+    "created": "Registro creado.",
+    "fieldErrors": "Revise los campos marcados.",
+    "required": "Este campo es obligatorio.",
+    "requiredLegend": "Los campos marcados con * son obligatorios."
   },
   "access": {
     "forbiddenTitle": "Acceso no disponible",
     "forbiddenText": "El módulo está desactivado o no tiene permiso para acceder a esta sección."
+  },
+  "dialog": {
+    "close": "Cerrar",
+    "confirm": "Confirmar"
+  },
+  "notice": {
+    "error": "Error",
+    "warning": "Advertencia",
+    "info": "Información",
+    "success": "Correcto"
+  },
+  "confirm": {
+    "publish": "¿Publicar «{{name}}»? Una vez publicado no se puede modificar; los cambios posteriores requieren una nueva versión.",
+    "closeEvaluation": "¿Cerrar esta evaluación? Las calificaciones quedarán fijas y no se podrán modificar.",
+    "retire": "¿Retirar «{{name}}»? Dejará de estar disponible para nuevas mediciones; su historial se conserva."
   }
 }

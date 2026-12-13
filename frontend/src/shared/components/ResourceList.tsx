@@ -1,9 +1,34 @@
-import { useCallback, useEffect, useState } from "react";
+import { Add } from "@carbon/icons-react";
+import {
+  Button,
+  Checkbox,
+  ComposedModal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  Pagination,
+  Search,
+  Select,
+  SelectItem,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TextArea,
+  TextInput,
+} from "@carbon/react";
+import { useCallback, useEffect, useId, useState } from "react";
 import type { ReactNode, SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useAccess } from "@/app/AccessContext";
+import { ConfirmDialog, EmptyState, LoadingState, Notice } from "@/design-system";
 import { ApiError, apiRequest } from "@/shared/api/client";
+import { useFormatters } from "@/shared/i18n/format";
+import type { Formatters } from "@/shared/i18n/format";
 
 export type Row = Record<string, unknown>;
 
@@ -37,12 +62,21 @@ export interface FieldDef {
   endpoint?: string;
   optionLabel?: string;
   emptyMessage?: string;
+  /** Short guidance shown under the field. */
+  helperText?: string;
 }
 
 export interface RowAction {
   label: string;
   run: (row: Row) => Promise<unknown>;
   visible?: (row: Row) => boolean;
+  /**
+   * Text of a confirmation dialog shown before running the action. Use it for irreversible or
+   * sensitive operations (publish, close, approve, retire…).
+   */
+  confirm?: (row: Row) => string;
+  /** Marks a destructive action (red confirmation button). */
+  danger?: boolean;
 }
 
 interface Page {
@@ -64,6 +98,8 @@ interface Props {
   refreshKey?: number;
   /** Values always added to the create payload (e.g. the parent record's id). */
   fixedValues?: Row;
+  /** Optional text under the section title. */
+  description?: ReactNode;
 }
 
 export function display(value: unknown): string {
@@ -74,18 +110,30 @@ export function display(value: unknown): string {
   return JSON.stringify(value);
 }
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
+/** Default cell rendering: localized booleans and dates, a dash for missing values. */
+function formatCell(value: unknown, format: Formatters, yes: string, no: string): string {
+  if (typeof value === "boolean") return value ? yes : no;
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "string" && ISO_DATE.test(value)) return format.day(value);
+  if (typeof value === "string" && ISO_DATE_TIME.test(value)) return format.dateTime(value);
+  return display(value);
+}
+
 const withQuery = (endpoint: string, params: URLSearchParams) =>
   `${endpoint}${endpoint.includes("?") ? "&" : "?"}${params.toString()}`;
 
-function RelationSelect({ field, id }: { field: FieldDef; id: string }) {
+function useRelationOptions(field: FieldDef) {
+  const { t } = useTranslation();
+  const { endpoint, optionLabel = "name" } = field;
+  const requestKey = `${endpoint ?? ""}|${optionLabel}`;
   const [loaded, setLoaded] = useState<{
     key: string;
     options: FieldOption[];
     error: string | null;
   } | null>(null);
-  const { endpoint, optionLabel = "name" } = field;
-  const { t } = useTranslation();
-  const requestKey = `${endpoint ?? ""}|${optionLabel}`;
   useEffect(() => {
     if (!endpoint) return;
     let cancelled = false;
@@ -115,52 +163,86 @@ function RelationSelect({ field, id }: { field: FieldDef; id: string }) {
       cancelled = true;
     };
   }, [endpoint, optionLabel, requestKey, t]);
-  const current = loaded?.key === requestKey ? loaded : null;
-  return (
+  return loaded?.key === requestKey ? loaded : null;
+}
+
+/** Visible label; required fields get an asterisk (the input itself carries `required`). */
+function fieldLabel(field: FieldDef): ReactNode {
+  return field.required ? (
     <>
-      <select id={id} name={field.name} required={field.required} defaultValue="">
-        <option value="" />
-        {current?.options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      {current?.error && (
-        <p className="error" role="alert">
-          {current.error}
-        </p>
-      )}
-      {current && !current.error && current.options.length === 0 && field.emptyMessage && (
-        <p className="muted">{field.emptyMessage}</p>
-      )}
+      {field.label}
+      <span className="cm-required" aria-hidden="true">
+        {" *"}
+      </span>
     </>
+  ) : (
+    field.label
   );
 }
 
-function FieldInput({ field }: { field: FieldDef }) {
+function FieldInput({ field, error }: { field: FieldDef; error?: string }) {
   const id = `field-${field.name}`;
+  const common = {
+    id,
+    name: field.name,
+    labelText: fieldLabel(field),
+    required: field.required,
+    invalid: Boolean(error),
+    invalidText: error,
+    helperText: field.helperText,
+    // Carbon links the message only through aria-errormessage; describedby makes screen readers
+    // read it with the field (and satisfies axe's aria-valid-attr-value rule).
+    "aria-describedby": error ? `${id}-error-msg` : undefined,
+  };
   switch (field.type) {
     case "textarea":
-      return <textarea id={id} name={field.name} required={field.required} />;
+      return <TextArea {...common} rows={3} />;
     case "checkbox":
-      return <input id={id} name={field.name} type="checkbox" />;
+      return (
+        <Checkbox
+          id={id}
+          name={field.name}
+          labelText={field.label}
+          invalid={Boolean(error)}
+          invalidText={error}
+        />
+      );
     case "select":
       return (
-        <select id={id} name={field.name} required={field.required} defaultValue="">
-          <option value="" />
+        <Select {...common} defaultValue="">
+          <SelectItem value="" text="" />
           {field.options?.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
+            <SelectItem key={o.value} value={o.value} text={o.label} />
           ))}
-        </select>
+        </Select>
       );
     case "relation":
-      return <RelationSelect field={field} id={id} />;
+      return <RelationSelect field={field} error={error} />;
     default:
-      return <input id={id} name={field.name} type={field.type} required={field.required} />;
+      return <TextInput {...common} type={field.type} />;
   }
+}
+
+function RelationSelect({ field, error }: { field: FieldDef; error?: string }) {
+  const current = useRelationOptions(field);
+  const empty = current !== null && !current.error && current.options.length === 0;
+  return (
+    <Select
+      id={`field-${field.name}`}
+      name={field.name}
+      labelText={fieldLabel(field)}
+      required={field.required}
+      defaultValue=""
+      invalid={Boolean(error) || Boolean(current?.error)}
+      invalidText={error ?? current?.error ?? undefined}
+      helperText={empty ? field.emptyMessage : field.helperText}
+    >
+      <SelectItem value="" text="" />
+      {current?.options.map((o) => (
+        <SelectItem key={o.value} value={o.value} text={o.label} />
+      ))}
+    </Select>
+  );
 }
 
 function buildPayload(form: FormData, fields: FieldDef[]): Row {
@@ -177,6 +259,91 @@ function buildPayload(form: FormData, fields: FieldDef[]): Row {
   return payload;
 }
 
+interface CreateDialogProps {
+  title: string;
+  fields: FieldDef[];
+  onSubmit: (payload: Row) => Promise<void>;
+  onClose: () => void;
+}
+
+/** Creation form in a modal; server validation messages appear next to their fields. */
+function CreateDialog({ title, fields, onSubmit, onClose }: CreateDialogProps) {
+  const { t } = useTranslation();
+  const formId = useId();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    setFieldErrors({});
+    const form = new FormData(event.currentTarget);
+    const missing = Object.fromEntries(
+      fields
+        .filter(
+          (f) => f.required && f.type !== "checkbox" && display(form.get(f.name)).trim() === "",
+        )
+        .map((f) => [f.name, t("table.required")]),
+    );
+    if (Object.keys(missing).length > 0) {
+      setFieldErrors(missing);
+      setError(t("table.fieldErrors"));
+      setBusy(false);
+      return;
+    }
+    try {
+      await onSubmit(buildPayload(form, fields));
+    } catch (caught) {
+      if (caught instanceof ApiError) {
+        const known = Object.fromEntries(
+          Object.entries(caught.fields).filter(([name]) => fields.some((f) => f.name === name)),
+        );
+        // Field messages are shown (and announced) next to their fields; the summary only
+        // repeats messages that do not belong to a visible field.
+        const onlyFieldErrors =
+          Object.keys(known).length > 0 &&
+          Object.keys(known).length === Object.keys(caught.fields).length;
+        setError(onlyFieldErrors ? t("table.fieldErrors") : caught.message);
+        setFieldErrors(known);
+      } else {
+        setError(t("errors.generic"));
+      }
+      setBusy(false);
+    }
+  }
+
+  return (
+    <ComposedModal open size="md" onClose={onClose} preventCloseOnClickOutside>
+      <ModalHeader title={title} closeModal={onClose} iconDescription={t("dialog.close")} />
+      <ModalBody hasForm>
+        <form id={formId} className="cm-form" onSubmit={(event) => void submit(event)} noValidate>
+          {fields.some((f) => f.required) && (
+            <p className="cm-muted">{t("table.requiredLegend")}</p>
+          )}
+          {error && <Notice>{error}</Notice>}
+          {fields.map((field) => (
+            <FieldInput key={field.name} field={field} error={fieldErrors[field.name]} />
+          ))}
+        </form>
+      </ModalBody>
+      <ModalFooter>
+        <Button kind="secondary" type="button" onClick={onClose}>
+          {t("table.cancel")}
+        </Button>
+        <Button kind="primary" type="submit" form={formId} disabled={busy}>
+          {busy ? t("table.saving") : t("table.save")}
+        </Button>
+      </ModalFooter>
+    </ComposedModal>
+  );
+}
+
+/**
+ * Standard listing pattern: titled section, search, server-side pagination, row actions (with
+ * optional confirmation) and a creation dialog. Loading, empty and error states are built in.
+ */
 export default function ResourceList({
   title,
   endpoint,
@@ -185,13 +352,17 @@ export default function ResourceList({
   createPermission,
   searchable = true,
   rowActions,
-  pageSize = 10,
+  pageSize: initialPageSize = 10,
   refreshKey = 0,
   fixedValues,
+  description,
 }: Props) {
   const { t } = useTranslation();
   const { can } = useAccess();
-  const [offset, setOffset] = useState(0);
+  const format = useFormatters();
+  const headingId = useId();
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(initialPageSize);
   const [search, setSearch] = useState("");
   const [reloads, setReloads] = useState(0);
   const [loaded, setLoaded] = useState<{
@@ -201,18 +372,20 @@ export default function ResourceList({
     error: string | null;
   } | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
-  const [formError, setFormError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [pending, setPending] = useState<{ action: RowAction; row: Row } | null>(null);
+  const [running, setRunning] = useState(false);
 
+  const offset = (page - 1) * pageSize;
   const requestKey = `${endpoint}|${pageSize}|${offset}|${search}|${reloads}|${refreshKey}`;
   useEffect(() => {
     let cancelled = false;
     const params = new URLSearchParams({ limit: String(pageSize), offset: String(offset) });
     if (search) params.set("search", search);
     apiRequest<Page>(withQuery(endpoint, params))
-      .then((page) => {
+      .then((result) => {
         if (!cancelled) {
-          setLoaded({ key: requestKey, rows: page.results, count: page.count, error: null });
+          setLoaded({ key: requestKey, rows: result.results, count: result.count, error: null });
         }
       })
       .catch((error: unknown) => {
@@ -234,151 +407,154 @@ export default function ResourceList({
 
   const reload = useCallback(() => setReloads((n) => n + 1), []);
 
-  async function handleCreate(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!fields) return;
-    setFormError(null);
-    try {
-      await apiRequest(endpoint.split("?")[0] ?? endpoint, {
-        method: "POST",
-        body: { ...buildPayload(new FormData(event.currentTarget), fields), ...fixedValues },
-      });
-      setShowForm(false);
-      reload();
-    } catch (error) {
-      setFormError(error instanceof ApiError ? error.message : t("errors.generic"));
-    }
+  async function create(payload: Row) {
+    await apiRequest(endpoint.split("?")[0] ?? endpoint, {
+      method: "POST",
+      body: { ...payload, ...fixedValues },
+    });
+    setShowForm(false);
+    reload();
   }
 
   async function runAction(action: RowAction, row: Row) {
     setActionError(null);
+    setRunning(true);
     try {
       await action.run(row);
       reload();
     } catch (error) {
       setActionError(error instanceof ApiError ? error.message : t("errors.generic"));
+    } finally {
+      setRunning(false);
+      setPending(null);
     }
   }
 
   const canCreate = fields !== undefined && (!createPermission || can(createPermission));
   const visibleActions = (row: Row) => rowActions?.filter((a) => a.visible?.(row) ?? true) ?? [];
-  const slug = title.toLowerCase().replace(/\W+/g, "-");
+  const pageSizes = [...new Set([initialPageSize, 10, 25, 50, 100])].sort((a, b) => a - b);
 
   return (
-    <section className="card" aria-labelledby={`${slug}-title`}>
-      <div className="card-header">
-        <h2 id={`${slug}-title`}>{title}</h2>
+    <section className="cm-section" aria-labelledby={headingId}>
+      <div className="cm-section__header">
+        <h2 id={headingId}>{title}</h2>
         {canCreate && (
-          <button type="button" onClick={() => setShowForm((v) => !v)}>
+          <Button size="md" renderIcon={Add} onClick={() => setShowForm(true)}>
             {t("table.create")}
-          </button>
+          </Button>
         )}
       </div>
+      {description && <p className="cm-section__description">{description}</p>}
 
       {canCreate && showForm && (
-        <form className="inline-form" onSubmit={(event) => void handleCreate(event)}>
-          {fields.map((field) => (
-            <div className="field" key={field.name}>
-              <label htmlFor={`field-${field.name}`}>{field.label}</label>
-              <FieldInput field={field} />
-            </div>
-          ))}
-          {formError && (
-            <p className="error" role="alert">
-              {formError}
-            </p>
-          )}
-          <div className="form-actions">
-            <button type="submit">{t("table.save")}</button>
-            <button type="button" onClick={() => setShowForm(false)}>
-              {t("table.cancel")}
-            </button>
-          </div>
-        </form>
+        <CreateDialog
+          title={`${t("table.create")}: ${title}`}
+          fields={fields}
+          onSubmit={create}
+          onClose={() => setShowForm(false)}
+        />
       )}
 
       {searchable && (
-        <input
-          type="search"
-          aria-label={t("table.search")}
+        <Search
+          size="md"
+          labelText={t("table.search")}
           placeholder={t("table.search")}
+          closeButtonLabelText={t("dialog.close")}
           value={search}
           onChange={(event) => {
-            setOffset(0);
+            setPage(1);
             setSearch(event.target.value);
           }}
         />
       )}
 
-      {state === "loading" && <p role="status">{t("status.loading")}</p>}
-      {state === "error" && (
-        <p className="error" role="alert">
-          {errorText}
-        </p>
-      )}
-      {state === "ready" && rows.length === 0 && <p>{t("table.empty")}</p>}
+      {state === "loading" && <LoadingState />}
+      {state === "error" && errorText && <Notice>{errorText}</Notice>}
+      {state === "ready" && rows.length === 0 && <EmptyState title={t("table.empty")} />}
       {state === "ready" && rows.length > 0 && (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
+        <TableContainer>
+          <Table size="md" useZebraStyles={false} aria-labelledby={headingId}>
+            <TableHead>
+              <TableRow>
                 {columns.map((c) => (
-                  <th key={c.key} scope="col">
+                  <TableHeader key={c.key} scope="col">
                     {c.label}
-                  </th>
+                  </TableHeader>
                 ))}
-                {rowActions && <th scope="col">{t("table.actions")}</th>}
-              </tr>
-            </thead>
-            <tbody>
+                {rowActions && <TableHeader scope="col">{t("table.actions")}</TableHeader>}
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {rows.map((row, index) => (
-                <tr key={display(row.id) || index}>
+                <TableRow key={display(row.id) || index}>
                   {columns.map((c) => (
-                    <td key={c.key}>
+                    <TableCell key={c.key}>
                       {c.render
                         ? c.render(row)
-                        : typeof row[c.key] === "boolean"
-                          ? t(row[c.key] === true ? "table.yes" : "table.no")
-                          : display(row[c.key])}
-                    </td>
+                        : formatCell(row[c.key], format, t("table.yes"), t("table.no"))}
+                    </TableCell>
                   ))}
                   {rowActions && (
-                    <td>
-                      {visibleActions(row).map((action) => (
-                        <button
-                          key={action.label}
-                          type="button"
-                          onClick={() => void runAction(action, row)}
-                        >
-                          {action.label}
-                        </button>
-                      ))}
-                    </td>
+                    <TableCell>
+                      <div className="cm-table-actions">
+                        {visibleActions(row).map((action) => (
+                          <Button
+                            key={action.label}
+                            kind={action.danger ? "danger--ghost" : "ghost"}
+                            size="sm"
+                            disabled={running}
+                            onClick={() => {
+                              if (action.confirm) setPending({ action, row });
+                              else void runAction(action, row);
+                            }}
+                          >
+                            {action.label}
+                          </Button>
+                        ))}
+                      </div>
+                    </TableCell>
                   )}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+          </Table>
+        </TableContainer>
       )}
 
-      <nav className="pager" aria-label={title}>
-        <span>{t("table.count", { count })}</span>
-        <button
-          type="button"
-          disabled={offset === 0}
-          onClick={() => setOffset(Math.max(0, offset - pageSize))}
+      <p className="cm-muted">{t("table.count", { count })}</p>
+      {count > (pageSizes[0] ?? initialPageSize) && (
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          pageSizes={pageSizes}
+          totalItems={count}
+          backwardText={t("table.previous")}
+          forwardText={t("table.next")}
+          itemsPerPageText={t("table.itemsPerPage")}
+          pageNumberText={t("table.pageNumber")}
+          itemRangeText={(min, max, total) => t("table.itemRange", { min, max, total })}
+          pageRangeText={(_current, total) => t("table.pageRange", { total })}
+          onChange={({ page: next, pageSize: size }) => {
+            setPage(next);
+            setPageSize(size);
+          }}
+        />
+      )}
+
+      {pending && (
+        <ConfirmDialog
+          open
+          title={t("table.confirmTitle")}
+          confirmLabel={pending.action.label}
+          danger={pending.action.danger}
+          busy={running}
+          onConfirm={() => void runAction(pending.action, pending.row)}
+          onCancel={() => setPending(null)}
         >
-          {t("table.previous")}
-        </button>
-        <button
-          type="button"
-          disabled={offset + pageSize >= count}
-          onClick={() => setOffset(offset + pageSize)}
-        >
-          {t("table.next")}
-        </button>
-      </nav>
+          <p>{pending.action.confirm?.(pending.row)}</p>
+        </ConfirmDialog>
+      )}
     </section>
   );
 }

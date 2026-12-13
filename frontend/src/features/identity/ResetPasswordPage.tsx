@@ -1,5 +1,8 @@
+import { Button } from "@carbon/react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
+
+import { Notice } from "@/design-system";
 
 import { confirmPasswordReset } from "./api";
 import { PasswordFields, checkNewPassword, textField, useFormSubmit } from "./forms";
@@ -18,34 +21,29 @@ export default function ResetPasswordPage() {
 
   if (!uid || !token) {
     return (
-      <section className="card narrow">
+      <section className="cm-auth-panel">
         <h1>{t("reset.title")}</h1>
-        <p className="error" role="alert">
-          {t("reset.invalidLink")}
-        </p>
+        <Notice>{t("reset.invalidLink")}</Notice>
         <Link to="/forgot-password">{t("reset.requestAgain")}</Link>
       </section>
     );
   }
 
   return (
-    <section className="card narrow">
+    <section className="cm-auth-panel">
       <h1>{t("reset.title")}</h1>
       {done ? (
-        <p role="status">
-          {t("reset.done")} <Link to="/login">{t("login.submit")}</Link>
-        </p>
+        <>
+          <Notice kind="success">{t("reset.done")}</Notice>
+          <Link to="/login">{t("login.submit")}</Link>
+        </>
       ) : (
-        <form onSubmit={(event) => void submit(event)} noValidate>
+        <form className="cm-form" onSubmit={(event) => void submit(event)} noValidate>
           <PasswordFields />
-          {error && (
-            <p className="error" role="alert">
-              {error}
-            </p>
-          )}
-          <button type="submit" disabled={submitting}>
+          {error && <Notice>{error}</Notice>}
+          <Button type="submit" disabled={submitting}>
             {t("reset.submit")}
-          </button>
+          </Button>
         </form>
       )}
     </section>

@@ -7,12 +7,11 @@ import { useFormatters } from "@/shared/i18n/format";
 
 import { BASE, TARGET_PATHS, VERIFICATION_STATUSES } from "./api";
 import type { Instrument, TreeNode, VerifyTarget } from "./api";
+import { StatusTag } from "@/design-system";
 
 export function VerificationBadge({ status }: { status: string }) {
   const { t } = useTranslation("regulatory");
-  return (
-    <span className={`badge badge-${status}`}>{t(`enums.verification.${status}`, status)}</span>
-  );
+  return <StatusTag status={status} label={t(`enums.verification.${status}`, status)} />;
 }
 
 function useLoad<T>(

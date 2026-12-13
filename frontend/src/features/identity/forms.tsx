@@ -1,3 +1,4 @@
+import { PasswordInput } from "@carbon/react";
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -47,40 +48,37 @@ export function useFormSubmit(
 
 export function PasswordFields({ withCurrent = false }: { withCurrent?: boolean }) {
   const { t } = useTranslation("identity");
+  const common = {
+    type: "password" as const,
+    required: true,
+    showPasswordLabel: t("password.show"),
+    hidePasswordLabel: t("password.hide"),
+  };
   return (
     <>
       {withCurrent && (
-        <div className="field">
-          <label htmlFor="current_password">{t("password.current")}</label>
-          <input
-            id="current_password"
-            name="current_password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
-        </div>
+        <PasswordInput
+          {...common}
+          id="current_password"
+          name="current_password"
+          labelText={t("password.current")}
+          autoComplete="current-password"
+        />
       )}
-      <div className="field">
-        <label htmlFor="new_password">{t("password.new")}</label>
-        <input
-          id="new_password"
-          name="new_password"
-          type="password"
-          autoComplete="new-password"
-          required
-        />
-      </div>
-      <div className="field">
-        <label htmlFor="confirm_password">{t("password.confirm")}</label>
-        <input
-          id="confirm_password"
-          name="confirm_password"
-          type="password"
-          autoComplete="new-password"
-          required
-        />
-      </div>
+      <PasswordInput
+        {...common}
+        id="new_password"
+        name="new_password"
+        labelText={t("password.new")}
+        autoComplete="new-password"
+      />
+      <PasswordInput
+        {...common}
+        id="confirm_password"
+        name="confirm_password"
+        labelText={t("password.confirm")}
+        autoComplete="new-password"
+      />
     </>
   );
 }

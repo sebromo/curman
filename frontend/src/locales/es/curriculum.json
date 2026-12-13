@@ -1,6 +1,11 @@
 {
   "title": "Currículo",
-  "sections": { "programs": "Programas académicos", "versions": "Versiones curriculares" },
+  "sections": {
+    "programs": "Programas académicos",
+    "versions": "Versiones curriculares",
+    "courses": "Cursos",
+    "reviews": "Revisiones curriculares"
+  },
   "columns": {
     "code": "Código",
     "name": "Nombre",
@@ -10,10 +15,28 @@
     "program": "Programa",
     "label": "Versión",
     "status": "Estado",
-    "effectiveFrom": "Vigente desde"
+    "effectiveFrom": "Vigente desde",
+    "version": "Versión curricular",
+    "component": "Componente",
+    "term": "Semestre",
+    "credits": "Créditos",
+    "hours": "Horas",
+    "title": "Título",
+    "openedOn": "Abierta el",
+    "closedOn": "Cerrada el"
   },
-  "fields": { "unit": "Unidad responsable" },
-  "actions": { "publish": "Publicar" },
+  "fields": {
+    "unit": "Unidad responsable",
+    "nameEn": "Nombre en inglés",
+    "findings": "Hallazgos",
+    "recommendations": "Recomendaciones",
+    "decision": "Decisión"
+  },
+  "actions": {
+    "publish": "Publicar",
+    "newDraft": "Nuevo borrador",
+    "compare": "Comparar con la anterior"
+  },
   "enums": {
     "level": {
       "technical": "Técnico",
@@ -28,6 +51,32 @@
       "virtual": "Virtual",
       "blended": "Combinada",
       "distance": "A distancia"
+    },
+    "versionStatus": {
+      "draft": "Borrador",
+      "published": "Publicada",
+      "superseded": "Reemplazada"
+    },
+    "reviewStatus": {
+      "open": "Abierta",
+      "closed": "Cerrada"
     }
+  },
+  "draft": {
+    "title": "Nuevo borrador a partir de {{label}}",
+    "help": "Se copia la estructura de la versión publicada. La versión publicada no cambia.",
+    "submit": "Crear borrador",
+    "cancel": "Cancelar"
+  },
+  "compare": {
+    "title": "Cambios de {{label}} frente a la versión anterior",
+    "close": "Cerrar",
+    "added": "Cursos agregados",
+    "removed": "Cursos retirados",
+    "changed": "Cursos modificados",
+    "credits": "Créditos totales"
+  },
+  "errors": {
+    "generic": "La operación no se pudo completar."
   }
 }

@@ -12,3 +12,14 @@ beforeEach(async () => {
 afterEach(() => {
   cleanup();
 });
+
+// jsdom lacks ResizeObserver, which Carbon's modal and overflow components use to measure
+// themselves. A no-op stub is enough: layout is not under test.
+class ResizeObserverStub {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+}
+if (!("ResizeObserver" in globalThis)) {
+  Object.defineProperty(globalThis, "ResizeObserver", { value: ResizeObserverStub });
+}

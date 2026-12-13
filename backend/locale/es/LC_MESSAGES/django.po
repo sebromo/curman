@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 14:00-0500\n"
+"POT-Creation-Date: 2026-12-12 22:59+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -151,13 +151,13 @@ msgid "Distance"
 msgstr "A distancia"
 
 #: apps/curriculum/models.py:49 apps/evaluation_engine/models.py:13
-#: apps/improvement_plans/models.py:17 apps/quality_processes/models.py:28
-#: apps/regulatory_framework/models.py:62
+#: apps/improvement_plans/models.py:17 apps/indicators/models.py:28
+#: apps/quality_processes/models.py:28 apps/regulatory_framework/models.py:62
 msgid "Draft"
 msgstr "Borrador"
 
 #: apps/curriculum/models.py:50 apps/evaluation_engine/models.py:14
-#: apps/regulatory_framework/models.py:64
+#: apps/indicators/models.py:29 apps/regulatory_framework/models.py:64
 msgid "Published"
 msgstr "Publicado"
 
@@ -210,6 +210,18 @@ msgstr "Los prerrequisitos deben pertenecer a la misma versión curricular."
 #: apps/curriculum/services.py:95
 msgid "A course cannot be its own prerequisite."
 msgstr "Un curso no puede ser su propio prerrequisito."
+
+#: apps/curriculum/urls.py:74
+msgid "Prerequisites must belong to the same version."
+msgstr "Los prerrequisitos deben pertenecer a la misma versión."
+
+#: apps/curriculum/urls.py:78
+msgid "A course cannot require itself."
+msgstr "Un curso no puede ser prerrequisito de sí mismo."
+
+#: apps/curriculum/urls.py:163
+msgid "This version does not supersede another."
+msgstr "Esta versión no reemplaza a otra."
 
 #: apps/evaluation_engine/models.py:18
 msgid "Ignore missing scores and redistribute weights"
@@ -383,12 +395,12 @@ msgstr "Verificada"
 msgid "Rejected"
 msgstr "Rechazada"
 
-#: apps/evidence/models.py:172 apps/quality_processes/models.py:194
+#: apps/evidence/models.py:172 apps/quality_processes/models.py:234
 #: apps/regulatory_framework/models.py:641
 msgid "History records cannot be modified."
 msgstr "Los registros históricos no pueden modificarse."
 
-#: apps/evidence/models.py:176 apps/quality_processes/models.py:198
+#: apps/evidence/models.py:176 apps/quality_processes/models.py:238
 #: apps/regulatory_framework/models.py:645
 msgid "History records cannot be deleted."
 msgstr "Los registros históricos no pueden eliminarse."
@@ -410,11 +422,15 @@ msgstr ""
 msgid "Evidence cannot be verified by the person who uploaded it."
 msgstr "La evidencia no puede ser verificada por la persona que la cargó."
 
-#: apps/evidence/services.py:171
+#: apps/evidence/services.py:169
+msgid "Evidence cannot be linked to this type of record."
+msgstr "La evidencia no se puede vincular a este tipo de registro."
+
+#: apps/evidence/services.py:173
 msgid "Unknown target type."
 msgstr "Tipo de destino desconocido."
 
-#: apps/evidence/services.py:174
+#: apps/evidence/services.py:176
 msgid "The target record does not exist."
 msgstr "El registro de destino no existe."
 
@@ -431,7 +447,7 @@ msgid "preferred language"
 msgstr "idioma preferido"
 
 #: apps/improvement_plans/models.py:7 apps/quality_processes/models.py:14
-#: apps/quality_processes/models.py:314
+#: apps/quality_processes/models.py:354
 msgid "Self-evaluation"
 msgstr "Autoevaluación"
 
@@ -455,8 +471,9 @@ msgstr "Evaluación de RAP/RAA"
 msgid "Institutional indicator"
 msgstr "Indicador institucional"
 
-#: apps/improvement_plans/models.py:13 apps/organization/models.py:104
-#: apps/organization/models.py:164 apps/regulatory_framework/models.py:35
+#: apps/improvement_plans/models.py:13 apps/indicators/models.py:24
+#: apps/organization/models.py:104 apps/organization/models.py:164
+#: apps/regulatory_framework/models.py:35
 #: apps/regulatory_framework/models.py:58
 msgid "Other"
 msgstr "Otro"
@@ -474,7 +491,7 @@ msgstr "Cancelado"
 msgid "Pending"
 msgstr "Pendiente"
 
-#: apps/improvement_plans/models.py:25 apps/quality_processes/models.py:255
+#: apps/improvement_plans/models.py:25 apps/quality_processes/models.py:295
 msgid "In progress"
 msgstr "En progreso"
 
@@ -536,6 +553,163 @@ msgstr ""
 msgid "Actions cannot be added to a closed or cancelled plan."
 msgstr "No se pueden agregar acciones a un plan cerrado o cancelado."
 
+#: apps/indicators/models.py:10
+msgid "Count"
+msgstr "Conteo"
+
+#: apps/indicators/models.py:11
+msgid "Percentage"
+msgstr "Porcentaje"
+
+#: apps/indicators/models.py:12
+msgid "Rate"
+msgstr "Tasa"
+
+#: apps/indicators/models.py:13
+msgid "Average"
+msgstr "Promedio"
+
+#: apps/indicators/models.py:14
+msgid "Ratio"
+msgstr "Razón"
+
+#: apps/indicators/models.py:15
+msgid "Currency"
+msgstr "Moneda"
+
+#: apps/indicators/models.py:19
+msgid "Monthly"
+msgstr "Mensual"
+
+#: apps/indicators/models.py:20
+msgid "Quarterly"
+msgstr "Trimestral"
+
+#: apps/indicators/models.py:21
+msgid "Semester"
+msgstr "Semestral"
+
+#: apps/indicators/models.py:22
+msgid "Annual"
+msgstr "Anual"
+
+#: apps/indicators/models.py:23
+msgid "Event-based"
+msgstr "Por evento"
+
+#: apps/indicators/models.py:30
+msgid "Retired"
+msgstr "Retirado"
+
+#: apps/indicators/models.py:100 apps/indicators/serializers.py:100
+#: apps/indicators/services.py:300
+msgid "The responsible unit is inactive."
+msgstr "La unidad responsable está inactiva."
+
+#: apps/indicators/models.py:109 apps/indicators/serializers.py:92
+msgid "Calculated indicators must define their numerator and denominator."
+msgstr ""
+"Los indicadores calculados deben definir su numerador y su denominador."
+
+#: apps/indicators/models.py:122
+msgid "Published or retired definitions cannot be edited."
+msgstr "Las definiciones publicadas o retiradas no se pueden editar."
+
+#: apps/indicators/models.py:153
+msgid "An observation cannot be overwritten; add a revision."
+msgstr "No se puede sobrescribir una observación; agregue una revisión."
+
+#: apps/indicators/models.py:157
+msgid "Indicator observations cannot be deleted."
+msgstr "No se pueden eliminar las observaciones de indicadores."
+
+#: apps/indicators/models.py:195
+msgid "Observation revisions cannot be modified."
+msgstr "No se pueden modificar las revisiones de observaciones."
+
+#: apps/indicators/models.py:199
+msgid "Observation revisions cannot be deleted."
+msgstr "No se pueden eliminar las revisiones de observaciones."
+
+#: apps/indicators/serializers.py:175 apps/indicators/services.py:291
+msgid "Enter the period this observation represents."
+msgstr "Ingrese el periodo que representa esta observación."
+
+#: apps/indicators/serializers.py:180 apps/indicators/services.py:249
+msgid "Describe the source of this observation."
+msgstr "Describa la fuente de esta observación."
+
+#: apps/indicators/serializers.py:192
+msgid "Describe the source for this revision."
+msgstr "Describa la fuente de esta revisión."
+
+#: apps/indicators/serializers.py:201 apps/indicators/services.py:107
+msgid "Explain why a new version is needed."
+msgstr "Explique por qué se necesita una nueva versión."
+
+#: apps/indicators/services.py:60
+msgid "Only draft indicator definitions can be edited."
+msgstr "Solo se pueden editar definiciones de indicadores en borrador."
+
+#: apps/indicators/services.py:105
+msgid "A new version can only start from the current published version."
+msgstr "Una nueva versión solo puede partir de la versión publicada vigente."
+
+#: apps/indicators/services.py:110
+msgid ""
+"A draft version already exists for this indicator; edit or retire it first."
+msgstr ""
+"Ya existe una versión en borrador de este indicador; edítela o retírela "
+"primero."
+
+#: apps/indicators/services.py:152
+msgid "Only a draft indicator definition can be published."
+msgstr "Solo se puede publicar una definición de indicador en borrador."
+
+#: apps/indicators/services.py:162
+msgid "A new version must start after the current version."
+msgstr "Una nueva versión debe iniciar después de la versión vigente."
+
+#: apps/indicators/services.py:192
+msgid "Only the current published definition can be retired."
+msgstr "Solo se puede retirar la definición publicada vigente."
+
+#: apps/indicators/services.py:216
+msgid "Enter numerator and denominator, not a value."
+msgstr "Ingrese el numerador y el denominador, no un valor directo."
+
+#: apps/indicators/services.py:219
+msgid "This measurement needs both numerator and denominator."
+msgstr "Esta medición requiere numerador y denominador."
+
+#: apps/indicators/services.py:222
+msgid "The denominator must be greater than zero."
+msgstr "El denominador debe ser mayor que cero."
+
+#: apps/indicators/services.py:229
+msgid "Enter a value for this measurement type."
+msgstr "Ingrese un valor para este tipo de medición."
+
+#: apps/indicators/services.py:232
+msgid "This measurement type accepts a direct value only."
+msgstr "Este tipo de medición solo acepta un valor directo."
+
+#: apps/indicators/services.py:235
+msgid "A count cannot be negative."
+msgstr "Un conteo no puede ser negativo."
+
+#: apps/indicators/services.py:289
+msgid "Observations require a current published definition."
+msgstr "Las observaciones requieren una definición publicada vigente."
+
+#: apps/indicators/services.py:298
+msgid "The unit is outside the indicator scope."
+msgstr "La unidad está fuera del alcance del indicador."
+
+#: apps/indicators/services.py:312
+msgid "An observation already exists for this definition, period and unit."
+msgstr "Ya existe una observación para esta definición, periodo y unidad."
+
 #: apps/learning_outcomes/models.py:30
 msgid "Program learning outcome (RAP)"
 msgstr "Resultado de aprendizaje del programa (RAP)"
@@ -544,19 +718,57 @@ msgstr "Resultado de aprendizaje del programa (RAP)"
 msgid "Course learning outcome (RAA)"
 msgstr "Resultado de aprendizaje de la asignatura (RAA)"
 
-#: apps/learning_outcomes/models.py:69
+#: apps/learning_outcomes/models.py:56
+msgid ""
+"Expected achievement on the same scale as assessment results; set by the "
+"program."
+msgstr ""
+"Logro esperado en la misma escala de los resultados de valoración; lo define "
+"el programa."
+
+#: apps/learning_outcomes/models.py:78
 msgid "The course belongs to a different curriculum version."
 msgstr "El curso pertenece a otra versión curricular."
 
-#: apps/learning_outcomes/models.py:92
+#: apps/learning_outcomes/models.py:101
 msgid "A mapping links a course outcome (RAA) to a program outcome (RAP)."
 msgstr ""
 "Un mapeo vincula un resultado de asignatura (RAA) con un resultado de "
 "programa (RAP)."
 
-#: apps/learning_outcomes/models.py:95
+#: apps/learning_outcomes/models.py:104
 msgid "Both outcomes must belong to the same curriculum version."
 msgstr "Ambos resultados deben pertenecer a la misma versión curricular."
+
+#: apps/learning_outcomes/services.py:37
+msgid "Inactive outcomes cannot be assessed."
+msgstr "Los resultados inactivos no se pueden valorar."
+
+#: apps/learning_outcomes/services.py:41
+msgid "Students who achieved cannot exceed students assessed."
+msgstr ""
+"Los estudiantes que alcanzaron el resultado no pueden superar a los "
+"valorados."
+
+#: apps/learning_outcomes/services.py:43
+msgid "Record a result or the number of students assessed."
+msgstr "Registre un resultado o el número de estudiantes valorados."
+
+#: apps/learning_outcomes/services.py:74
+msgid "Both versions must belong to the same program."
+msgstr "Ambas versiones deben pertenecer al mismo programa."
+
+#: apps/learning_outcomes/services.py:76
+msgid "Outcomes can only be copied into a draft version."
+msgstr "Los resultados solo se pueden copiar a una versión en borrador."
+
+#: apps/learning_outcomes/services.py:78
+msgid "The target version already has outcomes."
+msgstr "La versión de destino ya tiene resultados."
+
+#: apps/learning_outcomes/urls.py:211
+msgid "This parameter is required."
+msgstr "Este parámetro es obligatorio."
 
 #: apps/module_registry/services.py:28 apps/module_registry/services.py:44
 msgid "Unknown module."
@@ -721,19 +933,19 @@ msgstr "fecha de fin"
 msgid "current"
 msgstr "actual"
 
-#: apps/organization/serializers.py:49
-msgid "Use the reassign action to move a unit."
-msgstr "Use la acción de reasignación para mover una unidad."
-
 #: apps/organization/serializers.py:53
-msgid "The parent unit is inactive."
-msgstr "La unidad superior está inactiva."
-
-#: apps/organization/serializers.py
 msgid "Select an active unit type."
 msgstr "Seleccione un tipo de unidad activo."
 
-#: apps/organization/serializers.py:172
+#: apps/organization/serializers.py:56
+msgid "Use the reassign action to move a unit."
+msgstr "Use la acción de reasignación para mover una unidad."
+
+#: apps/organization/serializers.py:60
+msgid "The parent unit is inactive."
+msgstr "La unidad superior está inactiva."
+
+#: apps/organization/serializers.py:179
 msgid "The end date must be after the start date."
 msgstr "La fecha de fin debe ser posterior a la fecha de inicio."
 
@@ -852,271 +1064,275 @@ msgstr ""
 "Fecha prevista o real de radicación; determina la versión aplicable del "
 "marco."
 
-#: apps/quality_processes/models.py:110
+#: apps/quality_processes/models.py:112
 msgid "The pinned version is not published or the answer was provisional."
 msgstr "La versión fijada no está publicada o la respuesta fue provisional."
 
-#: apps/quality_processes/models.py:133
+#: apps/quality_processes/models.py:135
 msgid "external filing reference"
 msgstr "número de radicado"
 
-#: apps/quality_processes/models.py:205
+#: apps/quality_processes/models.py:187
+msgid "Continues a previous process"
+msgstr "Continúa un proceso anterior"
+
+#: apps/quality_processes/models.py:188
+msgid "Prepares a renewal"
+msgstr "Prepara una renovación"
+
+#: apps/quality_processes/models.py:189
+msgid "Uses as reference"
+msgstr "Usa como referencia"
+
+#: apps/quality_processes/models.py:245
 #, python-format
 msgid "The process is %(status)s; its content can no longer change."
 msgstr ""
 "El proceso está en estado %(status)s; su contenido ya no puede cambiar."
 
-#: apps/quality_processes/models.py:211
+#: apps/quality_processes/models.py:251
 msgid "Coordinator"
 msgstr "Coordinación"
 
-#: apps/quality_processes/models.py:212
+#: apps/quality_processes/models.py:252
 msgid "Committee member"
 msgstr "Integrante del comité"
 
-#: apps/quality_processes/models.py:213
+#: apps/quality_processes/models.py:253
 msgid "Evaluator"
 msgstr "Evaluador"
 
-#: apps/quality_processes/models.py:214
+#: apps/quality_processes/models.py:254
 msgid "Reviewer"
 msgstr "Revisor"
 
-#: apps/quality_processes/models.py:215
+#: apps/quality_processes/models.py:255
 msgid "Informant (students, graduates, employers…)"
 msgstr "Informante (estudiantes, egresados, empleadores…)"
 
-#: apps/quality_processes/models.py:216
+#: apps/quality_processes/models.py:256
 msgid "External peer"
 msgstr "Par externo"
 
-#: apps/quality_processes/models.py:254
+#: apps/quality_processes/models.py:294
 msgid "Not started"
 msgstr "Sin iniciar"
 
-#: apps/quality_processes/models.py:256
+#: apps/quality_processes/models.py:296
 msgid "Ready"
 msgstr "Listo"
 
-#: apps/quality_processes/models.py:257
+#: apps/quality_processes/models.py:297
 msgid "Not applicable"
 msgstr "No aplica"
 
-#: apps/quality_processes/models.py:307
+#: apps/quality_processes/models.py:347
 msgid "Strength"
 msgstr "Fortaleza"
 
-#: apps/quality_processes/models.py:308
+#: apps/quality_processes/models.py:348
 msgid "Weakness / improvement opportunity"
 msgstr "Debilidad / oportunidad de mejora"
 
-#: apps/quality_processes/models.py:309
+#: apps/quality_processes/models.py:349
 msgid "External recommendation"
 msgstr "Recomendación externa"
 
-#: apps/quality_processes/models.py:310
+#: apps/quality_processes/models.py:350
 msgid "Observation"
 msgstr "Observación"
 
-#: apps/quality_processes/models.py:315
+#: apps/quality_processes/models.py:355
 msgid "Peer visit"
 msgstr "Visita de pares"
 
-#: apps/quality_processes/models.py:316
+#: apps/quality_processes/models.py:356
 msgid "External decision"
 msgstr "Decisión externa"
 
-#: apps/quality_processes/models.py:362
+#: apps/quality_processes/models.py:402
 msgid "Granted"
 msgstr "Otorgado"
 
-#: apps/quality_processes/models.py:363
+#: apps/quality_processes/models.py:403
 msgid "Renewed"
 msgstr "Renovado"
 
-#: apps/quality_processes/models.py:364
+#: apps/quality_processes/models.py:404
 msgid "Denied"
 msgstr "Negado"
 
-#: apps/quality_processes/models.py:365
+#: apps/quality_processes/models.py:405
 msgid "Other (see notes)"
 msgstr "Otro (ver notas)"
 
-#: apps/quality_processes/serializers.py:172
+#: apps/quality_processes/serializers.py:223
 msgid "Explain why the requirement does not apply."
 msgstr "Explique por qué el requisito no aplica."
 
-#: apps/quality_processes/serializers.py:203
+#: apps/quality_processes/serializers.py:254
 msgid "The requirement belongs to another process."
 msgstr "El requisito pertenece a otro proceso."
 
-#: apps/quality_processes/serializers.py:207
+#: apps/quality_processes/serializers.py:258
 msgid "External recommendations are recorded with the decision."
 msgstr "Las recomendaciones externas se registran con la decisión."
 
-#: apps/quality_processes/services.py:88
+#: apps/quality_processes/services.py:90
 msgid "Accreditation and registration need the external procedure."
 msgstr "La acreditación y el registro calificado requieren el trámite externo."
 
-#: apps/quality_processes/services.py:92
+#: apps/quality_processes/services.py:94
 msgid "The procedure does not belong to this kind of process."
 msgstr "El trámite no corresponde a este tipo de proceso."
 
-#: apps/quality_processes/services.py:96
+#: apps/quality_processes/services.py:98
 msgid "Choose the academic program."
 msgstr "Elija el programa académico."
 
-#: apps/quality_processes/services.py:98
+#: apps/quality_processes/services.py:100
 msgid "An institutional process has no program."
 msgstr "Un proceso institucional no tiene programa."
 
 #: apps/quality_processes/services.py:108
-msgid "Choose the responsible unit."
-msgstr "Elija la unidad responsable."
-
-#: apps/quality_processes/models.py
-msgid "Continues a previous process"
-msgstr "Continúa un proceso anterior"
-
-#: apps/quality_processes/models.py
-msgid "Prepares a renewal"
-msgstr "Prepara una renovación"
-
-#: apps/quality_processes/models.py
-msgid "Uses as reference"
-msgstr "Usa como referencia"
-
-#: apps/quality_processes/services.py
 msgid "A previous process can only be selected once."
 msgstr "Un proceso anterior solo puede seleccionarse una vez."
 
-#: apps/quality_processes/services.py
+#: apps/quality_processes/services.py:115
 msgid "One or more selected processes do not exist."
 msgstr "Uno o más procesos seleccionados no existen."
 
-#: apps/quality_processes/services.py
+#: apps/quality_processes/services.py:119
 msgid "A process cannot refer to itself."
 msgstr "Un proceso no puede relacionarse consigo mismo."
 
-#: apps/quality_processes/services.py
+#: apps/quality_processes/services.py:124
 msgid "Only closed or archived processes can be linked as history."
-msgstr "Solo se pueden relacionar como historial procesos cerrados o archivados."
+msgstr ""
+"Solo se pueden relacionar como historial procesos cerrados o archivados."
 
-#: apps/quality_processes/services.py
+#: apps/quality_processes/services.py:137
 msgid "Previous processes must have the same institutional subject."
-msgstr "Los procesos anteriores deben corresponder al mismo sujeto institucional."
+msgstr ""
+"Los procesos anteriores deben corresponder al mismo sujeto institucional."
 
-#: apps/quality_processes/services.py
+#: apps/quality_processes/services.py:152
+#: apps/quality_processes/services.py:252
 msgid "Choose a valid relationship type."
 msgstr "Elija un tipo de relación válido."
 
-#: apps/quality_processes/services.py:135
-#: apps/quality_processes/services.py:252
+#: apps/quality_processes/services.py:185
+msgid "Choose the responsible unit."
+msgstr "Elija la unidad responsable."
+
+#: apps/quality_processes/services.py:222
+#: apps/quality_processes/services.py:250
+#: apps/quality_processes/services.py:365
 msgid "The process can no longer change."
 msgstr "El proceso ya no puede cambiar."
 
-#: apps/quality_processes/services.py:142
+#: apps/quality_processes/services.py:229
 msgid "The reference date decides the version; it is fixed now."
 msgstr "La fecha de referencia determina la versión; ya no puede cambiar."
 
-#: apps/quality_processes/services.py:171
+#: apps/quality_processes/services.py:284
 msgid "The version can only be chosen during draft or planning."
 msgstr "La versión solo puede elegirse en borrador o planeación."
 
-#: apps/quality_processes/services.py:173
+#: apps/quality_processes/services.py:286
 msgid "Requirements are already mapped from the current version."
 msgstr "Los requisitos ya se cargaron desde la versión actual."
 
-#: apps/quality_processes/services.py:185
+#: apps/quality_processes/services.py:298
 #, python-format
 msgid "Version pinned for quality process #%(id)s"
 msgstr "Versión fijada para el proceso de calidad #%(id)s"
 
-#: apps/quality_processes/services.py:192
+#: apps/quality_processes/services.py:305
 msgid "No version could be determined: choose one and explain why."
 msgstr "No fue posible determinar una versión: elija una y explique por qué."
 
-#: apps/quality_processes/services.py:196
+#: apps/quality_processes/services.py:309
 msgid "Explain why this version is used instead of the engine's answer."
 msgstr ""
 "Explique por qué se usa esta versión en lugar de la respuesta del motor."
 
-#: apps/quality_processes/services.py:220
+#: apps/quality_processes/services.py:333
 msgid "The evaluation model can no longer change."
 msgstr "El modelo de evaluación ya no puede cambiar."
 
-#: apps/quality_processes/services.py:223
+#: apps/quality_processes/services.py:336
 msgid "Only published evaluation models can be used."
 msgstr "Solo se pueden usar modelos de evaluación publicados."
 
-#: apps/quality_processes/services.py:229
+#: apps/quality_processes/services.py:342
 msgid "The model was built for a different framework version."
 msgstr "El modelo se construyó para otra versión del marco."
 
-#: apps/quality_processes/services.py:250
+#: apps/quality_processes/services.py:363
 msgid "Pin a framework version first."
 msgstr "Fije primero una versión del marco."
 
-#: apps/quality_processes/services.py:319
+#: apps/quality_processes/services.py:432
 msgid "Pin the framework version."
 msgstr "Fije la versión del marco."
 
-#: apps/quality_processes/services.py:321
+#: apps/quality_processes/services.py:434
 msgid "Name at least one coordinator."
 msgstr "Designe al menos una persona de coordinación."
 
-#: apps/quality_processes/services.py:324
+#: apps/quality_processes/services.py:437
 msgid "Map the requirements of the framework version."
 msgstr "Cargue los requisitos de la versión del marco."
 
-#: apps/quality_processes/services.py:327
+#: apps/quality_processes/services.py:440
 msgid "Close the evaluation first."
 msgstr "Cierre primero la evaluación."
 
-#: apps/quality_processes/services.py:334
+#: apps/quality_processes/services.py:447
 #, python-format
 msgid "%(count)s requirements are not ready or marked not applicable."
 msgstr "%(count)s requisitos no están listos o marcados como no aplicables."
 
-#: apps/quality_processes/services.py:338
+#: apps/quality_processes/services.py:451
 msgid "Record the strengths and weaknesses found."
 msgstr "Registre las fortalezas y debilidades encontradas."
 
-#: apps/quality_processes/services.py:342
+#: apps/quality_processes/services.py:455
 msgid "The framework version is provisional (not published or not validated)."
 msgstr "La versión del marco es provisional (no publicada o no validada)."
 
-#: apps/quality_processes/services.py:349
+#: apps/quality_processes/services.py:462
 msgid "Record the authority's decision."
 msgstr "Registre la decisión de la autoridad."
 
-#: apps/quality_processes/services.py:368
+#: apps/quality_processes/services.py:481
 #, python-format
 msgid "A process cannot go from %(from)s to %(to)s."
 msgstr "Un proceso no puede pasar de %(from)s a %(to)s."
 
-#: apps/quality_processes/services.py:373
+#: apps/quality_processes/services.py:486
 msgid "Explain why."
 msgstr "Explique el motivo."
 
-#: apps/quality_processes/services.py:380
+#: apps/quality_processes/services.py:493
 msgid "Record the filing date."
 msgstr "Registre la fecha de radicación."
 
-#: apps/quality_processes/services.py:417
+#: apps/quality_processes/services.py:530
 msgid "Only accreditation and registration processes have decisions."
 msgstr ""
 "Solo los procesos de acreditación y registro calificado tienen decisiones."
 
-#: apps/quality_processes/services.py:419
+#: apps/quality_processes/services.py:532
 msgid "Record the decision after the process was submitted."
 msgstr "Registre la decisión después de radicar el proceso."
 
-#: apps/quality_processes/services.py:421
+#: apps/quality_processes/services.py:534
 msgid "The decision is already recorded."
 msgstr "La decisión ya está registrada."
 
-#: apps/quality_processes/services.py:474
+#: apps/quality_processes/services.py:587
 msgid ""
 "Choose weaknesses or recommendations of this process that have no plan yet."
 msgstr ""
@@ -1520,153 +1736,3 @@ msgid "This record can only be changed while its parent is a draft."
 msgstr ""
 "Este registro solo puede modificarse mientras su elemento superior sea un "
 "borrador."
-
-#: apps/indicators/models.py
-msgid "Count"
-msgstr "Conteo"
-
-#: apps/indicators/models.py
-msgid "Percentage"
-msgstr "Porcentaje"
-
-#: apps/indicators/models.py
-msgid "Rate"
-msgstr "Tasa"
-
-#: apps/indicators/models.py
-msgid "Average"
-msgstr "Promedio"
-
-#: apps/indicators/models.py
-msgid "Ratio"
-msgstr "Razón"
-
-#: apps/indicators/models.py
-msgid "Currency"
-msgstr "Moneda"
-
-#: apps/indicators/models.py
-msgid "Monthly"
-msgstr "Mensual"
-
-#: apps/indicators/models.py
-msgid "Quarterly"
-msgstr "Trimestral"
-
-#: apps/indicators/models.py
-msgid "Semester"
-msgstr "Semestral"
-
-#: apps/indicators/models.py
-msgid "Annual"
-msgstr "Anual"
-
-#: apps/indicators/models.py
-msgid "Event-based"
-msgstr "Por evento"
-
-#: apps/indicators/models.py
-msgid "Retired"
-msgstr "Retirado"
-
-#: apps/indicators/models.py
-msgid "The responsible unit is inactive."
-msgstr "La unidad responsable está inactiva."
-
-#: apps/indicators/models.py
-msgid "Published or retired definitions cannot be edited."
-msgstr "Las definiciones publicadas o retiradas no se pueden editar."
-
-#: apps/indicators/models.py
-msgid "An observation cannot be overwritten; add a revision."
-msgstr "No se puede sobrescribir una observación; agregue una revisión."
-
-#: apps/indicators/models.py
-msgid "Indicator observations cannot be deleted."
-msgstr "No se pueden eliminar las observaciones de indicadores."
-
-#: apps/indicators/models.py
-msgid "Observation revisions cannot be modified."
-msgstr "No se pueden modificar las revisiones de observaciones."
-
-#: apps/indicators/models.py
-msgid "Observation revisions cannot be deleted."
-msgstr "No se pueden eliminar las revisiones de observaciones."
-
-#: apps/indicators/services.py
-msgid "Only draft indicator definitions can be edited."
-msgstr "Solo se pueden editar definiciones de indicadores en borrador."
-
-#: apps/indicators/services.py
-msgid "A new version can only start from the current published version."
-msgstr "Una nueva versión solo puede partir de la versión publicada vigente."
-
-#: apps/indicators/services.py apps/indicators/serializers.py
-msgid "Explain why a new version is needed."
-msgstr "Explique por qué se necesita una nueva versión."
-
-#: apps/indicators/services.py
-msgid "A draft version already exists for this indicator; edit or retire it first."
-msgstr ""
-"Ya existe una versión en borrador de este indicador; edítela o retírela "
-"primero."
-
-#: apps/indicators/services.py
-msgid "Only a draft indicator definition can be published."
-msgstr "Solo se puede publicar una definición de indicador en borrador."
-
-#: apps/indicators/services.py
-msgid "A new version must start after the current version."
-msgstr "Una nueva versión debe iniciar después de la versión vigente."
-
-#: apps/indicators/services.py
-msgid "Only the current published definition can be retired."
-msgstr "Solo se puede retirar la definición publicada vigente."
-
-#: apps/indicators/services.py
-msgid "Enter numerator and denominator, not a value."
-msgstr "Ingrese el numerador y el denominador, no un valor directo."
-
-#: apps/indicators/services.py
-msgid "This measurement needs both numerator and denominator."
-msgstr "Esta medición requiere numerador y denominador."
-
-#: apps/indicators/services.py
-msgid "The denominator must be greater than zero."
-msgstr "El denominador debe ser mayor que cero."
-
-#: apps/indicators/services.py
-msgid "Enter a value for this measurement type."
-msgstr "Ingrese un valor para este tipo de medición."
-
-#: apps/indicators/services.py
-msgid "This measurement type accepts a direct value only."
-msgstr "Este tipo de medición solo acepta un valor directo."
-
-#: apps/indicators/services.py
-msgid "A count cannot be negative."
-msgstr "Un conteo no puede ser negativo."
-
-#: apps/indicators/services.py
-msgid "Observations require a current published definition."
-msgstr "Las observaciones requieren una definición publicada vigente."
-
-#: apps/indicators/services.py
-msgid "The unit is outside the indicator scope."
-msgstr "La unidad está fuera del alcance del indicador."
-
-#: apps/indicators/services.py
-msgid "An observation already exists for this definition, period and unit."
-msgstr "Ya existe una observación para esta definición, periodo y unidad."
-
-#: apps/indicators/serializers.py
-msgid "Enter the period this observation represents."
-msgstr "Ingrese el periodo que representa esta observación."
-
-#: apps/indicators/serializers.py
-msgid "Describe the source of this observation."
-msgstr "Describa la fuente de esta observación."
-
-#: apps/indicators/serializers.py
-msgid "Describe the source for this revision."
-msgstr "Describa la fuente de esta revisión."

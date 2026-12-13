@@ -8,6 +8,7 @@ import { useFormatters } from "@/shared/i18n/format";
 import { KINDS, QUALITY } from "./api";
 import ProcessDetail from "./ProcessDetail";
 import ProcessCreateWizard from "./ProcessCreateWizard";
+import { PageHeader, StatusTag } from "@/design-system";
 
 export default function QualityPage() {
   const { t } = useTranslation("quality");
@@ -20,8 +21,7 @@ export default function QualityPage() {
 
   return (
     <>
-      <h1>{t("title")}</h1>
-      <p className="muted">{t("intro")}</p>
+      <PageHeader title={t("title")} description={t("intro")} />
       <div role="tablist" aria-label={t("title")} className="tabs">
         {KINDS.map((k) => (
           <button
@@ -72,7 +72,9 @@ export default function QualityPage() {
           {
             key: "status",
             label: t("columns.status"),
-            render: (row) => t(`status.${display(row.status)}`),
+            render: (row) => (
+              <StatusTag status={display(row.status)} label={t(`status.${display(row.status)}`)} />
+            ),
           },
           { key: "framework_version_label", label: t("columns.version") },
           {

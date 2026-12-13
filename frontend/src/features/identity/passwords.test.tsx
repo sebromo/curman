@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import App from "@/app/App";
-import { anonymousSession, mockApi, readyHealth, sessionFor } from "@/test/mockApi";
+import { anonymousSession, mockApi, readyHealth, sessionFor, findAlert } from "@/test/mockApi";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -60,7 +60,7 @@ describe("password flows", () => {
     await user.type(await screen.findByLabelText("Nueva contraseña"), "Strong-pass-123");
     await user.type(screen.getByLabelText("Confirmar nueva contraseña"), "Different-123");
     await user.click(screen.getByRole("button", { name: "Guardar contraseña" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Las contraseñas no coinciden.");
+    expect(await findAlert("Las contraseñas no coinciden.")).toBeVisible();
     expect(fetchMock.mock.calls.some(([path]) => path.includes("password-reset"))).toBe(false);
   });
 
@@ -85,7 +85,7 @@ describe("password flows", () => {
   it("explains an incomplete reset link", async () => {
     mockApi({ "GET /api/v1/auth/session/": () => ({ body: anonymousSession }) });
     renderAt("/reset-password");
-    expect(await screen.findByRole("alert")).toHaveTextContent("El enlace no es válido.");
+    expect(await findAlert("El enlace no es válido.")).toBeVisible();
   });
 
   it("lets a signed-in user change their password and shows server errors", async () => {
@@ -109,9 +109,7 @@ describe("password flows", () => {
     await user.type(screen.getByLabelText("Nueva contraseña"), "Strong-pass-123");
     await user.type(screen.getByLabelText("Confirmar nueva contraseña"), "Strong-pass-123");
     await user.click(screen.getByRole("button", { name: "Cambiar contraseña" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "La contraseña actual es incorrecta.",
-    );
+    expect(await findAlert("La contraseña actual es incorrecta.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Cambiar contraseña" }));
     expect(await screen.findByRole("status")).toHaveTextContent("La contraseña se cambió.");
   });

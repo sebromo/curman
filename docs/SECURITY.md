@@ -55,6 +55,14 @@ public origin while e-mail reset is on. They enable secure cookies, HSTS and HTT
 `CURMAN_ALLOW_INSECURE_HTTP=true` (local trials only). Uploaded files are stored privately and
 served only through authorized endpoints. API errors never include stack traces or SQL.
 
+The Nginx container (`docker/nginx/`) sends `X-Content-Type-Options`, `X-Frame-Options: DENY`,
+`Referrer-Policy` and a restrictive `Permissions-Policy` on every response, from a shared snippet
+included in each `location` (an `add_header` inside a location would otherwise drop the
+server-level ones). The single-page application additionally gets a Content Security Policy
+(`docker/nginx/spa-csp.conf`): only same-origin scripts, styles, fonts, images (plus `data:`) and
+API calls; no inline scripts; no framing. The proxied Django admin is excluded from that CSP
+because it uses inline scripts. HSTS is set by Django in production.
+
 ## Evidence uploads
 
 Every upload passes `apps/evidence/services.validate_upload`: extension allow-list

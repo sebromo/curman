@@ -10,3 +10,8 @@ CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=["http://
 if not EMAIL_HOST_CONFIGURED:
     MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
     PASSWORD_RESET_ENABLED = True
+
+# The threaded development server starts a thread per request; with persistent connections each
+# thread keeps its own idle connection open until PostgreSQL runs out of slots ("too many
+# clients"). Close connections after every request in development.
+DATABASES["default"]["CONN_MAX_AGE"] = 0  # noqa: F405

@@ -77,6 +77,81 @@ class CopySummarySerializer(serializers.Serializer[None]):
     skipped = serializers.ListField(child=serializers.CharField())
 
 
+class CoverageTotalsSerializer(serializers.Serializer[None]):
+    raps = serializers.IntegerField()
+    raas = serializers.IntegerField()
+    mappings = serializers.IntegerField()
+
+
+class CoverageSerializer(serializers.Serializer[None]):
+    matrix = serializers.DictField(child=serializers.DictField(child=serializers.CharField()))
+    unmapped_raps = serializers.ListField(child=serializers.CharField())
+    unmapped_raas = serializers.ListField(child=serializers.CharField())
+    courses_without_raa = serializers.ListField(child=serializers.CharField())
+    rap_support = serializers.DictField(child=serializers.IntegerField())
+    single_support_raps = serializers.ListField(child=serializers.CharField())
+    totals = CoverageTotalsSerializer()
+
+
+class AssessmentRowSerializer(serializers.Serializer[None]):
+    period = serializers.CharField()
+    method = serializers.CharField()
+    result = serializers.CharField(allow_null=True)
+    students_assessed = serializers.IntegerField(allow_null=True)
+    students_achieved = serializers.IntegerField(allow_null=True)
+    achievement_rate = serializers.FloatField(allow_null=True)
+
+
+class AchievementRowSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    code = serializers.CharField()
+    kind = serializers.CharField()
+    course = serializers.CharField(allow_null=True)
+    target = serializers.CharField(allow_null=True)
+    history = AssessmentRowSerializer(many=True)
+    latest = AssessmentRowSerializer(allow_null=True)
+    met = serializers.BooleanField(allow_null=True)
+    indicative_from_raa = serializers.CharField(allow_null=True)
+
+
+class AchievementSummarySerializer(serializers.Serializer[None]):
+    assessed = serializers.IntegerField()
+    not_assessed = serializers.ListField(child=serializers.CharField())
+    below_target = serializers.ListField(child=serializers.CharField())
+    without_target = serializers.ListField(child=serializers.CharField())
+
+
+class AchievementSerializer(serializers.Serializer[None]):
+    outcomes = AchievementRowSerializer(many=True)
+    summary = AchievementSummarySerializer()
+
+
+class TraceAlignmentSerializer(serializers.Serializer[None]):
+    node = serializers.CharField()
+    name = serializers.CharField()
+    framework = serializers.CharField()
+    verification_status = serializers.CharField()
+
+
+class TraceSupportSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    course = serializers.CharField(allow_null=True)
+    course_name = serializers.CharField(allow_null=True)
+    level = serializers.CharField()
+    alignments = TraceAlignmentSerializer(many=True)
+    latest = AssessmentRowSerializer(allow_null=True)
+    evidence = serializers.IntegerField()
+
+
+class TraceRowSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    description = serializers.CharField()
+    alignments = TraceAlignmentSerializer(many=True)
+    latest = AssessmentRowSerializer(allow_null=True)
+    evidence = serializers.IntegerField()
+    supporting = TraceSupportSerializer(many=True)
+
+
 class MappingSerializer(serializers.ModelSerializer[OutcomeMapping]):
     class Meta:
         model = OutcomeMapping
@@ -109,6 +184,7 @@ class LevelViewSet(ScopedViewSet):
     module_code = MODULE
     queryset = ContributionLevel.objects.all()
     serializer_class = LevelSerializer
+    filter_fields = ("is_active",)
 
 
 class OutcomeViewSet(ScopedViewSet):
@@ -141,7 +217,7 @@ class OutcomeViewSet(ScopedViewSet):
 
     @extend_schema(
         parameters=[OpenApiParameter("curriculum_version", int, required=True)],
-        responses={200: {"type": "object"}},
+        responses=CoverageSerializer,
     )
     @action(detail=False, methods=["get"])
     def coverage(self, request: Request) -> Response:
@@ -149,7 +225,7 @@ class OutcomeViewSet(ScopedViewSet):
 
     @extend_schema(
         parameters=[OpenApiParameter("curriculum_version", int, required=True)],
-        responses={200: {"type": "object"}},
+        responses=AchievementSerializer,
     )
     @action(detail=False, methods=["get"])
     def achievement(self, request: Request) -> Response:
@@ -157,9 +233,9 @@ class OutcomeViewSet(ScopedViewSet):
 
     @extend_schema(
         parameters=[OpenApiParameter("curriculum_version", int, required=True)],
-        responses={200: {"type": "array", "items": {"type": "object"}}},
+        responses=TraceRowSerializer(many=True),
     )
-    @action(detail=False, methods=["get"])
+    @action(detail=False, methods=["get"], pagination_class=None)
     def traceability(self, request: Request) -> Response:
         return Response(selectors.traceability(self._version(request).pk))
 
@@ -205,7 +281,7 @@ class AssessmentViewSet(ScopedViewSet):
     )
     serializer_class = AssessmentSerializer
     unit_field = "outcome__curriculum_version__program__unit"
-    filter_fields = ("outcome", "period")
+    filter_fields = ("outcome", "period", "outcome__curriculum_version")
 
     def perform_create(self, serializer: Any) -> None:
         d = serializer.validated_data

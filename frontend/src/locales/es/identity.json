@@ -36,7 +36,9 @@
     "confirm": "Confirmar nueva contraseña",
     "changeTitle": "Cambiar contraseña",
     "submit": "Cambiar contraseña",
-    "changed": "La contraseña se cambió."
+    "changed": "La contraseña se cambió.",
+    "show": "Mostrar contraseña",
+    "hide": "Ocultar contraseña"
   },
   "account": {
     "title": "Mi cuenta"

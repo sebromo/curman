@@ -5,6 +5,7 @@ import type { FieldOption } from "@/shared/components/ResourceList";
 import { apiRequest } from "@/shared/api/client";
 
 import UnitTypesPanel from "./UnitTypesPanel";
+import { PageHeader } from "@/design-system";
 
 const PERSON_TYPES = [
   "teacher",
@@ -34,7 +35,7 @@ export default function OrganizationPage() {
 
   return (
     <>
-      <h1>{t("title")}</h1>
+      <PageHeader title={t("title")} />
       <UnitTypesPanel />
       <ResourceList
         title={t("sections.units")}

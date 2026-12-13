@@ -36,7 +36,9 @@
     "confirm": "Confirm new password",
     "changeTitle": "Change password",
     "submit": "Change password",
-    "changed": "The password was changed."
+    "changed": "The password was changed.",
+    "show": "Show password",
+    "hide": "Hide password"
   },
   "account": {
     "title": "My account"

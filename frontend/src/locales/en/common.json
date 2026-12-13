@@ -24,7 +24,17 @@
     "regulatory": "Regulatory framework",
     "account": "My account",
     "quality": "Quality processes",
-    "indicators": "Indicators"
+    "indicators": "Indicators",
+    "outcomes": "Learning outcomes",
+    "breadcrumb": "Breadcrumb",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "groups": {
+      "quality": "Quality and self-evaluation",
+      "academic": "Academic",
+      "reference": "Regulatory references",
+      "administration": "Administration"
+    }
   },
   "status": {
     "loading": "Loading…"
@@ -45,10 +55,35 @@
     "no": "No",
     "actions": "Actions",
     "count_one": "{{count}} record",
-    "count_other": "{{count}} records"
+    "count_other": "{{count}} records",
+    "itemsPerPage": "Items per page:",
+    "pageRange": "of {{total}} pages",
+    "itemRange": "{{min}}–{{max}} of {{total}}",
+    "pageNumber": "Page number",
+    "saving": "Saving…",
+    "confirmTitle": "Confirm action",
+    "created": "Record created.",
+    "fieldErrors": "Check the highlighted fields.",
+    "required": "This field is required.",
+    "requiredLegend": "Fields marked with * are required."
   },
   "access": {
     "forbiddenTitle": "Access unavailable",
     "forbiddenText": "The module is disabled or you do not have permission to access this section."
+  },
+  "dialog": {
+    "close": "Close",
+    "confirm": "Confirm"
+  },
+  "notice": {
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information",
+    "success": "Success"
+  },
+  "confirm": {
+    "publish": "Publish “{{name}}”? Once published it cannot be changed; later changes need a new version.",
+    "closeEvaluation": "Close this evaluation? Its scores will be fixed and can no longer be changed.",
+    "retire": "Retire “{{name}}”? It will no longer be available for new measurements; its history is kept."
   }
 }

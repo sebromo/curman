@@ -15,13 +15,15 @@ backend/
   apps/
     identity/ audit/ module_registry/ organization/ access_control/
     regulatory_framework/ evidence/ evaluation_engine/ curriculum/   (regulatory data in regulatory_framework/data/)
-    learning_outcomes/ improvement_plans/   (see docs/MODULES.md)
+    learning_outcomes/ improvement_plans/ quality_processes/ indicators/   (see docs/MODULES.md)
   locale/es/       Spanish message catalog (.po committed, .mo built)
 frontend/src/
-  app/             routing, layout, language switcher
-  shared/          API client, generated API types, i18n and formatting
+  app/             routing, application shell (Carbon UI Shell), navigation, language switcher
+  design-system/   CurMan Design System on IBM Carbon: theme, tokens, styles, shared UI components
+  shared/          API client, generated API types, i18n and formatting, ResourceList
   features/        identity, home, organization, regulatory, evidence, evaluation-engine,
-                   curriculum, improvement-plans, administration (module toggles, roles, audit)
+                   curriculum, learning-outcomes, quality, indicators, improvement-plans,
+                   administration (module toggles, roles, audit)
   locales/{es,en}/ translation resources, one JSON file per module
 docker/            Nginx config, PostgreSQL init script
 openapi/schema.yaml   generated API contract
@@ -54,6 +56,8 @@ requests; login itself is CSRF-protected.
 Feature folders own screens and API calls; `shared/` has only reusable pieces. Routes are
 lazy-loaded. All text comes from translation keys and all value formatting from
 `shared/i18n/format.ts`. Strict TypeScript, ESLint with `i18next/no-literal-string`.
+Screens are built from the CurMan Design System (IBM Carbon); see
+[`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md).
 
 ## Deployment
 
@@ -100,11 +104,13 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
   dependent modules. No export view for disabled modules.
 - Audit trail is protected by ORM guards and a database trigger, not cryptographically; the
   database owner could drop the trigger. Only create/update and key service operations are audited.
-- No notifications, reporting/exports, surveys, indicators, integrations, backup scripts or
-  structured JSON logging (logs carry the request id).
+- No notifications, reporting/exports, surveys, SIS/LMS integrations, meetings/activities,
+  backup scripts or structured JSON logging (logs carry the request id).
 - Regulatory content: a baseline dataset (instruments, CNA factors, transition rules) is bundled,
-  pending validation and loaded only on request; processes (self-evaluation, accreditation,
-  registration) are not implemented, so nothing pins a framework version yet except
-  `EvaluationModel.framework_version`. The applicability engine reports, but never changes, a pin.
-- Frontend screens are generic list/create views per module (search, pagination, key actions);
-  there are no detail screens, matrices or dashboards beyond the improvement-plan summary.
+  pending validation and loaded only on request. Quality processes (`quality_processes`) and
+  `EvaluationModel` pin the framework version they use; the applicability engine reports, but
+  never changes, a pin.
+- Most frontend screens are list/create views per module (search, pagination, key actions), with
+  detail screens for quality processes, evaluations and indicators. The home page shows scoped
+  counts only; there are no analytical dashboards, matrices or exports. Some feature panels still
+  use native form controls themed with Carbon tokens rather than Carbon components.
