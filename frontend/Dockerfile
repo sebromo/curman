@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /build
 # Carbon packages ship an IBM telemetry collector; CurMan opts out (see docs/DESIGN-SYSTEM.md).
 ENV IBM_TELEMETRY_DISABLED=true
