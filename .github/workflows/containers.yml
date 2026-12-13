@@ -1,0 +1,123 @@
+# Deployment quality: lints the Dockerfiles, builds the production images exactly as Compose does,
+# scans them for vulnerabilities and runs the whole stack (db, migrate, app, web) as a smoke test.
+# Throwaway secrets are generated per run; nothing is pushed or deployed.
+name: Containers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 6 * * 1" # Mondays 06:41 UTC: catches new base-image CVEs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: containers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hadolint:
+    name: Dockerfile lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        dockerfile: [backend/Dockerfile, frontend/Dockerfile]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          dockerfile: ${{ matrix.dockerfile }}
+          failure-threshold: warning
+          config: .hadolint.yaml
+
+  smoke:
+    name: Build, scan and smoke-test the stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    env:
+      COMPOSE_PROJECT_NAME: curman-ci
+      IBM_TELEMETRY_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create a throwaway .env for local HTTP
+        run: |
+          bash scripts/setup-env.sh
+          sed -i 's|^CURMAN_ALLOW_INSECURE_HTTP=.*|CURMAN_ALLOW_INSECURE_HTTP=true|' .env
+      - name: Build production images
+        run: docker compose build
+      - name: Start the stack and wait for health checks
+        run: docker compose up -d --wait --wait-timeout 240
+      - name: Smoke checks through Nginx
+        run: |
+          set -euo pipefail
+          base="http://localhost:$(grep -E '^CURMAN_HTTP_PORT=' .env | cut -d= -f2)"
+          expect() { # expect <status> <path>
+            got=$(curl -s -o /dev/null -w '%{http_code}' "$base$2")
+            echo "$2 -> $got (expected $1)"
+            [ "$got" = "$1" ]
+          }
+          expect 200 /nginx-health
+          expect 200 /api/health/
+          expect 200 /api/health/ready/
+          expect 200 /api/v1/auth/session/
+          expect 200 /
+          expect 200 /administration    # SPA fallback for client-side routes
+          expect 403 /api/v1/modules/   # protected API refuses anonymous callers
+          expect 403 /api/v1/audit/
+          headers=$(curl -sI "$base/")
+          for h in content-security-policy x-content-type-options x-frame-options referrer-policy; do
+            grep -qi "^$h:" <<<"$headers" || { echo "missing header: $h" >&2; exit 1; }
+          done
+      - name: Migrations are idempotent and complete in the image
+        run: |
+          docker compose run --rm --no-deps migrate
+          docker compose exec -T app python manage.py makemigrations --check --dry-run
+      - name: Django deployment checks with HTTPS production settings
+        # HSTS preload (W021) is an explicit operator opt-in, so it is the one tolerated warning.
+        run: |
+          set -euo pipefail
+          out=$(docker run --rm --network none \
+            -e DJANGO_SETTINGS_MODULE=config.settings.production \
+            -e DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(64))')" \
+            -e DJANGO_ALLOWED_HOSTS=ci.invalid \
+            -e DJANGO_CSRF_TRUSTED_ORIGINS=https://ci.invalid \
+            -e CURMAN_PUBLIC_ORIGIN=https://ci.invalid \
+            -e CURMAN_DB_PASSWORD=unused \
+            curman-app:local python manage.py check --deploy --fail-level ERROR 2>&1)
+          echo "$out"
+          if grep -E '\(\S+\.[EW][0-9]+\)' <<<"$out" | grep -v 'security.W021'; then
+            echo "Unexpected deployment check findings" >&2; exit 1
+          fi
+      - name: Service logs
+        if: always()
+        run: docker compose logs --no-color --timestamps
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
+      - name: Scan the app image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: curman-app:local
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Scan the web image
+        if: always()
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: curman-web:local
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"

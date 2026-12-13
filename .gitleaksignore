@@ -1,0 +1,8 @@
+# Reviewed gitleaks false positives (fingerprints). Add an entry only after checking it.
+# Regulatory document keys in the CNA/MEN baseline, such as "decreto-1427-2025":
+10696e769b7fb0b353eb7b53092fef2a35fbb1c4:backend/apps/regulatory_framework/data/baseline-co.json:generic-api-key:96
+10696e769b7fb0b353eb7b53092fef2a35fbb1c4:backend/apps/regulatory_framework/data/baseline-co.json:generic-api-key:129
+10696e769b7fb0b353eb7b53092fef2a35fbb1c4:backend/apps/regulatory_framework/data/baseline-co.json:generic-api-key:162
+10696e769b7fb0b353eb7b53092fef2a35fbb1c4:backend/apps/regulatory_framework/data/baseline-co.json:generic-api-key:253
+# Test fixture password in a component test:
+95d361c0cba6c0612c7e5c8e100f9bfc40f22eb6:frontend/src/features/identity/passwords.test.tsx:generic-api-key:82

@@ -1,0 +1,43 @@
+# Weekly dependency update pull requests. Each one runs ci.yml, quality.yml, security.yml and
+# containers.yml before it can be merged.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      python-dev:
+        dependency-type: development
+      python-runtime:
+        dependency-type: production
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly, day: monday }
+    ignore:
+      # AGENTS.md: TypeScript stays on 6.0.x until typescript-eslint supports 7.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+    groups:
+      frontend-dev:
+        dependency-type: development
+        update-types: [minor, patch]
+      frontend-runtime:
+        dependency-type: production
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories: [/backend, /frontend]
+    schedule: { interval: weekly, day: monday }
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: weekly, day: monday }

@@ -1,0 +1,5 @@
+# Dockerfile lint configuration (used by .github/workflows/containers.yml).
+ignored:
+  # Debian apt package versions rotate with security updates; pinning them breaks rebuilds.
+  # The base image tag and the weekly image scan cover this instead.
+  - DL3008

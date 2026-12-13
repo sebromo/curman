@@ -139,8 +139,21 @@ periodically on a non-production host.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs `scripts/check.sh` on pushes to `main` and on pull requests, with a
-PostgreSQL 18 service container. It needs no secrets and does not deploy.
+Four GitHub Actions workflows run on pushes to `main` and on pull requests. None needs secrets
+beyond the automatic `GITHUB_TOKEN`, and none deploys or pushes images. Third-party actions are
+pinned to commit SHAs; Dependabot (`.github/dependabot.yml`) proposes weekly updates for uv, npm,
+GitHub Actions and Docker base images (TypeScript is held at 6.0.x, see `AGENTS.md`).
+
+| Workflow | What it checks |
+| --- | --- |
+| `ci.yml` | `scripts/check.sh` against a PostgreSQL 18 service container: the gates every change must pass locally too. |
+| `quality.yml` | Backend branch coverage (summary in the run page, `coverage.xml` artifact; no minimum yet); on pull requests, that no existing migration was modified, renamed or deleted; `actionlint` and `zizmor` on the workflows. |
+| `security.yml` | CodeQL (`security-extended`) for Python, TypeScript and the workflows; `pip-audit` on `uv.lock`; `npm audit` (high/critical advisories in production dependencies fail, dev dependencies are reported); gitleaks over the full history; dependency review of new dependencies on pull requests. Also weekly. |
+| `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). Also weekly. |
+
+Reviewed false positives are recorded in `.gitleaksignore` (by fingerprint) and `.hadolint.yaml`;
+add to them only after checking each finding. The `--deploy` check tolerates only
+`security.W021` (HSTS preload is an operator opt-in).
 
 ## Known limitations
 
