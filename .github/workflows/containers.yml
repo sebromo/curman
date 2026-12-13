@@ -84,6 +84,19 @@ jobs:
         run: |
           docker compose run --rm --no-deps migrate
           docker compose exec -T app python manage.py makemigrations --check --dry-run
+      - name: Backup, verification and restore drill
+        # Backs up the running stack (backup.sh verifies the backup), restores it into the same
+        # throwaway project and checks that the application is ready again.
+        run: |
+          set -euo pipefail
+          CURMAN_COMPOSE_PROJECT="$COMPOSE_PROJECT_NAME" bash scripts/backup.sh "$RUNNER_TEMP/backups"
+          backup=$(find "$RUNNER_TEMP/backups" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          bash scripts/verify-backup.sh "$backup" --max-age-hours 1
+          CURMAN_COMPOSE_PROJECT="$COMPOSE_PROJECT_NAME" \
+            bash scripts/restore.sh "$backup" --confirm "$COMPOSE_PROJECT_NAME"
+          docker compose up -d --wait --wait-timeout 240
+          base="http://localhost:$(grep -E '^CURMAN_HTTP_PORT=' .env | cut -d= -f2)"
+          curl --fail --silent --show-error "$base/api/health/ready/"
       - name: Django deployment checks with HTTPS production settings
         # HSTS preload (W021) is an explicit operator opt-in, so it is the one tolerated warning.
         run: |

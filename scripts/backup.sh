@@ -46,5 +46,9 @@ compose exec -T db pg_restore --list < "$OUT/database.dump" > /dev/null
 } > "$OUT/manifest.txt"
 
 (cd "$OUT" && sha256sum database.dump private-files.tar.gz manifest.txt > SHA256SUMS)
+
+# Integrity and database <-> files consistency, using the deployment's own pg_restore.
+CURMAN_PG_RESTORE="docker compose -p $PROJECT -f $FILE exec -T db pg_restore" \
+  "$ROOT/scripts/verify-backup.sh" "$OUT"
 echo "Backup complete:"
 ls -l "$OUT"

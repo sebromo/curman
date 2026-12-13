@@ -136,7 +136,23 @@ E-mail is optional: without `CURMAN_EMAIL_HOST` notifications stay in the applic
 by Git), a `pg_dump` custom-format database dump, a tarball of the private evidence volume, a
 manifest (commit, PostgreSQL version, latest migrations) and SHA-256 checksums. It only reads
 from the running deployment. Backups contain personal data: encrypt them, keep a copy off the
-host, restrict access and apply the institution's retention policy.
+host, restrict access and apply the institution's retention policy. Each backup is verified
+right after it is written (below); a backup that fails verification makes the script exit non-zero.
+
+`scripts/verify-backup.sh BACKUP_DIR [--max-age-hours N]` checks a backup without touching any
+deployment: the expected files and exactly those are covered by `SHA256SUMS`, every checksum
+matches, the manifest is complete, the dump is a custom-format archive `pg_restore` can list, the
+private-files tarball is readable, and every stored file the database references (evidence
+versions, regulatory source documents) is present in the tarball. `--max-age-hours` turns it into
+a backup-age check for the institution's scheduler or monitoring (exit 1 when the newest backup is
+older). It uses a local `pg_restore` that can read the dump, or `CURMAN_PG_RESTORE`, or a
+throwaway `postgres:18-alpine` container without network. Run it on the off-host copy too: a
+backup is only known to be intact where it was verified. Passing verification does not prove
+recoverability; only a restore drill does.
+
+Recovery point and recovery time objectives (RPO/RTO), backup frequency, encryption, storage
+location and retention are institutional decisions; CurMan does not set them. The backup
+frequency bounds the achievable RPO, and the restore drill below measures the achievable RTO.
 
 `scripts/restore.sh BACKUP_DIR --confirm <project>` verifies the checksums, loads the dump into a
 staging database, then swaps it in. It is non-destructive: the previous database is kept as
