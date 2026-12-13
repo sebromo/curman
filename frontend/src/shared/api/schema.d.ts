@@ -4000,6 +4000,74 @@ export interface paths {
         patch: operations["v1_quality_requirements_partial_update"];
         trace?: never;
     };
+    "/api/v1/regulatory/documents/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Source documents are added through the instrument and never edited or deleted. */
+        get: operations["v1_regulatory_documents_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/documents/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Source documents are added through the instrument and never edited or deleted. */
+        get: operations["v1_regulatory_documents_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/documents/{id}/download/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Source documents are added through the instrument and never edited or deleted. */
+        get: operations["v1_regulatory_documents_download_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/regulatory/documents/{id}/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Source documents are added through the instrument and never edited or deleted. */
+        post: operations["v1_regulatory_documents_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/regulatory/frameworks/": {
         parameters: {
             query?: never;
@@ -4104,6 +4172,23 @@ export interface paths {
         head?: never;
         /** @description Create/update through ``editorial.save_content`` (permission, re-validation, audit). */
         patch: operations["v1_regulatory_instruments_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/regulatory/instruments/{id}/documents/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Upload a copy of the instrument's text (stored privately with its checksum). */
+        post: operations["v1_regulatory_instruments_documents_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/regulatory/instruments/{id}/verify/": {
@@ -6009,6 +6094,9 @@ export interface components {
          * @enum {string}
          */
         DocumentTypeEnum: "law" | "decree" | "resolution" | "agreement" | "circular" | "guideline" | "other";
+        DocumentVerificationRequest: {
+            notes: string;
+        };
         /**
          * @description * `cna` - CNA - Acreditación de alta calidad
          *     * `men` - MEN - Registro calificado
@@ -6872,6 +6960,43 @@ export interface components {
             primary_color?: string;
             /** Color secundario */
             secondary_color?: string;
+        };
+        InstrumentDocument: {
+            readonly id: number;
+            readonly instrument: number;
+            readonly original_filename: string;
+            readonly content_type: string;
+            readonly size: number;
+            readonly sha256: string;
+            /** Obtained from */
+            readonly access_kind: components["schemas"]["AccessKindEnum"];
+            readonly is_official_copy: boolean;
+            readonly publisher: string;
+            /** Format: uri */
+            readonly source_url: string;
+            /** Format: date */
+            readonly accessed_on: string;
+            readonly notes: string;
+            readonly uploaded_by: number;
+            readonly uploaded_by_name: string;
+            /** Format: date-time */
+            readonly uploaded_at: string;
+            readonly verified_by: number | null;
+            readonly verified_by_name: string | null;
+            /** Format: date-time */
+            readonly verified_at: string | null;
+            readonly verification_notes: string;
+        };
+        InstrumentDocumentUploadRequest: {
+            /** Format: binary */
+            file: string;
+            access_kind: components["schemas"]["AccessKindEnum"];
+            publisher: string;
+            source_url?: string;
+            /** Format: date */
+            accessed_on: string;
+            /** @default  */
+            notes: string;
         };
         InstrumentRelation: {
             readonly id: number;
@@ -7999,6 +8124,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["IndividualAssessment"][];
+        };
+        PaginatedInstrumentDocumentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["InstrumentDocument"][];
         };
         PaginatedLevelList: {
             /** @example 123 */
@@ -9991,6 +10131,7 @@ export interface components {
              */
             provenance_notes?: string;
             readonly sources: components["schemas"]["InstrumentSource"][];
+            readonly documents: components["schemas"]["InstrumentDocument"][];
             readonly outgoing_relations: components["schemas"]["InstrumentRelation"][];
             readonly incoming_relations: components["schemas"]["InstrumentRelation"][];
         };
@@ -19129,6 +19270,100 @@ export interface operations {
             };
         };
     };
+    v1_regulatory_documents_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedInstrumentDocumentList"];
+                };
+            };
+        };
+    };
+    v1_regulatory_documents_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este instrument document. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentDocument"];
+                };
+            };
+        };
+    };
+    v1_regulatory_documents_download_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este instrument document. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    v1_regulatory_documents_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este instrument document. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocumentVerificationRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentDocument"];
+                };
+            };
+        };
+    };
     v1_regulatory_frameworks_list: {
         parameters: {
             query?: {
@@ -19413,6 +19648,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RegulatoryInstrument"];
+                };
+            };
+        };
+    };
+    v1_regulatory_instruments_documents_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este regulatory instrument. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["InstrumentDocumentUploadRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentDocument"];
                 };
             };
         };

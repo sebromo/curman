@@ -12,6 +12,7 @@ from apps.regulatory_framework.models import (
     RegulatoryInstrument,
     VerificationStatus,
 )
+from apps.regulatory_framework.tests.helpers import establish_source
 
 
 @pytest.fixture
@@ -48,16 +49,16 @@ def draft_version(framework: RegulatoryFramework) -> FrameworkVersion:
         effective_from=datetime.date(2026, 1, 1),
         verification_status=VerificationStatus.INSTITUTIONALLY_VALIDATED,
     )
-    version.instruments.add(
-        RegulatoryInstrument.objects.create(
-            issuing_authority="Autoridad validada",
-            document_type="agreement",
-            number="99",
-            year=2025,
-            official_name="Fuente validada",
-            verification_status=VerificationStatus.INSTITUTIONALLY_VALIDATED,
-        )
+    source = RegulatoryInstrument.objects.create(
+        issuing_authority="Autoridad validada",
+        document_type="agreement",
+        number="99",
+        year=2025,
+        official_name="Fuente validada",
+        verification_status=VerificationStatus.INSTITUTIONALLY_VALIDATED,
     )
+    establish_source(source)
+    version.instruments.add(source)
     return version
 
 

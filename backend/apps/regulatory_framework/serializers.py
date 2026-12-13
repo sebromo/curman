@@ -3,12 +3,14 @@ from typing import Any
 from rest_framework import serializers
 
 from .models import (
+    AccessKind,
     ApplicabilityRule,
     DateBasis,
     FrameworkNode,
     FrameworkNodeType,
     FrameworkVersion,
     ImportBatch,
+    InstrumentDocument,
     InstrumentRelation,
     InstrumentSource,
     ProcessType,
@@ -27,6 +29,52 @@ class InstrumentSourceSerializer(serializers.ModelSerializer[InstrumentSource]):
     class Meta:
         model = InstrumentSource
         fields = ["id", "url", "publisher", "access_kind", "accessed_on", "notes"]
+
+
+class InstrumentDocumentSerializer(serializers.ModelSerializer[InstrumentDocument]):
+    uploaded_by_name = serializers.CharField(source="uploaded_by.__str__", read_only=True)
+    verified_by_name = serializers.CharField(
+        source="verified_by.__str__", read_only=True, allow_null=True, default=None
+    )
+    is_official_copy = serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = InstrumentDocument
+        fields = [
+            "id",
+            "instrument",
+            "original_filename",
+            "content_type",
+            "size",
+            "sha256",
+            "access_kind",
+            "is_official_copy",
+            "publisher",
+            "source_url",
+            "accessed_on",
+            "notes",
+            "uploaded_by",
+            "uploaded_by_name",
+            "uploaded_at",
+            "verified_by",
+            "verified_by_name",
+            "verified_at",
+            "verification_notes",
+        ]
+        read_only_fields = fields
+
+
+class InstrumentDocumentUploadSerializer(serializers.Serializer[dict[str, object]]):
+    file = serializers.FileField()
+    access_kind = serializers.ChoiceField(choices=AccessKind.choices)
+    publisher = serializers.CharField(max_length=200)
+    source_url = serializers.URLField(max_length=500, required=False, allow_blank=True, default="")
+    accessed_on = serializers.DateField()
+    notes = serializers.CharField(required=False, allow_blank=True, default="")
+
+
+class DocumentVerificationSerializer(serializers.Serializer[dict[str, object]]):
+    notes = serializers.CharField()
 
 
 class InstrumentRelationSerializer(serializers.ModelSerializer[InstrumentRelation]):
@@ -49,6 +97,7 @@ class InstrumentRelationSerializer(serializers.ModelSerializer[InstrumentRelatio
 class RegulatoryInstrumentSerializer(serializers.ModelSerializer[RegulatoryInstrument]):
     citation = serializers.CharField(source="__str__", read_only=True)
     sources = InstrumentSourceSerializer(many=True, read_only=True)
+    documents = InstrumentDocumentSerializer(many=True, read_only=True)
     outgoing_relations = InstrumentRelationSerializer(many=True, read_only=True)
     incoming_relations = InstrumentRelationSerializer(many=True, read_only=True)
 
@@ -76,6 +125,7 @@ class RegulatoryInstrumentSerializer(serializers.ModelSerializer[RegulatoryInstr
             "verification_status",
             "provenance_notes",
             "sources",
+            "documents",
             "outgoing_relations",
             "incoming_relations",
         ]

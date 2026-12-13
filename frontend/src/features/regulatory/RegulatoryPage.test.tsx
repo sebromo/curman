@@ -158,4 +158,77 @@ describe("RegulatoryPage", () => {
     expect(screen.getByText(/estado jurídico de alguna norma fuente/)).toBeVisible();
     expect(screen.getByText(/acuerdo-01-2025/, { selector: "p" })).toBeVisible();
   });
+  it("lists stored copies with their checksum and records a justified verification", async () => {
+    document.cookie = "csrftoken=tok";
+    const doc = {
+      id: 5,
+      instrument: 7,
+      original_filename: "acuerdo-01-2025.pdf",
+      content_type: "application/pdf",
+      size: 1024,
+      sha256: "a".repeat(64),
+      access_kind: "official_publisher",
+      is_official_copy: true,
+      publisher: "Diario Oficial",
+      source_url: "",
+      accessed_on: "2026-06-01",
+      notes: "",
+      uploaded_by: 2,
+      uploaded_by_name: "Luis",
+      uploaded_at: "2026-06-01T10:00:00Z",
+      verified_by: null,
+      verified_by_name: null,
+      verified_at: null,
+      verification_notes: "",
+    };
+    const detail = {
+      ...instrument,
+      issuing_authority: "CESU",
+      source_kind: "official_instrument",
+      sources: [],
+      documents: [doc],
+      outgoing_relations: [],
+      incoming_relations: [],
+    };
+    const fetchMock = renderPage(
+      ["regulatory_framework.view_frameworkversion", "regulatory_framework.validate_content"],
+      {
+        [`GET ${B}/instruments/7/`]: () => ({ body: detail }),
+        [`POST ${B}/documents/5/verify/`]: () => ({
+          body: {
+            ...doc,
+            verified_by: 1,
+            verified_by_name: "Ana",
+            verified_at: "2026-06-02T10:00:00Z",
+            verification_notes: "Texto completo cotejado",
+          },
+        }),
+      },
+    );
+    const user = userEvent.setup();
+    const row = (await screen.findByText(instrument.official_name)).closest("tr");
+    if (!(row instanceof HTMLElement)) throw new Error("row not found");
+    await user.click(within(row).getByRole("button", { name: "Procedencia" }));
+
+    expect(await screen.findByText(`SHA-256: ${doc.sha256}`)).toBeVisible();
+    expect(screen.getByText("Sin verificar.")).toBeVisible();
+    // Without the view permission for source documents, the file is not offered for download.
+    expect(screen.queryByRole("link", { name: doc.original_filename })).toBeNull();
+    // Uploading needs its own permission.
+    expect(screen.queryByRole("button", { name: "Cargar copia" })).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Verificar copia" }));
+    await user.type(
+      screen.getByLabelText("Qué se cotejó (texto completo, fechas, vigencia)"),
+      "Texto completo cotejado",
+    );
+    await user.click(screen.getByRole("button", { name: "Verificar copia" }));
+
+    expect(await screen.findByText(/Verificada por Ana/)).toBeVisible();
+    const call = fetchMock.mock.calls.find(([path]) => path === `${B}/documents/5/verify/`);
+    const body = call?.[1]?.body;
+    expect(typeof body === "string" ? JSON.parse(body) : null).toEqual({
+      notes: "Texto completo cotejado",
+    });
+  });
 });

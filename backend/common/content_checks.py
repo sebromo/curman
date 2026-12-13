@@ -1,5 +1,6 @@
-"""Content inspection for uploaded evidence. The browser's declared type is never trusted: the
-file's bytes must match its extension, and formats that can carry active content are checked.
+"""Content inspection for uploaded files (evidence, regulatory source documents). The browser's
+declared type is never trusted: the file's bytes must match its extension, and formats that can
+carry active content are checked.
 
 Each check raises ValidationError with a user-facing reason. Limits are settings so the
 institution can tune them (``EVIDENCE_MAX_BYTES``, ``EVIDENCE_MAX_UNZIPPED_BYTES``,

@@ -80,11 +80,12 @@ Each survey version must carry a data-protection notice before publication (its 
 validated by the institution against Law 1581/2012). Backups contain personal data (see
 `docs/DEVELOPMENT.md`).
 
-## Evidence uploads
+## Uploads (evidence and regulatory source documents)
 
-Every upload passes `apps/evidence/services.validate_upload`: extension allow-list
-(`ALLOWED_TYPES`), size limit (`CURMAN_EVIDENCE_MAX_BYTES`), magic-byte check, then
-content inspection in `apps/evidence/content_checks.py`:
+Every upload passes `common/uploads.validate_upload`: extension allow-list (`ALLOWED_TYPES`,
+narrowed per use: regulatory source documents accept only PDF, DOCX and TXT), size limit
+(`CURMAN_EVIDENCE_MAX_BYTES`), magic-byte check, then content inspection in
+`common/content_checks.py`:
 
 - PDF: refused if it declares JavaScript, launch actions, embedded files, rich media or XFA forms,
   or lacks an end-of-file marker (truncated).
@@ -98,7 +99,10 @@ This is structural inspection, not antivirus scanning. Files are stored outside 
 (`CURMAN_PRIVATE_STORAGE_ROOT`) under random names with their SHA-256 recorded, and downloaded only through the authorized endpoint with
 `Content-Disposition: attachment`. Verification is a reasoned decision: rejecting or reversing a
 decision requires notes, every decision is kept in an append-only review history, and by default
-the uploader cannot verify their own file (`CURMAN_EVIDENCE_SEPARATE_VERIFIER`).
+the uploader cannot verify their own file (`CURMAN_EVIDENCE_SEPARATE_VERIFIER`). Regulatory source
+documents follow the same storage rules: their checksum is recomputed before verification, and
+they are downloadable only with `regulatory_framework.view_instrumentdocument`, each download
+audited (see REGULATORY-FRAMEWORK.md).
 
 ## Known limitations
 

@@ -4,6 +4,7 @@ from . import views
 
 router = DefaultRouter()
 router.register("instruments", views.InstrumentViewSet, basename="regulatory-instrument")
+router.register("documents", views.InstrumentDocumentViewSet, basename="instrument-document")
 router.register("frameworks", views.FrameworkViewSet, basename="regulatory-framework")
 router.register("versions", views.VersionViewSet, basename="framework-version")
 router.register("nodes", views.NodeViewSet, basename="framework-node")

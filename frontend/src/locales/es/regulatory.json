@@ -181,5 +181,23 @@
       "guideline": "Lineamiento",
       "other": "Otro"
     }
+  },
+  "documents": {
+    "title": "Copias del texto (integridad documental)",
+    "help": "Una URL o una copia secundaria no establecen por sí solas la autenticidad ni la vigencia. Para publicar, cada instrumento citado necesita una copia verificada; para la verificación oficial, una copia verificada de la publicación oficial o de una compilación oficial.",
+    "empty": "No hay copias registradas.",
+    "provenance": "{{publisher}}, consultada el {{date}}; cargada por {{user}}",
+    "checksum": "SHA-256: {{sha256}}",
+    "verified": "Verificada por {{user}} el {{date}}.",
+    "notVerified": "Sin verificar.",
+    "verify": "Verificar copia",
+    "verifyNotes": "Qué se cotejó (texto completo, fechas, vigencia)",
+    "file": "Archivo (PDF, DOCX o TXT)",
+    "accessKind": "Obtenida de",
+    "publisher": "Editor",
+    "sourceUrl": "URL de origen",
+    "accessedOn": "Fecha de consulta",
+    "notes": "Notas",
+    "upload": "Cargar copia"
   }
 }

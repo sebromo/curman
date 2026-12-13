@@ -13,6 +13,7 @@ from apps.regulatory_framework.models import (
     RegulatoryInstrument,
     VerificationEvent,
 )
+from apps.regulatory_framework.tests.helpers import establish_source
 
 pytestmark = pytest.mark.django_db
 
@@ -117,6 +118,7 @@ def test_validation_and_publication_workflow(
     )
     assert response.status_code == 200, response.json()
     for instrument in version.instruments.all():
+        establish_source(instrument)
         client.post(
             f"{BASE}/instruments/{instrument.pk}/verify/",
             {"to_status": "institutionally_validated", "notes": "Cotejado"},

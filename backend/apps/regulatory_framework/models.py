@@ -241,6 +241,111 @@ class InstrumentSource(TimestampedModel):
         return self.url
 
 
+_DOCUMENT_FIXED_FIELDS = (
+    "instrument_id",
+    "storage_path",
+    "original_filename",
+    "content_type",
+    "size",
+    "sha256",
+    "access_kind",
+    "publisher",
+    "source_url",
+    "accessed_on",
+    "uploaded_by_id",
+)
+
+
+class InstrumentDocument(models.Model):
+    """A stored copy of an instrument's text, kept with its checksum (document integrity).
+
+    The file and its provenance never change after upload. A reviewer records once that the
+    complete original wording, dates and legal status were checked against this copy; that
+    verification cannot be withdrawn or edited. A different copy is a new document.
+    """
+
+    instrument = models.ForeignKey(
+        RegulatoryInstrument, on_delete=models.PROTECT, related_name="documents"
+    )
+    storage_path = models.CharField(max_length=200, editable=False)
+    original_filename = models.CharField(max_length=255)
+    content_type = models.CharField(max_length=100)
+    size = models.PositiveBigIntegerField()
+    sha256 = models.CharField(max_length=64)
+    access_kind = models.CharField(_("obtained from"), max_length=30, choices=AccessKind.choices)
+    publisher = models.CharField(_("publisher"), max_length=200)
+    source_url = models.URLField(_("source URL"), max_length=500, blank=True)
+    accessed_on = models.DateField(_("accessed on"))
+    notes = models.TextField(_("notes"), blank=True)
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+    verified_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    verified_at = models.DateTimeField(null=True, blank=True)
+    verification_notes = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["instrument", "-uploaded_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["instrument", "sha256"], name="instrument_document_unique_content"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(verified_by__isnull=True, verified_at__isnull=True)
+                | models.Q(verified_by__isnull=False, verified_at__isnull=False),
+                name="instrument_document_verification_complete",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(sha256__regex=r"^[0-9a-f]{64}$"),
+                name="instrument_document_sha256_format",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.instrument} - {self.original_filename}"
+
+    @property
+    def is_verified(self) -> bool:
+        return self.verified_at is not None
+
+    @property
+    def is_official_copy(self) -> bool:
+        return self.access_kind in (AccessKind.OFFICIAL_PUBLISHER, AccessKind.OFFICIAL_COMPILATION)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        with transaction.atomic():
+            if self.pk:
+                original = type(self).objects.select_for_update().filter(pk=self.pk).first()
+                if original is not None:
+                    changed = [
+                        f
+                        for f in _DOCUMENT_FIXED_FIELDS
+                        if getattr(self, f) != getattr(original, f)
+                    ]
+                    if original.verified_at is not None and (
+                        self.verified_at != original.verified_at
+                        or self.verified_by_id != original.verified_by_id
+                        or self.verification_notes != original.verification_notes
+                    ):
+                        changed.append("verification")
+                    if changed:
+                        raise PublishedRecordError(
+                            _("A source document cannot be modified; changed fields: %(fields)s.")
+                            % {"fields": ", ".join(changed)}
+                        )
+            super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise PublishedRecordError(_("Source documents cannot be deleted."))
+
+
 class InstrumentRelation(TimestampedModel):
     """Directed relation: ``source`` amends/repeals/replaces/... ``target``."""
 

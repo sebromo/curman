@@ -26,6 +26,7 @@ from apps.regulatory_framework.models import (
     VerificationStatus,
     VersionStatus,
 )
+from apps.regulatory_framework.tests.helpers import establish_source
 
 pytestmark = pytest.mark.django_db
 
@@ -78,6 +79,7 @@ def validate(actor: User, target: str, record: Any, status: str = VALIDATED) -> 
 
 def validate_sources(actor: User, v: FrameworkVersion) -> None:
     for instrument in v.instruments.all():
+        establish_source(instrument)
         validate(actor, "instrument", instrument)
 
 
@@ -268,6 +270,8 @@ class TestVerification:
         run(baseline, importer)
         v = version("cna-programas", "acuerdo-02-2020")
         validate(steward, "version", v)
+        for instrument in v.instruments.all():
+            establish_source(instrument)
         validate(steward, "instrument", v.instruments.get(number="02"))
         services.submit_for_review(version_id=v.pk, actor=steward)
         with pytest.raises(ValidationError) as error:
@@ -297,6 +301,7 @@ class TestVerification:
     ) -> None:
         run(baseline, importer)
         instrument = RegulatoryInstrument.objects.get(number="1330")
+        establish_source(instrument)
         with pytest.raises(PermissionDenied):
             validate(steward, "instrument", instrument, VerificationStatus.OFFICIALLY_VERIFIED)
         grant(steward, ["regulatory_framework.verify_officially"])
@@ -375,6 +380,7 @@ class TestApplicability:
         assert pending_source.outcome == applicability.NO_RULE
         assert [e.reason for e in pending_source.excluded] == ["source_not_validated"]
 
+        establish_source(rule.source_instrument)
         validate(steward, "instrument", rule.source_instrument)
         result = resolve("2024-06-01")
         assert result.outcome == applicability.RESOLVED

@@ -6,19 +6,24 @@ from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import models
+from django.http import FileResponse
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers
 from rest_framework.decorators import action
+from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 
 from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet, convert_errors
+from apps.audit import services as audit
+from common.uploads import private_storage
 
 from . import applicability, editorial, selectors, services
 from .models import (
     ApplicabilityRule,
     FrameworkNode,
     ImportBatch,
+    InstrumentDocument,
     ProcessType,
     RegulatoryFramework,
     ResolutionRecord,
@@ -27,10 +32,13 @@ from .models import (
 from .serializers import (
     ApplicabilityResolutionSerializer,
     ApplicabilityRuleSerializer,
+    DocumentVerificationSerializer,
     FrameworkNodeSerializer,
     FrameworkTreeNodeSerializer,
     FrameworkVersionSerializer,
     ImportBatchSerializer,
+    InstrumentDocumentSerializer,
+    InstrumentDocumentUploadSerializer,
     ProcessTypeSerializer,
     RecordResolutionRequestSerializer,
     RegulatoryFrameworkSerializer,
@@ -102,7 +110,70 @@ class InstrumentViewSet(EditorialMixin, VerifyMixin, ScopedViewSet):
         "source_kind",
         "year",
     )
-    action_permissions = {"verify": VALIDATE}
+    action_permissions = {"verify": VALIDATE, "documents": services.ADD_DOCUMENT_PERMISSION}
+
+    @extend_schema(
+        request={"multipart/form-data": InstrumentDocumentUploadSerializer},
+        responses={201: InstrumentDocumentSerializer},
+    )
+    @action(detail=True, methods=["post"], parser_classes=[MultiPartParser, FormParser])
+    def documents(self, request: Request, pk: str | None = None) -> Response:
+        """Upload a copy of the instrument's text (stored privately with its checksum)."""
+        body = InstrumentDocumentUploadSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        document = services.add_instrument_document(
+            instrument_id=self.get_object().pk,
+            upload=data["file"],
+            access_kind=data["access_kind"],
+            publisher=data["publisher"],
+            source_url=data["source_url"],
+            accessed_on=data["accessed_on"],
+            notes=data["notes"],
+            actor=self.actor,
+        )
+        return Response(InstrumentDocumentSerializer(document).data, status=201)
+
+
+class InstrumentDocumentViewSet(ScopedReadOnlyViewSet):
+    """Source documents are added through the instrument and never edited or deleted."""
+
+    module_code = MODULE
+    queryset = InstrumentDocument.objects.select_related("uploaded_by", "verified_by")
+    serializer_class = InstrumentDocumentSerializer
+    filter_fields = ("instrument", "access_kind")
+    action_permissions = {
+        "verify": VALIDATE,
+        "download": "regulatory_framework.view_instrumentdocument",
+    }
+
+    @extend_schema(request=DocumentVerificationSerializer, responses=InstrumentDocumentSerializer)
+    @action(detail=True, methods=["post"])
+    def verify(self, request: Request, pk: str | None = None) -> Response:
+        body = DocumentVerificationSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        document = services.verify_instrument_document(
+            document_id=self.get_object().pk,
+            notes=body.validated_data["notes"],
+            actor=self.actor,
+        )
+        return Response(self.get_serializer(document).data)
+
+    @extend_schema(responses={(200, "application/octet-stream"): bytes})
+    @action(detail=True, methods=["get"])
+    def download(self, request: Request, pk: str | None = None) -> FileResponse:
+        document = self.get_object()
+        audit.record(
+            actor=self.actor, action="regulatory.download_source_document", entity=document
+        )
+        response = FileResponse(
+            private_storage().open(document.storage_path, "rb"),
+            as_attachment=True,
+            filename=document.original_filename,
+            content_type=document.content_type,
+        )
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
 
 
 class FrameworkViewSet(EditorialMixin, ScopedViewSet):

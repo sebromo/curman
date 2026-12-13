@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { ApiError, apiRequest } from "@/shared/api/client";
 import { useFormatters } from "@/shared/i18n/format";
 
+import SourceDocuments from "./SourceDocuments";
 import { BASE, TARGET_PATHS, VERIFICATION_STATUSES } from "./api";
 import type { Instrument, TreeNode, VerifyTarget } from "./api";
 import { StatusTag } from "@/design-system";
@@ -219,6 +220,7 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
               </li>
             ))}
           </ul>
+          <SourceDocuments instrumentId={data.id} documents={data.documents} />
           <h3>{t("detail.relations")}</h3>
           {data.outgoing_relations.length + data.incoming_relations.length === 0 ? (
             <p>{t("detail.none")}</p>

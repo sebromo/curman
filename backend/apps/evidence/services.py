@@ -1,9 +1,5 @@
 from __future__ import annotations
 
-import hashlib
-import os
-import re
-import uuid
 from datetime import timedelta
 from typing import Any
 
@@ -19,52 +15,15 @@ from django.utils.translation import gettext as _
 from apps.access_control.services import has_permission, require, require_institution_scope
 from apps.audit import services as audit
 from apps.identity.models import User
+from common.uploads import store_private
 
-from . import content_checks
 from .models import (
     EvidenceItem,
     EvidenceLink,
     EvidenceReview,
     EvidenceVersion,
     VerificationStatus,
-    private_storage,
 )
-
-_ZIP = b"PK\x03\x04"
-# extension -> (magic bytes or None for text, content type). Browser-supplied types are ignored.
-ALLOWED_TYPES: dict[str, tuple[bytes | None, str]] = {
-    ".pdf": (b"%PDF", "application/pdf"),
-    ".png": (b"\x89PNG\r\n\x1a\n", "image/png"),
-    ".jpg": (b"\xff\xd8\xff", "image/jpeg"),
-    ".jpeg": (b"\xff\xd8\xff", "image/jpeg"),
-    ".docx": (_ZIP, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
-    ".xlsx": (_ZIP, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
-    ".txt": (None, "text/plain"),
-    ".csv": (None, "text/csv"),
-}
-
-
-def safe_filename(name: str) -> str:
-    base = os.path.basename(name.replace("\\", "/"))
-    return re.sub(r"[^\w.\- ]", "_", base)[:200] or "file"
-
-
-def validate_upload(upload: UploadedFile[Any]) -> tuple[str, str]:
-    """Returns (safe filename, detected content type) or raises ValidationError."""
-    filename = safe_filename(upload.name or "")
-    extension = os.path.splitext(filename)[1].lower()
-    if extension not in ALLOWED_TYPES:
-        raise ValidationError(_("This file type is not allowed."))
-    if upload.size is None or upload.size == 0 or upload.size > settings.EVIDENCE_MAX_BYTES:
-        raise ValidationError(_("The file is empty or exceeds the size limit."))
-    magic, content_type = ALLOWED_TYPES[extension]
-    upload.seek(0)
-    head = upload.read(8192)
-    upload.seek(0)
-    if magic is not None and not head.startswith(magic):
-        raise ValidationError(_("The file content does not match its extension."))
-    content_checks.inspect(upload, extension, head)
-    return filename, content_type
 
 
 def _can_see_confidential(user: User) -> bool:
@@ -93,22 +52,16 @@ def add_version(
         EvidenceItem.objects.select_for_update().select_related("responsible_unit").get(pk=item_id)
     )
     require(actor, "evidence.add_evidenceversion", item.responsible_unit)
-    filename, content_type = validate_upload(upload)
-    digest = hashlib.sha256()
-    for chunk in upload.chunks():
-        digest.update(chunk)
-    upload.seek(0)
-    token = uuid.uuid4().hex
-    path = private_storage().save(f"evidence/{token[:2]}/{token}", upload)
+    stored = store_private(upload, prefix="evidence")
     number = (item.versions.order_by("-number").values_list("number", flat=True).first() or 0) + 1
     version = EvidenceVersion.objects.create(
         item=item,
         number=number,
-        storage_path=path,
-        original_filename=filename,
-        content_type=content_type,
-        size=upload.size or 0,
-        sha256=digest.hexdigest(),
+        storage_path=stored.path,
+        original_filename=stored.filename,
+        content_type=stored.content_type,
+        size=stored.size,
+        sha256=stored.sha256,
         notes=notes,
         uploaded_by=actor,
     )

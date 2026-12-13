@@ -28,6 +28,7 @@ branding or organizational structure; validate its content locally before relyin
 | --- | --- |
 | `RegulatoryInstrument` | Law, decree, resolution, agreement, guideline…: authority, type, number/year, official name, issue/publication/effective dates, official-gazette reference, official URL, **source kind** (official instrument / official guidance / institutional interpretation), legal status, verification status, provenance notes |
 | `InstrumentSource` | Each place the instrument's text was consulted: URL, publisher, **access kind** (official publisher / official compilation / secondary copy), access date, notes |
+| `InstrumentDocument` | A stored copy of the instrument's text: private file, **SHA-256**, size, where it was obtained (official publisher / official compilation / secondary copy), publisher, URL, access date, uploader; and, once, who verified it, when and what was checked. The file, checksum and provenance never change; a verified record cannot be edited or withdrawn; documents are never deleted |
 | `InstrumentRelation` | Directed relation between instruments: amends, repeals, replaces, supersedes, implements, develops, references |
 | `RegulatoryFramework` | A family of structures (e.g. a CNA model) with domain (`cna`, `men`, `other`) |
 | `FrameworkVersion` | A dated version: status, verification status, effective period, supersession, instruments (sources), transitional provisions, publisher and timestamp |
@@ -51,8 +52,22 @@ can be returned to draft with a justification). Verification (`VerificationStatu
   Publication (`services.publish_version`, transactional, row-locked) supersedes the previous
   version atomically and requires, at the **configured verification standard**: the version, every
   structure element, every source instrument cited by the version (at least one) and every
-  instrument cited by its structure. `selectors.publication_blockers` lists what is missing; the
-  API exposes it on each draft/in-review version.
+  instrument cited by its structure. Every one of those instruments must also have **source
+  provenance**: an established legal status (not `unverified`), an issue date and at least one
+  **verified stored copy** of its text (`InstrumentDocument`). A URL or a secondary copy does
+  not by itself establish legal authenticity or current validity. `selectors.publication_blockers`
+  lists what is missing; the API exposes it on each draft/in-review version.
+- **Source documents** (`services.add_instrument_document`, `verify_instrument_document`): uploads
+  go through the same validation as evidence (`common/uploads.py`: allow-list narrowed to PDF,
+  DOCX and TXT, size limit, magic bytes, structural inspection) and are stored privately under a
+  random name with their SHA-256; the same file cannot be recorded twice for an instrument.
+  Verification needs `validate_content` and a justification (what was compared: complete
+  wording, dates, legal status); the stored file is re-hashed first and a copy whose bytes no
+  longer match its checksum cannot be verified. By default the uploader cannot verify their own
+  copy (`CURMAN_REGULATORY_SEPARATE_SOURCE_VERIFIER`, institutional decision). Upload,
+  verification and every download are audited.
+- An instrument can be marked **officially verified** only when it has a verified copy obtained
+  from the official publisher or an official legal compilation.
 - **Verification standard** (`CURMAN_REGULATORY_MIN_VERIFICATION`, institutional decision):
   `institutionally_validated` (default) or `officially_verified`. It governs publication and
   official applicability answers; an invalid value stops the application at startup.
@@ -126,7 +141,9 @@ pin a version.
 
 ## API (`/api/v1/regulatory/`, module `regulatory_framework`, institution-wide scope)
 
-Read: `instruments/` (with sources and relations), `frameworks/`, `versions/` (with node counts) and
+Read: `instruments/` (with sources, stored documents and relations), `documents/` and
+`documents/{id}/download/` (`view_instrumentdocument`; the file is served only through this
+authorized, audited endpoint), `frameworks/`, `versions/` (with node counts) and
 `versions/{id}/tree/`, `nodes/`, `process-types/`, `rules/`, `rules/resolve/`, `resolutions/`,
 `imports/`, `verification-events/`. **Editing** (`POST`/`PATCH` on instruments, frameworks,
 versions, nodes, rules and process types, with the model's add/change permission) goes through
@@ -135,11 +152,14 @@ that was validated returns it to `pending_validation` and appends a verification
 guards still refuse edits to published versions, their structure and validated rules (create a new
 rule and deactivate the old one). Actions: `POST …/{id}/verify/` on instruments, versions, nodes and rules
 (`validate_content`), `versions/{id}/submit/` and `return-to-draft/` (`change_frameworkversion`),
-`versions/{id}/publish/` (`publish_frameworkversion`), `rules/{id}/set-active/`
+`versions/{id}/publish/` (`publish_frameworkversion`), `instruments/{id}/documents/` (multipart
+upload, `add_instrumentdocument`), `documents/{id}/verify/` (`validate_content`),
+`rules/{id}/set-active/`
 (`change_applicabilityrule`). The default role `regulatory_steward` holds every module permission
 except `verify_officially`, which is granted explicitly to whoever the institution designates.
 
-The **Regulatory framework** screen lists instruments (with a provenance panel), versions (with
+The **Regulatory framework** screen lists instruments (with a provenance panel showing stored
+copies, their checksums and verification, and forms to upload and verify copies), versions (with
 structure, validation, review and publication actions), applicability rules, an applicability
 check and the import history. Each value shows its verification status, and pending content is
 labelled as not official.
@@ -199,12 +219,14 @@ MEN applicability and pre-filing transition rules; Ley 30 de 1992, Ley 1188 de 2
 - How to treat the gap periods described above (the engine will not decide them).
 - Whether published versions of the same framework may have overlapping effective periods
   (legitimate during transitions; no constraint is enforced yet).
+- Whether source-document verification must always be done by a second person (default: yes).
 - Who holds `verify_officially`, and whether the verification standard should be raised to
   `officially_verified` (configurable today; default `institutionally_validated`).
 
 ## Not implemented yet
 
-- Upload of official source documents (only URLs are recorded; evidence storage could hold them).
+- The bundled baseline carries no stored source documents: every instrument must receive a
+  verified copy before any version citing it can be published.
 - Aspects, weights and scoring configuration for the loaded models (scoring is configured in the
   evaluation engine per institution).
 - Editing forms in the SPA exist for instruments only; other content is edited through the API,

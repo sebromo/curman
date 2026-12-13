@@ -174,6 +174,11 @@ PRIVATE_STORAGE_ROOT = Path(env("CURMAN_PRIVATE_STORAGE_ROOT", default=str(REPO_
 REGULATORY_MIN_VERIFICATION = env(
     "CURMAN_REGULATORY_MIN_VERIFICATION", default="institutionally_validated"
 )
+# Separation of duties for regulatory source documents: whoever uploaded a copy of an
+# instrument's text cannot be the one who verifies it (institutional decision).
+REGULATORY_SEPARATE_SOURCE_VERIFIER = env.bool(
+    "CURMAN_REGULATORY_SEPARATE_SOURCE_VERIFIER", default=True
+)
 
 # Sessions end after this many seconds without activity (renewed on every request).
 SESSION_COOKIE_AGE = env.int("CURMAN_SESSION_IDLE_SECONDS", default=2 * 60 * 60)

@@ -181,5 +181,23 @@
       "guideline": "Guideline",
       "other": "Other"
     }
+  },
+  "documents": {
+    "title": "Copies of the text (document integrity)",
+    "help": "A URL or a secondary copy does not by itself establish authenticity or current validity. To publish, every cited instrument needs a verified copy; official verification needs a verified copy from the official publisher or an official compilation.",
+    "empty": "No copies recorded.",
+    "provenance": "{{publisher}}, accessed on {{date}}; uploaded by {{user}}",
+    "checksum": "SHA-256: {{sha256}}",
+    "verified": "Verified by {{user}} on {{date}}.",
+    "notVerified": "Not verified.",
+    "verify": "Verify copy",
+    "verifyNotes": "What was checked (complete text, dates, legal status)",
+    "file": "File (PDF, DOCX or TXT)",
+    "accessKind": "Obtained from",
+    "publisher": "Publisher",
+    "sourceUrl": "Source URL",
+    "accessedOn": "Access date",
+    "notes": "Notes",
+    "upload": "Upload copy"
   }
 }

@@ -3200,3 +3200,60 @@ msgid "This record can only be changed while its parent is a draft."
 msgstr ""
 "Este registro solo puede modificarse mientras su elemento superior sea un "
 "borrador."
+
+msgid "obtained from"
+msgstr "obtenida de"
+
+msgid "publisher"
+msgstr "editor"
+
+msgid "source URL"
+msgstr "URL de origen"
+
+msgid "accessed on"
+msgstr "consultada el"
+
+msgid "notes"
+msgstr "notas"
+
+msgid "A source document cannot be modified; changed fields: %(fields)s."
+msgstr "Un documento fuente no puede modificarse; campos cambiados: %(fields)s."
+
+msgid "Source documents cannot be deleted."
+msgstr "Los documentos fuente no pueden eliminarse."
+
+msgid "An instrument can only be officially verified with a verified copy obtained from the official publisher or an official legal compilation."
+msgstr "Un instrumento solo puede verificarse oficialmente con una copia verificada obtenida del editor oficial o de una compilación jurídica oficial."
+
+msgid "Unknown source kind."
+msgstr "Tipo de fuente desconocido."
+
+msgid "State who published this copy."
+msgstr "Indique quién publicó esta copia."
+
+msgid "The access date cannot be in the future."
+msgstr "La fecha de consulta no puede estar en el futuro."
+
+msgid "This exact file is already recorded for the instrument."
+msgstr "Este mismo archivo ya está registrado para el instrumento."
+
+msgid "Describe what was checked: complete wording, dates and legal status."
+msgstr "Describa qué se cotejó: texto completo, fechas y estado jurídico."
+
+msgid "This source document is already verified."
+msgstr "Este documento fuente ya está verificado."
+
+msgid "The person who uploaded a source document cannot verify it."
+msgstr "Quien cargó un documento fuente no puede verificarlo."
+
+msgid "The stored file no longer matches its recorded checksum; it cannot be verified."
+msgstr "El archivo almacenado ya no coincide con su suma de verificación registrada; no puede verificarse."
+
+msgid "Source instruments without a verified copy of their text: %(names)s."
+msgstr "Instrumentos fuente sin una copia verificada de su texto: %(names)s."
+
+msgid "Source instruments whose legal status has not been established: %(names)s."
+msgstr "Instrumentos fuente cuyo estado jurídico no se ha establecido: %(names)s."
+
+msgid "Source instruments without an issue date: %(names)s."
+msgstr "Instrumentos fuente sin fecha de expedición: %(names)s."

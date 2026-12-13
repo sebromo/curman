@@ -8,6 +8,7 @@ from django.utils.translation import gettext as _
 from .models import (
     FrameworkNode,
     FrameworkVersion,
+    LegalStatus,
     RegulatoryInstrument,
     VerificationStatus,
     meets_verification_standard,
@@ -18,6 +19,7 @@ from .models import (
 def instruments() -> QuerySet[RegulatoryInstrument]:
     return RegulatoryInstrument.objects.prefetch_related(
         "sources",
+        "documents",
         "outgoing_relations__source",
         "outgoing_relations__target",
         "incoming_relations__source",
@@ -99,10 +101,43 @@ def publication_blockers(version: FrameworkVersion) -> list[str]:
         Q(framework_versions=version)
         | Q(pk__in=version.nodes.exclude(source_instrument=None).values("source_instrument"))
     ).distinct()
-    weak = [str(i) for i in instruments if not meets_verification_standard(i.verification_status)]
+    instruments = instruments.annotate(
+        verified_documents=Count(
+            "documents", filter=Q(documents__verified_at__isnull=False), distinct=True
+        )
+    )
+    weak: list[str] = []
+    no_document: list[str] = []
+    no_legal_status: list[str] = []
+    undated: list[str] = []
+    for instrument in instruments:
+        name = str(instrument)
+        if not meets_verification_standard(instrument.verification_status):
+            weak.append(name)
+        if not instrument.verified_documents:
+            no_document.append(name)
+        if instrument.legal_status == LegalStatus.UNVERIFIED:
+            no_legal_status.append(name)
+        if instrument.issue_date is None:
+            undated.append(name)
     if weak:
         problems.append(
             _("Source instruments below “%(level)s”: %(names)s.")
             % {"level": level, "names": "; ".join(weak)}
+        )
+    if no_document:
+        problems.append(
+            _("Source instruments without a verified copy of their text: %(names)s.")
+            % {"names": "; ".join(no_document)}
+        )
+    if no_legal_status:
+        problems.append(
+            _("Source instruments whose legal status has not been established: %(names)s.")
+            % {"names": "; ".join(no_legal_status)}
+        )
+    if undated:
+        problems.append(
+            _("Source instruments without an issue date: %(names)s.")
+            % {"names": "; ".join(undated)}
         )
     return problems

@@ -8906,6 +8906,111 @@ paths:
               schema:
                 $ref: '#/components/schemas/Requirement'
           description: ''
+  /api/v1/regulatory/documents/:
+    get:
+      operationId: v1_regulatory_documents_list
+      description: Source documents are added through the instrument and never edited
+        or deleted.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedInstrumentDocumentList'
+          description: ''
+  /api/v1/regulatory/documents/{id}/:
+    get:
+      operationId: v1_regulatory_documents_retrieve
+      description: Source documents are added through the instrument and never edited
+        or deleted.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este instrument document.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstrumentDocument'
+          description: ''
+  /api/v1/regulatory/documents/{id}/download/:
+    get:
+      operationId: v1_regulatory_documents_download_retrieve
+      description: Source documents are added through the instrument and never edited
+        or deleted.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este instrument document.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/regulatory/documents/{id}/verify/:
+    post:
+      operationId: v1_regulatory_documents_verify_create
+      description: Source documents are added through the instrument and never edited
+        or deleted.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este instrument document.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentVerificationRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstrumentDocument'
+          description: ''
   /api/v1/regulatory/frameworks/:
     get:
       operationId: v1_regulatory_frameworks_list
@@ -9209,6 +9314,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RegulatoryInstrument'
+          description: ''
+  /api/v1/regulatory/instruments/{id}/documents/:
+    post:
+      operationId: v1_regulatory_instruments_documents_create
+      description: Upload a copy of the instrument's text (stored privately with its
+        checksum).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este regulatory instrument.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/InstrumentDocumentUploadRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstrumentDocument'
           description: ''
   /api/v1/regulatory/instruments/{id}/verify/:
     post:
@@ -13909,6 +14043,14 @@ components:
         * `circular` - Circular
         * `guideline` - Lineamiento
         * `other` - Otro
+    DocumentVerificationRequest:
+      type: object
+      properties:
+        notes:
+          type: string
+          minLength: 1
+      required:
+      - notes
     DomainEnum:
       enum:
       - cna
@@ -16141,6 +16283,126 @@ components:
           maxLength: 7
       required:
       - name
+    InstrumentDocument:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        instrument:
+          type: integer
+          readOnly: true
+        original_filename:
+          type: string
+          readOnly: true
+        content_type:
+          type: string
+          readOnly: true
+        size:
+          type: integer
+          readOnly: true
+        sha256:
+          type: string
+          readOnly: true
+        access_kind:
+          allOf:
+          - $ref: '#/components/schemas/AccessKindEnum'
+          readOnly: true
+          title: Obtained from
+        is_official_copy:
+          type: boolean
+          readOnly: true
+        publisher:
+          type: string
+          readOnly: true
+        source_url:
+          type: string
+          format: uri
+          readOnly: true
+        accessed_on:
+          type: string
+          format: date
+          readOnly: true
+        notes:
+          type: string
+          readOnly: true
+        uploaded_by:
+          type: integer
+          readOnly: true
+        uploaded_by_name:
+          type: string
+          readOnly: true
+        uploaded_at:
+          type: string
+          format: date-time
+          readOnly: true
+        verified_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        verified_by_name:
+          type: string
+          readOnly: true
+          nullable: true
+        verified_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        verification_notes:
+          type: string
+          readOnly: true
+      required:
+      - access_kind
+      - accessed_on
+      - content_type
+      - id
+      - instrument
+      - is_official_copy
+      - notes
+      - original_filename
+      - publisher
+      - sha256
+      - size
+      - source_url
+      - uploaded_at
+      - uploaded_by
+      - uploaded_by_name
+      - verification_notes
+      - verified_at
+      - verified_by
+      - verified_by_name
+    InstrumentDocumentUploadRequest:
+      type: object
+      properties:
+        file:
+          type: string
+          format: binary
+        access_kind:
+          $ref: '#/components/schemas/AccessKindEnum'
+        publisher:
+          type: string
+          minLength: 1
+          maxLength: 200
+        source_url:
+          oneOf:
+          - type: string
+            format: uri
+            default: ''
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        accessed_on:
+          type: string
+          format: date
+        notes:
+          type: string
+          default: ''
+      required:
+      - access_kind
+      - accessed_on
+      - file
+      - publisher
     InstrumentRelation:
       type: object
       properties:
@@ -18283,6 +18545,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/IndividualAssessment'
+    PaginatedInstrumentDocumentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstrumentDocument'
     PaginatedLevelList:
       type: object
       required:
@@ -22401,6 +22686,11 @@ components:
           items:
             $ref: '#/components/schemas/InstrumentSource'
           readOnly: true
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/InstrumentDocument'
+          readOnly: true
         outgoing_relations:
           type: array
           items:
@@ -22414,6 +22704,7 @@ components:
       required:
       - citation
       - document_type
+      - documents
       - id
       - incoming_relations
       - issuing_authority

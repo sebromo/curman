@@ -14,6 +14,7 @@ from rest_framework.response import Response
 
 from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet, convert_errors
 from apps.audit import services as audit
+from common.uploads import private_storage
 
 from . import request_services, services
 from .models import (
@@ -24,7 +25,6 @@ from .models import (
     EvidenceRequestEvent,
     EvidenceReview,
     EvidenceVersion,
-    private_storage,
 )
 
 MODULE = "evidence"

@@ -13,6 +13,7 @@ from .models import (
     FrameworkNodeType,
     FrameworkVersion,
     ImportBatch,
+    InstrumentDocument,
     InstrumentRelation,
     InstrumentSource,
     ProcessType,
@@ -35,6 +36,31 @@ class InstrumentSourceInline(admin.TabularInline):  # type: ignore[type-arg]
     extra = 0
 
 
+class InstrumentDocumentInline(admin.TabularInline):  # type: ignore[type-arg]
+    """Read-only: copies are uploaded and verified through the API so they are checked,
+    hashed and audited."""
+
+    model = InstrumentDocument
+    extra = 0
+    can_delete = False
+    fields = readonly_fields = (
+        "original_filename",
+        "sha256",
+        "access_kind",
+        "publisher",
+        "accessed_on",
+        "uploaded_by",
+        "verified_by",
+        "verified_at",
+    )
+
+    def has_add_permission(self, request: HttpRequest, obj: object = None) -> bool:
+        return False
+
+    def has_change_permission(self, request: HttpRequest, obj: object = None) -> bool:
+        return False
+
+
 @admin.register(RegulatoryInstrument)
 class RegulatoryInstrumentAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
     list_display = [
@@ -48,7 +74,7 @@ class RegulatoryInstrumentAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
     search_fields = ["official_name", "number"]
     # Verification changes go through the API/service so they are justified and recorded.
     readonly_fields = ["verification_status"]
-    inlines = [InstrumentSourceInline, OutgoingRelationInline]
+    inlines = [InstrumentSourceInline, InstrumentDocumentInline, OutgoingRelationInline]
 
     def has_change_permission(
         self, request: HttpRequest, obj: RegulatoryInstrument | None = None

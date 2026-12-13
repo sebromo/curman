@@ -7,6 +7,13 @@ export type TreeNode = components["schemas"]["FrameworkTreeNode"];
 export type Resolution = components["schemas"]["ApplicabilityResolution"];
 export type ProcessType = components["schemas"]["ProcessType"];
 export type Rule = components["schemas"]["ApplicabilityRule"];
+export type InstrumentDocument = components["schemas"]["InstrumentDocument"];
+
+export const ACCESS_KINDS = [
+  "official_publisher",
+  "official_compilation",
+  "secondary_copy",
+] as const;
 
 /** Records whose verification status can be changed, and their collection endpoint. */
 export const TARGET_PATHS = {
@@ -33,3 +40,5 @@ export const OFFICIAL_PERMISSION = "regulatory_framework.verify_officially";
 export const CHANGE_VERSION_PERMISSION = "regulatory_framework.change_frameworkversion";
 export const PUBLISH_PERMISSION = "regulatory_framework.publish_frameworkversion";
 export const RECORD_PERMISSION = "regulatory_framework.add_resolutionrecord";
+export const ADD_DOCUMENT_PERMISSION = "regulatory_framework.add_instrumentdocument";
+export const VIEW_DOCUMENT_PERMISSION = "regulatory_framework.view_instrumentdocument";
