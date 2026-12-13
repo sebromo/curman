@@ -8,6 +8,7 @@ from typing import Any
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.utils import translation
 from rest_framework.test import APIClient
 
 from apps.audit.models import AuditRecord
@@ -183,7 +184,7 @@ class TestVerification:
         path = private_storage().path(document.storage_path)
         with open(path, "ab") as handle:
             handle.write(b"modificado")
-        with pytest.raises(ValidationError, match="checksum"):
+        with translation.override("en"), pytest.raises(ValidationError, match="checksum"):
             services.verify_instrument_document(document_id=document.pk, notes="x", actor=reviewer)
 
     def test_official_verification_requires_a_verified_official_copy(
@@ -232,13 +233,15 @@ class TestPublicationBlockers:
             verification_status=VerificationStatus.INSTITUTIONALLY_VALIDATED,
         )
         version.instruments.add(source)
-        text = " ".join(publication_blockers(version))
+        with translation.override("en"):
+            text = " ".join(publication_blockers(version))
         assert "verified copy" in text
         assert "legal status" in text
         assert "issue date" in text
 
         document = upload(source, librarian)
-        assert "verified copy" in " ".join(publication_blockers(version))
+        with translation.override("en"):
+            assert "verified copy" in " ".join(publication_blockers(version))
         services.verify_instrument_document(document_id=document.pk, notes="x", actor=reviewer)
         RegulatoryInstrument.objects.filter(pk=source.pk).update(
             legal_status=LegalStatus.IN_FORCE, issue_date=datetime.date(2024, 3, 1)
