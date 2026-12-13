@@ -20,7 +20,10 @@ RUN DJANGO_SETTINGS_MODULE=config.settings.production \
 
 FROM python:3.14-slim AS runtime
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PATH="/opt/venv/bin:$PATH"
-RUN useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin curman \
+# The application runs from /opt/venv (built by uv), so the runtime needs no pip: removing the
+# base image's pip drops the code it vendors (e.g. pkg_resources from an old setuptools).
+RUN python -m pip uninstall --yes --no-cache-dir pip \
+    && useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin curman \
     && mkdir -p /app/private \
     && chown curman:curman /app/private
 COPY --from=builder /opt/venv /opt/venv
