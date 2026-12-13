@@ -113,6 +113,9 @@ interface Props {
   fixedValues?: Row;
   /** Optional text under the section title. */
   description?: ReactNode;
+  /** Called after this list creates a record or runs a row action, so a parent can refresh
+   * data it derives from the same records. */
+  onChanged?: () => void;
 }
 
 export function display(value: unknown): string {
@@ -378,7 +381,7 @@ function CreateDialog({ title, fields, onSubmit, onClose }: CreateDialogProps) {
   }
 
   return (
-    <ComposedModal open size="md" onClose={onClose} preventCloseOnClickOutside>
+    <ComposedModal open size="md" aria-label={title} onClose={onClose} preventCloseOnClickOutside>
       <ModalHeader title={title} closeModal={onClose} iconDescription={t("dialog.close")} />
       <ModalBody hasForm>
         <form id={formId} className="cm-form" onSubmit={(event) => void submit(event)} noValidate>
@@ -419,6 +422,7 @@ export default function ResourceList({
   refreshKey = 0,
   fixedValues,
   description,
+  onChanged,
 }: Props) {
   const { t } = useTranslation();
   const { can } = useAccess();
@@ -465,9 +469,9 @@ export default function ResourceList({
 
   const rows = loaded?.rows ?? [];
   const count = loaded?.count ?? 0;
-  const errorText = actionError ?? loaded?.error ?? null;
-  const state =
-    actionError || loaded?.error ? "error" : loaded?.key === requestKey ? "ready" : "loading";
+  const loadError = loaded?.error ?? null;
+  // A refused action keeps the list on screen: the user needs it to see why and to retry.
+  const state = loadError ? "error" : loaded?.key === requestKey ? "ready" : "loading";
 
   const reload = useCallback(() => setReloads((n) => n + 1), []);
 
@@ -478,6 +482,7 @@ export default function ResourceList({
     });
     setShowForm(false);
     reload();
+    onChanged?.();
   }
 
   async function runAction(action: RowAction, row: Row, input = "") {
@@ -486,6 +491,7 @@ export default function ResourceList({
     try {
       await action.run(row, input);
       reload();
+      onChanged?.();
     } catch (error) {
       setActionError(error instanceof ApiError ? error.message : t("errors.generic"));
     } finally {
@@ -533,8 +539,9 @@ export default function ResourceList({
         />
       )}
 
+      {actionError && <Notice>{actionError}</Notice>}
       {state === "loading" && <LoadingState />}
-      {state === "error" && errorText && <Notice>{errorText}</Notice>}
+      {state === "error" && loadError && <Notice>{loadError}</Notice>}
       {state === "ready" && rows.length === 0 && <EmptyState title={t("table.empty")} />}
       {state === "ready" && rows.length > 0 && (
         <TableContainer>

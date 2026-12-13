@@ -635,6 +635,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         refreshKey={refresh}
         createPermission={locked ? "__locked__" : "quality_processes.add_finding"}
         fixedValues={{ process: id }}
+        onChanged={bump}
         columns={[
           {
             key: "kind",

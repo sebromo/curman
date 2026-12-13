@@ -6400,6 +6400,7 @@ export interface components {
         EvidenceVersion: {
             readonly id: number;
             item: number;
+            readonly item_name: string;
             number: number;
             original_filename: string;
             content_type: string;

@@ -76,11 +76,14 @@ class EvidenceItemSerializer(serializers.ModelSerializer[EvidenceItem]):
 
 
 class EvidenceVersionSerializer(serializers.ModelSerializer[EvidenceVersion]):
+    item_name = serializers.CharField(source="item.name", read_only=True)
+
     class Meta:
         model = EvidenceVersion
         fields = [
             "id",
             "item",
+            "item_name",
             "number",
             "original_filename",
             "content_type",

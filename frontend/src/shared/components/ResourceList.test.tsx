@@ -7,6 +7,8 @@ import { AccessProvider } from "@/app/AccessContext";
 import { AuthProvider } from "@/features/identity/AuthContext";
 import { contextFor, mockApi, moduleInfo, sessionFor } from "@/test/mockApi";
 
+import { ApiError } from "@/shared/api/client";
+
 import ResourceList from "./ResourceList";
 
 afterEach(() => {
@@ -18,7 +20,11 @@ const page = (results: Record<string, unknown>[], count = results.length) => ({
   body: { count, results },
 });
 
-function setup(routes: Parameters<typeof mockApi>[0], permissions: string[] = ["x.add_y"]) {
+function setup(
+  routes: Parameters<typeof mockApi>[0],
+  permissions: string[] = ["x.add_y"],
+  onChanged?: () => void,
+) {
   const fetchMock = mockApi({
     "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
     "GET /api/v1/context/": () => ({ body: contextFor(permissions, [moduleInfo("x")]) }),
@@ -37,6 +43,7 @@ function setup(routes: Parameters<typeof mockApi>[0], permissions: string[] = ["
               { key: "is_active", label: "Activo" },
             ]}
             fields={[{ name: "name", label: "Nombre", type: "text", required: true }]}
+            onChanged={onChanged}
           />
         </AccessProvider>
       </AuthProvider>
@@ -117,6 +124,33 @@ describe("ResourceList", () => {
     });
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
     expect(post?.[1]?.body).toBe('{"name":"Nueva"}');
+  });
+
+  it("tells the parent only when a record was created", async () => {
+    document.cookie = "csrftoken=tok";
+    const onChanged = vi.fn();
+    let attempts = 0;
+    setup(
+      {
+        "GET /api/v1/things/?limit=10&offset=0": () => page([]),
+        "POST /api/v1/things/": () => {
+          attempts += 1;
+          return attempts === 1
+            ? { status: 400, body: { name: ["Ya existe."] } }
+            : { status: 201, body: { id: 5 } };
+        },
+      },
+      ["x.add_y"],
+      onChanged,
+    );
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Crear" }));
+    await user.type(screen.getByLabelText(/^Nombre/), "Nueva");
+    await user.click(screen.getByRole("button", { name: "Guardar" }));
+    await screen.findByText("Ya existe.");
+    expect(onChanged).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Guardar" }));
+    await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1));
   });
 
   it("marks required fields and checks them before calling the API", async () => {
@@ -237,6 +271,41 @@ describe("ResourceList row actions", () => {
     const again = await screen.findByRole("dialog");
     await user.click(within(again).getByRole("button", { name: "Publicar" }));
     expect(run).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("ResourceList refused actions", () => {
+  it("shows the backend's reason and keeps the list on screen", async () => {
+    mockApi({
+      "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
+      "GET /api/v1/context/": () => ({ body: contextFor([], [moduleInfo("x")]) }),
+      "GET /api/v1/things/?limit=10&offset=0": () => page([{ id: 1, name: "Plan A" }]),
+    });
+    const onChanged = vi.fn();
+    const run = vi.fn(() =>
+      Promise.reject(new ApiError(400, "Un plan requiere al menos una acción.")),
+    );
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <AccessProvider>
+            <ResourceList
+              title="Planes"
+              endpoint="/api/v1/things/"
+              columns={[{ key: "name", label: "Nombre" }]}
+              rowActions={[{ label: "Activar", run }]}
+              onChanged={onChanged}
+            />
+          </AccessProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    );
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Activar" }));
+    expect(await screen.findByText("Un plan requiere al menos una acción.")).toBeVisible();
+    expect(screen.getByRole("cell", { name: "Plan A" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Activar" })).toBeVisible();
+    expect(onChanged).not.toHaveBeenCalled();
   });
 });
 

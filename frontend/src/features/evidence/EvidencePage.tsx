@@ -55,7 +55,11 @@ export default function EvidencePage() {
         columns={[
           { key: "name", label: t("columns.name") },
           { key: "category_label", label: t("columns.category") },
-          { key: "confidentiality", label: t("columns.confidentiality") },
+          {
+            key: "confidentiality",
+            label: t("columns.confidentiality"),
+            render: (row) => t(`enums.confidentiality.${display(row.confidentiality)}`),
+          },
           {
             key: "valid_until",
             label: t("columns.validUntil"),
@@ -118,9 +122,10 @@ export default function EvidencePage() {
       <ResourceList
         title={t("sections.versions")}
         endpoint="/api/v1/evidence/versions/"
+        refreshKey={refresh}
         searchable={false}
         columns={[
-          { key: "item", label: t("columns.item") },
+          { key: "item_name", label: t("columns.item") },
           { key: "number", label: t("columns.version") },
           { key: "original_filename", label: t("columns.file") },
           {

@@ -53,6 +53,17 @@ describe("apiRequest", () => {
     });
   });
 
+  it("surfaces a rule violation returned as a plain list of messages", async () => {
+    mockApi({
+      "POST /api/x": () => ({ status: 400, body: ["No puede validar sus propios datos."] }),
+    });
+    await expect(apiRequest("/api/x", { method: "POST" })).rejects.toMatchObject({
+      status: 400,
+      message: "No puede validar sus propios datos.",
+      fields: {},
+    });
+  });
+
   it("falls back to a translated generic message", async () => {
     mockApi({ "GET /api/x": () => ({ status: 500 }) });
     const error = await apiRequest("/api/x").catch((caught: unknown) => caught);

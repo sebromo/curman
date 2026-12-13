@@ -28,7 +28,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 // The backend localizes its messages from Accept-Language; surface the first one it returns.
+// Business-rule errors that concern no single field arrive as a plain list of messages.
 function extractMessage(body: unknown): string | undefined {
+  if (Array.isArray(body)) return typeof body[0] === "string" ? body[0] : undefined;
   if (!isRecord(body)) return undefined;
   if (typeof body.detail === "string") return body.detail;
   for (const value of Object.values(body)) {
