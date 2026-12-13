@@ -1,13 +1,20 @@
 #!/usr/bin/env bash
 # Runs every local quality gate. Requires: .venv (uv sync), frontend dependencies (npm ci),
-# GNU gettext, the development database (docker compose -f compose.yaml -f compose.dev.yaml up -d db db-init).
+# the development database (docker compose -f compose.yaml -f compose.dev.yaml up -d db db-init).
+# GNU gettext is optional here: translation catalogues are always compiled and checked in CI
+# (.github/workflows/translations.yml), and locally whenever msgfmt is installed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PY=.venv/bin
 
 echo "== Backend: messages, migrations, lint, types, tests =="
-(cd backend && "../$PY/python" manage.py compilemessages -l es)
+if command -v msgfmt >/dev/null 2>&1; then
+  (cd backend && "../$PY/python" manage.py compilemessages -l es)
+else
+  echo "msgfmt not found: translation catalogues are not compiled here; CI compiles and checks" \
+    "them (.github/workflows/translations.yml). Tests use the existing compiled catalogue, if any." >&2
+fi
 "$PY/python" backend/manage.py check --fail-level WARNING
 "$PY/python" backend/manage.py makemigrations --check --dry-run
 "$PY/ruff" check backend

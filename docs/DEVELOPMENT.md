@@ -2,8 +2,21 @@
 
 ## Prerequisites
 
-Python 3.14 · [uv](https://docs.astral.sh/uv/) · Node 24+ and npm · Docker with Compose ·
-GNU gettext (`msgfmt`, `xgettext`; e.g. `apt install gettext`).
+Python 3.14 · [uv](https://docs.astral.sh/uv/) · Node 24+ and npm · Docker with Compose.
+
+GNU gettext (`msgfmt`, `xgettext`) is optional. It is needed only to extract new strings
+(`makemessages`) or to compile the Spanish catalogue on your machine. CI always compiles and checks
+the catalogues (`translations.yml`), and the Docker build compiles them in its builder stage; the
+runtime image does not contain gettext. Without gettext, `scripts/check.sh` says so and runs every
+other gate. To run the development server in Spanish without gettext, copy the compiled catalogue
+from a built backend image (it reflects the `.po` at the time the image was built):
+
+```bash
+docker compose build app
+id=$(docker create curman-app:local) && \
+  docker cp "$id:/app/backend/locale/es/LC_MESSAGES/django.mo" backend/locale/es/LC_MESSAGES/ && \
+  docker rm "$id"
+```
 
 ## Environment configuration
 
@@ -29,7 +42,7 @@ GNU gettext (`msgfmt`, `xgettext`; e.g. `apt install gettext`).
 uv sync                                                        # .venv from uv.lock
 (cd frontend && npm ci)
 docker compose -f compose.yaml -f compose.dev.yaml up -d db db-init  # localhost:5433
-(cd backend && ../.venv/bin/python manage.py compilemessages -l es)
+(cd backend && ../.venv/bin/python manage.py compilemessages -l es)  # needs gettext, see above
 .venv/bin/python backend/manage.py migrate
 .venv/bin/python backend/manage.py seed_roles     # default roles (idempotent)
 .venv/bin/python backend/manage.py createsuperuser
@@ -139,14 +152,16 @@ periodically on a non-production host.
 
 ## Continuous integration
 
-Four GitHub Actions workflows run on pushes to `main` and on pull requests. None needs secrets
+Four GitHub Actions workflows run on pushes to `main` and on pull requests, plus a reusable one,
+`translations.yml`, that `ci.yml` and `quality.yml` call first. None needs secrets
 beyond the automatic `GITHUB_TOKEN`, and none deploys or pushes images. Third-party actions are
 pinned to commit SHAs; Dependabot (`.github/dependabot.yml`) proposes weekly updates for uv, npm,
 GitHub Actions and Docker base images (TypeScript is held at 6.0.x, see `AGENTS.md`).
 
 | Workflow | What it checks |
 | --- | --- |
-| `ci.yml` | `scripts/check.sh` against a PostgreSQL 18 service container: the gates every change must pass locally too. |
+| `translations.yml` | Called by `ci.yml` and `quality.yml`, the only CI job that installs gettext: compiles every catalogue with `compilemessages` (`msgfmt --check-format`, so a broken catalogue fails) and hands the compiled files to the test jobs. |
+| `ci.yml` | `scripts/check.sh` against a PostgreSQL 18 service container, with the compiled catalogues from `translations.yml`: the gates every change must pass locally too. |
 | `quality.yml` | Backend branch coverage (summary in the run page, `coverage.xml` artifact; no minimum yet); on pull requests, that no existing migration was modified, renamed or deleted; `actionlint` and `zizmor` on the workflows. |
 | `security.yml` | CodeQL (`security-extended`) for Python, TypeScript and the workflows; `pip-audit` on `uv.lock`; `npm audit` (high/critical advisories in production dependencies fail, dev dependencies are reported); gitleaks over the full history; dependency review of new dependencies on pull requests. Also weekly. |
 | `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). Also weekly. |

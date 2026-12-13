@@ -18,7 +18,8 @@ Docker Compose · Nginx. A modular monolith with no extra infrastructure.
 
 ## Quick start (development)
 
-Requirements: Python 3.14, [uv](https://docs.astral.sh/uv/), Node 24+, Docker, GNU gettext.
+Requirements: Python 3.14, [uv](https://docs.astral.sh/uv/), Node 24+, Docker. GNU gettext is
+optional (see `docs/DEVELOPMENT.md`).
 
 ```bash
 ./scripts/setup-env.sh                      # creates .env with generated secrets

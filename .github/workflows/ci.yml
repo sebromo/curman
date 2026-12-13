@@ -1,5 +1,7 @@
 # Runs the same quality gates as scripts/check.sh on every push and pull request.
 # Uses only GitHub-hosted runners and public images: no secrets, no deployment.
+# Translation catalogues are compiled and checked by translations.yml, the only job with gettext;
+# check.sh then finds them compiled and runs every other gate against them.
 name: CI
 
 on:
@@ -15,7 +17,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  translations:
+    # zizmor prefers the newer "$/" self-repository form, which actionlint 1.7.12 rejects.
+    uses: ./.github/workflows/translations.yml # zizmor: ignore[self-repository]
+
   check:
+    needs: translations
     runs-on: ubuntu-latest
     timeout-minutes: 30
     services:
@@ -38,8 +45,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install gettext
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext
+      - name: Compiled translation catalogues
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: translation-catalogues
+          path: backend/locale/
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Backend dependencies
         run: uv sync --frozen
