@@ -6970,14 +6970,22 @@ export interface components {
             readonly content_type: string;
             readonly size: number;
             readonly sha256: string;
-            /** Obtained from */
+            /** Obtenida de */
             readonly access_kind: components["schemas"]["AccessKindEnum"];
             readonly is_official_copy: boolean;
+            /** Editor */
             readonly publisher: string;
-            /** Format: uri */
+            /**
+             * URL de origen
+             * Format: uri
+             */
             readonly source_url: string;
-            /** Format: date */
+            /**
+             * Consultada el
+             * Format: date
+             */
             readonly accessed_on: string;
+            /** Notas */
             readonly notes: string;
             readonly uploaded_by: number;
             readonly uploaded_by_name: string;

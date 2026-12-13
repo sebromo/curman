@@ -16315,24 +16315,28 @@ components:
           allOf:
           - $ref: '#/components/schemas/AccessKindEnum'
           readOnly: true
-          title: Obtained from
+          title: Obtenida de
         is_official_copy:
           type: boolean
           readOnly: true
         publisher:
           type: string
           readOnly: true
+          title: Editor
         source_url:
           type: string
           format: uri
           readOnly: true
+          title: URL de origen
         accessed_on:
           type: string
           format: date
           readOnly: true
+          title: Consultada el
         notes:
           type: string
           readOnly: true
+          title: Notas
         uploaded_by:
           type: integer
           readOnly: true
