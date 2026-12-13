@@ -310,7 +310,7 @@ class EvidenceRequestSerializer(serializers.ModelSerializer[EvidenceRequest]):
     target_type_label = serializers.CharField(write_only=True, required=False, allow_blank=True)
     target_ref = serializers.SerializerMethodField()
     requested_from_label = serializers.CharField(
-        source="requested_from.__str__", read_only=True, default=None, allow_null=True
+        source="requested_from", read_only=True, allow_null=True
     )
     unit_label = serializers.CharField(source="responsible_unit.__str__", read_only=True)
     response_item = serializers.IntegerField(

@@ -267,6 +267,7 @@ class TestApi:
         assert response.status_code == 201, response.json()
         document_id = response.json()["id"]
         assert response.json()["sha256"] == hashlib.sha256(TEXT).hexdigest()
+        assert response.json()["verified_by_name"] is None
 
         verified = client_for(reviewer).post(
             f"{BASE}/documents/{document_id}/verify/", {"notes": "Cotejado"}, format="json"

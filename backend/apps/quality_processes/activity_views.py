@@ -41,9 +41,7 @@ class ProcessActivitySerializer(serializers.ModelSerializer[ProcessActivity]):
         queryset=Person.objects.all(), many=True, required=False
     )
     process_name = serializers.CharField(source="process.name", read_only=True)
-    responsible_label = serializers.CharField(
-        source="responsible.__str__", read_only=True, default=None, allow_null=True
-    )
+    responsible_label = serializers.CharField(source="responsible", read_only=True, allow_null=True)
     requirement_code = serializers.CharField(
         source="requirement.code", read_only=True, default=None, allow_null=True
     )

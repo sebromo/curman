@@ -139,9 +139,7 @@ class DeliberationEntryRequestSerializer(serializers.Serializer[None]):
 class DeliberationSerializer(serializers.ModelSerializer[Deliberation]):
     requirement_code = serializers.CharField(source="requirement.code", read_only=True)
     requirement_name = serializers.CharField(source="requirement.name", read_only=True)
-    committee_label = serializers.CharField(
-        source="committee.__str__", read_only=True, default=None, allow_null=True
-    )
+    committee_label = serializers.CharField(source="committee", read_only=True, allow_null=True)
     entries = DeliberationEntrySerializer(many=True, read_only=True)
 
     class Meta:
@@ -183,7 +181,7 @@ class AcademicJudgmentSerializer(serializers.ModelSerializer[AcademicJudgment]):
     requirement_code = serializers.CharField(source="requirement.code", read_only=True)
     requirement_name = serializers.CharField(source="requirement.name", read_only=True)
     committee_label = serializers.CharField(
-        source="deciding_committee.__str__", read_only=True, default=None, allow_null=True
+        source="deciding_committee", read_only=True, allow_null=True
     )
     approved_by_username = serializers.CharField(
         source="approved_by.username", read_only=True, default=None, allow_null=True

@@ -40,21 +40,17 @@ class QualityProcessSerializer(serializers.ModelSerializer[QualityProcess]):
     previous_process_relation = serializers.ChoiceField(
         choices=ProcessRelationType.choices, required=False, write_only=True
     )
-    program_label = serializers.CharField(
-        source="program.__str__", read_only=True, default=None, allow_null=True
-    )
+    program_label = serializers.CharField(source="program", read_only=True, allow_null=True)
     unit_label = serializers.CharField(source="responsible_unit.__str__", read_only=True)
-    period_label = serializers.CharField(
-        source="period.__str__", read_only=True, default=None, allow_null=True
-    )
+    period_label = serializers.CharField(source="period", read_only=True, allow_null=True)
     process_type_code = serializers.CharField(
         source="process_type.code", read_only=True, default=None, allow_null=True
     )
     framework_version_label = serializers.CharField(
-        source="framework_version.__str__", read_only=True, default=None, allow_null=True
+        source="framework_version", read_only=True, allow_null=True
     )
     evaluation_model_label = serializers.CharField(
-        source="evaluation_model.__str__", read_only=True, default=None, allow_null=True
+        source="evaluation_model", read_only=True, allow_null=True
     )
     decision = ExternalDecisionSerializer(read_only=True, allow_null=True)
 

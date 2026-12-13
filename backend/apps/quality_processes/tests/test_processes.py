@@ -387,6 +387,9 @@ def test_api_flow_and_readiness(
     )
     assert r.status_code == 201, r.json()
     pid = r.json()["id"]
+    # Relations that are not set are labelled null, never with a Python repr.
+    assert r.json()["period_label"] is None
+    assert r.json()["program_label"] == str(program)
     assert (
         c.post(f"/api/v1/quality/processes/{pid}/pin-version/", {}, format="json").status_code
         == 200

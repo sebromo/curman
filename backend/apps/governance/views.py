@@ -123,9 +123,7 @@ class CommitmentSerializer(serializers.ModelSerializer[Commitment]):
 
 class MeetingSerializer(serializers.ModelSerializer[Meeting]):
     committee_label = serializers.CharField(source="committee.__str__", read_only=True)
-    process_label = serializers.CharField(
-        source="process.__str__", read_only=True, default=None, allow_null=True
-    )
+    process_label = serializers.CharField(source="process", read_only=True, allow_null=True)
     agenda = AgendaItemSerializer(many=True, read_only=True)
     attendance = AttendanceSerializer(many=True, read_only=True)
     decisions = DecisionSerializer(many=True, read_only=True)

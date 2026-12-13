@@ -33,9 +33,7 @@ class InstrumentSourceSerializer(serializers.ModelSerializer[InstrumentSource]):
 
 class InstrumentDocumentSerializer(serializers.ModelSerializer[InstrumentDocument]):
     uploaded_by_name = serializers.CharField(source="uploaded_by.__str__", read_only=True)
-    verified_by_name = serializers.CharField(
-        source="verified_by.__str__", read_only=True, allow_null=True, default=None
-    )
+    verified_by_name = serializers.CharField(source="verified_by", read_only=True, allow_null=True)
     is_official_copy = serializers.BooleanField(read_only=True)
 
     class Meta:
@@ -363,9 +361,7 @@ class ApplicabilityResolutionSerializer(serializers.Serializer[Any]):
 
 class ResolutionRecordSerializer(serializers.ModelSerializer[ResolutionRecord]):
     process_type_code = serializers.CharField(source="process_type.code", read_only=True)
-    version_label = serializers.CharField(
-        source="version.__str__", read_only=True, default=None, allow_null=True
-    )
+    version_label = serializers.CharField(source="version", read_only=True, allow_null=True)
     recorded_by_username = serializers.CharField(source="recorded_by.username", read_only=True)
 
     class Meta:
