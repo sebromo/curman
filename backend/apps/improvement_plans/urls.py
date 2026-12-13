@@ -111,6 +111,23 @@ class HistorySerializer(serializers.ModelSerializer[ProgressRecord]):
         fields = ["id", "action", "progress", "note", "recorded_by", "recorded_at"]
 
 
+class UnitActionSummarySerializer(serializers.Serializer[None]):
+    unit = serializers.CharField()
+    total = serializers.IntegerField()
+    verified = serializers.IntegerField()
+    overdue = serializers.IntegerField()
+
+
+class ActionSummarySerializer(serializers.Serializer[None]):
+    total = serializers.IntegerField()
+    by_status = serializers.DictField(
+        child=serializers.IntegerField(), help_text="Number of actions per status code present."
+    )
+    overdue = serializers.IntegerField()
+    completion_rate = serializers.FloatField(help_text="Share of verified actions, 0 to 1.")
+    by_unit = UnitActionSummarySerializer(many=True)
+
+
 class DeliverableSerializer(serializers.Serializer[None]):
     version = serializers.IntegerField()
     notes = serializers.CharField(allow_blank=True, default="")
@@ -429,7 +446,7 @@ class ActionViewSet(ScopedViewSet):
         records = self.get_object().history.all()
         return Response(HistorySerializer(records, many=True).data)
 
-    @extend_schema(request=None, responses={200: {"type": "object"}})
+    @extend_schema(request=None, responses=ActionSummarySerializer)
     @action(detail=False, methods=["get"])
     def summary(self, request: Request) -> Response:
         qs = ImprovementAction.objects.all()

@@ -145,6 +145,17 @@ class TestFollowUp:
         assert summary["total"] == 3 and summary["overdue"] == 1
         assert selectors.by_unit(actions)[0]["overdue"] == 1
 
+    def test_summary_endpoint_matches_its_schema(
+        self, client_for: Callable[..., Any], admin: User, plan: ImprovementPlan
+    ) -> None:
+        body = client_for(admin).get("/api/v1/improvement-plans/actions/summary/").json()
+        # Exactly the fields of ActionSummarySerializer, which documents the response.
+        assert set(body) == {"total", "by_status", "overdue", "completion_rate", "by_unit"}
+        assert body["by_status"] == {"pending": 1}
+        assert body["by_unit"] == [
+            {"unit": plan.responsible_unit.name, "total": 1, "verified": 0, "overdue": 0}
+        ]
+
     def test_api_is_scoped_by_responsible_unit(
         self,
         client_for: Callable[..., Any],

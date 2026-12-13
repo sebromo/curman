@@ -4,6 +4,24 @@ The order follows dependencies. Complexity is low, medium or high; no time estim
 The "Status after Phase II" column was added after the design-system implementation. Everything
 else reflects the Phase I findings.
 
+## Status on 2026-12-13
+
+The tables below are kept as the audit recorded them. Since then, checked against the code and
+`docs/MODULES.md`:
+
+| Items | Status |
+| --- | --- |
+| P0-2 | Committed (`80afe45`). |
+| P1-1 to P1-4, P1-6 | Implemented: judgments and deliberation (`quality_processes`), process activities and `governance` meetings, evidence requests, improvement effectiveness, `surveys`. |
+| P1-5 | Implemented as the `workspace` "my work" dashboard; Home keeps scoped counts. |
+| P1-7 | Backup/restore scripts drilled; CI workflows pushed, first results not yet reviewed. |
+| P2-5 | Implemented: indicator framework links, CSV import, trends and `TrendChart`. |
+| P2-6 | Done: the last two untyped actions (`organization` units `tree`, improvement `actions/summary`) have response serializers. |
+| P3-2 to P3-5 | Implemented: `master_tables`, PDF/XLSX/CSV exports, `notifications`, historical comparison. |
+| P3-6 | Partly: 11 indicator tests (was 5). |
+| P3-1 | Open: no Gantt or calendar view. |
+| P3-7 | Open: commit `687e78c` still carries a `Co-authored-by: Copilot` trailer. |
+
 ## P0 — Critical
 
 | ID | Description | Current status | Expected outcome | Files / modules | Depends on | Steps | Acceptance criteria | Tests | Cx | Status after Phase II |

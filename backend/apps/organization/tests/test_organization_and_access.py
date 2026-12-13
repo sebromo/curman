@@ -155,6 +155,31 @@ class TestScopedAccessApi:
         )
         assert inside.status_code == 201
 
+    def test_tree_is_nested_scoped_and_matches_its_schema(
+        self,
+        client_for: Callable[..., Any],
+        make_user: Callable[..., User],
+        grant: Callable[..., Any],
+        admin: User,
+        faculty: OrganizationalUnit,
+        dept: OrganizationalUnit,
+        other_faculty: OrganizationalUnit,
+    ) -> None:
+        full = client_for(admin).get(f"{UNITS}tree/")
+        assert full.status_code == 200
+        roots = {node["code"]: node for node in full.json()}
+        assert set(roots) == {"FAC", "OTH"}
+        child = roots["FAC"]["children"][0]
+        # Exactly the fields of UnitTreeNodeSerializer, which documents the response.
+        assert set(child) == {"id", "code", "name", "type", "is_active", "children"}
+        assert (child["id"], child["code"], child["children"]) == (dept.pk, "DEP", [])
+
+        user = make_user("director")
+        grant(user, ["organization.view_organizationalunit"], dept)
+        scoped = client_for(user).get(f"{UNITS}tree/").json()
+        assert [node["code"] for node in scoped] == ["DEP"]  # their subtree becomes the root
+        assert client_for(make_user("nobody")).get(f"{UNITS}tree/").status_code == 403
+
     def test_view_permission_does_not_allow_changes(
         self,
         client_for: Callable[..., Any],

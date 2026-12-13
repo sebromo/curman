@@ -9,14 +9,11 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { FieldOption, Row } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
 import { KpiTile, PageHeader, StatusTag } from "@/design-system";
+import type { components } from "@/shared/api/schema";
 
 import PlanFollowUp from "./PlanFollowUp";
 
-interface Summary {
-  total: number;
-  overdue: number;
-  completion_rate: number;
-}
+type Summary = components["schemas"]["ActionSummary"];
 
 const ORIGINS = [
   "self_evaluation",

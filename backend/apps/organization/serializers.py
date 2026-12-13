@@ -69,6 +69,21 @@ class ReassignSerializer(serializers.Serializer[None]):
     reason = serializers.CharField(allow_blank=True, default="")
 
 
+class UnitTreeNodeSerializer(serializers.Serializer[None]):
+    """A unit in the nested tree returned by ``units/tree/``; ``type`` is the unit type code."""
+
+    id = serializers.IntegerField()
+    code = serializers.CharField()
+    name = serializers.CharField()
+    type = serializers.CharField()
+    is_active = serializers.BooleanField()
+
+    def get_fields(self) -> dict[str, serializers.Field[Any, Any, Any, Any]]:
+        fields = super().get_fields()
+        fields["children"] = UnitTreeNodeSerializer(many=True)
+        return fields
+
+
 class UnitReorganizationSerializer(serializers.ModelSerializer[UnitReorganization]):
     class Meta:
         model = UnitReorganization

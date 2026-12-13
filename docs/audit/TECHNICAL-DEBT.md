@@ -1,5 +1,10 @@
 # D. Technical debt register (state before Phase II)
 
+Status on 2026-12-13: see "Status on 2026-12-13" in [ROADMAP.md](ROADMAP.md). Resolved: TD01–TD06,
+TD09–TD13, TD15, TD16. Partly: TD07 (no column sorting), TD08 (booleans and dates are formatted
+centrally; relation columns showing ids were not re-checked screen by screen), TD14 (11 indicator
+tests). Open: TD17 (the trailer is still in `687e78c`).
+
 Each entry gives, in order: what is wrong, where, why it matters, what to do, and what depends on
 it.
 

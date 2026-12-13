@@ -3349,7 +3349,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
+                $ref: '#/components/schemas/ActionSummary'
           description: ''
   /api/v1/improvement-plans/evaluations/:
     get:
@@ -6914,9 +6914,22 @@ paths:
           description: ''
   /api/v1/organization/units/tree/:
     get:
-      operationId: v1_organization_units_tree_retrieve
+      operationId: v1_organization_units_tree_list
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
       tags:
       - v1
       security:
@@ -6926,9 +6939,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  type: object
+                $ref: '#/components/schemas/PaginatedUnitTreeNodeList'
           description: ''
   /api/v1/organization/user-links/:
     get:
@@ -11832,6 +11843,32 @@ components:
       - deadline
       - description
       - plan
+    ActionSummary:
+      type: object
+      properties:
+        total:
+          type: integer
+        by_status:
+          type: object
+          additionalProperties:
+            type: integer
+          description: Number of actions per status code present.
+        overdue:
+          type: integer
+        completion_rate:
+          type: number
+          format: double
+          description: Share of verified actions, 0 to 1.
+        by_unit:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnitActionSummary'
+      required:
+      - by_status
+      - by_unit
+      - completion_rate
+      - overdue
+      - total
     ActionVerifyRequest:
       type: object
       properties:
@@ -19074,6 +19111,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UnitReorganization'
+    PaginatedUnitTreeNodeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnitTreeNode'
     PaginatedUnitTypeList:
       type: object
       required:
@@ -23830,6 +23890,22 @@ components:
       - revisions
       - validation
       - value
+    UnitActionSummary:
+      type: object
+      properties:
+        unit:
+          type: string
+        total:
+          type: integer
+        verified:
+          type: integer
+        overdue:
+          type: integer
+      required:
+      - overdue
+      - total
+      - unit
+      - verified
     UnitReorganization:
       type: object
       properties:
@@ -23858,6 +23934,32 @@ components:
       - effective_date
       - id
       - unit
+    UnitTreeNode:
+      type: object
+      description: A unit in the nested tree returned by ``units/tree/``; ``type``
+        is the unit type code.
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        is_active:
+          type: boolean
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnitTreeNode'
+      required:
+      - children
+      - code
+      - id
+      - is_active
+      - name
+      - type
     UnitType:
       type: object
       properties:

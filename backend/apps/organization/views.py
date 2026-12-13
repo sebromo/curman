@@ -41,6 +41,7 @@ from .serializers import (
     PersonSerializer,
     ReassignSerializer,
     UnitReorganizationSerializer,
+    UnitTreeNodeSerializer,
     UnitTypeSerializer,
     UserPersonLinkSerializer,
 )
@@ -106,7 +107,7 @@ class OrganizationalUnitViewSet(ScopedViewSet):
         done = services.deactivate_unit(unit_id=unit.pk, actor=self.actor)
         return Response(self.get_serializer(done).data)
 
-    @extend_schema(request=None, responses={200: {"type": "array", "items": {"type": "object"}}})
+    @extend_schema(request=None, responses=UnitTreeNodeSerializer(many=True))
     @action(detail=False, methods=["get"])
     def tree(self, request: Request) -> Response:
         units: Any = self.get_queryset()

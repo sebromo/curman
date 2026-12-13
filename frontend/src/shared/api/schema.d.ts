@@ -3080,7 +3080,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_organization_units_tree_retrieve"];
+        get: operations["v1_organization_units_tree_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5203,6 +5203,20 @@ export interface components {
             /** Format: decimal */
             budget?: string | null;
             expected_deliverable?: string;
+        };
+        ActionSummary: {
+            total: number;
+            /** @description Number of actions per status code present. */
+            by_status: {
+                [key: string]: number;
+            };
+            overdue: number;
+            /**
+             * Format: double
+             * @description Share of verified actions, 0 to 1.
+             */
+            completion_rate: number;
+            by_unit: components["schemas"]["UnitActionSummary"][];
         };
         ActionVerifyRequest: {
             /** @default  */
@@ -8526,6 +8540,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["UnitReorganization"][];
         };
+        PaginatedUnitTreeNodeList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["UnitTreeNode"][];
+        };
         PaginatedUnitTypeList: {
             /** @example 123 */
             count: number;
@@ -10535,6 +10564,12 @@ export interface components {
             definition_version: number;
             data_source: string;
         };
+        UnitActionSummary: {
+            unit: string;
+            total: number;
+            verified: number;
+            overdue: number;
+        };
         UnitReorganization: {
             readonly id: number;
             unit: number;
@@ -10545,6 +10580,15 @@ export interface components {
             reason?: string;
             /** Format: date-time */
             readonly created_at: string;
+        };
+        /** @description A unit in the nested tree returned by ``units/tree/``; ``type`` is the unit type code. */
+        UnitTreeNode: {
+            id: number;
+            code: string;
+            name: string;
+            type: string;
+            is_active: boolean;
+            children: components["schemas"]["UnitTreeNode"][];
         };
         UnitType: {
             readonly id: number;
@@ -13872,7 +13916,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>;
+                    "application/json": components["schemas"]["ActionSummary"];
                 };
             };
         };
@@ -17279,9 +17323,14 @@ export interface operations {
             };
         };
     };
-    v1_organization_units_tree_retrieve: {
+    v1_organization_units_tree_list: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -17293,7 +17342,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": Record<string, never>[];
+                    "application/json": components["schemas"]["PaginatedUnitTreeNodeList"];
                 };
             };
         };

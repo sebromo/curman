@@ -25,9 +25,12 @@ Code alone cannot close them.
 | Backup and restore drill in an isolated Compose project | passed (see DEVELOPMENT.md) |
 | Query-count regression tests on list endpoints (master tables, indicator observations) | constant number of queries as rows grow |
 
+**Update 2026-12-13:** `pip-audit` (locked as a dev dependency) was run against every locked
+package, runtime and dev: no known vulnerabilities. Four GitHub Actions workflows (`ci.yml`,
+`quality.yml`, `security.yml`, `containers.yml`, see DEVELOPMENT.md) were pushed with `main`;
+their first results on GitHub have not been reviewed yet.
+
 **Not run:**
-- the Python dependency vulnerability audit (`pip-audit`), blocked in this environment;
-- the GitHub Actions workflow, which has never run because nothing has been pushed;
 - load and concurrency testing;
 - manual screen-reader testing;
 - sessions with real users.
@@ -67,7 +70,7 @@ Statuses:
 | 21.1–21.3 | Application security, personal data, verification | Partial | See Gate D |
 | 22.1–22.4 | Performance, scalability, reliability, browser support | Partial | N+1 fixes with tests. No load tests. Main JS bundle 552 kB minified (169 kB gzip); lazy-loading the non-default locale is a known optimisation. Browser matrix not tested beyond Chromium |
 | 23 | Background jobs | Done | management commands and cron documentation |
-| 24.1 | CI | Partial | `.github/workflows/ci.yml` written; has not yet run on GitHub |
+| 24.1 | CI | Partial | Four workflows (gates, coverage, security scanning, container smoke test) pushed; first GitHub results not yet reviewed |
 | 24.3 | Mandatory end-to-end scenarios | Partial | E2E-SCENARIOS.md: 9 verified, 6 partial, 1 not verified (real users) |
 | 25.1–25.2 | Backup and restoration | Done | scripts and drill |
 | 25.3 | Monitoring and diagnostics | Partial | Liveness and readiness endpoints, request-id logs. No metrics or alerting, and logs are not structured |
@@ -81,11 +84,11 @@ Statuses:
 | A Functional completeness | **Not passed** | SIS/LMS integration (§15) and retention/archival (§19.4) not implemented; survey→finding and threshold alerts partial |
 | B Academic and regulatory correctness | **Not passed** | Mechanisms correct and tested. Regulatory content is pending institutional and legal validation, and recent CNA guidelines are not loaded |
 | C Data integrity | Passed | DB constraints, `PROTECT`, append-only records with tests; improvement effectiveness separate from execution |
-| D Security and privacy | **Not passed (pending)** | No open critical or high finding is known. Still pending: Python dependency audit (not run), independent security review, legal validation of data-protection notices; no MFA or antivirus by design |
+| D Security and privacy | **Not passed (pending)** | No open critical or high finding is known. Python dependency audit passed (2026-12-13). Still pending: independent security review, legal validation of data-protection notices; no MFA or antivirus by design |
 | E UX, accessibility and usability | **Not passed** | Automated accessibility passes; manual assistive-technology testing and user validation not done |
 | F Technical quality | Passed | full gate green; schema validated; migrations checked |
 | G Performance and reliability | **Not passed (pending)** | No representative load or concurrency test yet |
-| H Operational readiness | **Not passed (pending)** | Backup and restore drilled. CI not yet executed; no production deployment rehearsal; monitoring limited to health checks |
+| H Operational readiness | **Not passed (pending)** | Backup and restore drilled. CI pushed, first results not yet reviewed; no production deployment rehearsal; monitoring limited to health checks |
 | I Institutional acceptance | **Not passed** | Scenario 16 (real users) not done; six scenarios partial |
 | J Final scope closure | **Not passed** | Open items above |
 
@@ -93,7 +96,8 @@ Statuses:
 
 1. Institutional and legal validation of the regulatory dataset and the survey privacy notices.
    Load the validated CNA guidelines.
-2. Push `main` and let CI run. Run `pip-audit` (or an equivalent) and an independent security review.
+2. Review the first CI results on GitHub and fix any failure. Commission an independent security
+   review.
 3. Rehearse deployment on the target host: rebuild, migrate, backup, restore, and an upgrade from
    the previous version.
 4. Load-test the main list and report endpoints with representative data volumes.
