@@ -16,6 +16,7 @@ import ImportPanel from "./ImportPanel";
 import ObservationHistory from "./ObservationHistory";
 import TrendPanel from "./TrendPanel";
 import { PageHeader, StatusTag } from "@/design-system";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 function isObservation(value: Row): value is Row & IndicatorObservation {
   return (
@@ -75,6 +76,7 @@ function NewVersionForm({
 
 export default function IndicatorsPage() {
   const { t } = useTranslation("indicators");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const format = useFormatters();
   const [refresh, setRefresh] = useState(0);
@@ -223,13 +225,12 @@ export default function IndicatorsPage() {
           { name: "threshold_warning", label: t("fields.thresholdWarning"), type: "number" },
           { name: "threshold_critical", label: t("fields.thresholdCritical"), type: "number" },
           { name: "purpose", label: t("fields.purpose"), type: "textarea" },
-          {
+          relations.unit({
             name: "responsible_unit",
             label: t("fields.responsibleUnit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/?is_active=true",
             required: true,
-          },
+            activeOnly: true,
+          }),
           {
             name: "effective_from",
             label: t("fields.effectiveFrom"),
@@ -342,12 +343,12 @@ export default function IndicatorsPage() {
             required: true,
           },
           { name: "period", label: t("fields.period"), type: "text", required: true },
-          {
+          relations.unit({
             name: "responsible_unit",
             label: t("fields.responsibleUnit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/?is_active=true",
-          },
+            required: false,
+            activeOnly: true,
+          }),
           { name: "value", label: t("fields.value"), type: "number" },
           { name: "numerator", label: t("fields.numeratorValue"), type: "number" },
           { name: "denominator", label: t("fields.denominatorValue"), type: "number" },

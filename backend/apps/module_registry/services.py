@@ -36,7 +36,8 @@ def enable_module(*, code: str, actor: User) -> ModuleState:
 
 @transaction.atomic
 def disable_module(*, code: str, actor: User) -> ModuleState:
-    """Disables a module. Existing records are kept; only new operations are blocked."""
+    """Disables a module. Its records are kept in the database, untouched; while it is disabled
+    its API refuses every request (reads included) and its screens are hidden."""
     if not actor.has_perm("module_registry.change_modulestate"):
         raise PermissionDenied
     definition = BY_CODE.get(code)

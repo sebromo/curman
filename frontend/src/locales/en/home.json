@@ -32,5 +32,10 @@
       "label": "Published indicators",
       "detail": "Current definitions available for measurement."
     }
+  },
+  "setup": {
+    "title": "Institutional setup pending",
+    "description": "Modules work on top of this base: complete it so processes, evidence and indicators have something to rely on.",
+    "overview": "See all sections"
   }
 }

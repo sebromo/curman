@@ -135,5 +135,8 @@
     "evaluationsHelp": "Quien evalúa no puede aprobar su propia evaluación.",
     "confirmApprove": "Aprobada, la evaluación no se puede modificar.",
     "error": "No se pudo cargar el seguimiento."
+  },
+  "entities": {
+    "plan": "Plan de mejoramiento"
   }
 }

@@ -16,6 +16,7 @@ router.register("user-links", views.UserPersonLinkViewSet, basename="user-link")
 
 urlpatterns = [
     path("institution/", views.InstitutionProfileView.as_view(), name="institution-profile"),
+    path("setup-status/", views.SetupStatusView.as_view(), name="setup-status"),
     path("institution/logo/", views.InstitutionLogoView.as_view(), name="institution-logo"),
     *router.urls,
 ]

@@ -16,7 +16,7 @@ function formText(form: FormData, name: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-export default function UnitTypesPanel() {
+export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }) {
   const { t } = useTranslation("organization");
   const { can } = useAccess();
   const [loaded, setLoaded] = useState<{
@@ -77,6 +77,7 @@ export default function UnitTypesPanel() {
       setEditing(null);
       setShowCreate(false);
       setReloads((value) => value + 1);
+      onChanged?.();
     } catch (caught) {
       setFormError(caught instanceof ApiError ? caught.message : t("errors.generic"));
     }
@@ -90,6 +91,7 @@ export default function UnitTypesPanel() {
         body: { is_active },
       });
       setReloads((value) => value + 1);
+      onChanged?.();
     } catch (caught) {
       setActionError(caught instanceof ApiError ? caught.message : t("errors.generic"));
     }

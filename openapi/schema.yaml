@@ -6599,6 +6599,26 @@ paths:
               schema:
                 $ref: '#/components/schemas/UnitReorganization'
           description: ''
+  /api/v1/organization/setup-status/:
+    get:
+      operationId: v1_organization_setup_status_list
+      description: |-
+        Status of the institution's foundational sections, in configuration order, for the
+        signed-in user. Counts are limited to the user's organizational scope and omitted for
+        sections the user may not view, so the endpoint reveals nothing the lists would not.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SetupArea'
+          description: ''
   /api/v1/organization/unit-types/:
     get:
       operationId: v1_organization_unit_types_list
@@ -12391,8 +12411,14 @@ components:
           readOnly: true
         person:
           type: integer
+        person_label:
+          type: string
+          readOnly: true
         unit:
           type: integer
+        unit_label:
+          type: string
+          readOnly: true
         position:
           type: string
           maxLength: 200
@@ -12406,9 +12432,11 @@ components:
       required:
       - id
       - person
+      - person_label
       - position
       - start_date
       - unit
+      - unit_label
     AppointmentRequest:
       type: object
       properties:
@@ -13111,8 +13139,14 @@ components:
           readOnly: true
         committee:
           type: integer
+        committee_label:
+          type: string
+          readOnly: true
         person:
           type: integer
+        person_label:
+          type: string
+          readOnly: true
         role:
           allOf:
           - $ref: '#/components/schemas/CommitteeMembershipRoleEnum'
@@ -13128,8 +13162,10 @@ components:
           nullable: true
       required:
       - committee
+      - committee_label
       - id
       - person
+      - person_label
       - start_date
     CommitteeMembershipRequest:
       type: object
@@ -23605,6 +23641,52 @@ components:
       required:
       - authenticated
       - user
+    SetupArea:
+      type: object
+      description: Status of one foundational section of the institution (see selectors.SETUP_AREAS).
+      properties:
+        code:
+          type: string
+        mandatory:
+          type: boolean
+          description: Needed for the platform to operate.
+        requires:
+          type: array
+          items:
+            type: string
+        status:
+          $ref: '#/components/schemas/SetupAreaStatusEnum'
+        total:
+          type: integer
+          nullable: true
+        active:
+          type: integer
+          nullable: true
+        can_view:
+          type: boolean
+        can_add:
+          type: boolean
+      required:
+      - active
+      - can_add
+      - can_view
+      - code
+      - mandatory
+      - requires
+      - status
+      - total
+    SetupAreaStatusEnum:
+      enum:
+      - complete
+      - missing
+      - inactive_only
+      - no_permission
+      type: string
+      description: |-
+        * `complete` - complete
+        * `missing` - missing
+        * `inactive_only` - inactive_only
+        * `no_permission` - no_permission
     Snapshot:
       type: object
       properties:

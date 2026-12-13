@@ -13,6 +13,7 @@ import { useApiData } from "@/shared/api/useApiData";
 
 import QuestionEditor from "./QuestionEditor";
 import SurveyResults from "./SurveyResults";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 type Version = components["schemas"]["SurveyVersion"];
 
@@ -66,6 +67,7 @@ function VersionPanel({ id, onChanged }: { id: number; onChanged: () => void }) 
 
 export default function SurveysPage() {
   const { t } = useTranslation("surveys");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const [params, setParams] = useSearchParams();
   const [refresh, setRefresh] = useState(0);
@@ -108,13 +110,7 @@ export default function SurveysPage() {
           { name: "code", label: t("fields.code"), type: "text", required: true },
           { name: "title", label: t("fields.title"), type: "text", required: true },
           { name: "purpose", label: t("fields.purpose"), type: "textarea" },
-          {
-            name: "responsible_unit",
-            label: t("fields.unit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
-            required: true,
-          },
+          relations.unit({ name: "responsible_unit", label: t("fields.unit"), required: true }),
         ]}
         rowActions={[
           {

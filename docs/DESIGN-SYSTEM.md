@@ -81,15 +81,51 @@ All are exported from `@/design-system`.
   `required` attribute, are checked before the request with translated messages (the browser's
   own validation bubbles are disabled because they follow the browser language, not CurMan's),
   and server validation errors (`ApiError.fields`) appear next to the field they belong to.
+- **relations without choices.** A relation field declares, through `prerequisite`, where its
+  records are configured. When a *required* relation has nothing to choose and cannot be created
+  from the form, the dialog shows the `Prerequisites` screen instead of an unusable form. It says
+  whether records are missing, exist but are not eligible (the field's endpoint filter, e.g.
+  `is_active=true` or `status=published`), are not visible to the user, or belong to a disabled
+  module. Optional relations never block.
+- **creating a related record in place.** A relation field with `create` (and a user holding
+  `create.permission`) shows a **New** button beside the selector. The related form opens in
+  the same dialog, with the original form kept mounted (hidden) underneath and a trail in the
+  header saying where the user returns. It posts to the normal endpoint, with the same
+  validation, and on success returns to the original form with the new record selected and
+  announced to screen readers. **Back** and **Esc** return without losing anything. Shared
+  definitions for units, unit types, people and committees live in
+  `shared/institution/relations.ts`, so every module offers the same behavior.
+
+### `Prerequisites` (shared pattern)
+
+`shared/components/Prerequisites.tsx` lists what a task needs, each item with a status icon and
+text (complete, missing, not eligible, no permission, module disabled) and a **Configure** link
+when the user may open the screen that manages it. It is shown *before* the user types anything:
+in creation dialogs, in a locked section of the Institution area and in the quality-process
+wizard. No explanatory text is added next to individual fields.
 
 ## Shell and navigation
 
 `app/AppLayout.tsx` uses the Carbon UI Shell: a dark header (menu button on small screens,
 institution name/logo, language selector, account and sign-out actions) and a persistent side
-navigation. Modules are grouped (`NAV_GROUPS` in `app/features.ts`): *Quality and
-self-evaluation*, *Academic*, *Regulatory references*, *Administration*. Only enabled modules the
+navigation. Modules are grouped (`NAV_GROUPS` in `app/features.ts`): *Institution* (first: the
+foundational configuration), *Quality and self-evaluation*, *Academic*, *Regulatory references*,
+*Administration*. Only enabled modules the
 user may view are listed. A skip link jumps to `<main id="content">`. On small screens the side
 navigation becomes an overlay that closes after navigating.
+
+### Institution area
+
+`features/organization/InstitutionPage.tsx` (`/institution/<section>`) holds the foundational
+configuration as ordered sections, in the order they build on each other: *essential* —
+institution profile, unit types, organizational structure, academic periods — then
+*recommended* — people and positions, committees. A side list (a scrolling strip on small
+screens) shows each section's number and state; the overview shows the progress of the
+essential sections, one card per section with its purpose, and a single call to action for the
+next section the user can work on. A section whose base is missing shows its prerequisites
+instead of its forms. The Home page shows the same progress, with the next step, to users who
+can complete it, until the essential sections are ready. Administration keeps only modules,
+users, roles and audit.
 
 ## Page templates
 

@@ -20,13 +20,15 @@ import {
   TextArea,
   TextInput,
 } from "@carbon/react";
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode, SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useAccess } from "@/app/AccessContext";
 import { ConfirmDialog, EmptyState, LoadingState, Notice } from "@/design-system";
 import { ApiError, apiRequest } from "@/shared/api/client";
+import Prerequisites from "@/shared/components/Prerequisites";
+import type { Prerequisite, PrerequisiteStatus } from "@/shared/components/Prerequisites";
 import { useFormatters } from "@/shared/i18n/format";
 import type { Formatters } from "@/shared/i18n/format";
 
@@ -65,7 +67,35 @@ export interface FieldDef {
   emptyMessage?: string;
   /** Short guidance shown under the field. */
   helperText?: string;
+  /** Relation fields: the related record can be created without leaving this form. */
+  create?: RelatedCreate;
+  /** Relation fields: where its records are configured, offered when none can be chosen. */
+  prerequisite?: RelationPrerequisite;
 }
+
+/** Creation of a related record from a relation field, through its normal API endpoint. */
+export interface RelatedCreate {
+  /** Name of the related record, e.g. "Organizational unit". */
+  title: string;
+  endpoint: string;
+  permission: string;
+  fields: FieldDef[];
+  fixedValues?: Row;
+}
+
+export interface RelationPrerequisite {
+  /** Name of what is needed, e.g. "Organizational units". */
+  label: string;
+  /** Screen where it is configured; omit when it is configured on the same screen. */
+  to?: string;
+  /** Permission needed to open that screen (the link is offered only with it). */
+  permission?: string;
+  /** Module that owns the screen (the link is offered only while it is enabled). */
+  moduleCode?: string;
+}
+
+/** What a relation field can offer: loading, usable options, or why there are none. */
+type RelationState = "loading" | "ready" | Exclude<PrerequisiteStatus, "complete">;
 
 export interface ActionInput {
   label: string;
@@ -141,44 +171,66 @@ function formatCell(value: unknown, format: Formatters, yes: string, no: string)
 const withQuery = (endpoint: string, params: URLSearchParams) =>
   `${endpoint}${endpoint.includes("?") ? "&" : "?"}${params.toString()}`;
 
-function useRelationOptions(field: FieldDef) {
+interface RelationOptions {
+  options: FieldOption[];
+  state: RelationState;
+  error: string | null;
+}
+
+/**
+ * Options of a relation field, reloaded when `reloadKey` changes. When nothing can be chosen it
+ * says why: none exist, some exist but none is eligible (only for fields that declare where
+ * their records are configured, whose endpoint filter is an eligibility rule), the user may not
+ * see them, or their module is disabled.
+ */
+function useRelationOptions(field: FieldDef, reloadKey: number): RelationOptions | null {
   const { t } = useTranslation();
-  const { endpoint, optionLabel = "name" } = field;
-  const requestKey = `${endpoint ?? ""}|${optionLabel}`;
-  const [loaded, setLoaded] = useState<{
-    key: string;
-    options: FieldOption[];
-    error: string | null;
-  } | null>(null);
+  const { isModuleEnabled } = useAccess();
+  const { endpoint, optionLabel = "name", prerequisite } = field;
+  const moduleOff =
+    prerequisite?.moduleCode !== undefined && !isModuleEnabled(prerequisite.moduleCode);
+  const checkEligibility = prerequisite !== undefined;
+  const requestKey = `${endpoint ?? ""}|${optionLabel}|${reloadKey}`;
+  const [loaded, setLoaded] = useState<(RelationOptions & { key: string }) | null>(null);
   useEffect(() => {
     if (!endpoint) return;
     let cancelled = false;
+    const done = (value: RelationOptions) => {
+      if (!cancelled) setLoaded({ key: requestKey, ...value });
+    };
     apiRequest<Page>(withQuery(endpoint, new URLSearchParams({ limit: "200" })))
-      .then((page) => {
-        if (!cancelled) {
-          setLoaded({
-            key: requestKey,
-            options: page.results.map((r) => ({
-              value: display(r.id),
-              label: display(r[optionLabel]),
-            })),
-            error: null,
-          });
+      .then(async (page) => {
+        const options = page.results.map((r) => ({
+          value: display(r.id),
+          label: display(r[optionLabel]),
+        }));
+        if (options.length > 0) {
+          done({ options, state: "ready", error: null });
+          return;
         }
+        const base = endpoint.split("?")[0] ?? endpoint;
+        if (!checkEligibility || base === endpoint) {
+          done({ options, state: "missing", error: null });
+          return;
+        }
+        const all = await apiRequest<Page>(withQuery(base, new URLSearchParams({ limit: "1" })));
+        done({ options, state: all.count > 0 ? "inactive_only" : "missing", error: null });
       })
       .catch((caught: unknown) => {
-        if (!cancelled) {
-          setLoaded({
-            key: requestKey,
-            options: [],
-            error: caught instanceof ApiError ? caught.message : t("errors.generic"),
-          });
+        if (caught instanceof ApiError && caught.status === 403) {
+          done({ options: [], state: moduleOff ? "unavailable" : "no_permission", error: null });
+          return;
         }
+        done({
+          options: [],
+          state: "ready",
+          error: caught instanceof ApiError ? caught.message : t("errors.generic"),
+        });
       });
     return () => {
       cancelled = true;
     };
-  }, [endpoint, optionLabel, requestKey, t]);
+  }, [endpoint, optionLabel, requestKey, checkEligibility, moduleOff, t]);
   return loaded?.key === requestKey ? loaded : null;
 }
 
@@ -196,8 +248,26 @@ function fieldLabel(field: FieldDef): ReactNode {
   );
 }
 
-function FieldInput({ field, error }: { field: FieldDef; error?: string }) {
-  const id = `field-${field.name}`;
+interface RelationProps {
+  reloadKey: number;
+  preselect?: string;
+  onState: (name: string, state: RelationState) => void;
+  /** Present when the user may create the related record from here. */
+  onCreate?: () => void;
+}
+
+function FieldInput({
+  field,
+  error,
+  idPrefix,
+  relation,
+}: {
+  field: FieldDef;
+  error?: string;
+  idPrefix: string;
+  relation: RelationProps;
+}) {
+  const id = `${idPrefix}-${field.name}`;
   const common = {
     id,
     name: field.name,
@@ -233,7 +303,7 @@ function FieldInput({ field, error }: { field: FieldDef; error?: string }) {
         </Select>
       );
     case "relation":
-      return <RelationSelect field={field} error={error} />;
+      return <RelationSelect id={id} field={field} error={error} {...relation} />;
     default:
       return <TextInput {...common} type={field.type} />;
   }
@@ -289,25 +359,52 @@ function ActionInputField({
   );
 }
 
-function RelationSelect({ field, error }: { field: FieldDef; error?: string }) {
-  const current = useRelationOptions(field);
-  const empty = current !== null && !current.error && current.options.length === 0;
+/** Relation selector with, when allowed, a "New" action that creates the related record. */
+function RelationSelect({
+  id,
+  field,
+  error,
+  reloadKey,
+  preselect,
+  onState,
+  onCreate,
+}: { id: string; field: FieldDef; error?: string } & RelationProps) {
+  const { t } = useTranslation();
+  const current = useRelationOptions(field, reloadKey);
+  const state: RelationState = current?.state ?? "loading";
+  useEffect(() => onState(field.name, state), [field.name, state, onState]);
+  const empty = state !== "loading" && state !== "ready";
   return (
-    <Select
-      id={`field-${field.name}`}
-      name={field.name}
-      labelText={fieldLabel(field)}
-      required={field.required}
-      defaultValue=""
-      invalid={Boolean(error) || Boolean(current?.error)}
-      invalidText={error ?? current?.error ?? undefined}
-      helperText={empty ? field.emptyMessage : field.helperText}
-    >
-      <SelectItem value="" text="" />
-      {current?.options.map((o) => (
-        <SelectItem key={o.value} value={o.value} text={o.label} />
-      ))}
-    </Select>
+    <div className="cm-relation">
+      <Select
+        // Remounted once options arrive so a record created from here starts selected.
+        key={`${String(reloadKey)}-${current ? "ready" : "loading"}`}
+        id={id}
+        name={field.name}
+        labelText={fieldLabel(field)}
+        required={field.required}
+        defaultValue={preselect ?? ""}
+        invalid={Boolean(error) || Boolean(current?.error)}
+        invalidText={error ?? current?.error ?? undefined}
+        helperText={empty && field.emptyMessage ? field.emptyMessage : field.helperText}
+      >
+        <SelectItem value="" text="" />
+        {current?.options.map((o) => (
+          <SelectItem key={o.value} value={o.value} text={o.label} />
+        ))}
+      </Select>
+      {onCreate && field.create && (
+        <Button
+          kind="ghost"
+          size="md"
+          renderIcon={Add}
+          aria-label={t("table.newRelated", { name: field.create.title })}
+          onClick={onCreate}
+        >
+          {t("table.new")}
+        </Button>
+      )}
+    </div>
   );
 }
 
@@ -325,24 +422,68 @@ function buildPayload(form: FormData, fields: FieldDef[]): Row {
   return payload;
 }
 
-interface CreateDialogProps {
-  title: string;
+interface FormLevelProps {
+  formId: string;
+  /** What this form does, e.g. "Create: Organizational units" (heads the prerequisites). */
+  action: string;
   fields: FieldDef[];
-  onSubmit: (payload: Row) => Promise<void>;
-  onClose: () => void;
+  hidden: boolean;
+  reloads: Record<string, number>;
+  chosen: Record<string, string>;
+  submit: (payload: Row) => Promise<void>;
+  onBusy: (busy: boolean) => void;
+  onBlocked: (blocked: boolean) => void;
+  onCreate: (field: FieldDef) => void;
 }
 
-/** Creation form in a modal; server validation messages appear next to their fields. */
-function CreateDialog({ title, fields, onSubmit, onClose }: CreateDialogProps) {
+/**
+ * One form of the creation dialog. Kept mounted while a related record is being created on top
+ * of it, so everything already typed is preserved. If a required relation has nothing to choose
+ * and cannot be created from here, the prerequisites are shown instead of the form.
+ */
+function FormLevel({
+  formId,
+  action,
+  fields,
+  hidden,
+  reloads,
+  chosen,
+  submit,
+  onBusy,
+  onBlocked,
+  onCreate,
+}: FormLevelProps) {
   const { t } = useTranslation();
-  const formId = useId();
-  const [busy, setBusy] = useState(false);
+  const { can, isModuleEnabled } = useAccess();
+  const formRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [states, setStates] = useState<Record<string, RelationState>>({});
+  const onState = useCallback(
+    (name: string, state: RelationState) =>
+      setStates((current) => (current[name] === state ? current : { ...current, [name]: state })),
+    [],
+  );
 
-  async function submit(event: SubmitEvent<HTMLFormElement>) {
+  const creatable = (field: FieldDef) => field.create !== undefined && can(field.create.permission);
+  const requiredRelations = fields.filter((f) => f.type === "relation" && f.required);
+  const settled = requiredRelations.every((f) => states[f.name] && states[f.name] !== "loading");
+  const blocked =
+    settled && requiredRelations.some((f) => states[f.name] !== "ready" && !creatable(f));
+  useEffect(() => {
+    if (!hidden) onBlocked(blocked);
+  }, [blocked, hidden, onBlocked]);
+
+  // Focus moves into a form when it is shown (opened, or returned to after creating a record).
+  useEffect(() => {
+    if (hidden) return;
+    const target = formRef.current?.querySelector<HTMLElement>("input, select, textarea");
+    target?.focus();
+  }, [hidden]);
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    setBusy(true);
+    onBusy(true);
     setError(null);
     setFieldErrors({});
     const form = new FormData(event.currentTarget);
@@ -356,11 +497,11 @@ function CreateDialog({ title, fields, onSubmit, onClose }: CreateDialogProps) {
     if (Object.keys(missing).length > 0) {
       setFieldErrors(missing);
       setError(t("table.fieldErrors"));
-      setBusy(false);
+      onBusy(false);
       return;
     }
     try {
-      await onSubmit(buildPayload(form, fields));
+      await submit(buildPayload(form, fields));
     } catch (caught) {
       if (caught instanceof ApiError) {
         const known = Object.fromEntries(
@@ -376,31 +517,186 @@ function CreateDialog({ title, fields, onSubmit, onClose }: CreateDialogProps) {
       } else {
         setError(t("errors.generic"));
       }
-      setBusy(false);
+    } finally {
+      onBusy(false);
     }
   }
 
+  const items: Prerequisite[] = requiredRelations.map((f) => {
+    const state = states[f.name] ?? "loading";
+    const target = f.prerequisite;
+    const reachable =
+      target !== undefined &&
+      (target.permission === undefined || can(target.permission)) &&
+      (target.moduleCode === undefined || isModuleEnabled(target.moduleCode));
+    return {
+      key: f.name,
+      label: target?.label ?? f.label,
+      status: state === "ready" || state === "loading" ? "complete" : state,
+      to: reachable ? target.to : undefined,
+    };
+  });
+
   return (
-    <ComposedModal open size="md" aria-label={title} onClose={onClose} preventCloseOnClickOutside>
-      <ModalHeader title={title} closeModal={onClose} iconDescription={t("dialog.close")} />
+    <>
+      {blocked && !hidden && <Prerequisites action={action} items={items} />}
+      <form
+        ref={formRef}
+        id={formId}
+        className="cm-form"
+        hidden={hidden || blocked}
+        onSubmit={(event) => void handleSubmit(event)}
+        noValidate
+      >
+        {fields.some((f) => f.required) && <p className="cm-muted">{t("table.requiredLegend")}</p>}
+        {error && <Notice>{error}</Notice>}
+        {fields.map((field) => (
+          <FieldInput
+            key={field.name}
+            field={field}
+            idPrefix={formId}
+            error={fieldErrors[field.name]}
+            relation={{
+              reloadKey: reloads[field.name] ?? 0,
+              preselect: chosen[field.name],
+              onState,
+              onCreate: creatable(field) ? () => onCreate(field) : undefined,
+            }}
+          />
+        ))}
+      </form>
+    </>
+  );
+}
+
+interface Level {
+  id: number;
+  title: string;
+  fields: FieldDef[];
+  /** Absent for the dialog's own form. */
+  create?: RelatedCreate;
+  /** Level and field that asked for this record. */
+  parent?: { level: number; field: string };
+}
+
+interface CreateDialogProps {
+  title: string;
+  fields: FieldDef[];
+  onSubmit: (payload: Row) => Promise<void>;
+  onClose: () => void;
+}
+
+/**
+ * Creation form in a modal; server validation messages appear next to their fields. A related
+ * record can be created on top of the form (the form stays as it was) and comes back selected.
+ */
+function CreateDialog({ title, fields, onSubmit, onClose }: CreateDialogProps) {
+  const { t } = useTranslation();
+  const baseId = useId();
+  const nextId = useRef(1);
+  const root: Level = { id: 0, title, fields };
+  const [levels, setLevels] = useState<Level[]>([root]);
+  const [busy, setBusy] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const [reloads, setReloads] = useState<Record<number, Record<string, number>>>({});
+  const [chosen, setChosen] = useState<Record<number, Record<string, string>>>({});
+  const [announcement, setAnnouncement] = useState("");
+  const top = levels[levels.length - 1] ?? root;
+  const formId = (level: Level) => `${baseId}-form-${String(level.id)}`;
+
+  const back = () => {
+    if (levels.length > 1) {
+      setBlocked(false);
+      setLevels((current) => current.slice(0, -1));
+    } else onClose();
+  };
+
+  const openCreate = (level: Level, field: FieldDef) => {
+    const create = field.create;
+    if (!create) return;
+    setAnnouncement("");
+    setBlocked(false);
+    const id = nextId.current++;
+    setLevels((current) => [
+      ...current,
+      {
+        id,
+        title: `${t("table.create")}: ${create.title}`,
+        fields: create.fields,
+        create,
+        parent: { level: level.id, field: field.name },
+      },
+    ]);
+  };
+
+  async function submitLevel(level: Level, payload: Row) {
+    if (!level.create || !level.parent) {
+      await onSubmit(payload);
+      return;
+    }
+    const created = await apiRequest<Row>(level.create.endpoint, {
+      method: "POST",
+      body: { ...payload, ...level.create.fixedValues },
+    });
+    const { level: parentId, field } = level.parent;
+    setChosen((current) => ({
+      ...current,
+      [parentId]: { ...current[parentId], [field]: display(created.id) },
+    }));
+    setReloads((current) => ({
+      ...current,
+      [parentId]: { ...current[parentId], [field]: (current[parentId]?.[field] ?? 0) + 1 },
+    }));
+    setBlocked(false);
+    setLevels((current) => current.filter((l) => l.id !== level.id));
+    setAnnouncement(t("table.createdAndSelected", { name: level.create.title }));
+  }
+
+  return (
+    <ComposedModal open size="md" aria-label={top.title} onClose={back} preventCloseOnClickOutside>
+      <ModalHeader
+        title={top.title}
+        // Where the user returns after creating the related record.
+        label={
+          levels.length > 1
+            ? levels
+                .slice(0, -1)
+                .map((l) => l.title)
+                .join(" › ")
+            : undefined
+        }
+        closeModal={back}
+        iconDescription={t("dialog.close")}
+      />
       <ModalBody hasForm>
-        <form id={formId} className="cm-form" onSubmit={(event) => void submit(event)} noValidate>
-          {fields.some((f) => f.required) && (
-            <p className="cm-muted">{t("table.requiredLegend")}</p>
-          )}
-          {error && <Notice>{error}</Notice>}
-          {fields.map((field) => (
-            <FieldInput key={field.name} field={field} error={fieldErrors[field.name]} />
-          ))}
-        </form>
+        <p className="cm-visually-hidden" role="status" aria-live="polite">
+          {announcement}
+        </p>
+        {levels.map((level) => (
+          <FormLevel
+            key={level.id}
+            formId={formId(level)}
+            action={level.title}
+            fields={level.fields}
+            hidden={level.id !== top.id}
+            reloads={reloads[level.id] ?? {}}
+            chosen={chosen[level.id] ?? {}}
+            submit={(payload) => submitLevel(level, payload)}
+            onBusy={setBusy}
+            onBlocked={setBlocked}
+            onCreate={(field) => openCreate(level, field)}
+          />
+        ))}
       </ModalBody>
       <ModalFooter>
-        <Button kind="secondary" type="button" onClick={onClose}>
-          {t("table.cancel")}
+        <Button kind="secondary" type="button" onClick={back}>
+          {levels.length > 1 ? t("table.back") : t("table.cancel")}
         </Button>
-        <Button kind="primary" type="submit" form={formId} disabled={busy}>
-          {busy ? t("table.saving") : t("table.save")}
-        </Button>
+        {!blocked && (
+          <Button kind="primary" type="submit" form={formId(top)} disabled={busy}>
+            {busy ? t("table.saving") : t("table.save")}
+          </Button>
+        )}
       </ModalFooter>
     </ComposedModal>
   );

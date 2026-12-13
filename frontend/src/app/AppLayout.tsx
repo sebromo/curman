@@ -1,4 +1,13 @@
-import { Book, Certificate, Home, Logout, Rule, Settings, UserAvatar } from "@carbon/icons-react";
+import {
+  Book,
+  Certificate,
+  Enterprise,
+  Home,
+  Logout,
+  Rule,
+  Settings,
+  UserAvatar,
+} from "@carbon/icons-react";
 import type { ComponentType } from "react";
 import {
   Header,
@@ -27,6 +36,7 @@ import { FEATURES, NAV_GROUPS } from "./features";
 import type { FeatureDefinition, NavGroup } from "./features";
 
 const GROUP_ICONS: Record<NavGroup, ComponentType> = {
+  institution: Enterprise,
   quality: Certificate,
   academic: Book,
   reference: Rule,

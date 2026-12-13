@@ -177,5 +177,11 @@
   "errors": {
     "failed": "The operation could not be completed.",
     "load": "The process could not be loaded."
+  },
+  "prerequisites": {
+    "programs": "Academic programs (registered in Curriculum)",
+    "units": "Active organizational units",
+    "processTypes": "Regulatory framework procedures",
+    "checkAgain": "Check again"
   }
 }

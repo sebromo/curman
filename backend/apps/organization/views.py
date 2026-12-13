@@ -40,6 +40,7 @@ from .serializers import (
     OrganizationalUnitSerializer,
     PersonSerializer,
     ReassignSerializer,
+    SetupAreaSerializer,
     UnitReorganizationSerializer,
     UnitTreeNodeSerializer,
     UnitTypeSerializer,
@@ -293,3 +294,51 @@ class AcademicPeriodViewSet(ScopedViewSet):
         except DjangoValidationError as exc:
             raise convert_errors(exc) from exc
         return Response(AcademicPeriodSerializer(period).data)
+
+
+class SetupStatusView(APIView):
+    """Status of the institution's foundational sections, in configuration order, for the
+    signed-in user. Counts are limited to the user's organizational scope and omitted for
+    sections the user may not view, so the endpoint reveals nothing the lists would not."""
+
+    @extend_schema(responses=SetupAreaSerializer(many=True))
+    def get(self, request: Request) -> Response:
+        user = request.user
+        rows: list[dict[str, Any]] = []
+        for area in selectors.SETUP_AREAS:
+            can_view = area.view_permission is None or has_permission(user, area.view_permission)
+            can_add = (
+                has_institution_scope(user, area.add_permission)
+                if area.code == "institution"
+                else has_permission(user, area.add_permission)
+            )
+            total: int | None = None
+            active: int | None = None
+            if can_view:
+                scope = (
+                    scope_q(user, area.view_permission, area.scope_lookup)
+                    if area.scope_lookup and area.view_permission
+                    else None
+                )
+                total, active = selectors.setup_counts(area, scope)
+            if not can_view:
+                state = "no_permission"
+            elif active:
+                state = "complete"
+            elif total:
+                state = "inactive_only"
+            else:
+                state = "missing"
+            rows.append(
+                {
+                    "code": area.code,
+                    "mandatory": area.required,
+                    "requires": list(area.requires),
+                    "status": state,
+                    "total": total,
+                    "active": active,
+                    "can_view": can_view,
+                    "can_add": can_add,
+                }
+            )
+        return Response([SetupAreaSerializer().to_representation(row) for row in rows])

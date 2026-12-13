@@ -11,6 +11,7 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { Row } from "@/shared/components/ResourceList";
 import { useApiData } from "@/shared/api/useApiData";
 import { useFormatters } from "@/shared/i18n/format";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 type EvidenceRequest = components["schemas"]["EvidenceRequest"];
 type RequestEvent = components["schemas"]["EvidenceRequestEvent"];
@@ -146,6 +147,7 @@ function RequestDetail({ id, onChanged }: { id: number; onChanged: () => void })
 
 export default function EvidenceRequestsPage() {
   const { t } = useTranslation("evidenceRequests");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const [params, setParams] = useSearchParams();
   const [refresh, setRefresh] = useState(0);
@@ -201,20 +203,12 @@ export default function EvidenceRequestsPage() {
           { name: "title", label: t("fields.title"), type: "text", required: true },
           { name: "description", label: t("fields.description"), type: "textarea", required: true },
           { name: "justification", label: t("fields.justification"), type: "textarea" },
-          {
-            name: "responsible_unit",
-            label: t("fields.unit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
-            required: true,
-          },
-          {
+          relations.unit({ name: "responsible_unit", label: t("fields.unit"), required: true }),
+          relations.person({
             name: "requested_from",
             label: t("fields.requestedFrom"),
-            type: "relation",
-            endpoint: "/api/v1/organization/people/",
-            optionLabel: "full_name",
-          },
+            required: false,
+          }),
           { name: "due_date", label: t("fields.dueDate"), type: "date", required: true },
           {
             name: "priority",

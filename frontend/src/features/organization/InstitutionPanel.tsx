@@ -30,8 +30,8 @@ function formText(form: FormData, name: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-export function InstitutionProfileForm() {
-  const { t } = useTranslation("administration");
+export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }) {
+  const { t } = useTranslation("organization");
   const [profile, setProfile] = useState<InstitutionProfile | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [message, setMessage] = useState<string | null>(null);
@@ -67,6 +67,7 @@ export function InstitutionProfileForm() {
         await apiRequest<InstitutionProfile>(INSTITUTION_ENDPOINT, { method: "PUT", body }),
       );
       setMessage(t("institution.saved"));
+      onChanged?.();
     } catch (caught) {
       setError(caught instanceof ApiError ? caught.message : t("loadFailed"));
     }
@@ -159,14 +160,15 @@ export function InstitutionProfileForm() {
   );
 }
 
-export function PeriodsPanel() {
-  const { t } = useTranslation("administration");
+export function PeriodsPanel({ onChanged }: { onChanged?: () => void }) {
+  const { t } = useTranslation("organization");
   const { can } = useAccess();
   const format = useFormatters();
   return (
     <ResourceList
       title={t("sections.periods")}
       endpoint="/api/v1/organization/periods/"
+      onChanged={onChanged}
       createPermission="organization.add_academicperiod"
       columns={[
         { key: "code", label: t("columns.code") },

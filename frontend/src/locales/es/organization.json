@@ -1,10 +1,14 @@
 {
-  "title": "Organización y personal",
+  "title": "Configuración institucional",
   "sections": {
     "unitTypes": "Tipos de unidad organizacional",
     "units": "Unidades organizacionales",
     "people": "Personas",
-    "committees": "Comités y grupos de trabajo"
+    "committees": "Comités y grupos de trabajo",
+    "institution": "Institución",
+    "periods": "Periodos académicos",
+    "appointments": "Cargos y responsabilidades",
+    "memberships": "Integrantes de comités"
   },
   "columns": {
     "code": "Código",
@@ -14,12 +18,22 @@
     "lastName": "Apellidos",
     "personType": "Tipo de persona",
     "committeeType": "Tipo de comité",
-    "nameEnglish": "Nombre (inglés)"
+    "nameEnglish": "Nombre (inglés)",
+    "dates": "Vigencia",
+    "endDate": "Fin",
+    "kind": "Tipo",
+    "startDate": "Inicio",
+    "state": "Estado",
+    "position": "Cargo",
+    "role": "Rol"
   },
   "fields": {
     "unitType": "Tipo de unidad",
     "parent": "Unidad superior",
-    "responsibleUnit": "Unidad responsable"
+    "responsibleUnit": "Unidad responsable",
+    "unit": "Unidad organizacional",
+    "person": "Persona",
+    "committee": "Comité"
   },
   "actions": {
     "deactivate": "Desactivar",
@@ -27,9 +41,14 @@
     "createUnitType": "Crear tipo de unidad",
     "editUnitType": "Editar",
     "saveUnitType": "Guardar tipo",
-    "cancelUnitType": "Cancelar"
+    "cancelUnitType": "Cancelar",
+    "makeCurrent": "Marcar como actual"
   },
-  "state": { "active": "Activo", "inactive": "Inactivo" },
+  "state": {
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "current": "Actual"
+  },
   "unitTypes": {
     "empty": "Aún no hay tipos de unidad organizacional. Cree un tipo aquí antes de agregar unidades organizacionales.",
     "noActiveTypes": "No hay tipos de unidad activos. Configúrelos en Tipos de unidad organizacional antes de crear una unidad."
@@ -54,6 +73,91 @@
       "working_group": "Grupo de trabajo",
       "special_commission": "Comisión especial",
       "other": "Otro"
+    },
+    "membershipRole": {
+      "member": "Integrante",
+      "chair": "Presidencia / coordinación",
+      "secretary": "Secretaría",
+      "advisor": "Asesoría"
+    }
+  },
+  "institution": {
+    "saved": "Datos institucionales guardados.",
+    "logoSaved": "Logo actualizado.",
+    "notConfigured": "La institución aún no está configurada.",
+    "save": "Guardar",
+    "logo": "Logo (PNG o JPEG, máx. 512 KB)",
+    "logoAlt": "Logo institucional",
+    "uploadLogo": "Subir logo",
+    "fields": {
+      "name": "Nombre oficial",
+      "short_name": "Nombre corto",
+      "legal_character": "Carácter institucional",
+      "snies_code": "Código SNIES",
+      "tax_id": "NIT",
+      "city": "Ciudad",
+      "website": "Sitio web",
+      "primary_color": "Color primario",
+      "secondary_color": "Color secundario"
+    }
+  },
+  "loadFailed": "No fue posible completar la operación.",
+  "entities": {
+    "unitType": "Tipo de unidad",
+    "unit": "Unidad organizacional",
+    "person": "Persona",
+    "committee": "Comité"
+  },
+  "confirm": {
+    "deactivateUnit": "¿Desactivar la unidad «{{name}}»? Sus registros e historial se conservan; deja de ofrecerse para registros nuevos."
+  },
+  "hub": {
+    "title": "Configuración institucional",
+    "description": "La base que usan todos los módulos: identidad, estructura, periodos y personas.",
+    "sectionsLabel": "Secciones de la configuración institucional",
+    "overview": "Resumen",
+    "groups": {
+      "essential": "Esencial",
+      "recommended": "Recomendado"
+    },
+    "progress": "{{done}} de {{total}} secciones esenciales listas",
+    "continueWith": "Continuar con: {{section}}",
+    "configure": "Configurar",
+    "manage": "Gestionar",
+    "open": "Abrir {{section}}",
+    "status": {
+      "complete_one": "{{count}} activo",
+      "complete_other": "{{count}} activos",
+      "missing": "Pendiente",
+      "inactive_only": "Sin registros activos",
+      "no_permission": "Sin permiso",
+      "locked": "Primero: {{section}}"
+    },
+    "areas": {
+      "institution": {
+        "title": "Perfil institucional",
+        "purpose": "Nombre oficial, códigos e imagen de la institución."
+      },
+      "unit_types": {
+        "title": "Tipos de unidad",
+        "purpose": "Las categorías de la estructura: facultad, departamento, programa, dirección…"
+      },
+      "units": {
+        "title": "Estructura organizacional",
+        "purpose": "Las unidades y su jerarquía; cada proceso, evidencia o plan pertenece a una."
+      },
+      "periods": {
+        "title": "Periodos académicos",
+        "purpose": "Los periodos en que se organizan procesos, indicadores y cuadros maestros."
+      },
+      "people": {
+        "title": "Personas y cargos",
+        "purpose": "Quiénes integran la institución y qué responsabilidad tienen en cada unidad."
+      },
+      "committees": {
+        "title": "Comités",
+        "purpose": "Comités y grupos de trabajo, con sus integrantes."
+      }
     }
   }
 }

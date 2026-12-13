@@ -6,12 +6,13 @@ import { useSearchParams } from "react-router-dom";
 import { useAccess } from "@/app/AccessContext";
 import { apiRequest } from "@/shared/api/client";
 import ResourceList, { display } from "@/shared/components/ResourceList";
-import type { FieldOption, Row } from "@/shared/components/ResourceList";
+import type { FieldDef, FieldOption, Row } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
 import { KpiTile, PageHeader, StatusTag } from "@/design-system";
 import type { components } from "@/shared/api/schema";
 
 import PlanFollowUp from "./PlanFollowUp";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 type Summary = components["schemas"]["ActionSummary"];
 
@@ -69,6 +70,7 @@ function ProgressForm({ row, onDone }: { row: Row; onDone: () => void }) {
 
 export default function ImprovementPage() {
   const { t } = useTranslation("improvement");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const format = useFormatters();
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -90,6 +92,22 @@ export default function ImprovementPage() {
 
   const options = (group: string, values: string[]): FieldOption[] =>
     values.map((value) => ({ value, label: t(`enums.${group}.${value}`) }));
+  const planFields: FieldDef[] = [
+    { name: "title", label: t("columns.title"), type: "text", required: true },
+    {
+      name: "origin",
+      label: t("columns.origin"),
+      type: "select",
+      options: options("origin", ORIGINS),
+    },
+    relations.unit({
+      name: "responsible_unit",
+      label: t("fields.responsibleUnit"),
+      required: true,
+    }),
+    { name: "start_date", label: t("fields.startDate"), type: "date", required: true },
+    { name: "end_date", label: t("columns.endDate"), type: "date", required: true },
+  ];
   const post = (path: string) => apiRequest(path, { method: "POST" });
 
   return (
@@ -139,24 +157,7 @@ export default function ImprovementPage() {
           },
           { key: "end_date", label: t("columns.endDate") },
         ]}
-        fields={[
-          { name: "title", label: t("columns.title"), type: "text", required: true },
-          {
-            name: "origin",
-            label: t("columns.origin"),
-            type: "select",
-            options: options("origin", ORIGINS),
-          },
-          {
-            name: "responsible_unit",
-            label: t("fields.responsibleUnit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
-            required: true,
-          },
-          { name: "start_date", label: t("fields.startDate"), type: "date", required: true },
-          { name: "end_date", label: t("columns.endDate"), type: "date", required: true },
-        ]}
+        fields={planFields}
         rowActions={[
           {
             label: t("actions.followUp"),
@@ -218,6 +219,13 @@ export default function ImprovementPage() {
             endpoint: "/api/v1/improvement-plans/plans/",
             optionLabel: "title",
             required: true,
+            // An action always belongs to a plan; the plan can be created on the spot.
+            create: {
+              title: t("entities.plan"),
+              endpoint: "/api/v1/improvement-plans/plans/",
+              permission: "improvement_plans.add_improvementplan",
+              fields: planFields,
+            },
           },
           {
             name: "description",

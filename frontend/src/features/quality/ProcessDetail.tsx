@@ -30,6 +30,7 @@ import type {
   Readiness,
   StatusChange,
 } from "./api";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 function text(form: FormData, name: string): string {
   const value = form.get(name);
@@ -102,6 +103,7 @@ function RequirementStatusSelect({ row, onDone }: { row: Row; onDone: () => void
 
 export default function ProcessDetail({ id, onClose }: { id: number; onClose: () => void }) {
   const { t } = useTranslation("quality");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const format = useFormatters();
   const [process, setProcess] = useState<QualityProcess | null>(null);
@@ -610,14 +612,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
           },
         ]}
         fields={[
-          {
-            name: "person",
-            label: t("columns.person"),
-            type: "relation",
-            endpoint: "/api/v1/organization/people/",
-            optionLabel: "full_name",
-            required: true,
-          },
+          relations.person({ name: "person", label: t("columns.person"), required: true }),
           {
             name: "role",
             label: t("columns.role"),

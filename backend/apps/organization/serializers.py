@@ -116,9 +116,21 @@ class PersonSerializer(serializers.ModelSerializer[Person]):
 
 
 class AppointmentSerializer(serializers.ModelSerializer[Appointment]):
+    person_label = serializers.CharField(source="person", read_only=True)
+    unit_label = serializers.CharField(source="unit", read_only=True)
+
     class Meta:
         model = Appointment
-        fields = ["id", "person", "unit", "position", "start_date", "end_date"]
+        fields = [
+            "id",
+            "person",
+            "person_label",
+            "unit",
+            "unit_label",
+            "position",
+            "start_date",
+            "end_date",
+        ]
 
 
 class CommitteeSerializer(serializers.ModelSerializer[Committee]):
@@ -138,9 +150,22 @@ class CommitteeSerializer(serializers.ModelSerializer[Committee]):
 
 
 class CommitteeMembershipSerializer(serializers.ModelSerializer[CommitteeMembership]):
+    committee_label = serializers.CharField(source="committee", read_only=True)
+    person_label = serializers.CharField(source="person", read_only=True)
+
     class Meta:
         model = CommitteeMembership
-        fields = ["id", "committee", "person", "role", "responsibilities", "start_date", "end_date"]
+        fields = [
+            "id",
+            "committee",
+            "committee_label",
+            "person",
+            "person_label",
+            "role",
+            "responsibilities",
+            "start_date",
+            "end_date",
+        ]
 
 
 class UserPersonLinkSerializer(serializers.ModelSerializer[UserPersonLink]):
@@ -194,3 +219,18 @@ class AcademicPeriodSerializer(serializers.ModelSerializer[AcademicPeriod]):
                 {"end_date": _("The end date must be after the start date.")}
             )
         return attrs
+
+
+class SetupAreaSerializer(serializers.Serializer[dict[str, Any]]):
+    """Status of one foundational section of the institution (see selectors.SETUP_AREAS)."""
+
+    code = serializers.CharField()
+    mandatory = serializers.BooleanField(help_text="Needed for the platform to operate.")
+    requires = serializers.ListField(child=serializers.CharField())
+    status = serializers.ChoiceField(
+        choices=["complete", "missing", "inactive_only", "no_permission"]
+    )
+    total = serializers.IntegerField(allow_null=True)
+    active = serializers.IntegerField(allow_null=True)
+    can_view = serializers.BooleanField()
+    can_add = serializers.BooleanField()

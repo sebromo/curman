@@ -5,8 +5,9 @@ import { useTranslation } from "react-i18next";
 import { useAccess } from "@/app/AccessContext";
 import { ApiError, apiRequest } from "@/shared/api/client";
 import ResourceList, { display } from "@/shared/components/ResourceList";
-import type { FieldOption } from "@/shared/components/ResourceList";
+import type { FieldDef, FieldOption } from "@/shared/components/ResourceList";
 import { PageHeader, StatusTag } from "@/design-system";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 const LEVELS = [
   "technical",
@@ -28,6 +29,7 @@ interface Comparison {
 
 export default function CurriculumPage() {
   const { t } = useTranslation("curriculum");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const [refresh, setRefresh] = useState(0);
   const [draftOf, setDraftOf] = useState<{ id: string; label: string } | null>(null);
@@ -36,6 +38,39 @@ export default function CurriculumPage() {
   const options = (group: string, values: string[]): FieldOption[] =>
     values.map((value) => ({ value, label: t(`enums.${group}.${value}`) }));
   const fail = (e: unknown) => setError(e instanceof ApiError ? e.message : t("errors.generic"));
+  const programFields: FieldDef[] = [
+    { name: "code", label: t("columns.code"), type: "text", required: true },
+    { name: "name", label: t("columns.name"), type: "text", required: true },
+    {
+      name: "level",
+      label: t("columns.level"),
+      type: "select",
+      required: true,
+      options: options("level", LEVELS),
+    },
+    {
+      name: "modality",
+      label: t("columns.modality"),
+      type: "select",
+      required: true,
+      options: options("modality", MODALITIES),
+    },
+    relations.unit({ name: "unit", label: t("fields.unit"), required: true }),
+  ];
+  // A version or review can register its program on the spot, with the same fields and API.
+  const programRelation: FieldDef = {
+    name: "program",
+    label: t("columns.program"),
+    type: "relation",
+    endpoint: "/api/v1/curriculum/programs/",
+    required: true,
+    create: {
+      title: t("entities.program"),
+      endpoint: "/api/v1/curriculum/programs/",
+      permission: "curriculum.add_academicprogram",
+      fields: programFields,
+    },
+  };
 
   const createDraft = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -67,31 +102,7 @@ export default function CurriculumPage() {
           { key: "modality", label: t("columns.modality") },
           { key: "is_active", label: t("columns.active") },
         ]}
-        fields={[
-          { name: "code", label: t("columns.code"), type: "text", required: true },
-          { name: "name", label: t("columns.name"), type: "text", required: true },
-          {
-            name: "level",
-            label: t("columns.level"),
-            type: "select",
-            required: true,
-            options: options("level", LEVELS),
-          },
-          {
-            name: "modality",
-            label: t("columns.modality"),
-            type: "select",
-            required: true,
-            options: options("modality", MODALITIES),
-          },
-          {
-            name: "unit",
-            label: t("fields.unit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
-            required: true,
-          },
-        ]}
+        fields={programFields}
       />
       <ResourceList
         title={t("sections.versions")}
@@ -114,13 +125,7 @@ export default function CurriculumPage() {
           { key: "effective_from", label: t("columns.effectiveFrom") },
         ]}
         fields={[
-          {
-            name: "program",
-            label: t("columns.program"),
-            type: "relation",
-            endpoint: "/api/v1/curriculum/programs/",
-            required: true,
-          },
+          programRelation,
           { name: "label", label: t("columns.label"), type: "text", required: true },
           { name: "effective_from", label: t("columns.effectiveFrom"), type: "date" },
         ]}
@@ -221,6 +226,8 @@ export default function CurriculumPage() {
             endpoint: "/api/v1/curriculum/versions/?status=draft",
             optionLabel: "label",
             required: true,
+            // Courses are added to a draft version (published versions are immutable).
+            prerequisite: { label: t("prerequisites.draftVersion") },
           },
           { name: "code", label: t("columns.code"), type: "text", required: true },
           { name: "name", label: t("columns.name"), type: "text", required: true },
@@ -252,13 +259,7 @@ export default function CurriculumPage() {
           { key: "closed_on", label: t("columns.closedOn") },
         ]}
         fields={[
-          {
-            name: "program",
-            label: t("columns.program"),
-            type: "relation",
-            endpoint: "/api/v1/curriculum/programs/",
-            required: true,
-          },
+          programRelation,
           { name: "title", label: t("columns.title"), type: "text", required: true },
           { name: "opened_on", label: t("columns.openedOn"), type: "date", required: true },
           { name: "findings", label: t("fields.findings"), type: "textarea" },

@@ -9,6 +9,7 @@ import { BASE, post } from "./api";
 import EvaluationDetail from "./EvaluationDetail";
 import ModelDetail from "./ModelDetail";
 import { PageHeader, StatusTag } from "@/design-system";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 interface ModelSelection {
   id: number;
@@ -25,6 +26,7 @@ interface EvaluationSelection {
 
 export default function EvaluationPage() {
   const { t } = useTranslation("evaluation");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const [model, setModel] = useState<ModelSelection | null>(null);
   const [evaluation, setEvaluation] = useState<EvaluationSelection | null>(null);
@@ -140,14 +142,10 @@ export default function EvaluationPage() {
             endpoint: `${BASE}/models/?status=published`,
             optionLabel: "name",
             required: true,
+            // Only published models can be applied; they are managed in the section above.
+            prerequisite: { label: t("prerequisites.publishedModel") },
           },
-          {
-            name: "subject_unit",
-            label: t("fields.subjectUnit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
-            required: true,
-          },
+          relations.unit({ name: "subject_unit", label: t("fields.subjectUnit"), required: true }),
         ]}
         rowActions={[
           {

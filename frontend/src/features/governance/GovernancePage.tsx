@@ -9,12 +9,14 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { Row } from "@/shared/components/ResourceList";
 
 import MeetingDetail from "./MeetingDetail";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 const MEETINGS = "/api/v1/governance/meetings/";
 const COMMITMENTS = "/api/v1/governance/commitments/";
 
 export default function GovernancePage() {
   const { t } = useTranslation("governance");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const [params, setParams] = useSearchParams();
   const [refresh, setRefresh] = useState(0);
@@ -57,13 +59,7 @@ export default function GovernancePage() {
           },
         ]}
         fields={[
-          {
-            name: "committee",
-            label: t("fields.committee"),
-            type: "relation",
-            endpoint: "/api/v1/organization/committees/",
-            required: true,
-          },
+          relations.committee({ name: "committee", label: t("fields.committee"), required: true }),
           {
             name: "process",
             label: t("fields.process"),

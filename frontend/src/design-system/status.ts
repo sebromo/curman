@@ -8,6 +8,12 @@ export type StatusTone =
   "neutral" | "info" | "progress" | "review" | "success" | "warning" | "danger";
 
 const TONES: Record<string, StatusTone> = {
+  // institutional setup sections
+  complete: "success",
+  missing: "neutral",
+  inactive_only: "warning",
+  locked: "neutral",
+  no_permission: "neutral",
   // neutral: not started, finished without outcome, or historical
   draft: "neutral",
   archived: "neutral",

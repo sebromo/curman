@@ -1,10 +1,14 @@
 {
-  "title": "Organization and personnel",
+  "title": "Institutional setup",
   "sections": {
     "unitTypes": "Organizational unit types",
     "units": "Organizational units",
     "people": "People",
-    "committees": "Committees and working groups"
+    "committees": "Committees and working groups",
+    "institution": "Institution",
+    "periods": "Academic periods",
+    "appointments": "Positions and responsibilities",
+    "memberships": "Committee members"
   },
   "columns": {
     "code": "Code",
@@ -14,12 +18,22 @@
     "lastName": "Last name",
     "personType": "Person type",
     "committeeType": "Committee type",
-    "nameEnglish": "Name (English)"
+    "nameEnglish": "Name (English)",
+    "dates": "Dates",
+    "endDate": "End",
+    "kind": "Kind",
+    "startDate": "Start",
+    "state": "State",
+    "position": "Position",
+    "role": "Role"
   },
   "fields": {
     "unitType": "Unit type",
     "parent": "Parent unit",
-    "responsibleUnit": "Responsible unit"
+    "responsibleUnit": "Responsible unit",
+    "unit": "Organizational unit",
+    "person": "Person",
+    "committee": "Committee"
   },
   "actions": {
     "deactivate": "Deactivate",
@@ -27,9 +41,14 @@
     "createUnitType": "Create unit type",
     "editUnitType": "Edit",
     "saveUnitType": "Save type",
-    "cancelUnitType": "Cancel"
+    "cancelUnitType": "Cancel",
+    "makeCurrent": "Make current"
   },
-  "state": { "active": "Active", "inactive": "Inactive" },
+  "state": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "current": "Current"
+  },
   "unitTypes": {
     "empty": "No organizational unit types exist yet. Create a type here before adding organizational units.",
     "noActiveTypes": "No active unit types are available. Configure them in Organizational unit types before creating a unit."
@@ -54,6 +73,91 @@
       "working_group": "Working group",
       "special_commission": "Special commission",
       "other": "Other"
+    },
+    "membershipRole": {
+      "member": "Member",
+      "chair": "Chair / coordinator",
+      "secretary": "Secretary",
+      "advisor": "Advisor"
+    }
+  },
+  "institution": {
+    "saved": "Institution details saved.",
+    "logoSaved": "Logo updated.",
+    "notConfigured": "The institution has not been configured yet.",
+    "save": "Save",
+    "logo": "Logo (PNG or JPEG, max. 512 KB)",
+    "logoAlt": "Institution logo",
+    "uploadLogo": "Upload logo",
+    "fields": {
+      "name": "Official name",
+      "short_name": "Short name",
+      "legal_character": "Institutional character",
+      "snies_code": "SNIES code",
+      "tax_id": "Tax ID (NIT)",
+      "city": "City",
+      "website": "Website",
+      "primary_color": "Primary color",
+      "secondary_color": "Secondary color"
+    }
+  },
+  "loadFailed": "The operation could not be completed.",
+  "entities": {
+    "unitType": "Unit type",
+    "unit": "Organizational unit",
+    "person": "Person",
+    "committee": "Committee"
+  },
+  "confirm": {
+    "deactivateUnit": "Deactivate the unit “{{name}}”? Its records and history are kept; it is no longer offered for new records."
+  },
+  "hub": {
+    "title": "Institutional setup",
+    "description": "The base every module uses: identity, structure, periods and people.",
+    "sectionsLabel": "Institutional setup sections",
+    "overview": "Overview",
+    "groups": {
+      "essential": "Essential",
+      "recommended": "Recommended"
+    },
+    "progress": "{{done}} of {{total}} essential sections ready",
+    "continueWith": "Continue with: {{section}}",
+    "configure": "Configure",
+    "manage": "Manage",
+    "open": "Open {{section}}",
+    "status": {
+      "complete_one": "{{count}} active",
+      "complete_other": "{{count}} active",
+      "missing": "Pending",
+      "inactive_only": "No active records",
+      "no_permission": "No permission",
+      "locked": "First: {{section}}"
+    },
+    "areas": {
+      "institution": {
+        "title": "Institution profile",
+        "purpose": "Official name, codes and visual identity of the institution."
+      },
+      "unit_types": {
+        "title": "Unit types",
+        "purpose": "The categories of the structure: faculty, department, program, office…"
+      },
+      "units": {
+        "title": "Organizational structure",
+        "purpose": "The units and their hierarchy; every process, evidence item or plan belongs to one."
+      },
+      "periods": {
+        "title": "Academic periods",
+        "purpose": "The terms in which processes, indicators and master tables are organized."
+      },
+      "people": {
+        "title": "People and positions",
+        "purpose": "Who belongs to the institution and their responsibility in each unit."
+      },
+      "committees": {
+        "title": "Committees",
+        "purpose": "Committees and working groups, with their members."
+      }
     }
   }
 }

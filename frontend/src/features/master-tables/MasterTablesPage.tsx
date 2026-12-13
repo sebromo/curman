@@ -11,6 +11,7 @@ import type { Row } from "@/shared/components/ResourceList";
 import { useApiData } from "@/shared/api/useApiData";
 
 import TableEditor from "./TableEditor";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 type Snapshot = components["schemas"]["Snapshot"];
 
@@ -38,6 +39,7 @@ function SelectedTable({ id, onChanged }: { id: number; onChanged: () => void })
 
 export default function MasterTablesPage() {
   const { t } = useTranslation("masterTables");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const [params, setParams] = useSearchParams();
   const [refresh, setRefresh] = useState(0);
@@ -84,13 +86,7 @@ export default function MasterTablesPage() {
             helperText: t("help.sourceReference"),
           },
           { name: "data_sources", label: t("fields.dataSources"), type: "textarea" },
-          {
-            name: "responsible_unit",
-            label: t("fields.unit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
-            required: true,
-          },
+          relations.unit({ name: "responsible_unit", label: t("fields.unit"), required: true }),
         ]}
         rowActions={[
           { label: t("actions.columns"), run: openWith("definition") },
@@ -203,13 +199,7 @@ export default function MasterTablesPage() {
             required: true,
           },
           { name: "period", label: t("fields.period"), type: "text", required: true },
-          {
-            name: "unit",
-            label: t("fields.unit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
-            required: true,
-          },
+          relations.unit({ name: "unit", label: t("fields.unit"), required: true }),
           { name: "notes", label: t("fields.notes"), type: "textarea" },
         ]}
         rowActions={[

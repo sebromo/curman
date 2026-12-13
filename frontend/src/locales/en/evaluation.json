@@ -90,5 +90,8 @@
     "reason": "Reason",
     "calculatedAt": "Calculated",
     "saveFor": "Save {{name}}"
+  },
+  "prerequisites": {
+    "publishedModel": "A published evaluation model"
   }
 }

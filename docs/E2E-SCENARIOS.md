@@ -49,7 +49,9 @@ npm run test:e2e                  # or test:e2e:headed
 ```
 
 Specs: `access`, `quality-process`, `academic-judgments`, `evidence-lifecycle`,
-`improvement-plans`, `surveys-indicators`. Each checks persistence after a reload, a validation
+`improvement-plans`, `surveys-indicators`, `institution-setup` (the Institution area in order,
+the old `/organization` address, and a unit type created from the unit form, which keeps its
+values and comes back with the new type selected). Each checks persistence after a reload, a validation
 error, a refused action and access from another faculty. Surveys have no browser spec yet; other
 browsers, mobile viewports and accessibility audits are not automated.
 

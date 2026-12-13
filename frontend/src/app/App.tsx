@@ -1,6 +1,6 @@
 import { Suspense, lazy } from "react";
 import { useTranslation } from "react-i18next";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import { AuthProvider } from "@/features/identity/AuthContext";
 
@@ -34,7 +34,7 @@ export default function App() {
               {FEATURES.map((feature) => (
                 <Route
                   key={feature.path}
-                  path={feature.path}
+                  path={`${feature.path}/*`}
                   element={
                     <FeatureGuard feature={feature}>
                       <feature.Component />
@@ -42,6 +42,7 @@ export default function App() {
                   }
                 />
               ))}
+              <Route path="organization/*" element={<Navigate to="/institution" replace />} />
             </Route>
           </Routes>
         </Suspense>

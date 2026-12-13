@@ -32,5 +32,10 @@
       "label": "Indicadores publicados",
       "detail": "Definiciones vigentes disponibles para medición."
     }
+  },
+  "setup": {
+    "title": "Configuración institucional pendiente",
+    "description": "Los módulos funcionan sobre esta base: complétela para que procesos, evidencias e indicadores tengan dónde apoyarse.",
+    "overview": "Ver todas las secciones"
   }
 }

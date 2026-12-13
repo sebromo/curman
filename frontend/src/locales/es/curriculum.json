@@ -78,5 +78,11 @@
   },
   "errors": {
     "generic": "La operación no se pudo completar."
+  },
+  "entities": {
+    "program": "Programa académico"
+  },
+  "prerequisites": {
+    "draftVersion": "Una versión del plan de estudios en borrador"
   }
 }

@@ -33,7 +33,8 @@
       "quality": "Calidad y autoevaluación",
       "academic": "Académico",
       "reference": "Referentes normativos",
-      "administration": "Administración"
+      "administration": "Administración",
+      "institution": "Institución"
     },
     "myWork": "Mi trabajo",
     "notifications": "Notificaciones",
@@ -41,7 +42,8 @@
     "governance": "Comités y reuniones",
     "evidenceRequests": "Solicitudes de evidencia",
     "surveys": "Encuestas",
-    "masterTables": "Cuadros maestros"
+    "masterTables": "Cuadros maestros",
+    "institution": "Configuración"
   },
   "status": {
     "loading": "Cargando…"
@@ -73,7 +75,11 @@
     "created": "Registro creado.",
     "fieldErrors": "Revise los campos marcados.",
     "required": "Este campo es obligatorio.",
-    "requiredLegend": "Los campos marcados con * son obligatorios."
+    "requiredLegend": "Los campos marcados con * son obligatorios.",
+    "new": "Nuevo",
+    "newRelated": "Nuevo registro: {{name}}",
+    "createdAndSelected": "{{name}}: registro creado y seleccionado.",
+    "back": "Volver"
   },
   "access": {
     "forbiddenTitle": "Acceso no disponible",
@@ -93,5 +99,18 @@
     "publish": "¿Publicar «{{name}}»? Una vez publicado no se puede modificar; los cambios posteriores requieren una nueva versión.",
     "closeEvaluation": "¿Cerrar esta evaluación? Las calificaciones quedarán fijas y no se podrán modificar.",
     "retire": "¿Retirar «{{name}}»? Dejará de estar disponible para nuevas mediciones; su historial se conserva."
+  },
+  "prerequisites": {
+    "title_one": "Antes de continuar falta {{count}} elemento de la base institucional",
+    "title_other": "Antes de continuar faltan {{count}} elementos de la base institucional",
+    "configure": "Configurar",
+    "status": {
+      "complete": "Listo",
+      "missing": "Sin registros",
+      "inactive_only": "Hay registros, pero ninguno está activo o disponible",
+      "no_permission": "Requiere a alguien con permiso para configurarlo",
+      "unavailable": "Su módulo está desactivado",
+      "locked": "Espera a una sección anterior"
+    }
   }
 }

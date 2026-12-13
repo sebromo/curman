@@ -1,4 +1,5 @@
-import { Button } from "@carbon/react";
+import { ArrowRight } from "@carbon/icons-react";
+import { Button, ProgressBar } from "@carbon/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -9,6 +10,12 @@ import { useAuth } from "@/features/identity/AuthContext";
 import { apiRequest } from "@/shared/api/client";
 import type { components } from "@/shared/api/schema";
 import { useFormatters } from "@/shared/i18n/format";
+import {
+  blockingPrerequisites,
+  pendingMandatory,
+  sectionPath,
+  useSetupStatus,
+} from "@/shared/institution/setup";
 
 type HealthStatus = components["schemas"]["HealthStatus"];
 type ServiceState = "checking" | "ready" | "unavailable";
@@ -121,6 +128,43 @@ function useFigures(tiles: TileDefinition[]): Figures {
   return figures;
 }
 
+/**
+ * Progress of the institution's essential configuration, for those who can complete it. It
+ * disappears once the essential sections are ready.
+ */
+function InstitutionSetupCard() {
+  const { t } = useTranslation("home");
+  const { t: tOrg } = useTranslation("organization");
+  const { areas } = useSetupStatus();
+  if (!areas) return null;
+  const pending = pendingMandatory(areas);
+  const next = pending.find((a) => a.can_add && blockingPrerequisites(a, areas).length === 0);
+  if (!next) return null;
+  const mandatory = areas.filter((a) => a.mandatory && a.status !== "no_permission");
+  const done = mandatory.length - pending.length;
+  return (
+    <Section title={t("setup.title")} description={t("setup.description")}>
+      <div className="cm-setup">
+        <div className="cm-setup__progress">
+          <ProgressBar
+            label={tOrg("hub.progress", { done, total: mandatory.length })}
+            value={done}
+            max={mandatory.length}
+          />
+        </div>
+        <div className="cm-actions">
+          <Button as={Link} to={sectionPath(next.code)} renderIcon={ArrowRight}>
+            {tOrg("hub.continueWith", { section: tOrg(`hub.areas.${next.code}.title`) })}
+          </Button>
+          <Button as={Link} to="/institution" kind="ghost">
+            {t("setup.overview")}
+          </Button>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
 export default function HomePage() {
   const { t } = useTranslation("home");
   const { t: tIdentity } = useTranslation("identity");
@@ -152,6 +196,10 @@ export default function HomePage() {
         }
       />
       {user && <p>{tIdentity("session.greeting", { name: displayName })}</p>}
+
+      {user && access.ready && access.can("organization.view_organizationalunit") && (
+        <InstitutionSetupCard />
+      )}
 
       {tiles.length > 0 && (
         <Section title={t("work.title")} description={t("work.description")}>

@@ -15,6 +15,21 @@
 - **Master tables**: configurable, versioned formats filled per period and unit, with submit and
   approve, and XLSX/CSV export (ADR 0002).
 
+### Institutional configuration
+- **Institution area** (`/institution`): the foundational data in ordered sections (profile, unit
+  types, structure, periods, people and positions, committees) with their state, progress and
+  the next step; a locked section shows what it needs. The institution profile and academic
+  periods moved here from Administration; positions (appointments) and committee members now
+  have screens. `/organization` redirects here.
+- **Setup status API**: `GET /api/v1/organization/setup-status/`.
+- **Forms**: related units, unit types, people, committees, programs (from curriculum versions and
+  reviews) and improvement plans (from actions) can be created from the form that needs them;
+  required relations with nothing to choose show their prerequisites instead of an unusable
+  form. The Home page shows the essential setup until it is complete.
+- **Quality-process wizard**: its sources load independently (one the user cannot read no longer
+  breaks the wizard), subjects without records cannot be chosen, and missing programs, units or
+  procedures are listed with where to configure them.
+
 ### Extended modules
 - **Quality processes**: snapshots, assessor assignments, individual assessments, deliberation
   with consensus and dissent, formal academic judgments (immutable once approved, corrected by

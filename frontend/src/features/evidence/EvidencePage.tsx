@@ -10,11 +10,13 @@ import { useFormatters } from "@/shared/i18n/format";
 import ReviewPanel from "./ReviewPanel";
 import UsagesPanel from "./UsagesPanel";
 import { PageHeader, StatusTag } from "@/design-system";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 const CONFIDENTIALITY = ["internal", "restricted", "confidential"];
 
 export default function EvidencePage() {
   const { t } = useTranslation("evidence");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const format = useFormatters();
   const [refresh, setRefresh] = useState(0);
@@ -106,13 +108,11 @@ export default function EvidencePage() {
           },
           { name: "valid_from", label: t("fields.validFrom"), type: "date" },
           { name: "valid_until", label: t("columns.validUntil"), type: "date" },
-          {
+          relations.unit({
             name: "responsible_unit",
             label: t("fields.responsibleUnit"),
-            type: "relation",
-            endpoint: "/api/v1/organization/units/",
             required: true,
-          },
+          }),
           { name: "confidentiality", label: t("columns.confidentiality"), type: "select", options },
         ]}
       />

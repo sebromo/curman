@@ -90,5 +90,8 @@
     "reason": "Motivo",
     "calculatedAt": "Calculado",
     "saveFor": "Guardar {{name}}"
+  },
+  "prerequisites": {
+    "publishedModel": "Un modelo de evaluación publicado"
   }
 }

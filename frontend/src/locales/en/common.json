@@ -33,7 +33,8 @@
       "quality": "Quality and self-evaluation",
       "academic": "Academic",
       "reference": "Regulatory references",
-      "administration": "Administration"
+      "administration": "Administration",
+      "institution": "Institution"
     },
     "myWork": "My work",
     "notifications": "Notifications",
@@ -41,7 +42,8 @@
     "governance": "Committees and meetings",
     "evidenceRequests": "Evidence requests",
     "surveys": "Surveys",
-    "masterTables": "Master tables"
+    "masterTables": "Master tables",
+    "institution": "Setup"
   },
   "status": {
     "loading": "Loading…"
@@ -72,7 +74,11 @@
     "created": "Record created.",
     "fieldErrors": "Check the highlighted fields.",
     "required": "This field is required.",
-    "requiredLegend": "Fields marked with * are required."
+    "requiredLegend": "Fields marked with * are required.",
+    "new": "New",
+    "newRelated": "New record: {{name}}",
+    "createdAndSelected": "{{name}}: record created and selected.",
+    "back": "Back"
   },
   "access": {
     "forbiddenTitle": "Access unavailable",
@@ -92,5 +98,18 @@
     "publish": "Publish “{{name}}”? Once published it cannot be changed; later changes need a new version.",
     "closeEvaluation": "Close this evaluation? Its scores will be fixed and can no longer be changed.",
     "retire": "Retire “{{name}}”? It will no longer be available for new measurements; its history is kept."
+  },
+  "prerequisites": {
+    "title_one": "{{count}} item of the institutional base is missing before you can continue",
+    "title_other": "{{count}} items of the institutional base are missing before you can continue",
+    "configure": "Configure",
+    "status": {
+      "complete": "Ready",
+      "missing": "No records",
+      "inactive_only": "Records exist, but none is active or available",
+      "no_permission": "Needs someone allowed to configure it",
+      "unavailable": "Its module is disabled",
+      "locked": "Waits for an earlier section"
+    }
   }
 }

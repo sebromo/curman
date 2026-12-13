@@ -41,14 +41,14 @@ describe("module- and permission-aware navigation", () => {
 
     expect(await screen.findByRole("link", { name: "Evidencias" })).toBeVisible();
     expect(screen.queryByRole("link", { name: "Currículo" })).not.toBeInTheDocument(); // disabled
-    expect(screen.queryByRole("link", { name: "Organización" })).not.toBeInTheDocument(); // no permission
+    expect(screen.queryByRole("link", { name: "Configuración" })).not.toBeInTheDocument(); // no permission
     expect(screen.queryByRole("link", { name: "Administración" })).not.toBeInTheDocument();
   });
 
   it("offers everything enabled to superusers", async () => {
     renderAt("/", contextFor([], modules, true));
 
-    expect(await screen.findByRole("link", { name: "Organización" })).toBeVisible();
+    expect(await screen.findByRole("link", { name: "Configuración" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Administración" })).toBeVisible();
     expect(screen.queryByRole("link", { name: "Currículo" })).not.toBeInTheDocument();
   });

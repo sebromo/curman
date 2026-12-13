@@ -732,3 +732,248 @@
     stroke: CanvasText;
   }
 }
+
+// Text for screen readers only (live announcements, icon labels).
+.cm-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Relation selector with its "New" action (create the related record from the form).
+.cm-relation {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-03;
+
+  > .cds--form-item,
+  > .cds--select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  > .cds--btn {
+    flex: none;
+    margin-top: $spacing-06;
+  }
+}
+
+// Status of a prerequisite or a foundational section.
+.cm-status-icon {
+  flex: none;
+  fill: $icon-secondary;
+
+  &--complete {
+    fill: $support-success;
+  }
+
+  &--inactive_only {
+    fill: $support-warning;
+  }
+
+  &--no_permission,
+  &--unavailable {
+    fill: $icon-disabled;
+  }
+}
+
+// Shown instead of a form whose required base is missing.
+.cm-prerequisites {
+  display: grid;
+  gap: $spacing-04;
+  padding: $spacing-05;
+  border-left: 3px solid $support-info;
+  background: $layer-01;
+
+  &__action {
+    @include type-style("label-01");
+    margin: 0;
+    color: $text-secondary;
+  }
+
+  &__title {
+    @include type-style("heading-02");
+    margin: 0;
+  }
+
+  &__list {
+    display: grid;
+    gap: $spacing-03;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: $spacing-04;
+    align-items: center;
+  }
+
+  &__label {
+    display: grid;
+  }
+
+  &__state {
+    @include type-style("helper-text-01");
+    color: $text-secondary;
+  }
+}
+
+// Institution hub: ordered foundational sections beside the selected one.
+.cm-hub {
+  display: grid;
+  grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+  gap: $spacing-07;
+  align-items: start;
+
+  &__nav {
+    position: sticky;
+    top: $spacing-09;
+  }
+
+  &__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid $border-subtle-01;
+  }
+
+  &__step {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr auto;
+    gap: $spacing-03;
+    align-items: center;
+    padding: $spacing-04 $spacing-05;
+    margin-left: -1px;
+    border-left: 3px solid transparent;
+    color: $text-primary;
+    text-decoration: none;
+
+    &:hover {
+      background: $layer-hover-01;
+    }
+
+    &:focus {
+      outline: 2px solid $focus;
+      outline-offset: -2px;
+    }
+
+    &[aria-current="page"] {
+      border-left-color: $border-interactive;
+      background: $layer-selected-01;
+      font-weight: 600;
+    }
+  }
+
+  &__number {
+    @include type-style("label-01");
+    color: $text-secondary;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__group {
+    @include type-style("label-01");
+    padding: $spacing-05 $spacing-05 $spacing-02;
+    color: $text-secondary;
+  }
+
+  @media (max-width: 1055px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__nav {
+      position: static;
+    }
+
+    &__steps {
+      display: flex;
+      overflow-x: auto;
+      border-left: 0;
+      border-bottom: 1px solid $border-subtle-01;
+    }
+
+    &__step {
+      grid-template-columns: auto auto auto;
+      margin: 0 0 -1px;
+      border-left: 0;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+
+      &[aria-current="page"] {
+        border-bottom-color: $border-interactive;
+      }
+    }
+
+    &__group {
+      display: none;
+    }
+  }
+}
+
+// Overview of the foundational sections and their state.
+.cm-setup {
+  display: grid;
+  gap: $spacing-06;
+
+  &__progress {
+    max-width: 32rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: $spacing-05;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__card {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: $spacing-04;
+    height: 100%;
+    padding: $spacing-05;
+    border: 1px solid $border-subtle-01;
+    background: $layer-01;
+
+    &.is-next {
+      border-color: $border-interactive;
+      box-shadow: inset 3px 0 0 $border-interactive;
+    }
+  }
+
+  &__card-head {
+    display: flex;
+    gap: $spacing-03;
+    align-items: center;
+
+    h3 {
+      @include type-style("heading-02");
+      margin: 0;
+    }
+  }
+
+  &__purpose {
+    @include type-style("body-01");
+    margin: 0;
+    color: $text-secondary;
+  }
+
+  &__meta {
+    display: flex;
+    gap: $spacing-03;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+// Components with their own `display` must still honour the hidden attribute (e.g. a form kept
+// mounted, with its values, while a related record is created on top of it).
+[hidden] {
+  display: none !important;
+}

@@ -183,15 +183,6 @@ describe("ResourceList", () => {
       ),
     ).toBe(true);
   });
-
-  it("explains how to configure missing relation choices", async () => {
-    const user = userEvent.setup();
-    setupRelation([]);
-    await user.click(await screen.findByRole("button", { name: "Crear" }));
-    expect(
-      await screen.findByText("Configure tipos de unidad antes de crear una unidad."),
-    ).toBeVisible();
-  });
 });
 
 function setupRelation(results: Record<string, unknown>[]) {

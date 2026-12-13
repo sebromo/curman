@@ -2964,6 +2964,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organization/setup-status/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Status of the institution's foundational sections, in configuration order, for the
+         *     signed-in user. Counts are limited to the user's organizational scope and omitted for
+         *     sections the user may not view, so the endpoint reveals nothing the lists would not.
+         */
+        get: operations["v1_organization_setup_status_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organization/unit-types/": {
         parameters: {
             query?: never;
@@ -5460,7 +5481,9 @@ export interface components {
         Appointment: {
             readonly id: number;
             person: number;
+            readonly person_label: string;
             unit: number;
+            readonly unit_label: string;
             position: string;
             /** Format: date */
             start_date: string;
@@ -5730,7 +5753,9 @@ export interface components {
         CommitteeMembership: {
             readonly id: number;
             committee: number;
+            readonly committee_label: string;
             person: number;
+            readonly person_label: string;
             /** @default member */
             role: components["schemas"]["CommitteeMembershipRoleEnum"];
             responsibilities?: string;
@@ -10509,6 +10534,26 @@ export interface components {
             authenticated: boolean;
             user: components["schemas"]["User"] | null;
         };
+        /** @description Status of one foundational section of the institution (see selectors.SETUP_AREAS). */
+        SetupArea: {
+            code: string;
+            /** @description Needed for the platform to operate. */
+            mandatory: boolean;
+            requires: string[];
+            status: components["schemas"]["SetupAreaStatusEnum"];
+            total: number | null;
+            active: number | null;
+            can_view: boolean;
+            can_add: boolean;
+        };
+        /**
+         * @description * `complete` - complete
+         *     * `missing` - missing
+         *     * `inactive_only` - inactive_only
+         *     * `no_permission` - no_permission
+         * @enum {string}
+         */
+        SetupAreaStatusEnum: "complete" | "missing" | "inactive_only" | "no_permission";
         Snapshot: {
             readonly id: number;
             definition: number;
@@ -17180,6 +17225,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UnitReorganization"];
+                };
+            };
+        };
+    };
+    v1_organization_setup_status_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetupArea"][];
                 };
             };
         };

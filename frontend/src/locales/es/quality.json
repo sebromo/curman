@@ -179,5 +179,11 @@
   "errors": {
     "failed": "No fue posible completar la operación.",
     "load": "No fue posible cargar el proceso."
+  },
+  "prerequisites": {
+    "programs": "Programas académicos (registrados en Currículo)",
+    "units": "Unidades organizacionales activas",
+    "processTypes": "Procedimientos del marco regulatorio",
+    "checkAgain": "Comprobar de nuevo"
   }
 }

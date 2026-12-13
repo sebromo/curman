@@ -135,5 +135,8 @@
     "evaluationsHelp": "Whoever evaluates cannot approve their own evaluation.",
     "confirmApprove": "Once approved, the evaluation cannot be modified.",
     "error": "The follow-up could not be loaded."
+  },
+  "entities": {
+    "plan": "Improvement plan"
   }
 }

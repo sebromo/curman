@@ -75,6 +75,59 @@ cookies, HSTS and HTTPS redirects unless `CURMAN_ALLOW_INSECURE_HTTP=true` (loca
 TLS is expected to terminate at an institutional reverse proxy in front of Nginx that sets
 `X-Forwarded-Proto`.
 
+## Core institutional data and functional modules
+
+CurMan is organized around the institution's academic and administrative reality. **Core
+institutional data** is the information every functional module builds on: the institution
+profile, organizational unit types, organizational units and their hierarchy, academic periods,
+people and their positions (appointments), and committees with their members. It is owned by the
+foundational `organization` module, which cannot be disabled, so its availability never depends
+on a functional module. Functional modules reference these records through foreign keys and read
+them through the organization API or selectors; they never copy them or own their lifecycle.
+
+| Concept | Owner | Notes |
+| --- | --- | --- |
+| Institution profile, unit types, units, periods, people, appointments, committees, memberships | `organization` (foundational) | Configured in the **Institution** area (`/institution`). |
+| Academic programs | `curriculum` (functional) | A product decision keeps programs with the curriculum; quality processes therefore require the curriculum module. Moving programs to the core would also rename their audit entity type and permission identifiers. |
+| Academic levels and modalities | Fixed choices on `AcademicProgram` | Not configurable catalogs; making them configurable needs an institutional/legal decision. |
+| Evaluation models, indicator definitions, survey templates, evidence categories, master-table formats, regulatory process types | Their functional module (or `regulatory_framework`) | Functional configuration, not core data. |
+
+Four concepts are kept separate: a module being **enabled** (`module_registry`), a user being
+**authorized** (roles with organizational scope), a section being **configured** (it has usable
+records) and a record being **eligible** (active, published, in draft… as the workflow requires).
+Disabling a functional module hides its screens and makes its API refuse every request while its
+records stay in the database untouched; it never affects core institutional data or the
+relationships other modules hold to it.
+
+### Institutional setup
+
+`GET /api/v1/organization/setup-status/` reports, for the signed-in user and in configuration
+order, each foundational section: whether the platform needs it (`mandatory`), the sections its
+forms need (`requires`: units need unit types, committees need units), its state (`complete`,
+`missing`, `inactive_only` or `no_permission`), its record counts and whether the user may add
+to it. Counts are limited to the user's organizational scope and omitted for sections the user
+cannot view. The Institution area and the Home page use it; it never creates records.
+
+### Dependencies between forms
+
+A creation form can depend on other records in four ways, handled consistently by `ResourceList`
+(see `docs/DESIGN-SYSTEM.md`):
+
+- **Core institutional dependency** (a unit, a person, a committee): the related record can be
+  created from the form itself, through the same API and fields as the Institution area, and comes
+  back selected; the form keeps everything already typed.
+- **Functional configuration or lifecycle dependency** (a published evaluation model, a draft
+  curriculum version, regulatory process types): when nothing eligible exists the form is
+  replaced by the prerequisites, saying whether records are missing, exist but are not eligible,
+  are not visible to the user or belong to a disabled module, with a way to configure them when
+  the user may.
+- **Process-specific dependency** (an improvement action needs a plan): created in place when
+  that is a simple record (a plan), otherwise listed as a prerequisite.
+- **Optional relationship**: never blocks creation.
+
+The backend remains the authority: every relationship, lifecycle and permission rule is
+validated by serializers, services and database constraints whatever the interface.
+
 ## Authorization
 
 `access_control.services.has_permission(user, "app.codename", unit=None)` is the single decision

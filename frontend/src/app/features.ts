@@ -21,7 +21,13 @@ import { lazy } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
 
 /** Navigation groups, in display order. Labels: common namespace `nav.groups.<group>`. */
-export const NAV_GROUPS = ["quality", "academic", "reference", "administration"] as const;
+export const NAV_GROUPS = [
+  "institution",
+  "quality",
+  "academic",
+  "reference",
+  "administration",
+] as const;
 export type NavGroup = (typeof NAV_GROUPS)[number];
 
 export interface FeatureDefinition {
@@ -63,13 +69,15 @@ export const FEATURES: FeatureDefinition[] = [
     Component: lazy(() => import("@/features/notifications/NotificationsPage")),
   },
   {
+    // Foundational: the organization module cannot be disabled, so this is always available
+    // (subject to permissions); functional modules only consume what is configured here.
     moduleCode: "organization",
-    path: "organization",
-    labelKey: "nav.organization",
+    path: "institution",
+    labelKey: "nav.institution",
     permission: "organization.view_organizationalunit",
-    group: "administration",
+    group: "institution",
     icon: Enterprise,
-    Component: lazy(() => import("@/features/organization/OrganizationPage")),
+    Component: lazy(() => import("@/features/organization/InstitutionPage")),
   },
   {
     moduleCode: "regulatory_framework",

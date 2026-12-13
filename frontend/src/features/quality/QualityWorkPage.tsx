@@ -12,6 +12,7 @@ import type { components } from "@/shared/api/schema";
 import { useApiData } from "@/shared/api/useApiData";
 
 import DeliberationPanel from "./DeliberationPanel";
+import { useInstitutionRelations } from "@/shared/institution/relations";
 
 type Comparison = components["schemas"]["ProcessComparison"];
 
@@ -34,6 +35,7 @@ interface ProcessOption {
 
 export default function QualityWorkPage() {
   const { t } = useTranslation("qualityWork");
+  const relations = useInstitutionRelations();
   const { can } = useAccess();
   const [params, setParams] = useSearchParams();
   const [refresh, setRefresh] = useState(0);
@@ -112,14 +114,11 @@ export default function QualityWorkPage() {
                 processId
                   ? [
                       { ...requirementField, required: false, helperText: t("help.wholeProcess") },
-                      {
+                      relations.person({
                         name: "assessor",
                         label: t("fields.assessor"),
-                        type: "relation",
-                        endpoint: "/api/v1/organization/people/",
-                        optionLabel: "full_name",
                         required: true,
-                      },
+                      }),
                       { name: "due_date", label: t("fields.dueDate"), type: "date" },
                       { name: "instructions", label: t("fields.instructions"), type: "textarea" },
                     ]
@@ -221,12 +220,11 @@ export default function QualityWorkPage() {
                 processId
                   ? [
                       requirementField,
-                      {
+                      relations.committee({
                         name: "committee",
                         label: t("fields.committee"),
-                        type: "relation",
-                        endpoint: "/api/v1/organization/committees/",
-                      },
+                        required: false,
+                      }),
                     ]
                   : undefined
               }
@@ -350,13 +348,11 @@ export default function QualityWorkPage() {
                       },
                       { name: "description", label: t("fields.description"), type: "textarea" },
                       { ...requirementField, required: false },
-                      {
+                      relations.person({
                         name: "responsible",
                         label: t("fields.responsible"),
-                        type: "relation",
-                        endpoint: "/api/v1/organization/people/",
-                        optionLabel: "full_name",
-                      },
+                        required: false,
+                      }),
                       { name: "start_date", label: t("fields.startDate"), type: "date" },
                       { name: "due_date", label: t("fields.dueDate"), type: "date" },
                       {
