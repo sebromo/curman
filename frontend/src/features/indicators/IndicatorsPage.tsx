@@ -1,3 +1,4 @@
+import { Button } from "@carbon/react";
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -11,7 +12,9 @@ import { useFormatters } from "@/shared/i18n/format";
 import { createDefinitionVersion, INDICATORS } from "./api";
 import type { IndicatorObservation } from "./api";
 import IndicatorEditor from "./IndicatorEditor";
+import ImportPanel from "./ImportPanel";
 import ObservationHistory from "./ObservationHistory";
+import TrendPanel from "./TrendPanel";
 import { PageHeader, StatusTag } from "@/design-system";
 
 function isObservation(value: Row): value is Row & IndicatorObservation {
@@ -79,6 +82,8 @@ export default function IndicatorsPage() {
   const [newVersionOf, setNewVersionOf] = useState<number | null>(null);
   const [selectedObservation, setSelectedObservation] = useState<IndicatorObservation | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [trendOf, setTrendOf] = useState<number | null>(null);
+  const [showImport, setShowImport] = useState(false);
 
   async function post(path: string, body?: unknown) {
     await apiRequest(path, { method: "POST", body });
@@ -91,7 +96,21 @@ export default function IndicatorsPage() {
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("intro")} />
+      <PageHeader
+        title={t("title")}
+        description={t("intro")}
+        actions={
+          can("indicators.add_indicatorobservation") ? (
+            <Button kind="tertiary" size="md" onClick={() => setShowImport(!showImport)}>
+              {showImport ? t("import.hide") : t("import.show")}
+            </Button>
+          ) : undefined
+        }
+      />
+      {showImport && <ImportPanel onApplied={() => setRefresh((value) => value + 1)} />}
+      {trendOf !== null && (
+        <TrendPanel key={trendOf} definitionId={trendOf} onClose={() => setTrendOf(null)} />
+      )}
       {actionError && (
         <p className="error" role="alert">
           {actionError}
@@ -170,7 +189,14 @@ export default function IndicatorsPage() {
               "average",
               "ratio",
               "currency",
+              "qualitative",
             ]),
+          },
+          {
+            name: "direction",
+            label: t("fields.direction"),
+            type: "select",
+            options: fields("direction", ["higher", "lower", "range", "none"]),
           },
           { name: "unit", label: t("fields.unit"), type: "text", required: true },
           {
@@ -192,6 +218,11 @@ export default function IndicatorsPage() {
           { name: "numerator_definition", label: t("fields.numerator"), type: "textarea" },
           { name: "denominator_definition", label: t("fields.denominator"), type: "textarea" },
           { name: "target", label: t("fields.target"), type: "number" },
+          { name: "baseline_value", label: t("fields.baseline"), type: "number" },
+          { name: "baseline_period", label: t("fields.baselinePeriod"), type: "text" },
+          { name: "threshold_warning", label: t("fields.thresholdWarning"), type: "number" },
+          { name: "threshold_critical", label: t("fields.thresholdCritical"), type: "number" },
+          { name: "purpose", label: t("fields.purpose"), type: "textarea" },
           {
             name: "responsible_unit",
             label: t("fields.responsibleUnit"),
@@ -208,6 +239,14 @@ export default function IndicatorsPage() {
           { name: "effective_until", label: t("fields.effectiveUntil"), type: "date" },
         ]}
         rowActions={[
+          {
+            label: t("actions.trend"),
+            visible: (row) => row.status !== "draft",
+            run: (row) => {
+              setTrendOf(Number(row.id));
+              return Promise.resolve();
+            },
+          },
           {
             label: t("actions.edit"),
             visible: (row) =>
@@ -274,6 +313,9 @@ export default function IndicatorsPage() {
               const latest = row.latest_revision;
               if (typeof latest !== "object" || latest === null || !("value" in latest)) {
                 return t("noValue");
+              }
+              if (latest.value === null && "qualitative_value" in latest) {
+                return display(latest.qualitative_value);
               }
               return format.number(Number(latest.value));
             },

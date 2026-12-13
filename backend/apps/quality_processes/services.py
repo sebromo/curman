@@ -30,13 +30,16 @@ from .models import (
     EXTERNAL_KINDS,
     LOCKED_STATUSES,
     PIN_EDITABLE_STATUSES,
+    AcademicJudgment,
     ExternalDecision,
     Finding,
     FindingKind,
     FindingSource,
+    JudgmentStatus,
     ParticipantRole,
     ProcessKind,
     ProcessRelationType,
+    ProcessSnapshot,
     ProcessStatus,
     QualityProcess,
     QualityProcessRelation,
@@ -211,6 +214,9 @@ EDITABLE_FIELDS = (
     "observation_start",
     "observation_end",
     "period",
+    "objectives",
+    "cutoff_date",
+    "judgment_depth",
 )
 
 
@@ -388,6 +394,109 @@ def map_requirements(*, process_id: int, actor: User) -> int:
     return created
 
 
+# --- Snapshots -------------------------------------------------------------------------------
+
+
+def configuration_snapshot(process: QualityProcess) -> dict[str, Any]:
+    """Everything needed to reconstruct the context the process worked in."""
+    model = process.evaluation_model
+    version = process.framework_version
+    return {
+        "process": {
+            "id": process.pk,
+            "name": process.name,
+            "kind": process.kind,
+            "subject_kind": process.subject_kind,
+            "program": str(process.program) if process.program_id else None,
+            "responsible_unit": str(process.responsible_unit),
+            "objectives": process.objectives,
+            "period": str(process.period) if process.period_id else None,
+            "reference_date": str(process.reference_date or ""),
+            "observation": [
+                str(process.observation_start or ""),
+                str(process.observation_end or ""),
+            ],
+            "cutoff_date": str(process.cutoff_date or ""),
+            "judgment_depth": process.judgment_depth,
+        },
+        "framework_version": None
+        if version is None
+        else {
+            "id": version.pk,
+            "label": str(version),
+            "status": version.status,
+            "provisional_pin": process.pin_provisional,
+            "pin_reason": process.pin_reason,
+        },
+        "evaluation_model": None
+        if model is None
+        else {
+            "id": model.pk,
+            "code": model.code,
+            "version": model.version,
+            "scale": [str(model.scale_min), str(model.scale_max)],
+            "missing_policy": model.missing_policy,
+            "criteria": [
+                {"code": c.code, "name": c.name, "weight": str(c.weight), "parent": c.parent_id}
+                for c in model.criteria.all()
+            ],
+            "levels": [{"value": str(lv.value), "label": lv.label} for lv in model.levels.all()],
+            "bands": [
+                {"code": b.code, "label": b.label, "min": str(b.min_value), "max": str(b.max_value)}
+                for b in model.bands.all()
+            ],
+        },
+        "participants": [
+            {
+                "person": p.person_id,
+                "name": str(p.person),
+                "role": p.role,
+                "responsibilities": p.responsibilities,
+            }
+            for p in process.participants.select_related("person")
+        ],
+        "requirements": process.requirements.count(),
+    }
+
+
+def take_snapshot(
+    *, process: QualityProcess, moment: str, actor: User, reason: str = ""
+) -> ProcessSnapshot:
+    snap = ProcessSnapshot.objects.create(
+        process=process,
+        moment=moment,
+        data=configuration_snapshot(process),
+        reason=reason,
+        taken_by=actor,
+    )
+    audit.record(actor=actor, action="quality.snapshot", entity=process, changes={"moment": moment})
+    return snap
+
+
+def judgment_blockers(process: QualityProcess) -> list[str]:
+    problems: list[str] = []
+    if process.deliberations.filter(status="open").exists():
+        problems.append(_("Close the open deliberations."))
+    pending = AcademicJudgment.objects.filter(
+        process=process, status__in=[JudgmentStatus.DRAFT, JudgmentStatus.IN_REVIEW]
+    ).count()
+    if pending:
+        problems.append(_("%(count)s judgments are not approved yet.") % {"count": pending})
+    if process.judgment_depth is not None:
+        missing = (
+            process.requirements.filter(depth=process.judgment_depth)
+            .exclude(status=RequirementStatus.NOT_APPLICABLE)
+            .exclude(judgments__status=JudgmentStatus.APPROVED)
+            .count()
+        )
+        if missing:
+            problems.append(
+                _("%(count)s requirements still need an approved formal judgment.")
+                % {"count": missing}
+            )
+    return problems
+
+
 # --- Lifecycle -------------------------------------------------------------------------------
 
 
@@ -449,7 +558,9 @@ def transition_blockers(process: QualityProcess, to_status: str) -> list[str]:
             )
         if not process.findings.exclude(source=FindingSource.EXTERNAL_DECISION).exists():
             problems.append(_("Record the strengths and weaknesses found."))
+        problems += judgment_blockers(process)
     elif to_status == S.APPROVED:
+        problems += judgment_blockers(process)
         if process.pin_provisional:
             problems.append(
                 _("The framework version is provisional (not published or not validated).")
@@ -504,6 +615,10 @@ def transition(
     from_status = process.status
     process.status = to_status
     process.save()
+    if to_status == S.ACTIVE and from_status == S.PLANNING:
+        take_snapshot(process=process, moment=ProcessSnapshot.Moment.ACTIVATION, actor=actor)
+    elif to_status == S.APPROVED:
+        take_snapshot(process=process, moment=ProcessSnapshot.Moment.APPROVAL, actor=actor)
     StatusChange.objects.create(
         process=process, from_status=from_status, to_status=to_status, notes=notes, actor=actor
     )

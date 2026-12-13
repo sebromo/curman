@@ -1,0 +1,38 @@
+{
+  "title": "Notificaciones",
+  "inbox": "Bandeja",
+  "bell": "Notificaciones",
+  "bellUnread_one": "Notificaciones: {{count}} sin leer",
+  "bellUnread_other": "Notificaciones: {{count}} sin leer",
+  "markAllRead": "Marcar todas como leídas",
+  "markRead": "Marcar como leída",
+  "open": "Abrir",
+  "unreadOnly": "Solo sin leer",
+  "empty": "No tiene notificaciones.",
+  "saved": "Preferencias guardadas.",
+  "errors": {
+    "load": "No se pudieron cargar las notificaciones.",
+    "save": "No se pudieron guardar las preferencias."
+  },
+  "preferences": {
+    "title": "Preferencias",
+    "kind": "Tipo de aviso",
+    "inApp": "En la aplicación",
+    "email": "Por correo",
+    "save": "Guardar preferencias",
+    "help": "El correo solo se envía si el servidor tiene configurado el envío de correo."
+  },
+  "kinds": {
+    "assignment": "Asignación",
+    "deadline": "Vencimiento próximo",
+    "overdue": "Trabajo vencido",
+    "evidence_request": "Solicitud de evidencia",
+    "review_request": "Solicitud de revisión",
+    "approval_request": "Solicitud de aprobación",
+    "deliberation": "Invitación a deliberación",
+    "meeting": "Reunión",
+    "improvement": "Seguimiento de mejoramiento",
+    "process": "Cambio de etapa del proceso",
+    "survey": "Encuesta"
+  }
+}

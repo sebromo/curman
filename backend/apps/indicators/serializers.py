@@ -42,6 +42,16 @@ class IndicatorDefinitionSerializer(serializers.ModelSerializer[IndicatorDefinit
             "numerator_definition",
             "denominator_definition",
             "target",
+            "purpose",
+            "direction",
+            "baseline_value",
+            "baseline_period",
+            "threshold_warning",
+            "threshold_critical",
+            "calculation_rules",
+            "disaggregation",
+            "framework_nodes",
+            "responsible_person",
             "responsible_unit",
             "responsible_unit_label",
             "effective_from",
@@ -112,6 +122,7 @@ class IndicatorObservationRevisionSerializer(
             "id",
             "revision",
             "value",
+            "qualitative_value",
             "numerator",
             "denominator",
             "source",
@@ -128,6 +139,7 @@ class IndicatorObservationSerializer(serializers.ModelSerializer[IndicatorObserv
     definition_name = serializers.CharField(source="definition.name", read_only=True)
     unit_label = serializers.CharField(source="responsible_unit.__str__", read_only=True)
     latest_revision = serializers.SerializerMethodField()
+    data_quality = serializers.SerializerMethodField()
 
     class Meta:
         model = IndicatorObservation
@@ -142,8 +154,17 @@ class IndicatorObservationSerializer(serializers.ModelSerializer[IndicatorObserv
             "created_by",
             "created_at",
             "latest_revision",
+            "data_quality",
         ]
         read_only_fields = fields
+
+    def get_data_quality(self, obj: IndicatorObservation) -> str:
+        revision = next(iter(obj.revisions.all()), None)
+        if revision is None:
+            return "pending"
+        # Uses the prefetched validations (see selectors.observations); no query per row.
+        latest = max(revision.validations.all(), key=lambda v: (v.occurred_at, v.pk), default=None)
+        return latest.decision if latest else "pending"
 
     def get_latest_revision(self, obj: IndicatorObservation) -> Any:
         revision = next(iter(obj.revisions.all()), None)
@@ -168,6 +189,7 @@ class ObservationInputSerializer(_SourceInputSerializer):
     value = serializers.DecimalField(max_digits=14, decimal_places=4, required=False)
     numerator = serializers.DecimalField(max_digits=14, decimal_places=4, required=False)
     denominator = serializers.DecimalField(max_digits=14, decimal_places=4, required=False)
+    qualitative_value = serializers.CharField(required=False, allow_blank=True, default="")
     notes = serializers.CharField(required=False, allow_blank=True, default="")
 
     def validate_period(self, value: str) -> str:
@@ -185,6 +207,7 @@ class ObservationRevisionInputSerializer(_SourceInputSerializer):
     value = serializers.DecimalField(max_digits=14, decimal_places=4, required=False)
     numerator = serializers.DecimalField(max_digits=14, decimal_places=4, required=False)
     denominator = serializers.DecimalField(max_digits=14, decimal_places=4, required=False)
+    qualitative_value = serializers.CharField(required=False, allow_blank=True, default="")
     notes = serializers.CharField(required=False, allow_blank=True, default="")
 
     def validate_source(self, value: str) -> str:

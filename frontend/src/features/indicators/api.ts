@@ -9,7 +9,8 @@ export interface IndicatorDefinition {
   name: string;
   definition: string;
   dimension: string;
-  measurement_type: "count" | "percentage" | "rate" | "average" | "ratio" | "currency";
+  measurement_type:
+    "count" | "percentage" | "rate" | "average" | "ratio" | "currency" | "qualitative";
   unit: string;
   frequency: "monthly" | "quarterly" | "semester" | "annual" | "event_based" | "other";
   source: string;
@@ -30,7 +31,8 @@ export interface IndicatorDefinition {
 export interface ObservationRevision {
   id: number;
   revision: number;
-  value: string;
+  value: string | null;
+  qualitative_value: string;
   numerator: string | null;
   denominator: string | null;
   source: string;

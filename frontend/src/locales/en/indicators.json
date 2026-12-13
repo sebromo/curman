@@ -40,7 +40,14 @@
     "numeratorValue": "Observed numerator",
     "denominatorValue": "Observed denominator",
     "notes": "Notes",
-    "changeReason": "Reason for change"
+    "changeReason": "Reason for change",
+    "direction": "Desired direction",
+    "baseline": "Baseline",
+    "baselinePeriod": "Baseline period",
+    "thresholdWarning": "Warning threshold",
+    "thresholdCritical": "Critical threshold",
+    "purpose": "Purpose",
+    "qualitativeValue": "Qualitative result"
   },
   "measurement": {
     "count": "Count",
@@ -72,7 +79,10 @@
     "createVersion": "Create version",
     "retire": "Retire",
     "history": "View history",
-    "addRevision": "Add revision"
+    "addRevision": "Add revision",
+    "trend": "Trend",
+    "validate": "Validate",
+    "rejectData": "Reject data"
   },
   "editor": {
     "title": "Edit {{code}} · version {{version}}"
@@ -98,6 +108,58 @@
     "save": "Could not save the changes.",
     "history": "Could not load the history.",
     "revise": "Could not add the revision.",
-    "version": "Could not create the new version."
+    "version": "Could not create the new version.",
+    "trend": "The trend could not be loaded.",
+    "import": "The import could not be processed.",
+    "validate": "The validation could not be recorded."
+  },
+  "direction": {
+    "higher": "Higher is better",
+    "lower": "Lower is better",
+    "range": "Within a range",
+    "none": "No direction"
+  },
+  "validation": {
+    "pending": "Not validated",
+    "validated": "Validated",
+    "rejected": "Rejected"
+  },
+  "trend": {
+    "title": "Trend: {{name}} ({{unit}})",
+    "target": "Target",
+    "baseline": "Baseline",
+    "baselinePeriod": "baseline from {{period}}",
+    "notComparable": "The series includes periods measured with different definition versions (hollow points): they are not directly comparable.",
+    "empty": "No observations yet.",
+    "tableCaption": "Values by period",
+    "version": "Version",
+    "quality": "Data quality",
+    "actions": "Validation",
+    "rejectReason": "What must be corrected",
+    "chartTitle_one": "Indicator trend, {{count}} period",
+    "chartTitle_other": "Indicator trend, {{count}} periods",
+    "otherVersion": "measured with version {{version}}"
+  },
+  "import": {
+    "show": "Import CSV",
+    "hide": "Hide import",
+    "title": "Import observations",
+    "help": "Upload a CSV; CurMan checks it row by row and saves nothing until you confirm. All rows are applied or none.",
+    "mode": "Mode",
+    "modeCreate": "New periods only",
+    "modeRevise": "Revise existing periods (new revision)",
+    "file": "CSV file",
+    "columns": "Columns: period, unit_code, value or numerator and denominator, qualitative_value, source, notes. Comma or semicolon separated; UTF-8.",
+    "choose": "Choose file",
+    "remove": "Remove file",
+    "preview": "Check file",
+    "previewTitle": "Preview: {{file}}",
+    "rowsCaption": "File rows",
+    "line": "Line",
+    "problems": "Problems",
+    "ok": "OK",
+    "apply": "Apply import",
+    "discard": "Discard",
+    "applied": "Import applied."
   }
 }

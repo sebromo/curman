@@ -104,8 +104,11 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
   dependent modules. No export view for disabled modules.
 - Audit trail is protected by ORM guards and a database trigger, not cryptographically; the
   database owner could drop the trigger. Only create/update and key service operations are audited.
-- No notifications, reporting/exports, surveys, SIS/LMS integrations, meetings/activities,
-  backup scripts or structured JSON logging (logs carry the request id).
+- No SIS/LMS integrations and no structured JSON logging (logs carry the request id).
+- Background work (reminders, notification e-mails) runs as management commands scheduled by the
+  operator (cron or a systemd timer); there is no in-process scheduler. See `docs/DEVELOPMENT.md`.
+- Exports are generated synchronously in the request; very large reports are bounded by request
+  timeouts.
 - Regulatory content: a baseline dataset (instruments, CNA factors, transition rules) is bundled,
   pending validation and loaded only on request. Quality processes (`quality_processes`) and
   `EvaluationModel` pin the framework version they use; the applicability engine reports, but

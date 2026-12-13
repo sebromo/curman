@@ -53,6 +53,16 @@ describe("module- and permission-aware navigation", () => {
     expect(screen.queryByRole("link", { name: "Currículo" })).not.toBeInTheDocument();
   });
 
+  it("marks only the current feature as active, not features sharing a name prefix", async () => {
+    renderAt(
+      "/evidence-requests",
+      contextFor(["evidence.view_evidenceitem", "evidence.view_evidencerequest"], modules),
+    );
+    const current = await screen.findByRole("link", { name: "Solicitudes de evidencia" });
+    expect(current).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Evidencias" })).not.toHaveAttribute("aria-current");
+  });
+
   it("renders an authorized feature route", async () => {
     renderAt("/evidence", contextFor(["evidence.view_evidenceitem"], modules));
     expect(await screen.findByRole("heading", { name: "Evidencias", level: 1 })).toBeVisible();

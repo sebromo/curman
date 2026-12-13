@@ -130,6 +130,12 @@ class EvidenceLink(models.Model):
     target_id = models.PositiveBigIntegerField()
     target = GenericForeignKey("target_type", "target_id")
     purpose = models.CharField(max_length=300, blank=True)
+    reuse_justification = models.TextField(
+        blank=True,
+        help_text=_(
+            "Why evidence outside its validity period, or already used elsewhere, still applies."
+        ),
+    )
     linked_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
     )
@@ -166,6 +172,125 @@ class EvidenceReview(models.Model):
 
     def __str__(self) -> str:
         return f"{self.version} {self.decision}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise ValidationError(_("History records cannot be modified."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("History records cannot be deleted."))
+
+
+class RequestStatus(models.TextChoices):
+    OPEN = "open", _("Requested")
+    SUBMITTED = "submitted", _("Submitted for review")
+    CORRECTION_REQUESTED = "correction_requested", _("Correction requested")
+    ACCEPTED = "accepted", _("Accepted")
+    REJECTED = "rejected", _("Rejected")
+    CANCELLED = "cancelled", _("Cancelled")
+
+
+class RequestPriority(models.TextChoices):
+    LOW = "low", _("Low")
+    MEDIUM = "medium", _("Medium")
+    HIGH = "high", _("High")
+
+
+OPEN_REQUEST_STATUSES = (
+    RequestStatus.OPEN,
+    RequestStatus.SUBMITTED,
+    RequestStatus.CORRECTION_REQUESTED,
+)
+
+
+class EvidenceRequest(models.Model):
+    """A request to a person or unit to provide evidence, optionally about a specific record
+    (a process requirement, a finding, an improvement action…). Responses are exact evidence
+    versions; corrections produce new versions and every step is kept in the history."""
+
+    title = models.CharField(max_length=300)
+    description = models.TextField(blank=True)
+    justification = models.TextField(blank=True)
+    responsible_unit = models.ForeignKey(
+        "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="+"
+    )
+    requested_from = models.ForeignKey(
+        "organization.Person", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    target_type = models.ForeignKey(
+        ContentType, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    target_id = models.PositiveBigIntegerField(null=True, blank=True)
+    target = GenericForeignKey("target_type", "target_id")
+    category = models.ForeignKey(
+        EvidenceCategory, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    due_date = models.DateField(null=True, blank=True)
+    priority = models.CharField(
+        max_length=8, choices=RequestPriority.choices, default=RequestPriority.MEDIUM
+    )
+    status = models.CharField(
+        max_length=22, choices=RequestStatus.choices, default=RequestStatus.OPEN
+    )
+    response_version = models.ForeignKey(
+        EvidenceVersion, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    requested_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    closed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["status", "due_date", "-created_at"]
+        permissions = [("review_evidencerequest", "Can review evidence request responses")]
+        indexes = [
+            models.Index(fields=["status", "due_date"]),
+            models.Index(fields=["target_type", "target_id"]),
+        ]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(target_type__isnull=True, target_id__isnull=True)
+                | models.Q(target_type__isnull=False, target_id__isnull=False),
+                name="evidence_request_target_complete",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status__in=["submitted", "accepted"])
+                | models.Q(response_version__isnull=False),
+                name="evidence_request_response_needs_version",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class EvidenceRequestEvent(models.Model):
+    """Append-only history of an evidence request."""
+
+    class Action(models.TextChoices):
+        CREATED = "created", _("Requested")
+        SUBMITTED = "submitted", _("Response submitted")
+        CORRECTION_REQUESTED = "correction_requested", _("Correction requested")
+        ACCEPTED = "accepted", _("Accepted")
+        REJECTED = "rejected", _("Rejected")
+        CANCELLED = "cancelled", _("Cancelled")
+        REASSIGNED = "reassigned", _("Reassigned")
+
+    request = models.ForeignKey(EvidenceRequest, on_delete=models.PROTECT, related_name="events")
+    action = models.CharField(max_length=22, choices=Action.choices)
+    notes = models.TextField(blank=True)
+    version = models.ForeignKey(
+        EvidenceVersion, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    occurred_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["request", "occurred_at", "id"]
+        default_permissions = ("view",)
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         if not self._state.adding:

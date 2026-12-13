@@ -1,0 +1,74 @@
+{
+  "title": "Evidence requests",
+  "description": "Ask people or units for evidence, receive answers as evidence versions and review them.",
+  "sections": {
+    "all": "Requests in my scope",
+    "mine": "Requests addressed to me"
+  },
+  "fields": {
+    "title": "Title",
+    "description": "What is needed",
+    "justification": "Why it is needed",
+    "unit": "Responsible unit",
+    "requestedFrom": "Addressed to",
+    "dueDate": "Due date",
+    "priority": "Priority",
+    "status": "Status",
+    "item": "Evidence",
+    "version": "Version",
+    "notes": "Notes",
+    "reviewNotes": "Review notes",
+    "reason": "Reason"
+  },
+  "help": {
+    "respond": "First upload the document as evidence (or a new version) and choose it here."
+  },
+  "actions": {
+    "open": "Open",
+    "respond": "Send response",
+    "accept": "Accept",
+    "askCorrection": "Ask for correction",
+    "reject": "Reject",
+    "cancel": "Cancel request",
+    "showMine": "Show those addressed to me",
+    "showAll": "Show all"
+  },
+  "confirm": {
+    "accept": "The submitted version will be accepted as the answer to the request."
+  },
+  "detail": {
+    "due": "Due {{date}}",
+    "noDue": "No due date",
+    "overdue": "Overdue",
+    "respond": "Respond",
+    "history": "History"
+  },
+  "enums": {
+    "status": {
+      "open": "Open",
+      "submitted": "Answered",
+      "correction_requested": "Correction requested",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "event": {
+      "created": "Created",
+      "submitted": "Response submitted",
+      "accepted": "Accepted",
+      "correction_requested": "Correction requested",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "reassigned": "Reassigned"
+    }
+  },
+  "errors": {
+    "load": "The request could not be loaded.",
+    "action": "The action could not be completed."
+  }
+}

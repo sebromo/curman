@@ -3,16 +3,19 @@
 from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
-from drf_spectacular.utils import extend_schema
-from rest_framework import status
+from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import OpenApiParameter, extend_schema
+from rest_framework import serializers, status
 from rest_framework.decorators import action
+from rest_framework.parsers import MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.access_control.drf import ScopedViewSet, convert_errors
+from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet, convert_errors
+from apps.organization.models import OrganizationalUnit
 
-from . import selectors, services
-from .models import IndicatorDefinition, IndicatorObservation
+from . import analytics, selectors, services
+from .models import IndicatorDefinition, IndicatorObservation, ObservationImport, ValidationDecision
 from .serializers import (
     IndicatorDefinitionSerializer,
     IndicatorObservationRevisionSerializer,
@@ -36,6 +39,158 @@ def _domain(fn: Any) -> Any:
         raise convert_errors(exc) from exc
 
 
+class TrendPointSerializer(serializers.Serializer[None]):
+    observation = serializers.IntegerField()
+    period = serializers.CharField()
+    value = serializers.CharField(allow_null=True)
+    qualitative_value = serializers.CharField()
+    numerator = serializers.CharField(allow_null=True)
+    denominator = serializers.CharField(allow_null=True)
+    revisions = serializers.IntegerField()
+    validation = serializers.CharField()
+    definition_version = serializers.IntegerField()
+    data_source = serializers.CharField()
+
+
+class TrendSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    name = serializers.CharField()
+    unit_label = serializers.CharField()
+    measurement_type = serializers.CharField()
+    unit = serializers.CharField()
+    direction = serializers.CharField()
+    frequency = serializers.CharField()
+    target = serializers.CharField(allow_null=True)
+    baseline = serializers.CharField(allow_null=True)
+    baseline_period = serializers.CharField()
+    threshold_warning = serializers.CharField(allow_null=True)
+    threshold_critical = serializers.CharField(allow_null=True)
+    definition_versions = serializers.ListField(child=serializers.IntegerField())
+    comparable = serializers.BooleanField()
+    points = TrendPointSerializer(many=True)
+
+
+class ValidateSerializer(serializers.Serializer[None]):
+    decision = serializers.ChoiceField(choices=ValidationDecision.choices)
+    notes = serializers.CharField(required=False, allow_blank=True, default="")
+
+
+class ImportRowDataSerializer(serializers.Serializer[None]):
+    value = serializers.CharField(allow_null=True)
+    numerator = serializers.CharField(allow_null=True)
+    denominator = serializers.CharField(allow_null=True)
+    qualitative_value = serializers.CharField(allow_null=True)
+    data_source = serializers.CharField(allow_null=True, source="source")
+    notes = serializers.CharField(allow_null=True)
+
+
+class ImportRowSerializer(serializers.Serializer[None]):
+    line = serializers.IntegerField()
+    period = serializers.CharField()
+    unit = serializers.IntegerField(allow_null=True)
+    unit_code = serializers.CharField()
+    observation = serializers.IntegerField(allow_null=True)
+    computed_value = serializers.CharField(allow_null=True)
+    values = ImportRowDataSerializer(source="data")
+    problems = serializers.ListField(child=serializers.CharField(), source="errors")
+
+
+class ImportLineErrorSerializer(serializers.Serializer[None]):
+    line = serializers.IntegerField()
+    problems = serializers.ListField(child=serializers.CharField(), source="errors")
+
+
+class ImportSerializer(serializers.ModelSerializer[ObservationImport]):
+    uploaded_by_username = serializers.CharField(source="uploaded_by.username", read_only=True)
+    definition_code = serializers.CharField(source="definition.code", read_only=True)
+    rows = ImportRowSerializer(many=True, read_only=True)
+    line_errors = ImportLineErrorSerializer(many=True, read_only=True, source="errors")
+    created_observations = serializers.ListField(child=serializers.IntegerField(), read_only=True)
+    created_revisions = serializers.ListField(child=serializers.IntegerField(), read_only=True)
+
+    class Meta:
+        model = ObservationImport
+        fields = [
+            "id",
+            "definition",
+            "definition_code",
+            "filename",
+            "sha256",
+            "status",
+            "rows",
+            "line_errors",
+            "created_observations",
+            "created_revisions",
+            "uploaded_by_username",
+            "created_at",
+            "applied_at",
+        ]
+        read_only_fields = fields
+
+
+class ImportUploadSerializer(serializers.Serializer[None]):
+    definition = serializers.IntegerField()
+    mode = serializers.ChoiceField(choices=["create", "revise"], default="create")
+    file = serializers.FileField()
+
+
+class ObservationImportViewSet(ScopedReadOnlyViewSet):
+    """Upload (preview), then apply or discard. History stays listed."""
+
+    module_code = MODULE
+    queryset = ObservationImport.objects.select_related(
+        "definition__responsible_unit", "uploaded_by"
+    )
+    serializer_class = ImportSerializer
+    unit_field = "definition__responsible_unit"
+    filter_fields = ("definition", "status")
+    action_permissions = {
+        "upload": "indicators.add_indicatorobservation",
+        "apply": "indicators.add_indicatorobservation",
+        "discard": "indicators.add_indicatorobservation",
+    }
+
+    def required_permission(self) -> str | None:
+        if self.action in ("list", "retrieve"):
+            return VIEW_OBSERVATION
+        return super().required_permission()
+
+    @extend_schema(
+        request={"multipart/form-data": ImportUploadSerializer}, responses={201: ImportSerializer}
+    )
+    @action(detail=False, methods=["post"], parser_classes=[MultiPartParser])
+    def upload(self, request: Request) -> Response:
+        body = ImportUploadSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        upload = body.validated_data["file"]
+        batch = _domain(
+            lambda: analytics.preview_import(
+                definition_id=body.validated_data["definition"],
+                filename=upload.name or "import.csv",
+                content=upload.read(analytics.MAX_IMPORT_BYTES + 1),
+                mode=body.validated_data["mode"],
+                actor=self.actor,
+            )
+        )
+        return Response(ImportSerializer(batch).data, status=status.HTTP_201_CREATED)
+
+    @extend_schema(request=None, responses=ImportSerializer)
+    @action(detail=True, methods=["post"])
+    def apply(self, request: Request, pk: str | None = None) -> Response:
+        batch = _domain(
+            lambda: analytics.apply_import(import_id=self.get_object().pk, actor=self.actor)
+        )
+        return Response(ImportSerializer(batch).data)
+
+    @extend_schema(request=None, responses=ImportSerializer)
+    @action(detail=True, methods=["post"])
+    def discard(self, request: Request, pk: str | None = None) -> Response:
+        batch = _domain(
+            lambda: analytics.discard_import(import_id=self.get_object().pk, actor=self.actor)
+        )
+        return Response(ImportSerializer(batch).data)
+
+
 class IndicatorDefinitionViewSet(ScopedViewSet):
     module_code = MODULE
     queryset = IndicatorDefinition.objects.select_related("responsible_unit", "created_by")
@@ -48,7 +203,22 @@ class IndicatorDefinitionViewSet(ScopedViewSet):
         "publish": "indicators.publish_indicatordefinition",
         "new_version": CHANGE_DEFINITION,
         "retire": CHANGE_DEFINITION,
+        "trend": VIEW_DEFINITION,
     }
+
+    @extend_schema(
+        parameters=[OpenApiParameter("unit", int, required=False)],
+        responses=TrendSerializer,
+    )
+    @action(detail=True, methods=["get"])
+    def trend(self, request: Request, pk: str | None = None) -> Response:
+        definition = self.get_object()
+        unit = None
+        if request.query_params.get("unit"):
+            unit = get_object_or_404(OrganizationalUnit, pk=request.query_params["unit"])
+        return Response(
+            _domain(lambda: analytics.trend(definition=definition, unit=unit, actor=self.actor))
+        )
 
     def get_queryset(self) -> Any:
         return selectors.definitions().filter(pk__in=super().get_queryset().values("pk"))
@@ -119,7 +289,24 @@ class IndicatorObservationViewSet(ScopedViewSet):
     action_permissions = {
         "revisions": VIEW_OBSERVATION,
         "revise": CHANGE_OBSERVATION,
+        "validate": analytics.PERM_VALIDATE,
     }
+
+    @extend_schema(request=ValidateSerializer, responses=IndicatorObservationSerializer)
+    @action(detail=True, methods=["post"])
+    def validate(self, request: Request, pk: str | None = None) -> Response:
+        body = ValidateSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        observation = self.get_object()
+        _domain(
+            lambda: analytics.validate_observation(
+                observation_id=observation.pk,
+                decision=body.validated_data["decision"],
+                notes=body.validated_data["notes"],
+                actor=self.actor,
+            )
+        )
+        return Response(self.get_serializer(self.get_queryset().get(pk=observation.pk)).data)
 
     @extend_schema(request=ObservationInputSerializer, responses=IndicatorObservationSerializer)
     def create(self, request: Request, *args: Any, **kwargs: Any) -> Response:

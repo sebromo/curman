@@ -27,13 +27,42 @@
     "responsibleUnit": "Responsible unit",
     "startDate": "Start date",
     "plan": "Plan",
-    "priority": "Priority"
+    "priority": "Priority",
+    "direction": "Expected direction",
+    "baseline": "Baseline",
+    "baselineDate": "Baseline date",
+    "target": "Target",
+    "targetDate": "Target date",
+    "effectiveness": "Effectiveness",
+    "expectedOutcome": "Expected outcome",
+    "indicator": "Indicator",
+    "unitOfMeasure": "Unit of measure",
+    "objective": "Objective",
+    "measuredOn": "Measured on",
+    "value": "Value",
+    "qualitativeResult": "Qualitative result",
+    "notes": "Notes",
+    "recordedBy": "Recorded by",
+    "evaluatedOn": "Evaluated on",
+    "decision": "Decision",
+    "evaluator": "Evaluator",
+    "methodology": "Methodology",
+    "analysis": "Analysis",
+    "unintended": "Unintended effects",
+    "sustainability": "Sustainability",
+    "expectedDeliverable": "Expected deliverable",
+    "resources": "Resources",
+    "reviewNotes": "Review notes"
   },
   "actions": {
     "activate": "Activate",
     "close": "Close",
     "verify": "Verify",
-    "updateProgress": "Update"
+    "updateProgress": "Update",
+    "followUp": "Follow-up",
+    "approve": "Approve",
+    "acceptDeliverable": "Accept deliverable",
+    "rejectDeliverable": "Reject deliverable"
   },
   "enums": {
     "origin": {
@@ -62,6 +91,49 @@
       "completed": "Completed, awaiting verification",
       "verified": "Verified",
       "cancelled": "Cancelled"
+    },
+    "direction": {
+      "increase": "Increase",
+      "decrease": "Decrease",
+      "maintain": "Maintain",
+      "qualitative": "Qualitative change"
+    },
+    "effectiveness": {
+      "not_evaluated": "Not evaluated",
+      "effective": "Effective",
+      "partially_effective": "Partially effective",
+      "not_effective": "Not effective",
+      "inconclusive": "Inconclusive"
+    },
+    "followUp": {
+      "continue": "Continue",
+      "modify": "Modify",
+      "close": "Close",
+      "replace": "Replace with a new action"
+    },
+    "evaluationStatus": {
+      "draft": "Draft",
+      "approved": "Approved"
     }
+  },
+  "confirm": {
+    "acceptDeliverable": "The deliverable will be accepted."
+  },
+  "followUp": {
+    "title": "Plan follow-up",
+    "help": "Execution, deliverables and effectiveness are reported separately: completing actions does not prove the problem was solved.",
+    "dimensions": "Follow-up dimensions",
+    "execution": "Verified execution",
+    "executionDetail": "{{actions}} actions · {{overdue}} overdue",
+    "deliverables": "Accepted deliverables",
+    "deliverablesDetail": "accepted / expected",
+    "effectiveness": "Objectives with effectiveness evaluated",
+    "effectivenessDetail": "evaluated / objectives",
+    "objectives": "Objectives and targets",
+    "measurements": "Follow-up measurements",
+    "evaluations": "Effectiveness evaluations",
+    "evaluationsHelp": "Whoever evaluates cannot approve their own evaluation.",
+    "confirmApprove": "Once approved, the evaluation cannot be modified.",
+    "error": "The follow-up could not be loaded."
   }
 }

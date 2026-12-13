@@ -52,7 +52,14 @@ export default function ObservationHistory({
     setError(null);
     const form = new FormData(event.currentTarget);
     const body: Record<string, string> = {};
-    for (const field of ["value", "numerator", "denominator", "source", "notes"]) {
+    for (const field of [
+      "value",
+      "numerator",
+      "denominator",
+      "qualitative_value",
+      "source",
+      "notes",
+    ]) {
       const value = form.get(field);
       if (typeof value === "string" && value !== "") body[field] = value;
     }
@@ -97,7 +104,11 @@ export default function ObservationHistory({
                 {revisions.map((revision) => (
                   <tr key={revision.id}>
                     <td>{format.number(revision.revision)}</td>
-                    <td>{format.number(Number(revision.value))}</td>
+                    <td>
+                      {revision.value === null
+                        ? revision.qualitative_value
+                        : format.number(Number(revision.value))}
+                    </td>
                     <td>{revision.source}</td>
                     <td>{revision.created_by_label}</td>
                     <td>{format.dateTime(revision.created_at)}</td>
@@ -145,6 +156,10 @@ export default function ObservationHistory({
           <label>
             {t("fields.denominator")}
             <input name="denominator" type="number" step="0.0001" />
+          </label>
+          <label>
+            {t("fields.qualitativeValue")}
+            <textarea name="qualitative_value" />
           </label>
           <label>
             {t("fields.source")}

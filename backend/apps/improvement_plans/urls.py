@@ -11,8 +11,15 @@ from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet
 from apps.access_control.services import scope_q
 from apps.audit import services as audit
 
-from . import selectors, services
-from .models import ImprovementAction, ImprovementPlan, ProgressRecord
+from . import effectiveness, selectors, services
+from .models import (
+    EffectivenessEvaluation,
+    ImprovementAction,
+    ImprovementObjective,
+    ImprovementPlan,
+    OutcomeMeasurement,
+    ProgressRecord,
+)
 
 MODULE = "improvement_plans"
 
@@ -55,8 +62,38 @@ class ActionSerializer(serializers.ModelSerializer[ImprovementAction]):
             "verified_by",
             "verified_at",
             "observations",
+            "objective",
+            "start_date",
+            "resources",
+            "budget",
+            "expected_deliverable",
+            "deliverable_status",
+            "deliverable_version",
+            "deliverable_notes",
         ]
-        read_only_fields = ["progress", "status", "verified_by", "verified_at"]
+        read_only_fields = [
+            "progress",
+            "status",
+            "verified_by",
+            "verified_at",
+            "deliverable_status",
+            "deliverable_version",
+            "deliverable_notes",
+        ]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        plan = attrs.get("plan", getattr(self.instance, "plan", None))
+        objective = attrs.get("objective")
+        if objective is not None and plan is not None and objective.plan_id != plan.pk:
+            raise serializers.ValidationError(
+                {"objective": "The objective belongs to another plan."}
+            )
+        return attrs
+
+    def create(self, validated_data: dict[str, Any]) -> ImprovementAction:
+        if str(validated_data.get("expected_deliverable", "")).strip():
+            validated_data["deliverable_status"] = "pending"
+        return super().create(validated_data)
 
 
 class ProgressSerializer(serializers.Serializer[None]):
@@ -74,6 +111,208 @@ class HistorySerializer(serializers.ModelSerializer[ProgressRecord]):
         fields = ["id", "action", "progress", "note", "recorded_by", "recorded_at"]
 
 
+class DeliverableSerializer(serializers.Serializer[None]):
+    version = serializers.IntegerField()
+    notes = serializers.CharField(allow_blank=True, default="")
+
+
+class DeliverableReviewSerializer(serializers.Serializer[None]):
+    accept = serializers.BooleanField()
+    notes = serializers.CharField(allow_blank=True, default="")
+
+
+class ObjectiveDetailSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    description = serializers.CharField()
+    direction = serializers.CharField()
+    baseline = serializers.CharField(allow_null=True)
+    target = serializers.CharField(allow_null=True)
+    latest = serializers.CharField(allow_null=True)
+    latest_on = serializers.DateField(allow_null=True)
+    target_reached = serializers.BooleanField(allow_null=True)
+    effectiveness = serializers.CharField()
+
+
+class ExecutionSerializer(serializers.Serializer[None]):
+    actions = serializers.IntegerField()
+    by_status = serializers.DictField(child=serializers.IntegerField())
+    verified = serializers.IntegerField()
+    verified_percent = serializers.FloatField(allow_null=True)
+    overdue = serializers.IntegerField()
+
+
+class DeliverablesSerializer(serializers.Serializer[None]):
+    expected = serializers.IntegerField()
+    by_status = serializers.DictField(child=serializers.IntegerField())
+    accepted = serializers.IntegerField()
+
+
+class EffectivenessSummarySerializer(serializers.Serializer[None]):
+    objectives = serializers.IntegerField()
+    by_judgment = serializers.DictField(child=serializers.IntegerField())
+    evaluated = serializers.IntegerField()
+    objectives_detail = ObjectiveDetailSerializer(many=True)
+
+
+class PlanDimensionsSerializer(serializers.Serializer[None]):
+    execution = ExecutionSerializer()
+    deliverables = DeliverablesSerializer()
+    effectiveness = EffectivenessSummarySerializer()
+
+
+class ObjectiveSerializer(serializers.ModelSerializer[ImprovementObjective]):
+    class Meta:
+        model = ImprovementObjective
+        fields = [
+            "id",
+            "plan",
+            "description",
+            "source_finding",
+            "expected_outcome",
+            "indicator",
+            "unit_of_measure",
+            "direction",
+            "baseline_value",
+            "baseline_date",
+            "baseline_description",
+            "target_value",
+            "target_date",
+            "follow_up_frequency",
+            "effectiveness",
+            "replaces",
+            "position",
+            "created_at",
+        ]
+        read_only_fields = ["effectiveness", "created_at"]
+
+    def get_fields(self) -> dict[str, Any]:
+        fields = super().get_fields()
+        if self.instance is not None:
+            fields["plan"].read_only = True
+            fields["replaces"].read_only = True
+        return fields
+
+
+class MeasurementSerializer(serializers.ModelSerializer[OutcomeMeasurement]):
+    recorded_by_username = serializers.CharField(source="recorded_by.username", read_only=True)
+
+    class Meta:
+        model = OutcomeMeasurement
+        fields = [
+            "id",
+            "objective",
+            "measured_on",
+            "value",
+            "qualitative_result",
+            "evidence_version",
+            "notes",
+            "recorded_by_username",
+            "recorded_at",
+        ]
+        read_only_fields = ["recorded_by_username", "recorded_at"]
+
+
+class EffectivenessEvaluationSerializer(serializers.ModelSerializer[EffectivenessEvaluation]):
+    evaluator_username = serializers.CharField(source="evaluator.username", read_only=True)
+
+    class Meta:
+        model = EffectivenessEvaluation
+        fields = [
+            "id",
+            "objective",
+            "evaluated_on",
+            "methodology",
+            "analysis",
+            "unintended_consequences",
+            "sustainability",
+            "judgment",
+            "decision",
+            "status",
+            "evaluator_username",
+            "approved_at",
+            "created_at",
+        ]
+        read_only_fields = ["status", "evaluator_username", "approved_at", "created_at"]
+
+
+class ObjectiveViewSet(ScopedViewSet):
+    module_code = MODULE
+    queryset = ImprovementObjective.objects.select_related("plan__responsible_unit")
+    serializer_class = ObjectiveSerializer
+    unit_field = "plan__responsible_unit"
+    filter_fields = ("plan", "effectiveness")
+    search_fields = ("description",)
+
+    def perform_create(self, serializer: Any) -> None:
+        data = dict(serializer.validated_data)
+        plan = data.pop("plan")
+        replaces = data.pop("replaces", None)
+        serializer.instance = effectiveness.add_objective(
+            plan_id=plan.pk,
+            data=data,
+            replaces_id=replaces.pk if replaces else None,
+            actor=self.actor,
+        )
+
+    def perform_update(self, serializer: Any) -> None:
+        serializer.instance = effectiveness.update_objective(
+            objective_id=serializer.instance.pk,
+            data=dict(serializer.validated_data),
+            actor=self.actor,
+        )
+
+
+class MeasurementViewSet(ScopedViewSet):
+    module_code = MODULE
+    queryset = OutcomeMeasurement.objects.select_related(
+        "objective__plan__responsible_unit", "recorded_by"
+    )
+    serializer_class = MeasurementSerializer
+    unit_field = "objective__plan__responsible_unit"
+    filter_fields = ("objective", "objective__plan")
+    http_method_names = ["get", "post", "head", "options"]
+
+    def perform_create(self, serializer: Any) -> None:
+        d = serializer.validated_data
+        version = d.get("evidence_version")
+        serializer.instance = effectiveness.record_measurement(
+            objective_id=d["objective"].pk,
+            measured_on=d["measured_on"],
+            value=d.get("value"),
+            qualitative_result=d.get("qualitative_result", ""),
+            notes=d.get("notes", ""),
+            evidence_version_id=version.pk if version else None,
+            actor=self.actor,
+        )
+
+
+class EvaluationViewSet(ScopedViewSet):
+    module_code = MODULE
+    queryset = EffectivenessEvaluation.objects.select_related(
+        "objective__plan__responsible_unit", "evaluator"
+    )
+    serializer_class = EffectivenessEvaluationSerializer
+    unit_field = "objective__plan__responsible_unit"
+    filter_fields = ("objective", "objective__plan", "status", "judgment")
+    http_method_names = ["get", "post", "head", "options"]
+    action_permissions = {"approve": effectiveness.PERM_APPROVE}
+
+    def perform_create(self, serializer: Any) -> None:
+        data = dict(serializer.validated_data)
+        objective = data.pop("objective")
+        serializer.instance = effectiveness.evaluate(
+            objective_id=objective.pk, data=data, actor=self.actor
+        )
+
+    @extend_schema(request=None, responses=EffectivenessEvaluationSerializer)
+    @action(detail=True, methods=["post"])
+    def approve(self, request: Request, pk: str | None = None) -> Response:
+        done = effectiveness.approve_evaluation(
+            evaluation_id=self.get_object().pk, actor=self.actor
+        )
+        return Response(self.get_serializer(done).data)
+
+
 class PlanViewSet(ScopedViewSet):
     module_code = MODULE
     queryset = ImprovementPlan.objects.select_related("responsible_unit")
@@ -84,7 +323,14 @@ class PlanViewSet(ScopedViewSet):
     action_permissions = {
         "activate": "improvement_plans.change_improvementplan",
         "close": "improvement_plans.change_improvementplan",
+        "dimensions": "improvement_plans.view_improvementplan",
     }
+
+    @extend_schema(request=None, responses=PlanDimensionsSerializer)
+    @action(detail=True, methods=["get"])
+    def dimensions(self, request: Request, pk: str | None = None) -> Response:
+        """Execution, deliverables and effectiveness, reported separately."""
+        return Response(effectiveness.plan_dimensions(self.get_object()))
 
     def perform_create(self, serializer: Any) -> None:
         self.check_scope_for_data(serializer.validated_data)
@@ -116,7 +362,35 @@ class ActionViewSet(ScopedViewSet):
         "verify": "improvement_plans.verify_improvementaction",
         "summary": "improvement_plans.view_improvementaction",
         "history": "improvement_plans.view_improvementaction",
+        "deliverable": "improvement_plans.change_improvementaction",
+        "review_deliverable": "improvement_plans.verify_improvementaction",
     }
+
+    @extend_schema(request=DeliverableSerializer, responses=ActionSerializer)
+    @action(detail=True, methods=["post"])
+    def deliverable(self, request: Request, pk: str | None = None) -> Response:
+        body = DeliverableSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        done = effectiveness.submit_deliverable(
+            action_id=self.get_object().pk,
+            version_id=body.validated_data["version"],
+            notes=body.validated_data["notes"],
+            actor=self.actor,
+        )
+        return Response(self.get_serializer(done).data)
+
+    @extend_schema(request=DeliverableReviewSerializer, responses=ActionSerializer)
+    @action(detail=True, methods=["post"], url_path="review-deliverable")
+    def review_deliverable(self, request: Request, pk: str | None = None) -> Response:
+        body = DeliverableReviewSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        done = effectiveness.review_deliverable(
+            action_id=self.get_object().pk,
+            accept=body.validated_data["accept"],
+            notes=body.validated_data["notes"],
+            actor=self.actor,
+        )
+        return Response(self.get_serializer(done).data)
 
     def apply_filters(self, qs: Any) -> Any:
         qs = super().apply_filters(qs)
@@ -179,4 +453,7 @@ router = DefaultRouter()
 router.register("plans", PlanViewSet, basename="improvement-plan")
 router.register("actions", ActionViewSet, basename="improvement-action")
 router.register("history", HistoryViewSet, basename="improvement-history")
+router.register("objectives", ObjectiveViewSet, basename="improvement-objective")
+router.register("measurements", MeasurementViewSet, basename="improvement-measurement")
+router.register("evaluations", EvaluationViewSet, basename="improvement-evaluation")
 urlpatterns = router.urls

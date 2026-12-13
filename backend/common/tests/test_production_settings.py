@@ -47,3 +47,18 @@ def test_insecure_production_configuration_is_rejected(
     result = load_production_settings(**override)
     assert result.returncode != 0
     assert expected_message in result.stderr
+
+
+def test_deploy_check_reports_no_errors() -> None:
+    """`manage.py check --deploy` must not report errors for a valid production configuration
+    (warnings such as HSTS preload are institutional decisions and allowed)."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("DJANGO_", "CURMAN_"))}
+    env.update(VALID_ENV)
+    result = subprocess.run(
+        [sys.executable, "manage.py", "check", "--deploy", "--fail-level", "ERROR"],
+        cwd=BACKEND_DIR,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

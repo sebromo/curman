@@ -1,5 +1,6 @@
 from typing import Any
 
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.http import FileResponse
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -11,14 +12,16 @@ from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet
+from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet, convert_errors
 from apps.audit import services as audit
 
-from . import services
+from . import request_services, services
 from .models import (
     EvidenceCategory,
     EvidenceItem,
     EvidenceLink,
+    EvidenceRequest,
+    EvidenceRequestEvent,
     EvidenceReview,
     EvidenceVersion,
     private_storage,
@@ -135,6 +138,7 @@ class EvidenceLinkSerializer(serializers.ModelSerializer[EvidenceLink]):
             "target_ref",
             "target_id",
             "purpose",
+            "reuse_justification",
             "linked_by",
             "linked_at",
         ]
@@ -267,6 +271,7 @@ class EvidenceLinkViewSet(ScopedViewSet):
             target_type=d["target_type"],
             target_id=d["target_id"],
             purpose=d.get("purpose", ""),
+            reuse_justification=d.get("reuse_justification", ""),
             actor=self.actor,
         )
 
@@ -279,3 +284,208 @@ class EvidenceCategoryViewSet(ScopedViewSet):
     serializer_class = EvidenceCategorySerializer
     search_fields = ("code", "name")
     filter_fields = ("is_active",)
+
+
+class EvidenceRequestEventSerializer(serializers.ModelSerializer[EvidenceRequestEvent]):
+    actor_username = serializers.CharField(source="actor.username", read_only=True)
+    version_number = serializers.IntegerField(
+        source="version.number", read_only=True, default=None, allow_null=True
+    )
+
+    class Meta:
+        model = EvidenceRequestEvent
+        fields = [
+            "id",
+            "action",
+            "notes",
+            "version",
+            "version_number",
+            "actor_username",
+            "occurred_at",
+        ]
+        read_only_fields = fields
+
+
+class EvidenceRequestSerializer(serializers.ModelSerializer[EvidenceRequest]):
+    target_type_label = serializers.CharField(write_only=True, required=False, allow_blank=True)
+    target_ref = serializers.SerializerMethodField()
+    requested_from_label = serializers.CharField(
+        source="requested_from.__str__", read_only=True, default=None, allow_null=True
+    )
+    unit_label = serializers.CharField(source="responsible_unit.__str__", read_only=True)
+    response_item = serializers.IntegerField(
+        source="response_version.item_id", read_only=True, default=None, allow_null=True
+    )
+    response_version_number = serializers.IntegerField(
+        source="response_version.number", read_only=True, default=None, allow_null=True
+    )
+    is_overdue = serializers.SerializerMethodField()
+
+    class Meta:
+        model = EvidenceRequest
+        fields = [
+            "id",
+            "title",
+            "description",
+            "justification",
+            "responsible_unit",
+            "unit_label",
+            "requested_from",
+            "requested_from_label",
+            "target_type_label",
+            "target_id",
+            "target_ref",
+            "category",
+            "due_date",
+            "priority",
+            "status",
+            "response_version",
+            "response_item",
+            "response_version_number",
+            "is_overdue",
+            "created_at",
+            "closed_at",
+        ]
+        read_only_fields = ["status", "response_version", "created_at", "closed_at"]
+
+    def get_target_ref(self, obj: EvidenceRequest) -> str | None:
+        ct = obj.target_type
+        return None if ct is None else f"{ct.app_label}.{ct.model}"
+
+    def get_is_overdue(self, obj: EvidenceRequest) -> bool:
+        return (
+            obj.status in ("open", "correction_requested")
+            and obj.due_date is not None
+            and obj.due_date < timezone.localdate()
+        )
+
+    def get_fields(self) -> dict[str, Any]:
+        fields = super().get_fields()
+        if self.instance is not None:
+            for name in ("responsible_unit", "target_type_label", "target_id"):
+                fields[name].read_only = True
+        return fields
+
+
+class RequestResponseSerializer(serializers.Serializer[None]):
+    version = serializers.IntegerField()
+    notes = serializers.CharField(required=False, allow_blank=True, default="")
+
+
+class RequestReviewSerializer(serializers.Serializer[None]):
+    decision = serializers.ChoiceField(choices=["accept", "correct", "reject"])
+    notes = serializers.CharField(required=False, allow_blank=True, default="")
+
+
+class RequestCancelSerializer(serializers.Serializer[None]):
+    reason = serializers.CharField(allow_blank=True)
+
+
+class EvidenceRequestViewSet(ScopedViewSet):
+    """Unit staff see the requests of their scope; addressees always see requests made to them
+    (`?mine=true` lists only those)."""
+
+    module_code = MODULE
+    queryset = EvidenceRequest.objects.select_related(
+        "responsible_unit", "requested_from", "target_type", "response_version"
+    )
+    serializer_class = EvidenceRequestSerializer
+    unit_field = "responsible_unit"
+    filter_fields = ("status", "priority", "requested_from", "target_id", "responsible_unit")
+    search_fields = ("title", "description")
+    http_method_names = ["get", "post", "put", "patch", "head", "options"]
+    action_permissions = {
+        "respond": "evidence.view_evidencerequest",
+        "review": request_services.PERM_REVIEW,
+        "cancel": request_services.PERM_CHANGE,
+        "events": "evidence.view_evidencerequest",
+    }
+
+    def get_queryset(self) -> Any:
+        mine = request_services.addressed_to(self.actor)
+        if self.request.query_params.get("mine") == "true":
+            return self.apply_filters(mine.select_related(*self._related()))
+        scoped = super().get_queryset()
+        return (scoped | self.apply_filters(mine)).distinct()
+
+    @staticmethod
+    def _related() -> tuple[str, ...]:
+        return ("responsible_unit", "requested_from", "target_type", "response_version")
+
+    def check_object_permissions(self, request: Request, obj: Any) -> None:
+        if request_services.is_addressee(obj, self.actor) and self.action in (
+            "retrieve",
+            "respond",
+            "events",
+        ):
+            return
+        super().check_object_permissions(request, obj)
+
+    def perform_create(self, serializer: Any) -> None:
+        data = dict(serializer.validated_data)
+        target_type = data.pop("target_type_label", "")
+        target_id = data.pop("target_id", None)
+        serializer.instance = services_call(
+            lambda: request_services.create_request(
+                data=data, target_type=target_type, target_id=target_id, actor=self.actor
+            )
+        )
+
+    @extend_schema(request=RequestResponseSerializer, responses=EvidenceRequestSerializer)
+    @action(detail=True, methods=["post"])
+    def respond(self, request: Request, pk: str | None = None) -> Response:
+        body = RequestResponseSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        item = self.get_object()
+        done = services_call(
+            lambda: request_services.submit_response(
+                request_id=item.pk,
+                version_id=body.validated_data["version"],
+                notes=body.validated_data["notes"],
+                actor=self.actor,
+            )
+        )
+        return Response(self.get_serializer(done).data)
+
+    @extend_schema(request=RequestReviewSerializer, responses=EvidenceRequestSerializer)
+    @action(detail=True, methods=["post"])
+    def review(self, request: Request, pk: str | None = None) -> Response:
+        body = RequestReviewSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        item = self.get_object()
+        done = services_call(
+            lambda: request_services.review_response(
+                request_id=item.pk,
+                decision=body.validated_data["decision"],
+                notes=body.validated_data["notes"],
+                actor=self.actor,
+            )
+        )
+        return Response(self.get_serializer(done).data)
+
+    @extend_schema(request=RequestCancelSerializer, responses=EvidenceRequestSerializer)
+    @action(detail=True, methods=["post"])
+    def cancel(self, request: Request, pk: str | None = None) -> Response:
+        body = RequestCancelSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        item = self.get_object()
+        done = services_call(
+            lambda: request_services.cancel_request(
+                request_id=item.pk, reason=body.validated_data["reason"], actor=self.actor
+            )
+        )
+        return Response(self.get_serializer(done).data)
+
+    @extend_schema(responses=EvidenceRequestEventSerializer(many=True))
+    @action(detail=True, methods=["get"])
+    def events(self, request: Request, pk: str | None = None) -> Response:
+        item = self.get_object()
+        rows = item.events.select_related("actor", "version")
+        return Response(EvidenceRequestEventSerializer(rows, many=True).data)
+
+
+def services_call(fn: Any) -> Any:
+    try:
+        return fn()
+    except DjangoValidationError as exc:
+        raise convert_errors(exc) from exc

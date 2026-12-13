@@ -1,0 +1,169 @@
+{
+  "title": "Assessment and follow-up",
+  "description": "Individual assessments, deliberation, formal judgments, activities and reports for each process.",
+  "allProcesses": "All processes",
+  "tabs": {
+    "label": "Work areas",
+    "assessments": "Assessments",
+    "deliberations": "Deliberation",
+    "judgments": "Judgments",
+    "activities": "Activities",
+    "reports": "Reports"
+  },
+  "sections": {
+    "assignments": "Assessor assignments",
+    "assessments": "Individual assessments",
+    "deliberations": "Deliberations",
+    "judgments": "Academic judgments",
+    "activities": "Process activities"
+  },
+  "help": {
+    "assessments": "Each assessor records an individual assessment with its argument. Assessments inform deliberation; they never become the judgment automatically.",
+    "assessmentPrivacy": "Each assessor sees only their own assessments; coordinators with review permission see all.",
+    "wholeProcess": "Leave empty to assign the whole process.",
+    "dissent": "Required when there was dissent or the agreement was by majority.",
+    "judgments": "A formal judgment needs a closed deliberation and a justification. Once approved it is not edited: it is corrected with a new, reasoned version.",
+    "activityStatus": "Blocking needs a reason; deliverables go to review; cancelling is for coordinators only."
+  },
+  "fields": {
+    "process": "Process",
+    "requirement": "Requirement",
+    "assessor": "Assessor",
+    "dueDate": "Due date",
+    "active": "Active",
+    "instructions": "Instructions",
+    "value": "Value",
+    "level": "Qualitative level",
+    "status": "Status",
+    "revision": "Revision",
+    "argument": "Argument",
+    "strengths": "Strengths",
+    "weaknesses": "Weaknesses",
+    "evidenceGaps": "Evidence gaps",
+    "proposals": "Improvement proposals",
+    "reviewNotes": "Notes",
+    "reason": "Reason",
+    "committee": "Committee",
+    "consensus": "Kind of agreement",
+    "entryKind": "Kind of contribution",
+    "contribution": "Contribution",
+    "proposedValue": "Proposed value",
+    "conclusion": "Conclusion",
+    "dissent": "Dissenting positions",
+    "version": "Version",
+    "decidedOn": "Decision date",
+    "deliberation": "Deliberation",
+    "justification": "Academic justification",
+    "findings": "Findings",
+    "opportunities": "Improvement opportunities",
+    "correctionReason": "Reason for correction",
+    "title": "Title",
+    "kind": "Type",
+    "responsible": "Responsible",
+    "progress": "Progress (%)",
+    "description": "Description",
+    "startDate": "Start",
+    "requiresDeliverable": "Requires a deliverable",
+    "newStatus": "New status",
+    "blockedReason": "What blocks it"
+  },
+  "actions": {
+    "end": "End assignment",
+    "submit": "Submit",
+    "requestRevision": "Request revision",
+    "withdraw": "Withdraw",
+    "open": "Open",
+    "contribute": "Add contribution",
+    "closeDeliberation": "Close deliberation",
+    "sendToReview": "Send to review",
+    "approve": "Approve",
+    "return": "Return",
+    "correct": "Register correction",
+    "changeStatus": "Change status",
+    "block": "Block"
+  },
+  "confirm": {
+    "end": "The assignment will no longer be active.",
+    "submitAssessment": "Once submitted, the assessment cannot be edited unless a revision is requested.",
+    "sendToReview": "The judgment will go to review for approval.",
+    "approve": "Once approved, the judgment is final and cannot be edited."
+  },
+  "deliberation": {
+    "title": "Deliberation: {{code}} {{name}}",
+    "dissent": "Dissent",
+    "entries": "Contributions",
+    "noEntries": "No contributions yet.",
+    "proposed": "proposes {{value}}",
+    "close": "Close with an agreement"
+  },
+  "reports": {
+    "title": "Process reports",
+    "help": "Generated from recorded data (approved judgments, findings, improvement). They are not proof of any external filing.",
+    "chooseProcess": "Choose a process to generate its reports.",
+    "pdf": "PDF report",
+    "xlsx": "XLSX workbook",
+    "csv": "Requirements CSV",
+    "compareTitle": "Historical comparison",
+    "compareWith": "Compare with",
+    "compareCaption": "{{a}} versus {{b}}",
+    "previous": "Previous",
+    "current": "Current",
+    "delta": "Difference",
+    "new": "new",
+    "renamed": "renamed",
+    "removed": "Only in the previous process: {{codes}}",
+    "warnings": {
+      "framework_version_differs": "The processes use different framework versions: requirements are matched by code and may not be equivalent.",
+      "evaluation_scale_differs": "The evaluation scales differ: values are not comparable and no difference is computed.",
+      "evaluation_model_differs": "The evaluation models differ although they share the scale; interpret differences with care."
+    }
+  },
+  "enums": {
+    "assessment": {
+      "draft": "Draft",
+      "submitted": "Submitted",
+      "revision_requested": "Revision requested",
+      "withdrawn": "Withdrawn"
+    },
+    "deliberation": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "consensus": {
+      "unanimous": "Unanimous",
+      "consensus": "Consensus",
+      "majority": "Majority (with dissent)",
+      "no_agreement": "No agreement (escalated)"
+    },
+    "entry": {
+      "observation": "Observation",
+      "objection": "Objection",
+      "evidence_request": "Evidence request",
+      "proposal": "Proposal",
+      "dissent": "Dissent"
+    },
+    "judgment": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "approved": "Approved",
+      "superseded": "Superseded"
+    },
+    "activity": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "blocked": "Blocked",
+      "awaiting_review": "Awaiting review",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "activityKind": {
+      "task": "Task",
+      "milestone": "Milestone",
+      "deliverable": "Deliverable"
+    }
+  },
+  "errors": {
+    "load": "The information could not be loaded.",
+    "action": "The action could not be completed."
+  }
+}

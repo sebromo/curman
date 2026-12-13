@@ -21,7 +21,9 @@ def observations() -> QuerySet[IndicatorObservation]:
     ).prefetch_related(
         Prefetch(
             "revisions",
-            queryset=IndicatorObservationRevision.objects.select_related("created_by"),
+            queryset=IndicatorObservationRevision.objects.select_related(
+                "created_by"
+            ).prefetch_related("validations"),
         )
     )
 

@@ -4,17 +4,24 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db.models import Count, OuterRef, QuerySet, Subquery
 from django.db.models.functions import Coalesce
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import extend_schema
-from rest_framework import status
+from drf_spectacular.utils import OpenApiParameter, extend_schema
+from rest_framework import serializers, status
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.request import Request
 from rest_framework.response import Response
 
 from apps.access_control.drf import ScopedViewSet, convert_errors
+from apps.audit import services as audit
 from apps.evidence.models import EvidenceLink
+from common import exports
 
-from . import selectors, services
+from . import reports, selectors, services
+from .judgment_serializers import ProcessSnapshotSerializer
 from .models import Finding, Participant, QualityProcess, Requirement
 from .serializers import (
     CreatedIdSerializer,
@@ -34,6 +41,33 @@ from .serializers import (
     StatusChangeSerializer,
     TransitionSerializer,
 )
+
+
+class ComparisonRowSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    name = serializers.CharField()
+    in_previous = serializers.BooleanField()
+    name_changed = serializers.BooleanField()
+    current_value = serializers.CharField(allow_null=True)
+    current_level = serializers.CharField()
+    previous_value = serializers.CharField(allow_null=True)
+    previous_level = serializers.CharField()
+    delta = serializers.CharField(allow_null=True)
+
+
+class ProcessRefSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    name = serializers.CharField()
+
+
+class ProcessComparisonSerializer(serializers.Serializer[None]):
+    current = ProcessRefSerializer()
+    previous = ProcessRefSerializer()
+    warnings = serializers.ListField(child=serializers.CharField())
+    comparable = serializers.BooleanField()
+    requirements = ComparisonRowSerializer(many=True)
+    only_in_previous = serializers.ListField(child=serializers.CharField())
+
 
 MODULE = "quality_processes"
 VIEW = "quality_processes.view_qualityprocess"
@@ -75,7 +109,10 @@ class QualityProcessViewSet(ScopedViewSet):
         "transition": "quality_processes.transition_qualityprocess",
         "readiness": VIEW,
         "dossier": VIEW,
+        "report": VIEW,
+        "compare": VIEW,
         "history": VIEW,
+        "snapshots": VIEW,
         "previous_processes": VIEW,
         "link_previous_processes": CHANGE,
         "decision": services.PERM_DECISION,
@@ -181,6 +218,42 @@ class QualityProcessViewSet(ScopedViewSet):
         process = self.get_object()
         return Response(
             StatusChangeSerializer(process.history.select_related("actor"), many=True).data
+        )
+
+    @extend_schema(
+        parameters=[OpenApiParameter("as", str, enum=["pdf", "xlsx", "csv"], required=False)],
+        responses={(200, "application/octet-stream"): OpenApiTypes.BINARY},
+    )
+    @action(detail=True, methods=["get"])
+    def report(self, request: Request, pk: str | None = None) -> HttpResponse:
+        process = self.get_object()
+        fmt = request.query_params.get("as", "pdf")
+        if fmt not in ("pdf", "xlsx", "csv"):
+            raise ValidationError({"as": _("Choose pdf, xlsx or csv.")})
+        content, content_type, filename = reports.render(process, fmt)
+        audit.record(actor=self.actor, action="quality_process.report", entity=process, context=fmt)
+        return exports.file_response(content, content_type, filename)
+
+    @extend_schema(
+        parameters=[OpenApiParameter("other", int, required=True)],
+        responses=ProcessComparisonSerializer,
+    )
+    @action(detail=True, methods=["get"])
+    def compare(self, request: Request, pk: str | None = None) -> Response:
+        process = self.get_object()
+        try:
+            other_id = int(request.query_params.get("other", ""))
+        except ValueError as exc:
+            raise ValidationError({"other": _("Choose the process to compare with.")}) from exc
+        other = get_object_or_404(self.get_queryset(), pk=other_id)
+        return Response(reports.compare(process, other))
+
+    @extend_schema(responses=ProcessSnapshotSerializer(many=True))
+    @action(detail=True, methods=["get"])
+    def snapshots(self, request: Request, pk: str | None = None) -> Response:
+        process = self.get_object()
+        return Response(
+            ProcessSnapshotSerializer(process.snapshots.select_related("taken_by"), many=True).data
         )
 
     @extend_schema(responses=QualityProcessRelationSerializer(many=True))

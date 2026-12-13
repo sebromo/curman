@@ -34,7 +34,14 @@
       "academic": "Academic",
       "reference": "Regulatory references",
       "administration": "Administration"
-    }
+    },
+    "myWork": "My work",
+    "notifications": "Notifications",
+    "qualityWork": "Assessment and follow-up",
+    "governance": "Committees and meetings",
+    "evidenceRequests": "Evidence requests",
+    "surveys": "Surveys",
+    "masterTables": "Master tables"
   },
   "status": {
     "loading": "Loading…"

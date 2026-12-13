@@ -13,6 +13,14 @@ class MeasurementType(models.TextChoices):
     AVERAGE = "average", _("Average")
     RATIO = "ratio", _("Ratio")
     CURRENCY = "currency", _("Currency")
+    QUALITATIVE = "qualitative", _("Qualitative")
+
+
+class Direction(models.TextChoices):
+    HIGHER_IS_BETTER = "higher", _("Higher is better")
+    LOWER_IS_BETTER = "lower", _("Lower is better")
+    TARGET_RANGE = "range", _("Within a target range")
+    NOT_APPLICABLE = "none", _("Not applicable")
 
 
 class Frequency(models.TextChoices):
@@ -44,6 +52,27 @@ class IndicatorDefinition(models.Model):
     numerator_definition = models.TextField(blank=True)
     denominator_definition = models.TextField(blank=True)
     target = models.DecimalField(max_digits=14, decimal_places=4, null=True, blank=True)
+    purpose = models.TextField(blank=True)
+    direction = models.CharField(
+        max_length=8, choices=Direction.choices, default=Direction.HIGHER_IS_BETTER
+    )
+    baseline_value = models.DecimalField(max_digits=14, decimal_places=4, null=True, blank=True)
+    baseline_period = models.CharField(max_length=40, blank=True)
+    threshold_warning = models.DecimalField(max_digits=14, decimal_places=4, null=True, blank=True)
+    threshold_critical = models.DecimalField(max_digits=14, decimal_places=4, null=True, blank=True)
+    calculation_rules = models.TextField(blank=True)
+    disaggregation = models.CharField(
+        max_length=300, blank=True, help_text=_("Dimensions the data can be broken down by.")
+    )
+    framework_nodes = models.ManyToManyField(
+        "regulatory_framework.FrameworkNode",
+        blank=True,
+        related_name="+",
+        help_text=_("Factors, characteristics or aspects the indicator informs."),
+    )
+    responsible_person = models.ForeignKey(
+        "organization.Person", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
     responsible_unit = models.ForeignKey(
         "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="indicators"
     )
@@ -162,7 +191,8 @@ class IndicatorObservationRevision(models.Model):
         IndicatorObservation, on_delete=models.PROTECT, related_name="revisions"
     )
     revision = models.PositiveSmallIntegerField()
-    value = models.DecimalField(max_digits=14, decimal_places=4)
+    value = models.DecimalField(max_digits=14, decimal_places=4, null=True, blank=True)
+    qualitative_value = models.TextField(blank=True)
     numerator = models.DecimalField(max_digits=14, decimal_places=4, null=True, blank=True)
     denominator = models.DecimalField(max_digits=14, decimal_places=4, null=True, blank=True)
     source = models.TextField()
@@ -185,6 +215,10 @@ class IndicatorObservationRevision(models.Model):
             models.CheckConstraint(
                 condition=models.Q(revision__gte=1), name="indicator_revision_number_positive"
             ),
+            models.CheckConstraint(
+                condition=models.Q(value__isnull=False) | ~models.Q(qualitative_value=""),
+                name="indicator_revision_has_value",
+            ),
         ]
 
     def __str__(self) -> str:
@@ -197,3 +231,65 @@ class IndicatorObservationRevision(models.Model):
 
     def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
         raise ValidationError(_("Observation revisions cannot be deleted."))
+
+
+class ValidationDecision(models.TextChoices):
+    VALIDATED = "validated", _("Validated")
+    REJECTED = "rejected", _("Rejected (needs correction)")
+
+
+class ObservationValidation(models.Model):
+    """Append-only data-quality decisions on an observation revision. The latest decision on
+    the latest revision is the observation's data-quality status."""
+
+    revision = models.ForeignKey(
+        IndicatorObservationRevision, on_delete=models.PROTECT, related_name="validations"
+    )
+    decision = models.CharField(max_length=10, choices=ValidationDecision.choices)
+    notes = models.TextField(blank=True)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    occurred_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["revision", "-occurred_at", "-id"]
+        permissions = [("validate_indicatorobservation", "Can validate indicator data")]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise ValidationError(_("History records cannot be modified."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("History records cannot be deleted."))
+
+
+class ImportStatus(models.TextChoices):
+    PREVIEW = "preview", _("Preview")
+    APPLIED = "applied", _("Applied")
+    DISCARDED = "discarded", _("Discarded")
+
+
+class ObservationImport(models.Model):
+    """A validated CSV import: parsed and checked first (preview), applied all-or-nothing on
+    confirmation. Applied imports are never undone by deletion; corrections are revisions."""
+
+    definition = models.ForeignKey(
+        IndicatorDefinition, on_delete=models.PROTECT, related_name="imports"
+    )
+    filename = models.CharField(max_length=255)
+    sha256 = models.CharField(max_length=64)
+    status = models.CharField(
+        max_length=10, choices=ImportStatus.choices, default=ImportStatus.PREVIEW
+    )
+    rows = models.JSONField(default=list)
+    errors = models.JSONField(default=list)
+    created_observations = models.JSONField(default=list)
+    created_revisions = models.JSONField(default=list)
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    applied_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]

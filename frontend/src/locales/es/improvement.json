@@ -27,13 +27,42 @@
     "responsibleUnit": "Unidad responsable",
     "startDate": "Fecha inicial",
     "plan": "Plan",
-    "priority": "Prioridad"
+    "priority": "Prioridad",
+    "direction": "Dirección esperada",
+    "baseline": "Línea base",
+    "baselineDate": "Fecha de la línea base",
+    "target": "Meta",
+    "targetDate": "Fecha meta",
+    "effectiveness": "Eficacia",
+    "expectedOutcome": "Resultado esperado",
+    "indicator": "Indicador",
+    "unitOfMeasure": "Unidad de medida",
+    "objective": "Objetivo",
+    "measuredOn": "Fecha de medición",
+    "value": "Valor",
+    "qualitativeResult": "Resultado cualitativo",
+    "notes": "Notas",
+    "recordedBy": "Registrado por",
+    "evaluatedOn": "Fecha de evaluación",
+    "decision": "Decisión",
+    "evaluator": "Evaluador",
+    "methodology": "Metodología",
+    "analysis": "Análisis",
+    "unintended": "Efectos no previstos",
+    "sustainability": "Sostenibilidad",
+    "expectedDeliverable": "Entregable esperado",
+    "resources": "Recursos",
+    "reviewNotes": "Observaciones"
   },
   "actions": {
     "activate": "Activar",
     "close": "Cerrar",
     "verify": "Verificar",
-    "updateProgress": "Actualizar"
+    "updateProgress": "Actualizar",
+    "followUp": "Seguimiento",
+    "approve": "Aprobar",
+    "acceptDeliverable": "Aceptar entregable",
+    "rejectDeliverable": "Rechazar entregable"
   },
   "enums": {
     "origin": {
@@ -62,6 +91,49 @@
       "completed": "Ejecutada, por verificar",
       "verified": "Verificada",
       "cancelled": "Cancelada"
+    },
+    "direction": {
+      "increase": "Aumentar",
+      "decrease": "Disminuir",
+      "maintain": "Mantener",
+      "qualitative": "Cambio cualitativo"
+    },
+    "effectiveness": {
+      "not_evaluated": "Sin evaluar",
+      "effective": "Eficaz",
+      "partially_effective": "Parcialmente eficaz",
+      "not_effective": "No eficaz",
+      "inconclusive": "No concluyente"
+    },
+    "followUp": {
+      "continue": "Continuar",
+      "modify": "Modificar",
+      "close": "Cerrar",
+      "replace": "Reemplazar por una nueva acción"
+    },
+    "evaluationStatus": {
+      "draft": "Borrador",
+      "approved": "Aprobada"
     }
+  },
+  "confirm": {
+    "acceptDeliverable": "El entregable quedará aceptado."
+  },
+  "followUp": {
+    "title": "Seguimiento del plan",
+    "help": "Ejecución, entregables y eficacia se reportan por separado: cumplir las acciones no prueba que el problema se haya resuelto.",
+    "dimensions": "Dimensiones del seguimiento",
+    "execution": "Ejecución verificada",
+    "executionDetail": "{{actions}} acciones · {{overdue}} vencidas",
+    "deliverables": "Entregables aceptados",
+    "deliverablesDetail": "aceptados / esperados",
+    "effectiveness": "Objetivos con eficacia evaluada",
+    "effectivenessDetail": "evaluados / objetivos",
+    "objectives": "Objetivos y metas",
+    "measurements": "Mediciones de seguimiento",
+    "evaluations": "Evaluaciones de eficacia",
+    "evaluationsHelp": "Quien evalúa no puede aprobar su propia evaluación.",
+    "confirmApprove": "Aprobada, la evaluación no se puede modificar.",
+    "error": "No se pudo cargar el seguimiento."
   }
 }

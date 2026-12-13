@@ -33,6 +33,11 @@ INSTALLED_APPS = [
     "apps.improvement_plans",
     "apps.quality_processes",
     "apps.indicators",
+    "apps.notifications",
+    "apps.governance",
+    "apps.surveys",
+    "apps.master_tables",
+    "apps.workspace",
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -141,8 +146,23 @@ EVIDENCE_LINK_TARGETS: dict[str, str | None] = {
     "quality_processes.qualityprocess": "responsible_unit",
     "quality_processes.requirement": "process__responsible_unit",
     "quality_processes.finding": "process__responsible_unit",
+    "quality_processes.academicjudgment": "process__responsible_unit",
+    "quality_processes.individualassessment": "process__responsible_unit",
+    "quality_processes.processactivity": "process__responsible_unit",
+    "governance.meeting": "committee__responsible_unit",
     "indicators.indicatordefinition": "responsible_unit",
     "indicators.indicatorobservation": "responsible_unit",
+}
+# Records a meeting decision may refer to, with the path to their organizational unit.
+GOVERNANCE_DECISION_TARGETS: dict[str, str] = {
+    "quality_processes.qualityprocess": "responsible_unit",
+    "quality_processes.requirement": "process__responsible_unit",
+    "quality_processes.academicjudgment": "process__responsible_unit",
+    "quality_processes.deliberation": "process__responsible_unit",
+    "quality_processes.finding": "process__responsible_unit",
+    "evidence.evidencerequest": "responsible_unit",
+    "improvement_plans.improvementplan": "responsible_unit",
+    "improvement_plans.improvementaction": "plan__responsible_unit",
 }
 # Separation of duties: whoever uploaded a version cannot verify it (institutional decision).
 EVIDENCE_SEPARATE_VERIFIER = env.bool("CURMAN_EVIDENCE_SEPARATE_VERIFIER", default=True)
@@ -201,6 +221,32 @@ SPECTACULAR_SETTINGS = {
         "IndicatorMeasurementTypeEnum": "apps.indicators.models.MeasurementType",
         "IndicatorFrequencyEnum": "apps.indicators.models.Frequency",
         "IndicatorDefinitionStatusEnum": "apps.indicators.models.DefinitionStatus",
+        "ActivityStatusEnum": "apps.quality_processes.models.ActivityStatus",
+        "ActivityKindEnum": "apps.quality_processes.models.ActivityKind",
+        "AssessmentStatusEnum": "apps.quality_processes.models.AssessmentStatus",
+        "ConsensusKindEnum": "apps.quality_processes.models.ConsensusKind",
+        "DeliberationEntryKindEnum": "apps.quality_processes.models.EntryKind",
+        "JudgmentStatusEnum": "apps.quality_processes.models.JudgmentStatus",
+        "EvidenceRequestStatusEnum": "apps.evidence.models.RequestStatus",
+        "AttendanceStatusEnum": "apps.governance.models.AttendanceStatus",
+        "CommitmentStatusEnum": "apps.governance.models.CommitmentStatus",
+        "MeetingDecisionKindEnum": "apps.governance.models.DecisionKind",
+        "MeetingStatusEnum": "apps.governance.models.MeetingStatus",
+        "MinutesStatusEnum": "apps.governance.models.MinutesStatus",
+        "EmailDeliveryStatusEnum": "apps.notifications.models.DeliveryStatus",
+        "NotificationKindEnum": "apps.notifications.models.NotificationKind",
+        "DeliverableStatusEnum": "apps.improvement_plans.models.DeliverableStatus",
+        "ObjectiveDirectionEnum": "apps.improvement_plans.models.Direction",
+        "EffectivenessJudgmentEnum": "apps.improvement_plans.models.EffectivenessJudgment",
+        "FollowUpDecisionEnum": "apps.improvement_plans.models.FollowUpDecision",
+        "IndicatorDirectionEnum": "apps.indicators.models.Direction",
+        "IndicatorImportStatusEnum": "apps.indicators.models.ImportStatus",
+        "DataValidationDecisionEnum": "apps.indicators.models.ValidationDecision",
+        "InvitationStatusEnum": "apps.surveys.models.InvitationStatus",
+        "QuestionKindEnum": "apps.surveys.models.QuestionKind",
+        "SurveyVersionStatusEnum": "apps.surveys.models.VersionStatus",
+        "MasterTableColumnTypeEnum": "apps.master_tables.models.ColumnType",
+        "MasterTableSnapshotStatusEnum": "apps.master_tables.models.SnapshotStatus",
     },
 }
 
@@ -257,7 +303,7 @@ MAILERS = {
             },
         }
         if _EMAIL_HOST
-        else {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}
+        else {"BACKEND": "common.mail.DisabledEmailBackend"}
     )
 }
 EMAIL_HOST_CONFIGURED = bool(_EMAIL_HOST)

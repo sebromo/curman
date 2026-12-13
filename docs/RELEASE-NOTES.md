@@ -1,0 +1,45 @@
+# Release notes
+
+## Unreleased (working tree after `80afe45`)
+
+### New modules
+- **Notifications** (foundational): in-app notifications, per-type preferences, optional e-mail
+  delivery (`send_notification_emails`).
+- **Governance**: committee meetings, agenda, attendance and quorum, minutes (immutable once
+  approved), decisions, commitments with follow-up.
+- **My work** (`workspace`): personal dashboard of pending, overdue and upcoming work, plus a
+  `send_reminders` command.
+- **Surveys**: versioned surveys, conditional questions, single-use invitation links, anonymous
+  or identified responses, mandatory data-protection notice, small-group suppression, comparison
+  between versions, CSV export.
+- **Master tables**: configurable, versioned formats filled per period and unit, with submit and
+  approve, and XLSX/CSV export (ADR 0002).
+
+### Extended modules
+- **Quality processes**: snapshots, assessor assignments, individual assessments, deliberation
+  with consensus and dissent, formal academic judgments (immutable once approved, corrected by
+  new versions), process activities, PDF/XLSX/CSV reports, historical comparison with
+  comparability warnings.
+- **Evidence**: evidence requests with a correction loop, an event history and notifications.
+- **Improvement plans**: measurable objectives, follow-up measurements, effectiveness
+  evaluations approved by a second person, and three independent progress dimensions.
+- **Indicators**: purpose, direction, baseline, thresholds, framework links, qualitative
+  indicators, validation by a second person, trends across definition versions, and CSV import
+  with preview.
+
+### Operations
+- `scripts/backup.sh` and `scripts/restore.sh` (non-destructive restore, tested in a drill).
+- GitHub Actions CI running `scripts/check.sh`.
+- Cron examples for scheduled jobs.
+
+### Security
+- Spreadsheet formula neutralisation in every CSV/XLSX export.
+- `DisabledEmailBackend` when no mail host is configured; `check --deploy` has no errors.
+- `view_identified_responses` is never included in seeded or wildcard role grants.
+
+### Upgrade
+- New migrations in `evidence`, `improvement_plans`, `indicators`, `quality_processes`,
+  `governance`, `notifications`, `surveys` and `master_tables`. The `migrate` service applies them;
+  run `seed_roles` (also part of `migrate`) so roles receive the new permissions.
+- New Python dependencies: `openpyxl` and `reportlab` (ADR 0001).
+- Schedule the two notification commands (see DEVELOPMENT.md).

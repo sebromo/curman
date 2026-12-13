@@ -1,0 +1,104 @@
+{
+  "title": "Committees and meetings",
+  "description": "Schedule meetings and record attendance, minutes, decisions and commitments with traceability.",
+  "sections": {
+    "meetings": "Meetings",
+    "myCommitments": "My commitments"
+  },
+  "fields": {
+    "title": "Title",
+    "committee": "Committee",
+    "process": "Quality process",
+    "start": "Start",
+    "end": "End",
+    "location": "Location",
+    "status": "Status",
+    "minutesStatus": "Minutes",
+    "reason": "Reason",
+    "meeting": "Meeting",
+    "commitment": "Commitment",
+    "dueDate": "Due date",
+    "completionNotes": "How it was fulfilled",
+    "agendaTitle": "Agenda item",
+    "description": "Description",
+    "person": "Person",
+    "attendance": "Attendance",
+    "attendanceFor": "Attendance of {{person}}",
+    "minutes": "Minutes text",
+    "kind": "Type",
+    "decision": "Decision",
+    "votesFor": "Votes for",
+    "votesAgainst": "Votes against",
+    "abstentions": "Abstentions",
+    "responsible": "Responsible"
+  },
+  "help": {
+    "process": "Optional: link the meeting to a process so commitments can become activities."
+  },
+  "actions": {
+    "open": "Open",
+    "markHeld": "Mark as held",
+    "cancel": "Cancel",
+    "start": "Start",
+    "complete": "Mark fulfilled",
+    "toActivity": "Turn into activity",
+    "addAgenda": "Add item",
+    "saveAttendance": "Save attendance",
+    "saveMinutes": "Save minutes",
+    "approveMinutes": "Approve minutes",
+    "addDecision": "Record decision",
+    "addCommitment": "Record commitment"
+  },
+  "confirm": {
+    "held": "Confirm that the meeting took place?",
+    "toActivity": "An activity will be created in the linked process to follow up the commitment."
+  },
+  "detail": {
+    "title": "Meeting: {{title}}",
+    "cancelled": "Cancelled: {{reason}}",
+    "agenda": "Agenda",
+    "noAgenda": "No agenda items.",
+    "attendance": "Attendance",
+    "minutes": "Minutes",
+    "noMinutes": "No minutes yet.",
+    "holdFirst": "Minutes, decisions and commitments are recorded once the meeting is marked as held.",
+    "decisions": "Decisions",
+    "noDecisions": "No decisions recorded.",
+    "votes": "for {{yes}}, against {{no}}, abstentions {{abstain}}",
+    "commitments": "Commitments",
+    "noCommitments": "No commitments recorded."
+  },
+  "enums": {
+    "meeting": {
+      "scheduled": "Scheduled",
+      "held": "Held",
+      "cancelled": "Cancelled"
+    },
+    "minutes": {
+      "none": "No minutes",
+      "draft": "Draft minutes",
+      "approved": "Approved minutes"
+    },
+    "attendance": {
+      "invited": "Invited",
+      "present": "Present",
+      "absent": "Absent",
+      "excused": "Excused"
+    },
+    "decision": {
+      "decision": "Decision",
+      "agreement": "Agreement",
+      "recommendation": "Recommendation"
+    },
+    "commitment": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "done": "Fulfilled",
+      "cancelled": "Cancelled"
+    }
+  },
+  "errors": {
+    "load": "The meeting could not be loaded.",
+    "action": "The action could not be completed."
+  }
+}

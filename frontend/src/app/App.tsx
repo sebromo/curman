@@ -15,6 +15,7 @@ const LoginPage = lazy(() => import("@/features/identity/LoginPage"));
 const ForgotPasswordPage = lazy(() => import("@/features/identity/ForgotPasswordPage"));
 const ResetPasswordPage = lazy(() => import("@/features/identity/ResetPasswordPage"));
 const AccountPage = lazy(() => import("@/features/identity/AccountPage"));
+const PublicSurveyPage = lazy(() => import("@/features/surveys/PublicSurveyPage"));
 
 export default function App() {
   const { t } = useTranslation();
@@ -29,6 +30,7 @@ export default function App() {
               <Route path="forgot-password" element={<ForgotPasswordPage />} />
               <Route path="reset-password" element={<ResetPasswordPage />} />
               <Route path="account" element={<AccountPage />} />
+              <Route path="survey/:token" element={<PublicSurveyPage />} />
               {FEATURES.map((feature) => (
                 <Route
                   key={feature.path}

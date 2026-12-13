@@ -239,3 +239,45 @@ describe("ResourceList row actions", () => {
     expect(run).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("ResourceList action input", () => {
+  it("asks for the declared value and passes it to the action", async () => {
+    const run = vi.fn(() => Promise.resolve());
+    mockApi({
+      "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
+      "GET /api/v1/context/": () => ({ body: contextFor([], [moduleInfo("x")]) }),
+      "GET /api/v1/things/?limit=10&offset=0": () => page([{ id: 1, name: "Reunión" }]),
+    });
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <AccessProvider>
+            <ResourceList
+              title="Cosas"
+              endpoint="/api/v1/things/"
+              columns={[{ key: "name", label: "Nombre" }]}
+              rowActions={[
+                {
+                  label: "Cancelar reunión",
+                  danger: true,
+                  input: { label: "Motivo", required: true, type: "textarea" },
+                  run,
+                },
+              ]}
+            />
+          </AccessProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    );
+    await userEvent.click(await screen.findByRole("button", { name: "Cancelar reunión" }));
+    const dialog = await screen.findByRole("dialog");
+    const confirm = within(dialog).getByRole("button", { name: "Cancelar reunión" });
+    await userEvent.click(confirm);
+    expect(run).not.toHaveBeenCalled(); // required value missing
+    await userEvent.type(within(dialog).getByLabelText("Motivo *"), "Falta de quórum");
+    await userEvent.click(confirm);
+    await waitFor(() =>
+      expect(run).toHaveBeenCalledWith({ id: 1, name: "Reunión" }, "Falta de quórum"),
+    );
+  });
+});

@@ -91,14 +91,52 @@ external recommendations (entered with the decision). `improvement-plan` turns c
 and recommendations into an improvement plan (origin = the process kind) with one action each,
 through the improvement-plans services; each finding keeps a link to its plan and action.
 
+## Snapshot, assessment, deliberation and judgment
+
+- **Snapshot.** Activation, approval and authorized corrections store an immutable
+  `ProcessSnapshot` of the process configuration (pinned framework version and pin reason, period
+  and observation window, objectives, participants, requirement count), with actor and reason.
+  The requirements themselves stay mapped to the pinned version, which never changes once published.
+- **Individual assessments.** Coordinators assign assessors to the whole process or to single
+  requirements. Each assessor records an assessment (value or qualitative level, argument,
+  strengths, weaknesses, evidence gaps, proposals), saved as numbered revisions. Submitted
+  assessments are read-only unless a reviewer requests a revision (with a reason). Assessors see
+  only their own; `review_individualassessment` sees all in scope.
+- **Deliberation.** A committee deliberates per requirement; entries (observation, objection,
+  evidence request, proposal, dissent) are append-only. Closing records the kind of agreement
+  (unanimous, consensus, majority, no agreement) and a conclusion; majority or dissent requires
+  the dissenting positions in writing (`close_deliberation`).
+- **Academic judgment.** A formal judgment per requirement needs a closed deliberation and a
+  justification; draft → in review → approved (`approve_academicjudgment`). Approved judgments are
+  immutable; a correction creates a new version with a reason and marks the old one superseded.
+  Assessments never become judgments automatically. Moving the process to review is blocked until
+  every applicable requirement has an approved judgment.
+
+## Activities
+
+Process activities (task, milestone, deliverable) with responsible person, collaborators, dates,
+progress, dependencies and comments. Blocking requires a reason (database constraint); completing
+a deliverable needs an evidence version and passes through review; only coordinators cancel. The personal "My work" dashboard (`workspace`) lists them.
+
+## Reports and historical comparison
+
+`/api/v1/quality-processes/processes/{id}/report/?as=pdf|xlsx|csv` renders the dossier (process,
+requirements with approved judgments, findings, improvement dimensions, readiness).
+`/compare/?other={id}` matches requirements of two processes by code and reports previous and
+current values; it warns when the framework version, evaluation scale or evaluation model differ,
+and does not compute differences across different scales. Reports are generated from recorded
+data and are not proof of filing with any authority.
+
 ## Permissions (scoped to the process's responsible unit)
 
 `view/add/change_qualityprocess`, `transition_qualityprocess`, `approve_qualityprocess`,
-`add/change_participant`, `change_requirement`, `add/change_finding`, `add_externaldecision`.
+`add/change_participant`, `change_requirement`, `add/change_finding`, `add_externaldecision`,
+`review_individualassessment`, `close_deliberation`, `approve_academicjudgment`.
 Participation in a process never grants permissions.
 
 ## Not implemented
 
-Peer-visit scheduling, CNA/MEN report templates (the dossier is data; PDF/Excel exports render it),
+Peer-visit scheduling, official CNA/MEN report templates (the per-process PDF/XLSX/CSV reports are
+CurMan's own layout),
 automatic reminders before accreditation/registration expiry (the decision stores `valid_until`;
 notifications can use it).

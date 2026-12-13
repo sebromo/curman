@@ -1011,6 +1011,138 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/evidence/requests/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        get: operations["v1_evidence_requests_list"];
+        put?: never;
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        post: operations["v1_evidence_requests_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evidence/requests/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        get: operations["v1_evidence_requests_retrieve"];
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        put: operations["v1_evidence_requests_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        patch: operations["v1_evidence_requests_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/evidence/requests/{id}/cancel/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        post: operations["v1_evidence_requests_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evidence/requests/{id}/events/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        get: operations["v1_evidence_requests_events_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evidence/requests/{id}/respond/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        post: operations["v1_evidence_requests_respond_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/evidence/requests/{id}/review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Unit staff see the requests of their scope; addressees always see requests made to them
+         *     (`?mine=true` lists only those).
+         */
+        post: operations["v1_evidence_requests_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/evidence/versions/": {
         parameters: {
             query?: never;
@@ -1091,6 +1223,242 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/governance/commitments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Coordinators see the commitments of their scope; responsible people see theirs
+         *     (`?mine=true` lists only those).
+         */
+        get: operations["v1_governance_commitments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/commitments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Coordinators see the commitments of their scope; responsible people see theirs
+         *     (`?mine=true` lists only those).
+         */
+        get: operations["v1_governance_commitments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/commitments/{id}/status/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Coordinators see the commitments of their scope; responsible people see theirs
+         *     (`?mine=true` lists only those).
+         */
+        post: operations["v1_governance_commitments_status_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/commitments/{id}/to-activity/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Coordinators see the commitments of their scope; responsible people see theirs
+         *     (`?mine=true` lists only those).
+         */
+        post: operations["v1_governance_commitments_to_activity_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_governance_meetings_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_governance_meetings_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_governance_meetings_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_governance_meetings_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_governance_meetings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/{id}/agenda/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_governance_meetings_agenda_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/{id}/approve-minutes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_governance_meetings_approve_minutes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/{id}/attendance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_governance_meetings_attendance_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/{id}/commitment/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_governance_meetings_commitment_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/{id}/decision/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_governance_meetings_decision_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/{id}/minutes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_governance_meetings_minutes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/governance/meetings/{id}/status/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_governance_meetings_status_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/improvement-plans/actions/": {
         parameters: {
             query?: never;
@@ -1128,6 +1496,23 @@ export interface paths {
         patch: operations["v1_improvement_plans_actions_partial_update"];
         trace?: never;
     };
+    "/api/v1/improvement-plans/actions/{id}/deliverable/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_improvement_plans_actions_deliverable_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/improvement-plans/actions/{id}/history/": {
         parameters: {
             query?: never;
@@ -1156,6 +1541,23 @@ export interface paths {
         put?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         post: operations["v1_improvement_plans_actions_progress_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/improvement-plans/actions/{id}/review-deliverable/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_improvement_plans_actions_review_deliverable_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1196,6 +1598,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/improvement-plans/evaluations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_improvement_plans_evaluations_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_improvement_plans_evaluations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/improvement-plans/evaluations/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_improvement_plans_evaluations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/improvement-plans/evaluations/{id}/approve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_improvement_plans_evaluations_approve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/improvement-plans/history/": {
         parameters: {
             query?: never;
@@ -1226,6 +1680,78 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/improvement-plans/measurements/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_improvement_plans_measurements_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_improvement_plans_measurements_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/improvement-plans/measurements/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_improvement_plans_measurements_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/improvement-plans/objectives/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_improvement_plans_objectives_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_improvement_plans_objectives_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/improvement-plans/objectives/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_improvement_plans_objectives_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_improvement_plans_objectives_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_improvement_plans_objectives_partial_update"];
         trace?: never;
     };
     "/api/v1/improvement-plans/plans/": {
@@ -1293,6 +1819,23 @@ export interface paths {
         put?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         post: operations["v1_improvement_plans_plans_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/improvement-plans/plans/{id}/dimensions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Execution, deliverables and effectiveness, reported separately. */
+        get: operations["v1_improvement_plans_plans_dimensions_retrieve"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1386,6 +1929,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/indicators/definitions/{id}/trend/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_indicators_definitions_trend_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/imports/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Upload (preview), then apply or discard. History stays listed. */
+        get: operations["v1_indicators_imports_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/imports/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Upload (preview), then apply or discard. History stays listed. */
+        get: operations["v1_indicators_imports_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/imports/{id}/apply/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Upload (preview), then apply or discard. History stays listed. */
+        post: operations["v1_indicators_imports_apply_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/imports/{id}/discard/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Upload (preview), then apply or discard. History stays listed. */
+        post: operations["v1_indicators_imports_discard_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/imports/upload/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Upload (preview), then apply or discard. History stays listed. */
+        post: operations["v1_indicators_imports_upload_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/indicators/observations/": {
         parameters: {
             query?: never;
@@ -1449,6 +2094,23 @@ export interface paths {
         get: operations["v1_indicators_observations_revisions_list"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/indicators/observations/{id}/validate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_indicators_observations_validate_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1708,6 +2370,214 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/columns/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_master_tables_columns_list"];
+        put?: never;
+        post: operations["v1_master_tables_columns_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/columns/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_master_tables_columns_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["v1_master_tables_columns_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["v1_master_tables_columns_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/definitions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_master_tables_definitions_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_definitions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/definitions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_master_tables_definitions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_master_tables_definitions_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/definitions/{id}/new-version/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_definitions_new_version_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/definitions/{id}/publish/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_definitions_publish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/tables/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_master_tables_tables_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_tables_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/tables/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_master_tables_tables_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_master_tables_tables_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_master_tables_tables_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/tables/{id}/export/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_master_tables_tables_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/tables/{id}/review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_tables_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/tables/{id}/rows/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_master_tables_tables_rows_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_master_tables_tables_rows_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/tables/{id}/submit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_tables_submit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/modules/": {
         parameters: {
             query?: never;
@@ -1750,6 +2620,70 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["v1_modules_enable_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_notifications_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/mark-read/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_notifications_mark_read_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/preferences/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_notifications_preferences_list"];
+        put: operations["v1_notifications_preferences_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/unread-count/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_notifications_unread_count_retrieve"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2207,6 +3141,375 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/quality/activities/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Managers see the activities of their scope; responsible people and collaborators see
+         *     theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
+         */
+        get: operations["v1_quality_activities_list"];
+        put?: never;
+        /**
+         * @description Managers see the activities of their scope; responsible people and collaborators see
+         *     theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
+         */
+        post: operations["v1_quality_activities_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/activities/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Managers see the activities of their scope; responsible people and collaborators see
+         *     theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
+         */
+        get: operations["v1_quality_activities_retrieve"];
+        /**
+         * @description Managers see the activities of their scope; responsible people and collaborators see
+         *     theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
+         */
+        put: operations["v1_quality_activities_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description Managers see the activities of their scope; responsible people and collaborators see
+         *     theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
+         */
+        patch: operations["v1_quality_activities_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/activities/{id}/comments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Managers see the activities of their scope; responsible people and collaborators see
+         *     theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
+         */
+        get: operations["v1_quality_activities_comments_list"];
+        put?: never;
+        /**
+         * @description Managers see the activities of their scope; responsible people and collaborators see
+         *     theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
+         */
+        post: operations["v1_quality_activities_comments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/activities/{id}/status/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Managers see the activities of their scope; responsible people and collaborators see
+         *     theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
+         */
+        post: operations["v1_quality_activities_status_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessment-assignments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_assessment_assignments_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_assessment_assignments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessment-assignments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_assessment_assignments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessment-assignments/{id}/end/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_assessment_assignments_end_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        get: operations["v1_quality_assessments_list"];
+        put?: never;
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        post: operations["v1_quality_assessments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        get: operations["v1_quality_assessments_retrieve"];
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        put: operations["v1_quality_assessments_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        patch: operations["v1_quality_assessments_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/assessments/{id}/request-revision/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        post: operations["v1_quality_assessments_request_revision_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessments/{id}/revisions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        get: operations["v1_quality_assessments_revisions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessments/{id}/submit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        post: operations["v1_quality_assessments_submit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessments/{id}/withdraw/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Assessors see their own assessments; reviewers (review permission) see every assessment
+         *     in their scope. Assessments are independent until submitted.
+         */
+        post: operations["v1_quality_assessments_withdraw_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/assessments/summary/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Descriptive statistics for the deliberation. Visible to reviewers only, so assessors
+         *     cannot see their peers' values before the committee meets.
+         */
+        get: operations["v1_quality_assessments_summary_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/deliberations/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_deliberations_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_deliberations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/deliberations/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_deliberations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/deliberations/{id}/close/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_deliberations_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/deliberations/{id}/contribute/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_deliberations_contribute_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/quality/findings/": {
         parameters: {
             query?: never;
@@ -2242,6 +3545,111 @@ export interface paths {
         head?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         patch: operations["v1_quality_findings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/judgments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_judgments_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_judgments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/judgments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_judgments_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_quality_judgments_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_quality_judgments_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/judgments/{id}/approve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_judgments_approve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/judgments/{id}/correct/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_judgments_correct_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/judgments/{id}/return/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_judgments_return_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/judgments/{id}/submit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_quality_judgments_submit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/quality/participants/": {
@@ -2316,6 +3724,23 @@ export interface paths {
         head?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         patch: operations["v1_quality_processes_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/compare/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_compare_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/quality/processes/{id}/decision/": {
@@ -2480,6 +3905,40 @@ export interface paths {
         };
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         get: operations["v1_quality_processes_readiness_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/report/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_report_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/processes/{id}/snapshots/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_quality_processes_snapshots_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3085,6 +4544,326 @@ export interface paths {
         patch: operations["v1_roles_partial_update"];
         trace?: never;
     };
+    "/api/v1/surveys/questions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_questions_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_questions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/questions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_questions_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_surveys_questions_update"];
+        post?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        delete: operations["v1_surveys_questions_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_surveys_questions_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/surveys/respond/{token}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Public answering endpoint: the invitation token is the only credential. */
+        get: operations["v1_surveys_respond_retrieve"];
+        put?: never;
+        /** @description Public answering endpoint: the invitation token is the only credential. */
+        post: operations["v1_surveys_respond_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/sections/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_sections_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_sections_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/sections/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_sections_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_surveys_sections_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_surveys_sections_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/surveys/surveys/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_surveys_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_surveys_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/surveys/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_surveys_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_surveys_surveys_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_surveys_surveys_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/surveys/surveys/{id}/new-version/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_surveys_new_version_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_versions_list"];
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_versions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_versions_retrieve"];
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        put: operations["v1_surveys_versions_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        patch: operations["v1_surveys_versions_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/close/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_versions_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/compare/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_versions_compare_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/export/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_versions_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/invite/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_versions_invite_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/problems/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_versions_problems_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/publish/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_versions_publish_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/results/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        get: operations["v1_surveys_versions_results_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/versions/{id}/send/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_surveys_versions_send_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/": {
         parameters: {
             query?: never;
@@ -3173,10 +4952,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workspace/my-work/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Everything waiting for the signed-in user. Items come only from records the user is
+         *     responsible for or may review, so no extra data is exposed.
+         */
+        get: operations["v1_workspace_my_work_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcademicJudgment: {
+            readonly id: number;
+            readonly process: number;
+            requirement: number;
+            readonly requirement_code: string;
+            readonly requirement_name: string;
+            /** @default 1 */
+            readonly version: number;
+            /** @default draft */
+            readonly status: components["schemas"]["JudgmentStatusEnum"];
+            deliberation?: number | null;
+            deciding_committee?: number | null;
+            readonly committee_label: string | null;
+            /** Format: decimal */
+            value?: string | null;
+            level_label?: string;
+            scale_description?: string;
+            justification?: string;
+            strengths?: string;
+            findings?: string;
+            opportunities?: string;
+            /** Format: date */
+            decided_on?: string | null;
+            readonly supersedes: number | null;
+            readonly correction_reason: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly approved_by_username: string | null;
+            /** Format: date-time */
+            readonly approved_at: string | null;
+        };
+        AcademicJudgmentRequest: {
+            requirement: number;
+            deliberation?: number | null;
+            deciding_committee?: number | null;
+            /** Format: decimal */
+            value?: string | null;
+            level_label?: string;
+            scale_description?: string;
+            justification?: string;
+            strengths?: string;
+            findings?: string;
+            opportunities?: string;
+            /** Format: date */
+            decided_on?: string | null;
+        };
         AcademicPeriod: {
             readonly id: number;
             /** Código */
@@ -3321,7 +5166,28 @@ export interface components {
             /** Format: date-time */
             readonly verified_at: string | null;
             observations?: string;
+            objective?: number | null;
+            /** Format: date */
+            start_date?: string | null;
+            resources?: string;
+            /** Format: decimal */
+            budget?: string | null;
+            expected_deliverable?: string;
+            readonly deliverable_status: components["schemas"]["DeliverableStatusEnum"];
+            readonly deliverable_version: number | null;
+            readonly deliverable_notes: string;
         };
+        /**
+         * @description * `created` - Solicitada
+         *     * `submitted` - Respuesta enviada
+         *     * `correction_requested` - Corrección solicitada
+         *     * `accepted` - Aceptada
+         *     * `rejected` - Rechazada
+         *     * `cancelled` - Cancelado
+         *     * `reassigned` - Reasignada
+         * @enum {string}
+         */
+        ActionEnum: "created" | "submitted" | "correction_requested" | "accepted" | "rejected" | "cancelled" | "reassigned";
         ActionRequest: {
             plan: number;
             description: string;
@@ -3330,10 +5196,66 @@ export interface components {
             deadline: string;
             priority?: components["schemas"]["PriorityEnum"];
             observations?: string;
+            objective?: number | null;
+            /** Format: date */
+            start_date?: string | null;
+            resources?: string;
+            /** Format: decimal */
+            budget?: string | null;
+            expected_deliverable?: string;
         };
         ActionVerifyRequest: {
             /** @default  */
             observations: string;
+        };
+        ActivityComment: {
+            readonly id: number;
+            text: string;
+            readonly author_username: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `task` - Tarea
+         *     * `milestone` - Hito
+         *     * `deliverable` - Entregable
+         * @enum {string}
+         */
+        ActivityKindEnum: "task" | "milestone" | "deliverable";
+        /**
+         * @description * `pending` - Pendiente
+         *     * `in_progress` - En progreso
+         *     * `blocked` - Bloqueada
+         *     * `awaiting_review` - En espera de revisión
+         *     * `done` - Terminada
+         *     * `cancelled` - Cancelado
+         * @enum {string}
+         */
+        ActivityStatusEnum: "pending" | "in_progress" | "blocked" | "awaiting_review" | "done" | "cancelled";
+        ActivityStatusRequest: {
+            to_status: components["schemas"]["ActivityStatusEnum"];
+            /** @default  */
+            notes: string;
+            progress?: number | null;
+            deliverable_version?: number | null;
+        };
+        AgendaItem: {
+            readonly id: number;
+            position?: number;
+            title: string;
+            description?: string;
+            requirement?: number | null;
+            readonly requirement_code: string | null;
+            presenter?: number | null;
+            discussion?: string;
+        };
+        AgendaItemRequest: {
+            position?: number;
+            title: string;
+            description?: string;
+            requirement?: number | null;
+            presenter?: number | null;
+            discussion?: string;
         };
         Alignment: {
             readonly id: number;
@@ -3469,6 +5391,31 @@ export interface components {
             /** Format: date-time */
             readonly assessed_at: string;
         };
+        AssessmentAssignment: {
+            readonly id: number;
+            process: number;
+            requirement?: number | null;
+            readonly requirement_code: string | null;
+            assessor: number;
+            readonly assessor_label: string;
+            /** Format: date */
+            due_date?: string | null;
+            instructions?: string;
+            /** @default true */
+            readonly is_active: boolean;
+            /** Format: date-time */
+            readonly assigned_at: string;
+            /** Format: date-time */
+            readonly ended_at: string | null;
+        };
+        AssessmentAssignmentRequest: {
+            process: number;
+            requirement?: number | null;
+            assessor: number;
+            /** Format: date */
+            due_date?: string | null;
+            instructions?: string;
+        };
         AssessmentRequest: {
             outcome: number;
             period: string;
@@ -3479,6 +5426,14 @@ export interface components {
             students_achieved?: number | null;
             observations?: string;
         };
+        AssessmentRevision: {
+            readonly id: number;
+            readonly revision: number;
+            readonly data: unknown;
+            readonly submitted_by_username: string;
+            /** Format: date-time */
+            readonly submitted_at: string;
+        };
         AssessmentRow: {
             period: string;
             method: string;
@@ -3487,6 +5442,26 @@ export interface components {
             students_achieved: number | null;
             /** Format: double */
             achievement_rate: number | null;
+        };
+        /**
+         * @description * `draft` - Borrador
+         *     * `submitted` - Enviado
+         *     * `revision_requested` - Revisión solicitada
+         *     * `withdrawn` - Retirada
+         * @enum {string}
+         */
+        AssessmentStatusEnum: "draft" | "submitted" | "revision_requested" | "withdrawn";
+        AssessmentSummary: {
+            requirement: number;
+            submitted: number;
+            pending: number;
+            values: string[];
+            min: string | null;
+            max: string | null;
+            mean: string | null;
+            median: string | null;
+            spread: string | null;
+            levels: components["schemas"]["LevelCount"][];
         };
         Assignment: {
             readonly id: number;
@@ -3508,6 +5483,32 @@ export interface components {
             evaluator: number;
             criterion?: number | null;
         };
+        Attendance: {
+            readonly id: number;
+            person: number;
+            readonly person_label: string;
+            status?: components["schemas"]["AttendanceStatusEnum"];
+            role?: string;
+        };
+        AttendanceRequest: {
+            person: number;
+            status?: components["schemas"]["AttendanceStatusEnum"];
+            role?: string;
+        };
+        AttendanceRowRequest: {
+            person: number;
+            status: components["schemas"]["AttendanceStatusEnum"];
+            /** @default  */
+            role: string;
+        };
+        /**
+         * @description * `invited` - Invitado
+         *     * `present` - Presente
+         *     * `absent` - Ausente
+         *     * `excused` - Excusado
+         * @enum {string}
+         */
+        AttendanceStatusEnum: "invited" | "present" | "absent" | "excused";
         AuditRecord: {
             readonly id: number;
             /** Format: date-time */
@@ -3533,6 +5534,86 @@ export interface components {
          * @enum {string}
          */
         BasisEnum: "text" | "interpretation";
+        CloseDeliberationRequest: {
+            consensus: components["schemas"]["ConsensusKindEnum"];
+            conclusion: string;
+            /** @default  */
+            dissent_summary: string;
+        };
+        Column: {
+            readonly id: number;
+            definition: number;
+            code: string;
+            label: string;
+            help_text?: string;
+            data_type: components["schemas"]["MasterTableColumnTypeEnum"];
+            required?: boolean;
+            /** @description Las columnas clave identifican una fila; su combinación es única. */
+            is_key?: boolean;
+            choices?: unknown;
+            /** Format: decimal */
+            min_value?: string | null;
+            /** Format: decimal */
+            max_value?: string | null;
+            position?: number;
+        };
+        ColumnRequest: {
+            definition: number;
+            code: string;
+            label: string;
+            help_text?: string;
+            data_type: components["schemas"]["MasterTableColumnTypeEnum"];
+            required?: boolean;
+            /** @description Las columnas clave identifican una fila; su combinación es única. */
+            is_key?: boolean;
+            choices?: unknown;
+            /** Format: decimal */
+            min_value?: string | null;
+            /** Format: decimal */
+            max_value?: string | null;
+            position?: number;
+        };
+        CommentRequestRequest: {
+            text: string;
+        };
+        Commitment: {
+            readonly id: number;
+            readonly meeting: number;
+            readonly meeting_title: string;
+            decision?: number | null;
+            description: string;
+            responsible: number;
+            readonly responsible_label: string;
+            /** Format: date */
+            due_date: string;
+            readonly status: components["schemas"]["CommitmentStatusEnum"];
+            readonly completion_notes: string;
+            /** Format: date-time */
+            readonly completed_at: string | null;
+            /** @description La actividad del proceso creada para hacer seguimiento al compromiso. */
+            readonly activity: number | null;
+            readonly is_overdue: boolean;
+        };
+        CommitmentRequest: {
+            decision?: number | null;
+            description: string;
+            responsible: number;
+            /** Format: date */
+            due_date: string;
+        };
+        /**
+         * @description * `open` - Abierta
+         *     * `in_progress` - En progreso
+         *     * `done` - Terminada
+         *     * `cancelled` - Cancelado
+         * @enum {string}
+         */
+        CommitmentStatusEnum: "open" | "in_progress" | "done" | "cancelled";
+        CommitmentStatusRequest: {
+            status: components["schemas"]["CommitmentStatusEnum"];
+            /** @default  */
+            notes: string;
+        };
         Committee: {
             readonly id: number;
             name: string;
@@ -3602,6 +5683,30 @@ export interface components {
          * @enum {string}
          */
         CommitteeTypeEnum: "academic" | "curriculum" | "self_evaluation" | "accreditation" | "quality" | "academic_support" | "working_group" | "special_commission" | "other";
+        ComparedQuestion: {
+            code: string;
+            comparable: boolean;
+            reason: string;
+            a: components["schemas"]["ResultQuestion"] | null;
+            b: components["schemas"]["ResultQuestion"] | null;
+        };
+        ComparedVersion: {
+            version: number;
+            version_label: string;
+            responses: number;
+            suppressed: boolean;
+        };
+        ComparisonRow: {
+            code: string;
+            name: string;
+            in_previous: boolean;
+            name_changed: boolean;
+            current_value: string | null;
+            current_level: string;
+            previous_value: string | null;
+            previous_level: string;
+            delta: string | null;
+        };
         /**
          * @description * `internal` - Interna
          *     * `restricted` - Restringida
@@ -3609,6 +5714,14 @@ export interface components {
          * @enum {string}
          */
         ConfidentialityEnum: "internal" | "restricted" | "confidential";
+        /**
+         * @description * `unanimous` - Unanimidad
+         *     * `consensus` - Consenso
+         *     * `majority` - Mayoría (con disenso registrado)
+         *     * `no_agreement` - Sin acuerdo (escalado)
+         * @enum {string}
+         */
+        ConsensusKindEnum: "unanimous" | "consensus" | "majority" | "no_agreement";
         Context: {
             user: components["schemas"]["User"];
             is_superuser: boolean;
@@ -3624,6 +5737,17 @@ export interface components {
             mappings: number;
             alignments: number;
             skipped: string[];
+        };
+        CorrectionReasonRequest: {
+            /** @default  */
+            reason: string;
+        };
+        Count: {
+            count: number;
+        };
+        Counts: {
+            sent: number;
+            failed: number;
         };
         Course: {
             readonly id: number;
@@ -3668,6 +5792,9 @@ export interface components {
             raas: number;
             mappings: number;
         };
+        Created: {
+            created: number;
+        };
         CreatedId: {
             id: number;
         };
@@ -3702,11 +5829,42 @@ export interface components {
          */
         CurriculumVersionStatusEnum: "draft" | "published" | "superseded";
         /**
+         * @description * `validated` - Validado
+         *     * `rejected` - Rechazado (requiere corrección)
+         * @enum {string}
+         */
+        DataValidationDecisionEnum: "validated" | "rejected";
+        /**
          * @description * `filing_date` - Fecha de radicación
          *     * `process_start_date` - Fecha de inicio del proceso
          * @enum {string}
          */
         DateBasisEnum: "filing_date" | "process_start_date";
+        Decision: {
+            readonly id: number;
+            agenda_item?: number | null;
+            kind?: components["schemas"]["MeetingDecisionKindEnum"];
+            text: string;
+            votes_for?: number | null;
+            votes_against?: number | null;
+            abstentions?: number | null;
+            /** Format: int64 */
+            target_id?: number | null;
+            readonly target_ref: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        DecisionRequest: {
+            agenda_item?: number | null;
+            kind?: components["schemas"]["MeetingDecisionKindEnum"];
+            text: string;
+            votes_for?: number | null;
+            votes_against?: number | null;
+            abstentions?: number | null;
+            target_type_label?: string;
+            /** Format: int64 */
+            target_id?: number | null;
+        };
         DecisionRequestRequest: {
             outcome: components["schemas"]["QualityDecisionOutcomeEnum"];
             resolution_number?: string;
@@ -3717,6 +5875,114 @@ export interface components {
             valid_until?: string | null;
             notes?: string;
             recommendations?: string[];
+        };
+        Definition: {
+            readonly id: number;
+            code: string;
+            /** @default 1 */
+            readonly version: number;
+            name: string;
+            purpose?: string;
+            /** @description Fuente normativa o institucional del formato (pendiente de validación). */
+            source_reference?: string;
+            data_sources?: string;
+            responsible_unit: number;
+            readonly responsible_unit_label: string;
+            readonly status: components["schemas"]["IndicatorDefinitionStatusEnum"];
+            /** Format: date-time */
+            readonly published_at: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly columns: components["schemas"]["Column"][];
+        };
+        DefinitionRequest: {
+            code: string;
+            name: string;
+            purpose?: string;
+            /** @description Fuente normativa o institucional del formato (pendiente de validación). */
+            source_reference?: string;
+            data_sources?: string;
+            responsible_unit: number;
+        };
+        Deliberation: {
+            readonly id: number;
+            readonly process: number;
+            requirement: number;
+            readonly requirement_code: string;
+            readonly requirement_name: string;
+            committee?: number | null;
+            readonly committee_label: string | null;
+            /** @default open */
+            readonly status: components["schemas"]["OpenClosedStatusEnum"];
+            readonly consensus: components["schemas"]["ConsensusKindEnum"];
+            readonly conclusion: string;
+            readonly dissent_summary: string;
+            /** Format: date-time */
+            readonly opened_at: string;
+            /** Format: date-time */
+            readonly closed_at: string | null;
+            readonly entries: components["schemas"]["DeliberationEntry"][];
+        };
+        DeliberationEntry: {
+            readonly id: number;
+            kind: components["schemas"]["DeliberationEntryKindEnum"];
+            text: string;
+            /** Format: decimal */
+            proposed_value?: string | null;
+            readonly author_username: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `observation` - Observación
+         *     * `objection` - Objeción / desacuerdo
+         *     * `evidence_request` - Solicitud de evidencia adicional
+         *     * `proposal` - Propuesta de decisión
+         *     * `dissent` - Opinión disidente
+         * @enum {string}
+         */
+        DeliberationEntryKindEnum: "observation" | "objection" | "evidence_request" | "proposal" | "dissent";
+        DeliberationEntryRequest: {
+            kind: components["schemas"]["DeliberationEntryKindEnum"];
+            text: string;
+            /** Format: decimal */
+            proposed_value?: string | null;
+        };
+        DeliberationEntryRequestRequest: {
+            kind: components["schemas"]["DeliberationEntryKindEnum"];
+            text: string;
+            /** Format: decimal */
+            proposed_value?: string | null;
+        };
+        DeliberationRequest: {
+            requirement: number;
+            committee?: number | null;
+        };
+        DeliverableRequest: {
+            version: number;
+            /** @default  */
+            notes: string;
+        };
+        DeliverableReviewRequest: {
+            accept: boolean;
+            /** @default  */
+            notes: string;
+        };
+        /**
+         * @description * `not_applicable` - Sin entregable
+         *     * `pending` - Pendiente
+         *     * `submitted` - Enviado
+         *     * `accepted` - Aceptada
+         *     * `rejected` - Rechazada
+         * @enum {string}
+         */
+        DeliverableStatusEnum: "not_applicable" | "pending" | "submitted" | "accepted" | "rejected";
+        Deliverables: {
+            expected: number;
+            by_status: {
+                [key: string]: number;
+            };
+            accepted: number;
         };
         /**
          * @description * `law` - Ley
@@ -3745,6 +6011,66 @@ export interface components {
          * @enum {string}
          */
         EffectEnum: "mandatory" | "optional";
+        EffectivenessEvaluation: {
+            readonly id: number;
+            objective: number;
+            /** Format: date */
+            evaluated_on: string;
+            methodology: string;
+            analysis: string;
+            unintended_consequences?: string;
+            sustainability?: string;
+            judgment: components["schemas"]["EffectivenessJudgmentEnum"];
+            decision: components["schemas"]["FollowUpDecisionEnum"];
+            readonly status: components["schemas"]["EffectivenessEvaluationStatusEnum"];
+            readonly evaluator_username: string;
+            /** Format: date-time */
+            readonly approved_at: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        EffectivenessEvaluationRequest: {
+            objective: number;
+            /** Format: date */
+            evaluated_on: string;
+            methodology: string;
+            analysis: string;
+            unintended_consequences?: string;
+            sustainability?: string;
+            judgment: components["schemas"]["EffectivenessJudgmentEnum"];
+            decision: components["schemas"]["FollowUpDecisionEnum"];
+        };
+        /**
+         * @description * `draft` - Borrador
+         *     * `approved` - Aprobado
+         * @enum {string}
+         */
+        EffectivenessEvaluationStatusEnum: "draft" | "approved";
+        /**
+         * @description * `not_evaluated` - Sin evaluar
+         *     * `effective` - Eficaz
+         *     * `partially_effective` - Parcialmente eficaz
+         *     * `not_effective` - No eficaz
+         *     * `inconclusive` - No concluyente
+         * @enum {string}
+         */
+        EffectivenessJudgmentEnum: "not_evaluated" | "effective" | "partially_effective" | "not_effective" | "inconclusive";
+        EffectivenessSummary: {
+            objectives: number;
+            by_judgment: {
+                [key: string]: number;
+            };
+            evaluated: number;
+            objectives_detail: components["schemas"]["ObjectiveDetail"][];
+        };
+        /**
+         * @description * `not_requested` - No solicitado
+         *     * `pending` - Pendiente
+         *     * `sent` - Enviado
+         *     * `failed` - Fallido
+         * @enum {string}
+         */
+        EmailDeliveryStatusEnum: "not_requested" | "pending" | "sent" | "failed";
         Evaluation: {
             readonly id: number;
             model: number;
@@ -3876,6 +6202,8 @@ export interface components {
             /** Format: int64 */
             target_id: number;
             purpose?: string;
+            /** @description Por qué la evidencia fuera de su vigencia, o ya usada en otro lugar, sigue siendo pertinente. */
+            reuse_justification?: string;
             readonly linked_by: number;
             /** Format: date-time */
             readonly linked_at: string;
@@ -3887,7 +6215,69 @@ export interface components {
             /** Format: int64 */
             target_id: number;
             purpose?: string;
+            /** @description Por qué la evidencia fuera de su vigencia, o ya usada en otro lugar, sigue siendo pertinente. */
+            reuse_justification?: string;
         };
+        EvidenceRequest: {
+            readonly id: number;
+            title: string;
+            description?: string;
+            justification?: string;
+            responsible_unit: number;
+            readonly unit_label: string;
+            requested_from?: number | null;
+            readonly requested_from_label: string | null;
+            /** Format: int64 */
+            target_id?: number | null;
+            readonly target_ref: string | null;
+            category?: number | null;
+            /** Format: date */
+            due_date?: string | null;
+            priority?: components["schemas"]["PriorityEnum"];
+            readonly status: components["schemas"]["EvidenceRequestStatusEnum"];
+            readonly response_version: number | null;
+            readonly response_item: number | null;
+            readonly response_version_number: number | null;
+            readonly is_overdue: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly closed_at: string | null;
+        };
+        EvidenceRequestEvent: {
+            readonly id: number;
+            readonly action: components["schemas"]["ActionEnum"];
+            readonly notes: string;
+            readonly version: number | null;
+            readonly version_number: number | null;
+            readonly actor_username: string;
+            /** Format: date-time */
+            readonly occurred_at: string;
+        };
+        EvidenceRequestRequest: {
+            title: string;
+            description?: string;
+            justification?: string;
+            responsible_unit: number;
+            requested_from?: number | null;
+            target_type_label?: string;
+            /** Format: int64 */
+            target_id?: number | null;
+            category?: number | null;
+            /** Format: date */
+            due_date?: string | null;
+            priority?: components["schemas"]["PriorityEnum"];
+        };
+        /**
+         * @description * `open` - Solicitada
+         *     * `submitted` - Enviado a revisión
+         *     * `correction_requested` - Corrección solicitada
+         *     * `accepted` - Aceptada
+         *     * `rejected` - Rechazada
+         *     * `cancelled` - Cancelado
+         * @enum {string}
+         */
+        EvidenceRequestStatusEnum: "open" | "submitted" | "correction_requested" | "accepted" | "rejected" | "cancelled";
         EvidenceReview: {
             readonly id: number;
             version: number;
@@ -3922,6 +6312,16 @@ export interface components {
             /** Format: date-time */
             verified_at?: string | null;
             review_notes?: string;
+        };
+        Execution: {
+            actions: number;
+            by_status: {
+                [key: string]: number;
+            };
+            verified: number;
+            /** Format: double */
+            verified_percent: number | null;
+            overdue: number;
         };
         ExternalDecision: {
             readonly id: number;
@@ -3974,6 +6374,14 @@ export interface components {
             source?: components["schemas"]["SourceEnum"];
             description: string;
         };
+        /**
+         * @description * `continue` - Continuar
+         *     * `modify` - Modificar
+         *     * `close` - Cerrar
+         *     * `replace` - Reemplazar por una nueva acción
+         * @enum {string}
+         */
+        FollowUpDecisionEnum: "continue" | "modify" | "close" | "replace";
         FrameworkNode: {
             readonly id: number;
             version: number;
@@ -4111,6 +6519,23 @@ export interface components {
             /** Format: date-time */
             readonly recorded_at: string;
         };
+        Import: {
+            readonly id: number;
+            readonly definition: number;
+            readonly definition_code: string;
+            readonly filename: string;
+            readonly sha256: string;
+            readonly status: components["schemas"]["IndicatorImportStatusEnum"];
+            readonly rows: components["schemas"]["ImportRow"][];
+            readonly line_errors: components["schemas"]["ImportLineError"][];
+            readonly created_observations: number[];
+            readonly created_revisions: number[];
+            readonly uploaded_by_username: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly applied_at: string | null;
+        };
         ImportBatch: {
             readonly id: number;
             dataset_code: string;
@@ -4132,6 +6557,35 @@ export interface components {
          * @enum {string}
          */
         ImportBatchStatusEnum: "applied" | "unchanged";
+        ImportLineError: {
+            line: number;
+            problems: string[];
+        };
+        ImportRow: {
+            line: number;
+            period: string;
+            unit: number | null;
+            unit_code: string;
+            observation: number | null;
+            computed_value: string | null;
+            values: components["schemas"]["ImportRowData"];
+            problems: string[];
+        };
+        ImportRowData: {
+            value: string | null;
+            numerator: string | null;
+            denominator: string | null;
+            qualitative_value: string | null;
+            data_source: string | null;
+            notes: string | null;
+        };
+        ImportUploadRequest: {
+            definition: number;
+            /** @default create */
+            mode: components["schemas"]["ModeEnum"];
+            /** Format: binary */
+            file: string;
+        };
         /**
          * @description * `pending` - Pendiente
          *     * `in_progress` - En progreso
@@ -4174,6 +6628,21 @@ export interface components {
             denominator_definition?: string;
             /** Format: decimal */
             target?: string | null;
+            purpose?: string;
+            direction?: components["schemas"]["IndicatorDirectionEnum"];
+            /** Format: decimal */
+            baseline_value?: string | null;
+            baseline_period?: string;
+            /** Format: decimal */
+            threshold_warning?: string | null;
+            /** Format: decimal */
+            threshold_critical?: string | null;
+            calculation_rules?: string;
+            /** @description Dimensiones por las que se pueden desagregar los datos. */
+            disaggregation?: string;
+            /** @description Factores, características o aspectos que el indicador informa. */
+            framework_nodes?: number[];
+            responsible_person?: number | null;
             responsible_unit: number;
             readonly responsible_unit_label: string;
             /** Format: date */
@@ -4209,6 +6678,21 @@ export interface components {
             denominator_definition?: string;
             /** Format: decimal */
             target?: string | null;
+            purpose?: string;
+            direction?: components["schemas"]["IndicatorDirectionEnum"];
+            /** Format: decimal */
+            baseline_value?: string | null;
+            baseline_period?: string;
+            /** Format: decimal */
+            threshold_warning?: string | null;
+            /** Format: decimal */
+            threshold_critical?: string | null;
+            calculation_rules?: string;
+            /** @description Dimensiones por las que se pueden desagregar los datos. */
+            disaggregation?: string;
+            /** @description Factores, características o aspectos que el indicador informa. */
+            framework_nodes?: number[];
+            responsible_person?: number | null;
             responsible_unit: number;
             /** Format: date */
             effective_from: string;
@@ -4224,6 +6708,14 @@ export interface components {
          */
         IndicatorDefinitionStatusEnum: "draft" | "published" | "retired";
         /**
+         * @description * `higher` - Mayor es mejor
+         *     * `lower` - Menor es mejor
+         *     * `range` - Dentro de un rango meta
+         *     * `none` - No aplica
+         * @enum {string}
+         */
+        IndicatorDirectionEnum: "higher" | "lower" | "range" | "none";
+        /**
          * @description * `monthly` - Mensual
          *     * `quarterly` - Trimestral
          *     * `semester` - Semestral
@@ -4234,15 +6726,23 @@ export interface components {
          */
         IndicatorFrequencyEnum: "monthly" | "quarterly" | "semester" | "annual" | "event_based" | "other";
         /**
+         * @description * `preview` - Vista previa
+         *     * `applied` - Aplicada
+         *     * `discarded` - Descartada
+         * @enum {string}
+         */
+        IndicatorImportStatusEnum: "preview" | "applied" | "discarded";
+        /**
          * @description * `count` - Conteo
          *     * `percentage` - Porcentaje
          *     * `rate` - Tasa
          *     * `average` - Promedio
          *     * `ratio` - Razón
          *     * `currency` - Moneda
+         *     * `qualitative` - Cualitativo
          * @enum {string}
          */
-        IndicatorMeasurementTypeEnum: "count" | "percentage" | "rate" | "average" | "ratio" | "currency";
+        IndicatorMeasurementTypeEnum: "count" | "percentage" | "rate" | "average" | "ratio" | "currency" | "qualitative";
         IndicatorObservation: {
             readonly id: number;
             readonly definition: number;
@@ -4255,12 +6755,14 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
             readonly latest_revision: unknown;
+            readonly data_quality: string;
         };
         IndicatorObservationRevision: {
             readonly id: number;
             readonly revision: number;
             /** Format: decimal */
-            readonly value: string;
+            readonly value: string | null;
+            readonly qualitative_value: string;
             /** Format: decimal */
             readonly numerator: string | null;
             /** Format: decimal */
@@ -4271,6 +6773,42 @@ export interface components {
             readonly created_by_label: string;
             /** Format: date-time */
             readonly created_at: string;
+        };
+        IndividualAssessment: {
+            readonly id: number;
+            readonly process: number;
+            requirement: number;
+            readonly requirement_code: string;
+            readonly requirement_name: string;
+            readonly assessor_label: string;
+            readonly status: components["schemas"]["AssessmentStatusEnum"];
+            /** Format: decimal */
+            value?: string | null;
+            level_label?: string;
+            argument?: string;
+            strengths?: string;
+            weaknesses?: string;
+            evidence_gaps?: string;
+            improvement_proposals?: string;
+            readonly revision: number;
+            readonly review_notes: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            /** Format: date-time */
+            readonly submitted_at: string | null;
+        };
+        IndividualAssessmentRequest: {
+            requirement: number;
+            /** Format: decimal */
+            value?: string | null;
+            level_label?: string;
+            argument?: string;
+            strengths?: string;
+            weaknesses?: string;
+            evidence_gaps?: string;
+            improvement_proposals?: string;
         };
         InstitutionProfile: {
             /** Nombre */
@@ -4355,6 +6893,20 @@ export interface components {
             accessed_on?: string | null;
             notes?: string;
         };
+        InviteRequest: {
+            persons?: number[];
+            emails?: string[];
+            /** @default  */
+            group: string;
+        };
+        /**
+         * @description * `draft` - Borrador
+         *     * `in_review` - En revisión
+         *     * `approved` - Aprobado
+         *     * `superseded` - Reemplazado por una corrección
+         * @enum {string}
+         */
+        JudgmentStatusEnum: "draft" | "in_review" | "approved" | "superseded";
         LanguageRequest: {
             preferred_language: components["schemas"]["PreferredLanguageEnum"];
         };
@@ -4374,6 +6926,10 @@ export interface components {
             /** @description Ordering/weight used in aggregation reports. */
             value: number;
             is_active?: boolean;
+        };
+        LevelCount: {
+            level: string;
+            count: number;
         };
         /**
          * @description * `technical` - Técnico profesional
@@ -4415,6 +6971,125 @@ export interface components {
             rap: number;
             level: number;
         };
+        MarkReadRequest: {
+            ids?: number[] | null;
+        };
+        /**
+         * @description * `text` - Texto
+         *     * `integer` - Entero
+         *     * `decimal` - Decimal
+         *     * `date` - Fecha
+         *     * `boolean` - Sí/No
+         *     * `choice` - Lista de opciones
+         * @enum {string}
+         */
+        MasterTableColumnTypeEnum: "text" | "integer" | "decimal" | "date" | "boolean" | "choice";
+        MasterTableReviewRequest: {
+            approve: boolean;
+            /** @default  */
+            notes: string;
+        };
+        /**
+         * @description * `draft` - Borrador
+         *     * `submitted` - Enviado a revisión
+         *     * `approved` - Aprobado
+         * @enum {string}
+         */
+        MasterTableSnapshotStatusEnum: "draft" | "submitted" | "approved";
+        Measurement: {
+            readonly id: number;
+            objective: number;
+            /** Format: date */
+            measured_on: string;
+            /** Format: decimal */
+            value?: string | null;
+            qualitative_result?: string;
+            evidence_version?: number | null;
+            notes?: string;
+            readonly recorded_by_username: string;
+            /** Format: date-time */
+            readonly recorded_at: string;
+        };
+        MeasurementRequest: {
+            objective: number;
+            /** Format: date */
+            measured_on: string;
+            /** Format: decimal */
+            value?: string | null;
+            qualitative_result?: string;
+            evidence_version?: number | null;
+            notes?: string;
+        };
+        Meeting: {
+            readonly id: number;
+            committee: number;
+            readonly committee_label: string;
+            process?: number | null;
+            readonly process_label: string | null;
+            title: string;
+            /** Format: date-time */
+            scheduled_start: string;
+            /** Format: date-time */
+            scheduled_end?: string | null;
+            location?: string;
+            readonly status: components["schemas"]["MeetingStatusEnum"];
+            readonly minutes: string;
+            readonly minutes_status: components["schemas"]["MinutesStatusEnum"];
+            /** Format: date-time */
+            readonly minutes_approved_at: string | null;
+            readonly cancellation_reason: string;
+            readonly agenda: components["schemas"]["AgendaItem"][];
+            readonly attendance: components["schemas"]["Attendance"][];
+            readonly decisions: components["schemas"]["Decision"][];
+            readonly commitments: components["schemas"]["Commitment"][];
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `decision` - Decisión
+         *     * `agreement` - Acuerdo
+         *     * `recommendation` - Recomendación
+         * @enum {string}
+         */
+        MeetingDecisionKindEnum: "decision" | "agreement" | "recommendation";
+        MeetingRequest: {
+            committee: number;
+            process?: number | null;
+            title: string;
+            /** Format: date-time */
+            scheduled_start: string;
+            /** Format: date-time */
+            scheduled_end?: string | null;
+            location?: string;
+        };
+        /**
+         * @description * `scheduled` - Programada
+         *     * `held` - Realizada
+         *     * `cancelled` - Cancelado
+         * @enum {string}
+         */
+        MeetingStatusEnum: "scheduled" | "held" | "cancelled";
+        MeetingStatusRequest: {
+            status: components["schemas"]["MeetingStatusStatusEnum"];
+            /** @default  */
+            reason: string;
+        };
+        /**
+         * @description * `held` - held
+         *     * `cancelled` - cancelled
+         * @enum {string}
+         */
+        MeetingStatusStatusEnum: "held" | "cancelled";
+        MinutesRequest: {
+            minutes: string;
+        };
+        /**
+         * @description * `none` - Sin iniciar
+         *     * `draft` - Borrador
+         *     * `approved` - Aprobado
+         * @enum {string}
+         */
+        MinutesStatusEnum: "none" | "draft" | "approved";
         /**
          * @description * `ignore` - Ignorar puntajes faltantes y redistribuir los pesos
          *     * `zero` - Tratar los puntajes faltantes como el mínimo de la escala
@@ -4430,6 +7105,12 @@ export interface components {
          * @enum {string}
          */
         ModalityEnum: "on_site" | "virtual" | "blended" | "distance";
+        /**
+         * @description * `create` - create
+         *     * `revise` - revise
+         * @enum {string}
+         */
+        ModeEnum: "create" | "revise";
         Module: {
             code: string;
             name: string;
@@ -4442,8 +7123,115 @@ export interface components {
             dependents: string[];
             view_permission: string;
         };
+        /**
+         * @description * `activation` - Activación
+         *     * `approval` - Aprobación
+         *     * `correction` - Corrección autorizada
+         * @enum {string}
+         */
+        MomentEnum: "activation" | "approval" | "correction";
         NewVersionRequest: {
             change_reason: string;
+        };
+        NotesRequest: {
+            /** @default  */
+            notes: string;
+        };
+        Notification: {
+            readonly id: number;
+            readonly kind: components["schemas"]["NotificationKindEnum"];
+            readonly title: string;
+            readonly body: string;
+            /** @description Ruta en la aplicación. */
+            readonly link: string;
+            readonly entity_type: string;
+            readonly entity_id: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly read_at: string | null;
+            readonly email_status: components["schemas"]["EmailDeliveryStatusEnum"];
+        };
+        /**
+         * @description * `assignment` - Asignación
+         *     * `deadline` - Vencimiento próximo
+         *     * `overdue` - Trabajo vencido
+         *     * `evidence_request` - Solicitud de evidencia
+         *     * `review_request` - Solicitud de revisión
+         *     * `approval_request` - Solicitud de aprobación
+         *     * `deliberation` - Invitación a deliberación
+         *     * `meeting` - Reunión
+         *     * `improvement` - Seguimiento de mejoramiento
+         *     * `process` - Cambio de etapa del proceso
+         *     * `survey` - Encuesta
+         * @enum {string}
+         */
+        NotificationKindEnum: "assignment" | "deadline" | "overdue" | "evidence_request" | "review_request" | "approval_request" | "deliberation" | "meeting" | "improvement" | "process" | "survey";
+        Objective: {
+            readonly id: number;
+            plan: number;
+            description: string;
+            source_finding?: string;
+            expected_outcome?: string;
+            indicator?: number | null;
+            unit_of_measure?: string;
+            direction?: components["schemas"]["ObjectiveDirectionEnum"];
+            /** Format: decimal */
+            baseline_value?: string | null;
+            /** Format: date */
+            baseline_date?: string | null;
+            baseline_description?: string;
+            /** Format: decimal */
+            target_value?: string | null;
+            /** Format: date */
+            target_date?: string | null;
+            follow_up_frequency?: string;
+            readonly effectiveness: components["schemas"]["EffectivenessJudgmentEnum"];
+            replaces?: number | null;
+            position?: number;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        ObjectiveDetail: {
+            id: number;
+            description: string;
+            direction: string;
+            baseline: string | null;
+            target: string | null;
+            latest: string | null;
+            /** Format: date */
+            latest_on: string | null;
+            target_reached: boolean | null;
+            effectiveness: string;
+        };
+        /**
+         * @description * `increase` - Aumentar
+         *     * `decrease` - Disminuir
+         *     * `maintain` - Mantener
+         *     * `qualitative` - Cambio cualitativo
+         * @enum {string}
+         */
+        ObjectiveDirectionEnum: "increase" | "decrease" | "maintain" | "qualitative";
+        ObjectiveRequest: {
+            plan: number;
+            description: string;
+            source_finding?: string;
+            expected_outcome?: string;
+            indicator?: number | null;
+            unit_of_measure?: string;
+            direction?: components["schemas"]["ObjectiveDirectionEnum"];
+            /** Format: decimal */
+            baseline_value?: string | null;
+            /** Format: date */
+            baseline_date?: string | null;
+            baseline_description?: string;
+            /** Format: decimal */
+            target_value?: string | null;
+            /** Format: date */
+            target_date?: string | null;
+            follow_up_frequency?: string;
+            replaces?: number | null;
+            position?: number;
         };
         ObservationInputRequest: {
             definition: number;
@@ -4456,6 +7244,8 @@ export interface components {
             /** Format: decimal */
             denominator?: string;
             /** @default  */
+            qualitative_value: string;
+            /** @default  */
             notes: string;
             source: string;
         };
@@ -4467,6 +7257,8 @@ export interface components {
             /** Format: decimal */
             denominator?: string;
             /** @default  */
+            qualitative_value: string;
+            /** @default  */
             notes: string;
             source: string;
         };
@@ -4476,6 +7268,21 @@ export interface components {
          * @enum {string}
          */
         OpenClosedStatusEnum: "open" | "closed";
+        Option: {
+            readonly id: number;
+            value: string;
+            label: string;
+            /** Format: decimal */
+            numeric_value?: string | null;
+            position?: number;
+        };
+        OptionRequest: {
+            value: string;
+            label: string;
+            /** Format: decimal */
+            numeric_value?: string | null;
+            position?: number;
+        };
         OrganizationalUnit: {
             readonly id: number;
             type: number;
@@ -4549,6 +7356,21 @@ export interface components {
              */
             target?: string | null;
         };
+        PaginatedAcademicJudgmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["AcademicJudgment"][];
+        };
         PaginatedAcademicPeriodList: {
             /** @example 123 */
             count: number;
@@ -4593,6 +7415,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Action"][];
+        };
+        PaginatedActivityCommentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ActivityComment"][];
         };
         PaginatedAlignmentList: {
             /** @example 123 */
@@ -4639,6 +7476,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Appointment"][];
         };
+        PaginatedAssessmentAssignmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["AssessmentAssignment"][];
+        };
         PaginatedAssessmentList: {
             /** @example 123 */
             count: number;
@@ -4653,6 +7505,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Assessment"][];
+        };
+        PaginatedAssessmentRevisionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["AssessmentRevision"][];
         };
         PaginatedAssignmentList: {
             /** @example 123 */
@@ -4683,6 +7550,36 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["AuditRecord"][];
+        };
+        PaginatedColumnList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Column"][];
+        };
+        PaginatedCommitmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Commitment"][];
         };
         PaginatedCommitteeList: {
             /** @example 123 */
@@ -4743,6 +7640,51 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Criterion"][];
+        };
+        PaginatedDefinitionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Definition"][];
+        };
+        PaginatedDeliberationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Deliberation"][];
+        };
+        PaginatedEffectivenessEvaluationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["EffectivenessEvaluation"][];
         };
         PaginatedEvaluationList: {
             /** @example 123 */
@@ -4818,6 +7760,36 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["EvidenceLink"][];
+        };
+        PaginatedEvidenceRequestEventList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["EvidenceRequestEvent"][];
+        };
+        PaginatedEvidenceRequestList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["EvidenceRequest"][];
         };
         PaginatedEvidenceReviewList: {
             /** @example 123 */
@@ -4939,6 +7911,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["ImportBatch"][];
         };
+        PaginatedImportList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Import"][];
+        };
         PaginatedIndicatorDefinitionList: {
             /** @example 123 */
             count: number;
@@ -4984,6 +7971,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["IndicatorObservationRevision"][];
         };
+        PaginatedIndividualAssessmentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["IndividualAssessment"][];
+        };
         PaginatedLevelList: {
             /** @example 123 */
             count: number;
@@ -5013,6 +8015,66 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Mapping"][];
+        };
+        PaginatedMeasurementList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Measurement"][];
+        };
+        PaginatedMeetingList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Meeting"][];
+        };
+        PaginatedNotificationList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Notification"][];
+        };
+        PaginatedObjectiveList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Objective"][];
         };
         PaginatedOrganizationalUnitList: {
             /** @example 123 */
@@ -5089,6 +8151,51 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Plan"][];
         };
+        PaginatedPreferenceList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Preference"][];
+        };
+        PaginatedProcessActivityList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ProcessActivity"][];
+        };
+        PaginatedProcessSnapshotList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ProcessSnapshot"][];
+        };
         PaginatedProcessTypeList: {
             /** @example 123 */
             count: number;
@@ -5148,6 +8255,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["QualityProcessRelation"][];
+        };
+        PaginatedQuestionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Question"][];
         };
         PaginatedRegulatoryFrameworkList: {
             /** @example 123 */
@@ -5314,6 +8436,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Score"][];
         };
+        PaginatedSectionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Section"][];
+        };
+        PaginatedSnapshotList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Snapshot"][];
+        };
         PaginatedStatusChangeList: {
             /** @example 123 */
             count: number;
@@ -5328,6 +8480,36 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["StatusChange"][];
+        };
+        PaginatedSurveyList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["Survey"][];
+        };
+        PaginatedSurveyVersionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["SurveyVersion"][];
         };
         PaginatedUnitReorganizationList: {
             /** @example 123 */
@@ -5466,6 +8648,21 @@ export interface components {
         PasswordSetRequest: {
             new_password: string;
         };
+        PatchedAcademicJudgmentRequest: {
+            requirement?: number;
+            deliberation?: number | null;
+            deciding_committee?: number | null;
+            /** Format: decimal */
+            value?: string | null;
+            level_label?: string;
+            scale_description?: string;
+            justification?: string;
+            strengths?: string;
+            findings?: string;
+            opportunities?: string;
+            /** Format: date */
+            decided_on?: string | null;
+        };
         PatchedAcademicPeriodRequest: {
             /** Código */
             code?: string;
@@ -5513,6 +8710,13 @@ export interface components {
             deadline?: string;
             priority?: components["schemas"]["PriorityEnum"];
             observations?: string;
+            objective?: number | null;
+            /** Format: date */
+            start_date?: string | null;
+            resources?: string;
+            /** Format: decimal */
+            budget?: string | null;
+            expected_deliverable?: string;
         };
         PatchedAlignmentRequest: {
             outcome?: number;
@@ -5565,6 +8769,22 @@ export interface components {
             students_achieved?: number | null;
             observations?: string;
         };
+        PatchedColumnRequest: {
+            definition?: number;
+            code?: string;
+            label?: string;
+            help_text?: string;
+            data_type?: components["schemas"]["MasterTableColumnTypeEnum"];
+            required?: boolean;
+            /** @description Las columnas clave identifican una fila; su combinación es única. */
+            is_key?: boolean;
+            choices?: unknown;
+            /** Format: decimal */
+            min_value?: string | null;
+            /** Format: decimal */
+            max_value?: string | null;
+            position?: number;
+        };
         PatchedCommitteeMembershipRequest: {
             committee?: number;
             person?: number;
@@ -5610,6 +8830,15 @@ export interface components {
             position?: number;
             framework_node?: number | null;
         };
+        PatchedDefinitionRequest: {
+            code?: string;
+            name?: string;
+            purpose?: string;
+            /** @description Fuente normativa o institucional del formato (pendiente de validación). */
+            source_reference?: string;
+            data_sources?: string;
+            responsible_unit?: number;
+        };
         PatchedEvaluationModelRequest: {
             code?: string;
             /** @default 1 */
@@ -5649,6 +8878,20 @@ export interface components {
             /** Format: date */
             valid_until?: string | null;
             is_active?: boolean;
+        };
+        PatchedEvidenceRequestRequest: {
+            title?: string;
+            description?: string;
+            justification?: string;
+            responsible_unit?: number;
+            requested_from?: number | null;
+            target_type_label?: string;
+            /** Format: int64 */
+            target_id?: number | null;
+            category?: number | null;
+            /** Format: date */
+            due_date?: string | null;
+            priority?: components["schemas"]["PriorityEnum"];
         };
         PatchedFindingRequest: {
             process?: number;
@@ -5708,12 +8951,38 @@ export interface components {
             denominator_definition?: string;
             /** Format: decimal */
             target?: string | null;
+            purpose?: string;
+            direction?: components["schemas"]["IndicatorDirectionEnum"];
+            /** Format: decimal */
+            baseline_value?: string | null;
+            baseline_period?: string;
+            /** Format: decimal */
+            threshold_warning?: string | null;
+            /** Format: decimal */
+            threshold_critical?: string | null;
+            calculation_rules?: string;
+            /** @description Dimensiones por las que se pueden desagregar los datos. */
+            disaggregation?: string;
+            /** @description Factores, características o aspectos que el indicador informa. */
+            framework_nodes?: number[];
+            responsible_person?: number | null;
             responsible_unit?: number;
             /** Format: date */
             effective_from?: string;
             /** Format: date */
             effective_until?: string | null;
             change_reason?: string;
+        };
+        PatchedIndividualAssessmentRequest: {
+            requirement?: number;
+            /** Format: decimal */
+            value?: string | null;
+            level_label?: string;
+            argument?: string;
+            strengths?: string;
+            weaknesses?: string;
+            evidence_gaps?: string;
+            improvement_proposals?: string;
         };
         PatchedLevelRequest: {
             code?: string;
@@ -5727,6 +8996,37 @@ export interface components {
             raa?: number;
             rap?: number;
             level?: number;
+        };
+        PatchedMeetingRequest: {
+            committee?: number;
+            process?: number | null;
+            title?: string;
+            /** Format: date-time */
+            scheduled_start?: string;
+            /** Format: date-time */
+            scheduled_end?: string | null;
+            location?: string;
+        };
+        PatchedObjectiveRequest: {
+            plan?: number;
+            description?: string;
+            source_finding?: string;
+            expected_outcome?: string;
+            indicator?: number | null;
+            unit_of_measure?: string;
+            direction?: components["schemas"]["ObjectiveDirectionEnum"];
+            /** Format: decimal */
+            baseline_value?: string | null;
+            /** Format: date */
+            baseline_date?: string | null;
+            baseline_description?: string;
+            /** Format: decimal */
+            target_value?: string | null;
+            /** Format: date */
+            target_date?: string | null;
+            follow_up_frequency?: string;
+            replaces?: number | null;
+            position?: number;
         };
         PatchedOrganizationalUnitRequest: {
             type?: number;
@@ -5788,6 +9088,23 @@ export interface components {
             end_date?: string;
             verification_required?: boolean;
         };
+        PatchedProcessActivityRequest: {
+            process?: number;
+            parent?: number | null;
+            requirement?: number | null;
+            kind?: components["schemas"]["ActivityKindEnum"];
+            title?: string;
+            description?: string;
+            responsible?: number | null;
+            collaborators?: number[];
+            /** Format: date */
+            start_date?: string | null;
+            /** Format: date */
+            due_date?: string | null;
+            priority?: components["schemas"]["PriorityEnum"];
+            depends_on?: number[];
+            requires_deliverable?: boolean;
+        };
         PatchedProcessTypeRequest: {
             /** Código */
             code?: string;
@@ -5839,8 +9156,34 @@ export interface components {
             observation_start?: string | null;
             /** Format: date */
             observation_end?: string | null;
+            objectives?: string;
+            /**
+             * Format: date
+             * @description Fecha de corte de la información para la evaluación.
+             */
+            cutoff_date?: string | null;
+            /** @description Nivel del árbol de requisitos (0 = nivel superior) en el que se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios son opcionales. Es una decisión institucional. */
+            judgment_depth?: number | null;
             previous_processes?: number[];
             previous_process_relation?: components["schemas"]["PreviousProcessRelationEnum"];
+        };
+        PatchedQuestionRequest: {
+            version?: number;
+            section?: number | null;
+            code?: string;
+            position?: number;
+            text?: string;
+            help_text?: string;
+            kind?: components["schemas"]["QuestionKindEnum"];
+            required?: boolean;
+            /** Format: decimal */
+            min_value?: string | null;
+            /** Format: decimal */
+            max_value?: string | null;
+            max_length?: number | null;
+            show_if_question?: number | null;
+            show_if_values?: unknown;
+            options?: components["schemas"]["OptionRequest"][];
         };
         PatchedRegulatoryFrameworkRequest: {
             /** Código */
@@ -5955,6 +9298,43 @@ export interface components {
             label_en?: string;
             description?: string;
         };
+        PatchedSectionRequest: {
+            version?: number;
+            position?: number;
+            title?: string;
+            description?: string;
+        };
+        PatchedSnapshotRequest: {
+            definition?: number;
+            period?: string;
+            unit?: number;
+            process?: number | null;
+            notes?: string;
+        };
+        PatchedSurveyRequest: {
+            code?: string;
+            title?: string;
+            description?: string;
+            purpose?: string;
+            responsible_unit?: number;
+            process?: number | null;
+        };
+        PatchedSurveyVersionRequest: {
+            anonymous?: boolean;
+            target_population?: string;
+            sampling_notes?: string;
+            introduction?: string;
+            /** @description Finalidad y base legal mostradas a quienes responden (aviso de protección de datos). */
+            privacy_notice?: string;
+            /** Format: date */
+            opens_on?: string | null;
+            /** Format: date */
+            closes_on?: string | null;
+            /** @description Los grupos con menos respuestas no se reportan. */
+            min_group_size?: number;
+            requirements?: number[];
+            indicators?: number[];
+        };
         PatchedUnitTypeRequest: {
             code?: string;
             name?: string;
@@ -6025,6 +9405,11 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
         };
+        PlanDimensions: {
+            execution: components["schemas"]["Execution"];
+            deliverables: components["schemas"]["Deliverables"];
+            effectiveness: components["schemas"]["EffectivenessSummary"];
+        };
         PlanRequest: {
             title: string;
             description?: string;
@@ -6040,6 +9425,16 @@ export interface components {
             /** Format: date */
             end_date: string;
             verification_required?: boolean;
+        };
+        Preference: {
+            kind: components["schemas"]["NotificationKindEnum"];
+            in_app?: boolean;
+            email?: boolean;
+        };
+        PreferenceRequest: {
+            kind: components["schemas"]["NotificationKindEnum"];
+            in_app?: boolean;
+            email?: boolean;
         };
         /**
          * @description * `es` - Español
@@ -6065,6 +9460,83 @@ export interface components {
          * @enum {string}
          */
         PriorityEnum: "low" | "medium" | "high";
+        Problem: {
+            row: number;
+            messages: {
+                [key: string]: string;
+            };
+        };
+        ProcessActivity: {
+            readonly id: number;
+            process: number;
+            readonly process_name: string;
+            parent?: number | null;
+            requirement?: number | null;
+            readonly requirement_code: string | null;
+            kind?: components["schemas"]["ActivityKindEnum"];
+            title: string;
+            description?: string;
+            responsible?: number | null;
+            readonly responsible_label: string | null;
+            collaborators?: number[];
+            /** Format: date */
+            start_date?: string | null;
+            /** Format: date */
+            due_date?: string | null;
+            priority?: components["schemas"]["PriorityEnum"];
+            readonly status: components["schemas"]["ActivityStatusEnum"];
+            readonly progress: number;
+            depends_on?: number[];
+            requires_deliverable?: boolean;
+            readonly deliverable_version: number | null;
+            readonly blocked_reason: string;
+            readonly completion_notes: string;
+            /** @description Origen de la actividad (p. ej., un compromiso de reunión). */
+            readonly source_reference: string;
+            readonly is_overdue: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly completed_at: string | null;
+        };
+        ProcessActivityRequest: {
+            process: number;
+            parent?: number | null;
+            requirement?: number | null;
+            kind?: components["schemas"]["ActivityKindEnum"];
+            title: string;
+            description?: string;
+            responsible?: number | null;
+            collaborators?: number[];
+            /** Format: date */
+            start_date?: string | null;
+            /** Format: date */
+            due_date?: string | null;
+            priority?: components["schemas"]["PriorityEnum"];
+            depends_on?: number[];
+            requires_deliverable?: boolean;
+        };
+        ProcessComparison: {
+            current: components["schemas"]["ProcessRef"];
+            previous: components["schemas"]["ProcessRef"];
+            warnings: string[];
+            comparable: boolean;
+            requirements: components["schemas"]["ComparisonRow"][];
+            only_in_previous: string[];
+        };
+        ProcessRef: {
+            id: number;
+            name: string;
+        };
+        ProcessSnapshot: {
+            readonly id: number;
+            readonly moment: components["schemas"]["MomentEnum"];
+            readonly data: unknown;
+            readonly reason: string;
+            readonly taken_by_username: string;
+            /** Format: date-time */
+            readonly taken_at: string;
+        };
         ProcessType: {
             readonly id: number;
             /** Código */
@@ -6129,6 +9601,42 @@ export interface components {
             note: string;
         };
         /**
+         * @description Answers keyed by question code: a choice value, a list of values, a number, a date or
+         *     text, depending on the question.
+         */
+        PublicAnswersRequest: {
+            answers: {
+                [key: string]: unknown;
+            };
+        };
+        PublicQuestion: {
+            code: string;
+            text: string;
+            hint: string;
+            kind: string;
+            is_required: boolean;
+            section: string | null;
+            min_value: string | null;
+            max_value: string | null;
+            max_length: number | null;
+            show_if_question: string | null;
+            show_if_values: string[];
+            options: components["schemas"]["Option"][];
+        };
+        PublicSurvey: {
+            title: string;
+            introduction: string;
+            privacy_notice: string;
+            anonymous: boolean;
+            questions: components["schemas"]["PublicQuestion"][];
+        };
+        Quality: {
+            rows: number;
+            /** Format: double */
+            completeness: number | null;
+            problems: components["schemas"]["Problem"][];
+        };
+        /**
          * @description * `granted` - Otorgado
          *     * `renewed` - Renovado
          *     * `denied` - Negado
@@ -6169,6 +9677,14 @@ export interface components {
             observation_start?: string | null;
             /** Format: date */
             observation_end?: string | null;
+            objectives?: string;
+            /**
+             * Format: date
+             * @description Fecha de corte de la información para la evaluación.
+             */
+            cutoff_date?: string | null;
+            /** @description Nivel del árbol de requisitos (0 = nivel superior) en el que se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios son opcionales. Es una decisión institucional. */
+            judgment_depth?: number | null;
             readonly framework_version: number | null;
             readonly framework_version_label: string | null;
             readonly pin_resolution: number | null;
@@ -6234,6 +9750,14 @@ export interface components {
             observation_start?: string | null;
             /** Format: date */
             observation_end?: string | null;
+            objectives?: string;
+            /**
+             * Format: date
+             * @description Fecha de corte de la información para la evaluación.
+             */
+            cutoff_date?: string | null;
+            /** @description Nivel del árbol de requisitos (0 = nivel superior) en el que se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios son opcionales. Es una decisión institucional. */
+            judgment_depth?: number | null;
             previous_processes?: number[];
             previous_process_relation?: components["schemas"]["PreviousProcessRelationEnum"];
         };
@@ -6259,6 +9783,53 @@ export interface components {
          * @enum {string}
          */
         QualitySubjectKindEnum: "program" | "institution";
+        Question: {
+            readonly id: number;
+            version: number;
+            section?: number | null;
+            code: string;
+            position?: number;
+            text: string;
+            help_text?: string;
+            kind: components["schemas"]["QuestionKindEnum"];
+            required?: boolean;
+            /** Format: decimal */
+            min_value?: string | null;
+            /** Format: decimal */
+            max_value?: string | null;
+            max_length?: number | null;
+            show_if_question?: number | null;
+            show_if_values?: unknown;
+            options?: components["schemas"]["Option"][];
+        };
+        /**
+         * @description * `single_choice` - Selección única
+         *     * `multiple_choice` - Selección múltiple
+         *     * `scale` - Escala de valoración
+         *     * `number` - Número
+         *     * `text` - Texto abierto
+         *     * `date` - Fecha
+         * @enum {string}
+         */
+        QuestionKindEnum: "single_choice" | "multiple_choice" | "scale" | "number" | "text" | "date";
+        QuestionRequest: {
+            version: number;
+            section?: number | null;
+            code: string;
+            position?: number;
+            text: string;
+            help_text?: string;
+            kind: components["schemas"]["QuestionKindEnum"];
+            required?: boolean;
+            /** Format: decimal */
+            min_value?: string | null;
+            /** Format: decimal */
+            max_value?: string | null;
+            max_length?: number | null;
+            show_if_question?: number | null;
+            show_if_values?: unknown;
+            options?: components["schemas"]["OptionRequest"][];
+        };
         Readiness: {
             requirement_count: number;
             by_status: {
@@ -6473,6 +10044,26 @@ export interface components {
          * @enum {string}
          */
         RelationTypeEnum: "amends" | "repeals" | "replaces" | "supersedes" | "implements" | "develops" | "references";
+        RequestCancelRequest: {
+            reason: string;
+        };
+        RequestResponseRequest: {
+            version: number;
+            /** @default  */
+            notes: string;
+        };
+        /**
+         * @description * `accept` - accept
+         *     * `correct` - correct
+         *     * `reject` - reject
+         * @enum {string}
+         */
+        RequestReviewDecisionEnum: "accept" | "correct" | "reject";
+        RequestReviewRequest: {
+            decision: components["schemas"]["RequestReviewDecisionEnum"];
+            /** @default  */
+            notes: string;
+        };
         Requirement: {
             readonly id: number;
             readonly process: number;
@@ -6564,6 +10155,28 @@ export interface components {
             /** Format: decimal */
             max_value: string;
         };
+        ResultGroup: {
+            group: string;
+            responses: number | null;
+            suppressed: boolean;
+        };
+        ResultOption: {
+            value: string;
+            option_label: string;
+            count: number;
+        };
+        ResultQuestion: {
+            code: string;
+            text: string;
+            kind: string;
+            answered: number;
+            options?: components["schemas"]["ResultOption"][];
+            mean?: string;
+            median?: string;
+            min?: string;
+            max?: string;
+            texts?: string[];
+        };
         Review: {
             readonly id: number;
             program: number;
@@ -6636,6 +10249,17 @@ export interface components {
             description?: string;
             permission_codes?: string[];
         };
+        RowsOut: {
+            rows: {
+                [key: string]: unknown;
+            }[];
+            quality: components["schemas"]["Quality"];
+        };
+        RowsRequest: {
+            rows: {
+                [key: string]: unknown;
+            }[];
+        };
         RuleActiveRequestRequest: {
             is_active: boolean;
             notes: string;
@@ -6684,9 +10308,51 @@ export interface components {
             /** @default  */
             narrative: string;
         };
+        Section: {
+            readonly id: number;
+            version: number;
+            position?: number;
+            title: string;
+            description?: string;
+        };
+        SectionRequest: {
+            version: number;
+            position?: number;
+            title: string;
+            description?: string;
+        };
+        SendRequest: {
+            /** @default false */
+            reminder: boolean;
+        };
         Session: {
             authenticated: boolean;
             user: components["schemas"]["User"] | null;
+        };
+        Snapshot: {
+            readonly id: number;
+            definition: number;
+            readonly definition_label: string;
+            period: string;
+            unit: number;
+            readonly unit_label: string;
+            process?: number | null;
+            readonly status: components["schemas"]["MasterTableSnapshotStatusEnum"];
+            notes?: string;
+            readonly review_notes: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly approved_by_username: string | null;
+            /** Format: date-time */
+            readonly approved_at: string | null;
+            readonly row_count: number;
+        };
+        SnapshotRequest: {
+            definition: number;
+            period: string;
+            unit: number;
+            process?: number | null;
+            notes?: string;
         };
         /**
          * @description * `self_evaluation` - Autoevaluación
@@ -6711,6 +10377,99 @@ export interface components {
             /** Format: date-time */
             readonly occurred_at: string;
         };
+        Survey: {
+            readonly id: number;
+            code: string;
+            title: string;
+            description?: string;
+            purpose?: string;
+            responsible_unit: number;
+            readonly unit_label: string;
+            process?: number | null;
+            readonly latest_version: number | null;
+            readonly latest_status: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        SurveyComparison: {
+            a: components["schemas"]["ComparedVersion"];
+            b: components["schemas"]["ComparedVersion"];
+            questions: components["schemas"]["ComparedQuestion"][];
+        };
+        SurveyRequest: {
+            code: string;
+            title: string;
+            description?: string;
+            purpose?: string;
+            responsible_unit: number;
+            process?: number | null;
+        };
+        SurveyResults: {
+            version: number;
+            anonymous: boolean;
+            group: string;
+            responses: number;
+            invited: number;
+            /** Format: double */
+            response_rate: number | null;
+            min_group_size: number;
+            groups: components["schemas"]["ResultGroup"][];
+            suppressed: boolean;
+            questions: components["schemas"]["ResultQuestion"][];
+        };
+        SurveyVersion: {
+            readonly id: number;
+            readonly survey: number;
+            readonly survey_title: string;
+            /** @default 1 */
+            readonly number: number;
+            readonly status: components["schemas"]["SurveyVersionStatusEnum"];
+            anonymous?: boolean;
+            target_population?: string;
+            sampling_notes?: string;
+            introduction?: string;
+            /** @description Finalidad y base legal mostradas a quienes responden (aviso de protección de datos). */
+            privacy_notice?: string;
+            /** Format: date */
+            opens_on?: string | null;
+            /** Format: date */
+            closes_on?: string | null;
+            /** @description Los grupos con menos respuestas no se reportan. */
+            min_group_size?: number;
+            requirements?: number[];
+            indicators?: number[];
+            /** Format: date-time */
+            readonly published_at: string | null;
+            /** Format: date-time */
+            readonly closed_at: string | null;
+            readonly response_count: number;
+            readonly invitation_count: number;
+            readonly sections: components["schemas"]["Section"][];
+            readonly questions: components["schemas"]["Question"][];
+        };
+        SurveyVersionRequest: {
+            anonymous?: boolean;
+            target_population?: string;
+            sampling_notes?: string;
+            introduction?: string;
+            /** @description Finalidad y base legal mostradas a quienes responden (aviso de protección de datos). */
+            privacy_notice?: string;
+            /** Format: date */
+            opens_on?: string | null;
+            /** Format: date */
+            closes_on?: string | null;
+            /** @description Los grupos con menos respuestas no se reportan. */
+            min_group_size?: number;
+            requirements?: number[];
+            indicators?: number[];
+        };
+        /**
+         * @description * `draft` - Borrador
+         *     * `published` - Publicada (recolectando)
+         *     * `closed` - Cerrado
+         * @enum {string}
+         */
+        SurveyVersionStatusEnum: "draft" | "published" | "closed";
         TraceAlignment: {
             node: string;
             name: string;
@@ -6746,6 +10505,35 @@ export interface components {
             submitted_on?: string | null;
             /** @default  */
             external_reference: string;
+        };
+        Trend: {
+            code: string;
+            name: string;
+            unit_label: string;
+            measurement_type: string;
+            unit: string;
+            direction: string;
+            frequency: string;
+            target: string | null;
+            baseline: string | null;
+            baseline_period: string;
+            threshold_warning: string | null;
+            threshold_critical: string | null;
+            definition_versions: number[];
+            comparable: boolean;
+            points: components["schemas"]["TrendPoint"][];
+        };
+        TrendPoint: {
+            observation: number;
+            period: string;
+            value: string | null;
+            qualitative_value: string;
+            numerator: string | null;
+            denominator: string | null;
+            revisions: number;
+            validation: string;
+            definition_version: number;
+            data_source: string;
         };
         UnitReorganization: {
             readonly id: number;
@@ -6821,6 +10609,11 @@ export interface components {
             user: number;
             person: number;
         };
+        ValidateRequest: {
+            decision: components["schemas"]["DataValidationDecisionEnum"];
+            /** @default  */
+            notes: string;
+        };
         VerificationEvent: {
             readonly id: number;
             instrument?: number | null;
@@ -6872,6 +10665,33 @@ export interface components {
             approve: boolean;
             /** @default  */
             notes: string;
+        };
+        WorkCounts: {
+            todo: number;
+            overdue: number;
+            awaiting_my_review: number;
+            upcoming: number;
+            unread_notifications: number;
+            open_evidence_requests_in_scope: number;
+        };
+        WorkItem: {
+            kind: string;
+            id: number | null;
+            title: string;
+            detail: string;
+            status: string;
+            /** Format: date */
+            due_date: string | null;
+            overdue: boolean;
+            link: string;
+        };
+        WorkSummary: {
+            linked_person: boolean;
+            counts: components["schemas"]["WorkCounts"];
+            todo: components["schemas"]["WorkItem"][];
+            awaiting_review: components["schemas"]["WorkItem"][];
+            upcoming: components["schemas"]["WorkItem"][];
+            overdue: components["schemas"]["WorkItem"][];
         };
     };
     responses: never;
@@ -9046,6 +12866,232 @@ export interface operations {
             };
         };
     };
+    v1_evidence_requests_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedEvidenceRequestList"];
+                };
+            };
+        };
+    };
+    v1_evidence_requests_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidenceRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceRequest"];
+                };
+            };
+        };
+    };
+    v1_evidence_requests_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence request. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceRequest"];
+                };
+            };
+        };
+    };
+    v1_evidence_requests_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence request. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidenceRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceRequest"];
+                };
+            };
+        };
+    };
+    v1_evidence_requests_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence request. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEvidenceRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceRequest"];
+                };
+            };
+        };
+    };
+    v1_evidence_requests_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence request. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestCancelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceRequest"];
+                };
+            };
+        };
+    };
+    v1_evidence_requests_events_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence request. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedEvidenceRequestEventList"];
+                };
+            };
+        };
+    };
+    v1_evidence_requests_respond_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence request. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestResponseRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceRequest"];
+                };
+            };
+        };
+    };
+    v1_evidence_requests_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este evidence request. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceRequest"];
+                };
+            };
+        };
+    };
     v1_evidence_versions_list: {
         parameters: {
             query?: {
@@ -9163,6 +13209,399 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EvidenceVersion"];
+                };
+            };
+        };
+    };
+    v1_governance_commitments_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCommitmentList"];
+                };
+            };
+        };
+    };
+    v1_governance_commitments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este commitment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Commitment"];
+                };
+            };
+        };
+    };
+    v1_governance_commitments_status_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este commitment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommitmentStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Commitment"];
+                };
+            };
+        };
+    };
+    v1_governance_commitments_to_activity_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este commitment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Commitment"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMeetingList"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeetingRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeetingRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMeetingRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_agenda_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgendaItemRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgendaItem"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_approve_minutes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_attendance_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttendanceRowRequest"][];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_commitment_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommitmentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Commitment"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_decision_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Decision"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_minutes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MinutesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
+                };
+            };
+        };
+    };
+    v1_governance_meetings_status_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este meeting. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeetingStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meeting"];
                 };
             };
         };
@@ -9288,6 +13727,32 @@ export interface operations {
             };
         };
     };
+    v1_improvement_plans_actions_deliverable_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este improvement action. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeliverableRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Action"];
+                };
+            };
+        };
+    };
     v1_improvement_plans_actions_history_list: {
         parameters: {
             query?: {
@@ -9328,6 +13793,32 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ProgressRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Action"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_actions_review_deliverable_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este improvement action. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeliverableReviewRequest"];
             };
         };
         responses: {
@@ -9386,6 +13877,97 @@ export interface operations {
             };
         };
     };
+    v1_improvement_plans_evaluations_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedEffectivenessEvaluationList"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_evaluations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EffectivenessEvaluationRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EffectivenessEvaluation"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_evaluations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este effectiveness evaluation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EffectivenessEvaluation"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_evaluations_approve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este effectiveness evaluation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EffectivenessEvaluation"];
+                };
+            };
+        };
+    };
     v1_improvement_plans_history_list: {
         parameters: {
             query?: {
@@ -9428,6 +14010,196 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["History"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_measurements_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMeasurementList"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_measurements_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MeasurementRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Measurement"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_measurements_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este outcome measurement. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Measurement"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_objectives_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedObjectiveList"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_objectives_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ObjectiveRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Objective"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_objectives_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este improvement objective. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Objective"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_objectives_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este improvement objective. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ObjectiveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Objective"];
+                };
+            };
+        };
+    };
+    v1_improvement_plans_objectives_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este improvement objective. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedObjectiveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Objective"];
                 };
             };
         };
@@ -9597,6 +14369,28 @@ export interface operations {
             };
         };
     };
+    v1_improvement_plans_plans_dimensions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este improvement plan. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDimensions"];
+                };
+            };
+        };
+    };
     v1_indicators_definitions_list: {
         parameters: {
             query?: {
@@ -9762,6 +14556,143 @@ export interface operations {
             };
         };
     };
+    v1_indicators_definitions_trend_retrieve: {
+        parameters: {
+            query?: {
+                unit?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Trend"];
+                };
+            };
+        };
+    };
+    v1_indicators_imports_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedImportList"];
+                };
+            };
+        };
+    };
+    v1_indicators_imports_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este observation import. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Import"];
+                };
+            };
+        };
+    };
+    v1_indicators_imports_apply_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este observation import. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Import"];
+                };
+            };
+        };
+    };
+    v1_indicators_imports_discard_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este observation import. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Import"];
+                };
+            };
+        };
+    };
+    v1_indicators_imports_upload_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ImportUploadRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Import"];
+                };
+            };
+        };
+    };
     v1_indicators_observations_list: {
         parameters: {
             query?: {
@@ -9880,6 +14811,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaginatedIndicatorObservationRevisionList"];
+                };
+            };
+        };
+    };
+    v1_indicators_observations_validate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este indicator observation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValidateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndicatorObservation"];
                 };
             };
         };
@@ -10575,6 +15532,502 @@ export interface operations {
             };
         };
     };
+    v1_master_tables_columns_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedColumnList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_columns_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ColumnRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Column"];
+                };
+            };
+        };
+    };
+    v1_master_tables_columns_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table column. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Column"];
+                };
+            };
+        };
+    };
+    v1_master_tables_columns_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table column. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_master_tables_columns_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table column. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedColumnRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Column"];
+                };
+            };
+        };
+    };
+    v1_master_tables_definitions_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDefinitionList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_definitions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DefinitionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Definition"];
+                };
+            };
+        };
+    };
+    v1_master_tables_definitions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Definition"];
+                };
+            };
+        };
+    };
+    v1_master_tables_definitions_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDefinitionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Definition"];
+                };
+            };
+        };
+    };
+    v1_master_tables_definitions_new_version_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Definition"];
+                };
+            };
+        };
+    };
+    v1_master_tables_definitions_publish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table definition. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Definition"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSnapshotList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SnapshotRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SnapshotRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSnapshotRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_export_retrieve: {
+        parameters: {
+            query?: {
+                as?: "csv" | "xlsx";
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasterTableReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_rows_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RowsOut"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_rows_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RowsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Quality"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_submit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+        };
+    };
     v1_modules_list: {
         parameters: {
             query?: never;
@@ -10632,6 +16085,124 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Module"][];
+                };
+            };
+        };
+    };
+    v1_notifications_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedNotificationList"];
+                };
+            };
+        };
+    };
+    v1_notifications_mark_read_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MarkReadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Count"];
+                };
+            };
+        };
+    };
+    v1_notifications_preferences_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPreferenceList"];
+                };
+            };
+        };
+    };
+    v1_notifications_preferences_update: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreferenceRequest"][];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPreferenceList"];
+                };
+            };
+        };
+    };
+    v1_notifications_unread_count_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Count"];
                 };
             };
         };
@@ -11818,6 +17389,661 @@ export interface operations {
             };
         };
     };
+    v1_quality_activities_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedProcessActivityList"];
+                };
+            };
+        };
+    };
+    v1_quality_activities_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProcessActivityRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcessActivity"];
+                };
+            };
+        };
+    };
+    v1_quality_activities_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este process activity. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcessActivity"];
+                };
+            };
+        };
+    };
+    v1_quality_activities_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este process activity. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProcessActivityRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcessActivity"];
+                };
+            };
+        };
+    };
+    v1_quality_activities_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este process activity. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProcessActivityRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcessActivity"];
+                };
+            };
+        };
+    };
+    v1_quality_activities_comments_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este process activity. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedActivityCommentList"];
+                };
+            };
+        };
+    };
+    v1_quality_activities_comments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este process activity. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommentRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityComment"];
+                };
+            };
+        };
+    };
+    v1_quality_activities_status_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este process activity. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivityStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcessActivity"];
+                };
+            };
+        };
+    };
+    v1_quality_assessment_assignments_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssessmentAssignmentList"];
+                };
+            };
+        };
+    };
+    v1_quality_assessment_assignments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssessmentAssignmentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentAssignment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessment_assignments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment assignment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentAssignment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessment_assignments_end_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment assignment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentAssignment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIndividualAssessmentList"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IndividualAssessmentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndividualAssessment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este individual assessment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndividualAssessment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este individual assessment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IndividualAssessmentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndividualAssessment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este individual assessment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedIndividualAssessmentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndividualAssessment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_request_revision_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este individual assessment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NotesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndividualAssessment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_revisions_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este individual assessment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssessmentRevisionList"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_submit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este individual assessment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndividualAssessment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_withdraw_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este individual assessment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CorrectionReasonRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndividualAssessment"];
+                };
+            };
+        };
+    };
+    v1_quality_assessments_summary_retrieve: {
+        parameters: {
+            query: {
+                requirement: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentSummary"];
+                };
+            };
+        };
+    };
+    v1_quality_deliberations_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDeliberationList"];
+                };
+            };
+        };
+    };
+    v1_quality_deliberations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeliberationRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Deliberation"];
+                };
+            };
+        };
+    };
+    v1_quality_deliberations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este deliberation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Deliberation"];
+                };
+            };
+        };
+    };
+    v1_quality_deliberations_close_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este deliberation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CloseDeliberationRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Deliberation"];
+                };
+            };
+        };
+    };
+    v1_quality_deliberations_contribute_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este deliberation. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeliberationEntryRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeliberationEntry"];
+                };
+            };
+        };
+    };
     v1_quality_findings_list: {
         parameters: {
             query?: {
@@ -11935,6 +18161,223 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Finding"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAcademicJudgmentList"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcademicJudgmentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicJudgment"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic judgment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicJudgment"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic judgment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcademicJudgmentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicJudgment"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic judgment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAcademicJudgmentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicJudgment"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_approve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic judgment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicJudgment"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_correct_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic judgment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CorrectionReasonRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicJudgment"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_return_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic judgment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NotesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicJudgment"];
+                };
+            };
+        };
+    };
+    v1_quality_judgments_submit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este academic judgment. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcademicJudgment"];
                 };
             };
         };
@@ -12177,6 +18620,30 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["QualityProcess"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_compare_retrieve: {
+        parameters: {
+            query: {
+                other: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProcessComparison"];
                 };
             };
         };
@@ -12434,6 +18901,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Readiness"];
+                };
+            };
+        };
+    };
+    v1_quality_processes_report_retrieve: {
+        parameters: {
+            query?: {
+                as?: "csv" | "pdf" | "xlsx";
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    v1_quality_processes_snapshots_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedProcessSnapshotList"];
                 };
             };
         };
@@ -13826,6 +20344,785 @@ export interface operations {
             };
         };
     };
+    v1_surveys_questions_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedQuestionList"];
+                };
+            };
+        };
+    };
+    v1_surveys_questions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Question"];
+                };
+            };
+        };
+    };
+    v1_surveys_questions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este question. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Question"];
+                };
+            };
+        };
+    };
+    v1_surveys_questions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este question. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Question"];
+                };
+            };
+        };
+    };
+    v1_surveys_questions_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este question. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_surveys_questions_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este question. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedQuestionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Question"];
+                };
+            };
+        };
+    };
+    v1_surveys_respond_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicSurvey"];
+                };
+            };
+        };
+    };
+    v1_surveys_respond_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicAnswersRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_surveys_sections_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSectionList"];
+                };
+            };
+        };
+    };
+    v1_surveys_sections_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SectionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Section"];
+                };
+            };
+        };
+    };
+    v1_surveys_sections_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este section. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Section"];
+                };
+            };
+        };
+    };
+    v1_surveys_sections_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este section. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SectionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Section"];
+                };
+            };
+        };
+    };
+    v1_surveys_sections_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este section. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSectionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Section"];
+                };
+            };
+        };
+    };
+    v1_surveys_surveys_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSurveyList"];
+                };
+            };
+        };
+    };
+    v1_surveys_surveys_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+        };
+    };
+    v1_surveys_surveys_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+        };
+    };
+    v1_surveys_surveys_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+        };
+    };
+    v1_surveys_surveys_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSurveyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Survey"];
+                };
+            };
+        };
+    };
+    v1_surveys_surveys_new_version_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyVersion"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSurveyVersionList"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SurveyVersionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyVersion"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyVersion"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SurveyVersionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyVersion"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSurveyVersionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyVersion"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_close_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyVersion"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_compare_retrieve: {
+        parameters: {
+            query: {
+                other: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyComparison"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_export_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+        };
+    };
+    v1_surveys_versions_invite_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["InviteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Created"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_problems_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 123 */
+                        count: number;
+                        /**
+                         * Format: uri
+                         * @example http://api.example.org/accounts/?offset=400&limit=100
+                         */
+                        next?: string | null;
+                        /**
+                         * Format: uri
+                         * @example http://api.example.org/accounts/?offset=200&limit=100
+                         */
+                        previous?: string | null;
+                        results: string[];
+                    };
+                };
+            };
+        };
+    };
+    v1_surveys_versions_publish_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyVersion"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_results_retrieve: {
+        parameters: {
+            query?: {
+                group?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyResults"];
+                };
+            };
+        };
+    };
+    v1_surveys_versions_send_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este survey version. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SendRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Counts"];
+                };
+            };
+        };
+    };
     v1_users_list: {
         parameters: {
             query?: {
@@ -14013,6 +21310,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    v1_workspace_my_work_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkSummary"];
+                };
             };
         };
     };

@@ -261,3 +261,7 @@ class TestScopedAccessApi:
         reviewer = Role.objects.get(code="reviewer")
         assert reviewer.permissions.exists()
         assert not reviewer.permissions.filter(codename__startswith="change_").exists()
+        # Identified survey answers are never granted by a prefix or a wildcard.
+        assert not Role.objects.filter(permissions__codename="view_identified_responses").exists()
+        coordinator = Role.objects.get(code="quality_coordinator")
+        assert coordinator.permissions.filter(codename="approve_mastertablesnapshot").exists()

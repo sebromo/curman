@@ -179,12 +179,36 @@ def resolve_target(target_type: str, target_id: int) -> tuple[ContentType, Any]:
 
 @transaction.atomic
 def link_evidence(
-    *, version_id: int, target_type: str, target_id: int, purpose: str, actor: User
+    *,
+    version_id: int,
+    target_type: str,
+    target_id: int,
+    purpose: str,
+    actor: User,
+    reuse_justification: str = "",
 ) -> EvidenceLink:
-    """Links an exact version to a record; the actor needs `change` permission on the target."""
+    """Links an exact version to a record; the actor needs `change` permission on the target.
+
+    Evidence is never silently treated as current: rejected versions and inactive items cannot
+    be linked, and an item outside its validity period needs a written justification."""
     version = EvidenceVersion.objects.select_related("item__responsible_unit").get(pk=version_id)
     if not can_access_version(actor, version):
         raise PermissionDenied
+    item = version.item
+    if version.verification_status == VerificationStatus.REJECTED:
+        raise ValidationError(_("A rejected version cannot be used as evidence."))
+    if not item.is_active:
+        raise ValidationError(_("The evidence item is archived."))
+    today = timezone.localdate()
+    expired = item.valid_until is not None and item.valid_until < today
+    if expired and not reuse_justification.strip():
+        raise ValidationError(
+            {
+                "reuse_justification": _(
+                    "The evidence is outside its validity period; explain why it still applies."
+                )
+            }
+        )
     content_type, target = resolve_target(target_type, target_id)
     perm = f"{content_type.app_label}.change_{content_type.model}"
     path = settings.EVIDENCE_LINK_TARGETS[target_type]
@@ -200,7 +224,11 @@ def link_evidence(
         version=version,
         target_type=content_type,
         target_id=target.pk,
-        defaults={"purpose": purpose, "linked_by": actor},
+        defaults={
+            "purpose": purpose,
+            "linked_by": actor,
+            "reuse_justification": reuse_justification.strip(),
+        },
     )
     if created:
         audit.record(

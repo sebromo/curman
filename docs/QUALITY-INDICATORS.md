@@ -36,12 +36,30 @@ revisions remain queryable. Writes and revisions are audited.
 - `/api/v1/indicators/observations/`: paginated observations and result registration.
 - `/api/v1/indicators/observations/{id}/revisions/`: paginated observation revision history.
 - `/api/v1/indicators/observations/{id}/revise/`: append a correction.
+- `/api/v1/indicators/definitions/{id}/trend/?unit=`: series per unit with every period's latest
+  value, revision count, validation state and the definition version it was measured with, plus
+  target, baseline and thresholds. `comparable` is false when the series mixes definition versions.
+- `/api/v1/indicators/observations/{id}/validate/`: records a validation decision (validated or
+  rejected with notes) on the latest revision. The person who recorded the data cannot validate
+  it. Validations are append-only.
+- `/api/v1/indicators/imports/`: CSV import in two steps. `upload` (multipart: `definition`,
+  `file`, `mode` = `create` | `revise`) parses and checks every row without saving and returns the
+  preview with per-line problems; `apply` writes all rows in one transaction (only the uploader,
+  only if there are no problems); `discard` abandons it. Limits: UTF-8, comma or semicolon,
+  2 MB, 5000 rows. Columns: `period`, `unit_code`, `value` (or `numerator` + `denominator`),
+  `qualitative_value`, `source`, `notes`.
 - The Indicators screen lists definitions and results, provides draft lifecycle actions, registers
-  observations, and displays paginated revision history.
+  observations, displays paginated revision history, shows the trend chart (with a data table and
+  validate/reject controls) and runs the CSV import with preview.
+
+Definitions also carry purpose, desired direction (higher/lower/range/none), baseline and baseline
+period, warning and critical thresholds, calculation rules, disaggregation, responsible person and
+links to framework nodes. The `qualitative` measurement type records a text result instead of a
+number.
 
 ## Current limits
 
-This phase does not include CSV imports, automatic calculations from institutional systems,
-configurable rate multipliers, charts/trend dashboards, indicator-to-framework mappings, or direct
-links between indicator results and quality-process requirements. These require explicit product
-decisions and are not implied by the current API.
+Not included: automatic calculations from institutional systems (SIS/LMS), configurable rate
+multipliers, and direct links between indicator results and quality-process requirements. Threshold
+semantics are stored but not yet used to raise alerts. These require explicit product decisions and
+are not implied by the current API.

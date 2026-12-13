@@ -1,0 +1,169 @@
+{
+  "title": "Valoración y seguimiento",
+  "description": "Valoraciones individuales, deliberación, juicios formales, actividades e informes de cada proceso.",
+  "allProcesses": "Todos los procesos",
+  "tabs": {
+    "label": "Áreas de trabajo",
+    "assessments": "Valoraciones",
+    "deliberations": "Deliberación",
+    "judgments": "Juicios",
+    "activities": "Actividades",
+    "reports": "Informes"
+  },
+  "sections": {
+    "assignments": "Asignaciones de evaluadores",
+    "assessments": "Valoraciones individuales",
+    "deliberations": "Deliberaciones",
+    "judgments": "Juicios académicos",
+    "activities": "Actividades del proceso"
+  },
+  "help": {
+    "assessments": "Cada evaluador registra su valoración individual con su argumento. Las valoraciones informan la deliberación; nunca se convierten automáticamente en el juicio.",
+    "assessmentPrivacy": "Cada evaluador ve solo sus valoraciones; la coordinación con permiso de revisión ve todas.",
+    "wholeProcess": "Déjelo vacío para asignar todo el proceso.",
+    "dissent": "Obligatorio si hubo disenso o el acuerdo fue por mayoría.",
+    "judgments": "El juicio formal requiere una deliberación cerrada y una justificación. Una vez aprobado no se edita: se corrige con una nueva versión motivada.",
+    "activityStatus": "Bloquear requiere motivo; los entregables pasan a revisión; cancelar es solo para la coordinación."
+  },
+  "fields": {
+    "process": "Proceso",
+    "requirement": "Requisito",
+    "assessor": "Evaluador",
+    "dueDate": "Fecha límite",
+    "active": "Vigente",
+    "instructions": "Instrucciones",
+    "value": "Valor",
+    "level": "Nivel cualitativo",
+    "status": "Estado",
+    "revision": "Revisión",
+    "argument": "Argumento",
+    "strengths": "Fortalezas",
+    "weaknesses": "Debilidades",
+    "evidenceGaps": "Vacíos de evidencia",
+    "proposals": "Propuestas de mejora",
+    "reviewNotes": "Observaciones",
+    "reason": "Motivo",
+    "committee": "Comité",
+    "consensus": "Tipo de acuerdo",
+    "entryKind": "Tipo de intervención",
+    "contribution": "Intervención",
+    "proposedValue": "Valor propuesto",
+    "conclusion": "Conclusión",
+    "dissent": "Posiciones disidentes",
+    "version": "Versión",
+    "decidedOn": "Fecha de decisión",
+    "deliberation": "Deliberación",
+    "justification": "Justificación académica",
+    "findings": "Hallazgos",
+    "opportunities": "Oportunidades de mejora",
+    "correctionReason": "Motivo de la corrección",
+    "title": "Título",
+    "kind": "Tipo",
+    "responsible": "Responsable",
+    "progress": "Avance (%)",
+    "description": "Descripción",
+    "startDate": "Inicio",
+    "requiresDeliverable": "Requiere entregable",
+    "newStatus": "Nuevo estado",
+    "blockedReason": "Qué la bloquea"
+  },
+  "actions": {
+    "end": "Terminar asignación",
+    "submit": "Enviar",
+    "requestRevision": "Pedir revisión",
+    "withdraw": "Retirar",
+    "open": "Abrir",
+    "contribute": "Registrar intervención",
+    "closeDeliberation": "Cerrar deliberación",
+    "sendToReview": "Enviar a revisión",
+    "approve": "Aprobar",
+    "return": "Devolver",
+    "correct": "Registrar corrección",
+    "changeStatus": "Cambiar estado",
+    "block": "Bloquear"
+  },
+  "confirm": {
+    "end": "La asignación dejará de estar vigente.",
+    "submitAssessment": "Enviada, la valoración no se puede editar salvo que se pida una revisión.",
+    "sendToReview": "El juicio pasará a revisión para su aprobación.",
+    "approve": "Aprobado, el juicio queda en firme y no se puede editar."
+  },
+  "deliberation": {
+    "title": "Deliberación: {{code}} {{name}}",
+    "dissent": "Disenso",
+    "entries": "Intervenciones",
+    "noEntries": "Aún no hay intervenciones.",
+    "proposed": "propone {{value}}",
+    "close": "Cerrar con acuerdo"
+  },
+  "reports": {
+    "title": "Informes del proceso",
+    "help": "Generados a partir de los datos registrados (juicios aprobados, hallazgos, mejoramiento). No constituyen prueba de radicación externa.",
+    "chooseProcess": "Elija un proceso para generar sus informes.",
+    "pdf": "Informe PDF",
+    "xlsx": "Libro XLSX",
+    "csv": "Requisitos CSV",
+    "compareTitle": "Comparación histórica",
+    "compareWith": "Comparar con",
+    "compareCaption": "{{a}} frente a {{b}}",
+    "previous": "Anterior",
+    "current": "Actual",
+    "delta": "Diferencia",
+    "new": "nuevo",
+    "renamed": "cambió de nombre",
+    "removed": "Solo en el proceso anterior: {{codes}}",
+    "warnings": {
+      "framework_version_differs": "Los procesos usan versiones distintas del marco: los requisitos se emparejan por código y pueden no ser equivalentes.",
+      "evaluation_scale_differs": "Las escalas de evaluación son distintas: los valores no son comparables y no se calcula diferencia.",
+      "evaluation_model_differs": "Los modelos de evaluación son distintos aunque usan la misma escala; interprete la diferencia con cautela."
+    }
+  },
+  "enums": {
+    "assessment": {
+      "draft": "Borrador",
+      "submitted": "Enviada",
+      "revision_requested": "Revisión solicitada",
+      "withdrawn": "Retirada"
+    },
+    "deliberation": {
+      "open": "Abierta",
+      "closed": "Cerrada"
+    },
+    "consensus": {
+      "unanimous": "Unanimidad",
+      "consensus": "Consenso",
+      "majority": "Mayoría (con disenso)",
+      "no_agreement": "Sin acuerdo (escalado)"
+    },
+    "entry": {
+      "observation": "Observación",
+      "objection": "Objeción",
+      "evidence_request": "Solicitud de evidencia",
+      "proposal": "Propuesta",
+      "dissent": "Disenso"
+    },
+    "judgment": {
+      "draft": "Borrador",
+      "in_review": "En revisión",
+      "approved": "Aprobado",
+      "superseded": "Reemplazado"
+    },
+    "activity": {
+      "pending": "Pendiente",
+      "in_progress": "En curso",
+      "blocked": "Bloqueada",
+      "awaiting_review": "En revisión",
+      "done": "Terminada",
+      "cancelled": "Cancelada"
+    },
+    "activityKind": {
+      "task": "Tarea",
+      "milestone": "Hito",
+      "deliverable": "Entregable"
+    }
+  },
+  "errors": {
+    "load": "No se pudo cargar la información.",
+    "action": "No se pudo completar la acción."
+  }
+}

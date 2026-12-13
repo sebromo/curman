@@ -1,0 +1,44 @@
+{
+  "title": "Mi trabajo",
+  "description": "Lo que tiene pendiente en los procesos de calidad: tareas, valoraciones, solicitudes, compromisos y revisiones.",
+  "notLinked": "Su cuenta no está vinculada a una persona de la institución; algunas asignaciones no aparecerán. Pida a un administrador que la vincule.",
+  "empty": "Nada pendiente aquí.",
+  "noDate": "Sin fecha",
+  "overdue": "vencido",
+  "errors": {
+    "load": "No se pudo cargar su trabajo pendiente."
+  },
+  "sections": {
+    "counts": "Resumen",
+    "overdue": "Vencido",
+    "todo": "Por hacer",
+    "review": "Esperando mi revisión",
+    "upcoming": "Próximos 14 días"
+  },
+  "counts": {
+    "todo": "Por hacer",
+    "overdue": "Vencidos",
+    "review": "Por revisar",
+    "upcoming": "Próximos",
+    "unread": "Notificaciones sin leer"
+  },
+  "columns": {
+    "kind": "Tipo",
+    "title": "Elemento",
+    "detail": "Detalle",
+    "due": "Vence"
+  },
+  "kinds": {
+    "activity": "Actividad",
+    "assessment": "Valoración individual",
+    "assessment_revision": "Valoración por corregir",
+    "commitment": "Compromiso de reunión",
+    "deliberation": "Deliberación abierta",
+    "deliverable_review": "Entregable por revisar",
+    "evidence_request": "Solicitud de evidencia",
+    "evidence_review": "Respuesta de evidencia por revisar",
+    "improvement_action": "Acción de mejora",
+    "judgment_approval": "Juicio por aprobar",
+    "minutes_approval": "Acta por aprobar"
+  }
+}

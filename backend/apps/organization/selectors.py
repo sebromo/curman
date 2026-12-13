@@ -1,6 +1,9 @@
 from typing import Any
 
-from .models import OrganizationalUnit
+from django.db.models import Q
+from django.utils import timezone
+
+from .models import CommitteeMembership, OrganizationalUnit, UserPersonLink
 
 
 def unit_tree(units: Any = None) -> list[dict[str, Any]]:
@@ -27,3 +30,34 @@ def unit_tree(units: Any = None) -> list[dict[str, Any]]:
 
 def descendants(unit: OrganizationalUnit) -> Any:
     return OrganizationalUnit.objects.filter(path__startswith=unit.path)
+
+
+def person_for_user(user: Any) -> Any:
+    """The institutional person explicitly linked to a login account, or None."""
+    if user is None or not getattr(user, "pk", None):
+        return None
+    link = (
+        UserPersonLink.objects.select_related("person")
+        .filter(user_id=user.pk, ended_at__isnull=True)
+        .first()
+    )
+    return link.person if link else None
+
+
+def users_for_person(person_id: int) -> list[int]:
+    """Login accounts currently linked to a person (at most one)."""
+    return list(
+        UserPersonLink.objects.filter(person_id=person_id, ended_at__isnull=True).values_list(
+            "user_id", flat=True
+        )
+    )
+
+
+def is_active_committee_member(person_id: int, committee_id: int, on: Any = None) -> bool:
+    day = on or timezone.localdate()
+    return CommitteeMembership.objects.filter(
+        Q(end_date__isnull=True) | Q(end_date__gte=day),
+        committee_id=committee_id,
+        person_id=person_id,
+        start_date__lte=day,
+    ).exists()

@@ -10,6 +10,7 @@ from apps.audit import services as audit
 from apps.evidence.services import links_for_target
 from apps.identity.models import User
 
+from .effectiveness import close_blockers
 from .models import (
     FINAL_ACTION_STATUSES,
     ActionStatus,
@@ -101,6 +102,9 @@ def close_plan(*, plan_id: int, actor: User) -> ImprovementPlan:
         raise ValidationError(
             _("All actions must be verified or cancelled before closing the plan.")
         )
+    problems = close_blockers(plan)
+    if problems:
+        raise ValidationError(problems)
     plan.status = PlanStatus.CLOSED
     plan.save(update_fields=["status"])
     audit.record(actor=actor, action="plan.close", entity=plan)
@@ -151,6 +155,8 @@ def add_action(
     actor: User,
     priority: str = "medium",
     responsible_person_id: int | None = None,
+    objective_id: int | None = None,
+    expected_deliverable: str = "",
 ) -> ImprovementAction:
     plan = (
         ImprovementPlan.objects.select_for_update()
@@ -166,7 +172,12 @@ def add_action(
         deadline=deadline,
         priority=priority,
         responsible_person_id=responsible_person_id,
+        objective_id=objective_id,
+        expected_deliverable=expected_deliverable,
+        deliverable_status="pending" if expected_deliverable.strip() else "not_applicable",
     )
+    if objective_id is not None and action.objective and action.objective.plan_id != plan.pk:
+        raise ValidationError({"objective": _("The objective belongs to another plan.")})
     action.full_clean()
     action.save()
     audit.record(actor=actor, action="create", entity=action, changes=audit.snapshot(action))

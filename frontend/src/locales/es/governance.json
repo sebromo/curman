@@ -1,0 +1,104 @@
+{
+  "title": "Comités y reuniones",
+  "description": "Programe reuniones, registre asistencia, actas, decisiones y compromisos con trazabilidad.",
+  "sections": {
+    "meetings": "Reuniones",
+    "myCommitments": "Mis compromisos"
+  },
+  "fields": {
+    "title": "Título",
+    "committee": "Comité",
+    "process": "Proceso de calidad",
+    "start": "Inicio",
+    "end": "Fin",
+    "location": "Lugar",
+    "status": "Estado",
+    "minutesStatus": "Acta",
+    "reason": "Motivo",
+    "meeting": "Reunión",
+    "commitment": "Compromiso",
+    "dueDate": "Fecha límite",
+    "completionNotes": "Cómo se cumplió",
+    "agendaTitle": "Punto del orden del día",
+    "description": "Descripción",
+    "person": "Persona",
+    "attendance": "Asistencia",
+    "attendanceFor": "Asistencia de {{person}}",
+    "minutes": "Texto del acta",
+    "kind": "Tipo",
+    "decision": "Decisión",
+    "votesFor": "Votos a favor",
+    "votesAgainst": "Votos en contra",
+    "abstentions": "Abstenciones",
+    "responsible": "Responsable"
+  },
+  "help": {
+    "process": "Opcional: vincule la reunión a un proceso para poder convertir compromisos en actividades."
+  },
+  "actions": {
+    "open": "Abrir",
+    "markHeld": "Marcar como realizada",
+    "cancel": "Cancelar",
+    "start": "Iniciar",
+    "complete": "Marcar cumplido",
+    "toActivity": "Convertir en actividad",
+    "addAgenda": "Agregar punto",
+    "saveAttendance": "Guardar asistencia",
+    "saveMinutes": "Guardar acta",
+    "approveMinutes": "Aprobar acta",
+    "addDecision": "Registrar decisión",
+    "addCommitment": "Registrar compromiso"
+  },
+  "confirm": {
+    "held": "¿Confirma que la reunión se realizó?",
+    "toActivity": "Se creará una actividad en el proceso vinculado para hacer seguimiento al compromiso."
+  },
+  "detail": {
+    "title": "Reunión: {{title}}",
+    "cancelled": "Cancelada: {{reason}}",
+    "agenda": "Orden del día",
+    "noAgenda": "Sin puntos en el orden del día.",
+    "attendance": "Asistencia",
+    "minutes": "Acta",
+    "noMinutes": "Aún no hay acta.",
+    "holdFirst": "El acta, las decisiones y los compromisos se registran cuando la reunión se marca como realizada.",
+    "decisions": "Decisiones",
+    "noDecisions": "Sin decisiones registradas.",
+    "votes": "a favor {{yes}}, en contra {{no}}, abstenciones {{abstain}}",
+    "commitments": "Compromisos",
+    "noCommitments": "Sin compromisos registrados."
+  },
+  "enums": {
+    "meeting": {
+      "scheduled": "Programada",
+      "held": "Realizada",
+      "cancelled": "Cancelada"
+    },
+    "minutes": {
+      "none": "Sin acta",
+      "draft": "Acta en borrador",
+      "approved": "Acta aprobada"
+    },
+    "attendance": {
+      "invited": "Invitado",
+      "present": "Presente",
+      "absent": "Ausente",
+      "excused": "Excusado"
+    },
+    "decision": {
+      "decision": "Decisión",
+      "agreement": "Acuerdo",
+      "recommendation": "Recomendación"
+    },
+    "commitment": {
+      "open": "Abierto",
+      "in_progress": "En curso",
+      "done": "Cumplido",
+      "cancelled": "Cancelado"
+    }
+  },
+  "errors": {
+    "load": "No se pudo cargar la reunión.",
+    "action": "No se pudo completar la acción."
+  }
+}

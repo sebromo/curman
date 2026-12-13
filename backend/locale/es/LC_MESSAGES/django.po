@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:59+0000\n"
+"POT-Creation-Date: 2026-12-13 04:06+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -151,13 +151,18 @@ msgid "Distance"
 msgstr "A distancia"
 
 #: apps/curriculum/models.py:49 apps/evaluation_engine/models.py:13
-#: apps/improvement_plans/models.py:17 apps/indicators/models.py:28
-#: apps/quality_processes/models.py:28 apps/regulatory_framework/models.py:62
+#: apps/governance/models.py:24 apps/improvement_plans/models.py:20
+#: apps/improvement_plans/models.py:212 apps/indicators/models.py:36
+#: apps/master_tables/models.py:17 apps/master_tables/models.py:110
+#: apps/quality_processes/models.py:28 apps/quality_processes/models.py:530
+#: apps/quality_processes/models.py:711 apps/regulatory_framework/models.py:62
+#: apps/surveys/models.py:47
 msgid "Draft"
 msgstr "Borrador"
 
 #: apps/curriculum/models.py:50 apps/evaluation_engine/models.py:14
-#: apps/indicators/models.py:29 apps/regulatory_framework/models.py:64
+#: apps/indicators/models.py:37 apps/master_tables/models.py:18
+#: apps/regulatory_framework/models.py:64
 msgid "Published"
 msgstr "Publicado"
 
@@ -175,11 +180,13 @@ msgid "A published curriculum version is immutable."
 msgstr "Una versión curricular publicada es inmutable."
 
 #: apps/curriculum/models.py:152 apps/evaluation_engine/models.py:204
+#: apps/governance/models.py:200 apps/quality_processes/models.py:618
 msgid "Open"
 msgstr "Abierta"
 
 #: apps/curriculum/models.py:153 apps/evaluation_engine/models.py:205
-#: apps/improvement_plans/models.py:19 apps/quality_processes/models.py:37
+#: apps/improvement_plans/models.py:22 apps/quality_processes/models.py:37
+#: apps/quality_processes/models.py:619 apps/surveys/models.py:49
 msgid "Closed"
 msgstr "Cerrado"
 
@@ -306,6 +313,7 @@ msgid "The value is outside the model's scale."
 msgstr "El valor está fuera de la escala del modelo."
 
 #: apps/evaluation_engine/services.py:199
+#: apps/quality_processes/judgment_services.py:119
 #, python-format
 msgid "The value must be one of the scale levels: %(levels)s."
 msgstr "El valor debe ser uno de los niveles de la escala: %(levels)s."
@@ -328,6 +336,7 @@ msgid "This assignment already exists."
 msgstr "Esta asignación ya existe."
 
 #: apps/evaluation_engine/services.py:284
+#: apps/quality_processes/judgment_services.py:195
 msgid "The assignment has already ended."
 msgstr "La asignación ya finalizó."
 
@@ -387,23 +396,154 @@ msgstr "Confidencial"
 msgid "Unverified"
 msgstr "Sin verificar"
 
-#: apps/evidence/models.py:25 apps/improvement_plans/models.py:27
+#: apps/evidence/models.py:25 apps/improvement_plans/models.py:30
 msgid "Verified"
 msgstr "Verificada"
 
-#: apps/evidence/models.py:26
+#: apps/evidence/models.py:26 apps/evidence/models.py:190
+#: apps/evidence/models.py:278 apps/improvement_plans/models.py:250
 msgid "Rejected"
 msgstr "Rechazada"
 
-#: apps/evidence/models.py:172 apps/quality_processes/models.py:234
-#: apps/regulatory_framework/models.py:641
+#: apps/evidence/models.py:136
+msgid ""
+"Why evidence outside its validity period, or already used elsewhere, still "
+"applies."
+msgstr ""
+"Por qué la evidencia fuera de su vigencia, o ya usada en otro lugar, sigue "
+"siendo pertinente."
+
+#: apps/evidence/models.py:178 apps/evidence/models.py:297
+#: apps/indicators/models.py:259 apps/quality_processes/models.py:246
+#: apps/quality_processes/models.py:610 apps/regulatory_framework/models.py:641
 msgid "History records cannot be modified."
 msgstr "Los registros históricos no pueden modificarse."
 
-#: apps/evidence/models.py:176 apps/quality_processes/models.py:238
-#: apps/regulatory_framework/models.py:645
+#: apps/evidence/models.py:182 apps/evidence/models.py:301
+#: apps/indicators/models.py:263 apps/quality_processes/models.py:250
+#: apps/quality_processes/models.py:614 apps/regulatory_framework/models.py:645
 msgid "History records cannot be deleted."
 msgstr "Los registros históricos no pueden eliminarse."
+
+#: apps/evidence/models.py:186 apps/evidence/models.py:274
+msgid "Requested"
+msgstr "Solicitada"
+
+#: apps/evidence/models.py:187 apps/master_tables/models.py:111
+msgid "Submitted for review"
+msgstr "Enviado a revisión"
+
+#: apps/evidence/models.py:188 apps/evidence/models.py:276
+msgid "Correction requested"
+msgstr "Corrección solicitada"
+
+#: apps/evidence/models.py:189 apps/evidence/models.py:277
+#: apps/improvement_plans/models.py:249
+msgid "Accepted"
+msgstr "Aceptada"
+
+#: apps/evidence/models.py:191 apps/evidence/models.py:279
+#: apps/governance/models.py:19 apps/governance/models.py:203
+#: apps/improvement_plans/models.py:23 apps/improvement_plans/models.py:31
+#: apps/quality_processes/models.py:39 apps/quality_processes/models.py:819
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#: apps/evidence/models.py:195 apps/improvement_plans/models.py:38
+#: apps/quality_processes/models.py:852
+msgid "Low"
+msgstr "Baja"
+
+#: apps/evidence/models.py:196 apps/improvement_plans/models.py:39
+#: apps/quality_processes/models.py:852
+msgid "Medium"
+msgstr "Media"
+
+#: apps/evidence/models.py:197 apps/improvement_plans/models.py:40
+#: apps/quality_processes/models.py:852
+msgid "High"
+msgstr "Alta"
+
+#: apps/evidence/models.py:275
+msgid "Response submitted"
+msgstr "Respuesta enviada"
+
+#: apps/evidence/models.py:280
+msgid "Reassigned"
+msgstr "Reasignada"
+
+#: apps/evidence/request_services.py:57 apps/evidence/request_services.py:58
+#, python-format
+msgid "Evidence requested: %(title)s"
+msgstr "Evidencia solicitada: %(title)s"
+
+#: apps/evidence/request_services.py:59
+#, python-format
+msgid "Correction requested: %(title)s"
+msgstr "Corrección solicitada: %(title)s"
+
+#: apps/evidence/request_services.py:60
+#, python-format
+msgid "Evidence accepted: %(title)s"
+msgstr "Evidencia aceptada: %(title)s"
+
+#: apps/evidence/request_services.py:61
+#, python-format
+msgid "Evidence rejected: %(title)s"
+msgstr "Evidencia rechazada: %(title)s"
+
+#: apps/evidence/request_services.py:62
+#, python-format
+msgid "Evidence request cancelled: %(title)s"
+msgstr "Solicitud de evidencia cancelada: %(title)s"
+
+#: apps/evidence/request_services.py:71
+#, python-format
+msgid "Evidence submitted: %(title)s"
+msgstr "Evidencia entregada: %(title)s"
+
+#: apps/evidence/request_services.py:101
+msgid "Choose the record the evidence is for."
+msgstr "Elija el registro al que corresponde la evidencia."
+
+#: apps/evidence/request_services.py:106
+msgid "The due date is in the past."
+msgstr "La fecha límite ya pasó."
+
+#: apps/evidence/request_services.py:137
+msgid "The request is not waiting for a response."
+msgstr "La solicitud no está esperando respuesta."
+
+#: apps/evidence/request_services.py:142
+msgid "Upload a new version with the corrections."
+msgstr "Cargue una nueva versión con las correcciones."
+
+#: apps/evidence/request_services.py:157
+msgid "Only submitted responses can be reviewed."
+msgstr "Solo se pueden revisar respuestas enviadas."
+
+#: apps/evidence/request_services.py:164
+msgid "Choose accept, correct or reject."
+msgstr "Elija aceptar, corregir o rechazar."
+
+#: apps/evidence/request_services.py:166
+msgid "Explain what is wrong or missing."
+msgstr "Explique qué está mal o qué falta."
+
+#: apps/evidence/request_services.py:168
+msgid "You cannot review your own response."
+msgstr "No puede revisar su propia respuesta."
+
+#: apps/evidence/request_services.py:182 apps/evidence/request_services.py:199
+msgid "The request is already closed."
+msgstr "La solicitud ya está cerrada."
+
+#: apps/evidence/request_services.py:184 apps/governance/services.py:123
+#: apps/quality_processes/activity_services.py:206
+#: apps/quality_processes/judgment_services.py:362
+#: apps/quality_processes/services.py:597
+msgid "Explain why."
+msgstr "Explique el motivo."
 
 #: apps/evidence/services.py:57
 msgid "This file type is not allowed."
@@ -434,9 +574,190 @@ msgstr "Tipo de destino desconocido."
 msgid "The target record does not exist."
 msgstr "El registro de destino no existe."
 
-#: apps/evidence/views.py:71
+#: apps/evidence/services.py:199
+msgid "A rejected version cannot be used as evidence."
+msgstr "Una versión rechazada no puede usarse como evidencia."
+
+#: apps/evidence/services.py:201
+msgid "The evidence item is archived."
+msgstr "La evidencia está archivada."
+
+#: apps/evidence/services.py:208
+msgid ""
+"The evidence is outside its validity period; explain why it still applies."
+msgstr ""
+"La evidencia está fuera de su periodo de vigencia; explique por qué sigue "
+"siendo pertinente."
+
+#: apps/evidence/views.py:74
 msgid "This category is no longer in use."
 msgstr "Esta categoría ya no está en uso."
+
+#: apps/governance/models.py:17
+msgid "Scheduled"
+msgstr "Programada"
+
+#: apps/governance/models.py:18
+msgid "Held"
+msgstr "Realizada"
+
+#: apps/governance/models.py:23 apps/quality_processes/models.py:306
+msgid "Not started"
+msgstr "Sin iniciar"
+
+#: apps/governance/models.py:25 apps/improvement_plans/models.py:212
+#: apps/master_tables/models.py:112 apps/quality_processes/models.py:35
+#: apps/quality_processes/models.py:713
+msgid "Approved"
+msgstr "Aprobado"
+
+#: apps/governance/models.py:90 apps/governance/services.py:55
+msgid "The minutes are approved; the meeting record is closed."
+msgstr "El acta está aprobada; el registro de la reunión está cerrado."
+
+#: apps/governance/models.py:122
+msgid "Invited"
+msgstr "Invitado"
+
+#: apps/governance/models.py:123
+msgid "Present"
+msgstr "Presente"
+
+#: apps/governance/models.py:124
+msgid "Absent"
+msgstr "Ausente"
+
+#: apps/governance/models.py:125
+msgid "Excused"
+msgstr "Excusado"
+
+#: apps/governance/models.py:150
+msgid "Decision"
+msgstr "Decisión"
+
+#: apps/governance/models.py:151 apps/regulatory_framework/models.py:32
+msgid "Agreement"
+msgstr "Acuerdo"
+
+#: apps/governance/models.py:152
+msgid "Recommendation"
+msgstr "Recomendación"
+
+#: apps/governance/models.py:201 apps/improvement_plans/models.py:28
+#: apps/quality_processes/models.py:307 apps/quality_processes/models.py:815
+msgid "In progress"
+msgstr "En progreso"
+
+#: apps/governance/models.py:202 apps/quality_processes/models.py:818
+msgid "Done"
+msgstr "Terminada"
+
+#: apps/governance/models.py:227
+msgid "The process activity created to follow up the commitment."
+msgstr "La actividad del proceso creada para hacer seguimiento al compromiso."
+
+#: apps/governance/services.py:63
+msgid "The committee is inactive."
+msgstr "El comité está inactivo."
+
+#: apps/governance/services.py:84
+#, python-format
+msgid "Meeting invitation: %(title)s"
+msgstr "Invitación a reunión: %(title)s"
+
+#: apps/governance/services.py:120
+msgid "Only scheduled meetings can change status."
+msgstr "Solo las reuniones programadas pueden cambiar de estado."
+
+#: apps/governance/services.py:127
+msgid "A meeting cannot be marked as held before it starts."
+msgstr "Una reunión no puede marcarse como realizada antes de empezar."
+
+#: apps/governance/services.py:129
+msgid "Choose held or cancelled."
+msgstr "Elija realizada o cancelada."
+
+#: apps/governance/services.py:148
+msgid "Choose a valid attendance status."
+msgstr "Elija un estado de asistencia válido."
+
+#: apps/governance/services.py:174
+msgid "The requirement must belong to the meeting's process."
+msgstr "El requisito debe pertenecer al proceso de la reunión."
+
+#: apps/governance/services.py:189
+msgid "Mark the meeting as held before writing the minutes."
+msgstr "Marque la reunión como realizada antes de redactar el acta."
+
+#: apps/governance/services.py:200
+msgid "Decisions cannot refer to this type of record."
+msgstr "Las decisiones no pueden referirse a este tipo de registro."
+
+#: apps/governance/services.py:204
+msgid "The record does not exist."
+msgstr "El registro no existe."
+
+#: apps/governance/services.py:224
+msgid "Decisions are recorded for meetings that were held."
+msgstr "Las decisiones se registran en reuniones realizadas."
+
+#: apps/governance/services.py:226
+msgid "Write the decision."
+msgstr "Escriba la decisión."
+
+#: apps/governance/services.py:229
+msgid "The agenda item belongs to another meeting."
+msgstr "El punto del orden del día pertenece a otra reunión."
+
+#: apps/governance/services.py:233
+msgid "Choose the record."
+msgstr "Elija el registro."
+
+#: apps/governance/services.py:252
+msgid "Commitments are recorded for meetings that were held."
+msgstr "Los compromisos se registran en reuniones realizadas."
+
+#: apps/governance/services.py:255
+msgid "The decision belongs to another meeting."
+msgstr "La decisión pertenece a otra reunión."
+
+#: apps/governance/services.py:262
+#, python-format
+msgid "New commitment from %(meeting)s"
+msgstr "Nuevo compromiso de %(meeting)s"
+
+#: apps/governance/services.py:279
+msgid "Write the minutes before approving them."
+msgstr "Redacte el acta antes de aprobarla."
+
+#: apps/governance/services.py:281
+msgid "Record who attended before approving the minutes."
+msgstr "Registre la asistencia antes de aprobar el acta."
+
+#: apps/governance/services.py:309
+msgid "The commitment is already closed."
+msgstr "El compromiso ya está cerrado."
+
+#: apps/governance/services.py:311
+#: apps/quality_processes/activity_services.py:188
+msgid "Choose a valid status."
+msgstr "Elija un estado válido."
+
+#: apps/governance/services.py:313
+msgid "Only coordinators can cancel, with a reason."
+msgstr "Solo la coordinación puede cancelar, indicando el motivo."
+
+#: apps/governance/services.py:315
+msgid "Describe how the commitment was fulfilled."
+msgstr "Describa cómo se cumplió el compromiso."
+
+#: apps/governance/services.py:341
+msgid "The meeting is not linked to a quality process."
+msgstr "La reunión no está vinculada a un proceso de calidad."
+
+#: apps/governance/services.py:343
+msgid "The commitment already has an activity."
+msgstr "El compromiso ya tiene una actividad."
 
 #: apps/identity/admin.py:12
 msgid "Preferences"
@@ -446,112 +767,338 @@ msgstr "Preferencias"
 msgid "preferred language"
 msgstr "idioma preferido"
 
-#: apps/improvement_plans/models.py:7 apps/quality_processes/models.py:14
-#: apps/quality_processes/models.py:354
+#: apps/improvement_plans/effectiveness.py:67
+msgid "The plan is closed."
+msgstr "El plan está cerrado."
+
+#: apps/improvement_plans/effectiveness.py:84
+msgid "The replaced objective belongs to another plan."
+msgstr "El objetivo reemplazado pertenece a otro plan."
+
+#: apps/improvement_plans/effectiveness.py:90
+msgid "A measurable objective needs a baseline and a target."
+msgstr "Un objetivo medible necesita línea base y meta."
+
+#: apps/improvement_plans/effectiveness.py:110
+msgid "Baseline, target and direction are fixed once follow-up has started."
+msgstr ""
+"La línea base, la meta y la dirección quedan fijas una vez iniciado el "
+"seguimiento."
+
+#: apps/improvement_plans/effectiveness.py:143
+msgid "Measurements are recorded on active plans."
+msgstr "Las mediciones se registran en planes activos."
+
+#: apps/improvement_plans/effectiveness.py:145
+msgid "A measurement cannot be in the future."
+msgstr "Una medición no puede tener fecha futura."
+
+#: apps/improvement_plans/effectiveness.py:147
+msgid "Record the measured value."
+msgstr "Registre el valor medido."
+
+#: apps/improvement_plans/effectiveness.py:200
+msgid "The action does not expect a deliverable now."
+msgstr "La acción no espera un entregable en este momento."
+
+#: apps/improvement_plans/effectiveness.py:228
+msgid "No deliverable is waiting for review."
+msgstr "No hay entregable pendiente de revisión."
+
+#: apps/improvement_plans/effectiveness.py:230
+msgid "Explain why the deliverable is rejected."
+msgstr "Explique por qué se rechaza el entregable."
+
+#: apps/improvement_plans/effectiveness.py:252
+msgid "This field is required."
+msgstr "Este campo es obligatorio."
+
+#: apps/improvement_plans/effectiveness.py:254
+msgid "Record the effectiveness judgment."
+msgstr "Registre el juicio de eficacia."
+
+#: apps/improvement_plans/effectiveness.py:262
+msgid "Record at least one follow-up measurement before judging effectiveness."
+msgstr ""
+"Registre al menos una medición de seguimiento antes de juzgar la eficacia."
+
+#: apps/improvement_plans/effectiveness.py:280
+msgid "The evaluation is already approved."
+msgstr "La evaluación ya está aprobada."
+
+#: apps/improvement_plans/effectiveness.py:282
+msgid "The evaluator cannot approve their own evaluation."
+msgstr "Quien evalúa no puede aprobar su propia evaluación."
+
+#: apps/improvement_plans/effectiveness.py:369
+#, python-format
+msgid "%(count)s objectives have no approved effectiveness evaluation."
+msgstr "%(count)s objetivos no tienen evaluación de eficacia aprobada."
+
+#: apps/improvement_plans/effectiveness.py:377
+msgid "Some deliverables are not reviewed yet."
+msgstr "Algunos entregables aún no se han revisado."
+
+#: apps/improvement_plans/models.py:10 apps/quality_processes/models.py:14
+#: apps/quality_processes/models.py:366
 msgid "Self-evaluation"
 msgstr "Autoevaluación"
 
-#: apps/improvement_plans/models.py:8
+#: apps/improvement_plans/models.py:11
 msgid "High-quality accreditation"
 msgstr "Acreditación de alta calidad"
 
-#: apps/improvement_plans/models.py:9
+#: apps/improvement_plans/models.py:12
 msgid "Qualified registration"
 msgstr "Registro calificado"
 
-#: apps/improvement_plans/models.py:10
+#: apps/improvement_plans/models.py:13
 msgid "Curricular surveillance"
 msgstr "Vigilancia curricular"
 
-#: apps/improvement_plans/models.py:11
+#: apps/improvement_plans/models.py:14
 msgid "RAP/RAA evaluation"
 msgstr "Evaluación de RAP/RAA"
 
-#: apps/improvement_plans/models.py:12
+#: apps/improvement_plans/models.py:15
 msgid "Institutional indicator"
 msgstr "Indicador institucional"
 
-#: apps/improvement_plans/models.py:13 apps/indicators/models.py:24
+#: apps/improvement_plans/models.py:16 apps/indicators/models.py:32
 #: apps/organization/models.py:104 apps/organization/models.py:164
 #: apps/regulatory_framework/models.py:35
 #: apps/regulatory_framework/models.py:58
 msgid "Other"
 msgstr "Otro"
 
-#: apps/improvement_plans/models.py:18 apps/quality_processes/models.py:30
+#: apps/improvement_plans/models.py:21 apps/quality_processes/models.py:30
 msgid "Active"
 msgstr "Activo"
 
-#: apps/improvement_plans/models.py:20 apps/improvement_plans/models.py:28
-#: apps/quality_processes/models.py:39
-msgid "Cancelled"
-msgstr "Cancelado"
-
-#: apps/improvement_plans/models.py:24
+#: apps/improvement_plans/models.py:27 apps/improvement_plans/models.py:247
+#: apps/notifications/models.py:25 apps/quality_processes/models.py:814
 msgid "Pending"
 msgstr "Pendiente"
 
-#: apps/improvement_plans/models.py:25 apps/quality_processes/models.py:295
-msgid "In progress"
-msgstr "En progreso"
-
-#: apps/improvement_plans/models.py:26
+#: apps/improvement_plans/models.py:29
 msgid "Completed, awaiting verification"
 msgstr "Completada, pendiente de verificación"
 
-#: apps/improvement_plans/models.py:35
-msgid "Low"
-msgstr "Baja"
+#: apps/improvement_plans/models.py:81
+msgid "Increase"
+msgstr "Aumentar"
 
-#: apps/improvement_plans/models.py:36
-msgid "Medium"
-msgstr "Media"
+#: apps/improvement_plans/models.py:82
+msgid "Decrease"
+msgstr "Disminuir"
 
-#: apps/improvement_plans/models.py:37
-msgid "High"
-msgstr "Alta"
+#: apps/improvement_plans/models.py:83
+msgid "Maintain"
+msgstr "Mantener"
 
-#: apps/improvement_plans/services.py:36
+#: apps/improvement_plans/models.py:84
+msgid "Qualitative change"
+msgstr "Cambio cualitativo"
+
+#: apps/improvement_plans/models.py:88
+msgid "Not evaluated"
+msgstr "Sin evaluar"
+
+#: apps/improvement_plans/models.py:89
+msgid "Effective"
+msgstr "Eficaz"
+
+#: apps/improvement_plans/models.py:90
+msgid "Partially effective"
+msgstr "Parcialmente eficaz"
+
+#: apps/improvement_plans/models.py:91
+msgid "Not effective"
+msgstr "No eficaz"
+
+#: apps/improvement_plans/models.py:92
+msgid "Inconclusive"
+msgstr "No concluyente"
+
+#: apps/improvement_plans/models.py:182
+msgid "Measurements cannot be modified; record a new one."
+msgstr "Las mediciones no se pueden modificar; registre una nueva."
+
+#: apps/improvement_plans/models.py:186
+msgid "Measurements cannot be deleted."
+msgstr "Las mediciones no se pueden eliminar."
+
+#: apps/improvement_plans/models.py:190
+msgid "Continue"
+msgstr "Continuar"
+
+#: apps/improvement_plans/models.py:191
+msgid "Modify"
+msgstr "Modificar"
+
+#: apps/improvement_plans/models.py:192
+msgid "Close"
+msgstr "Cerrar"
+
+#: apps/improvement_plans/models.py:193
+msgid "Replace with a new action"
+msgstr "Reemplazar por una nueva acción"
+
+#: apps/improvement_plans/models.py:238
+msgid "An approved evaluation is immutable."
+msgstr "Una evaluación aprobada es inmutable."
+
+#: apps/improvement_plans/models.py:242
+msgid "Evaluations cannot be deleted."
+msgstr "Las evaluaciones no se pueden eliminar."
+
+#: apps/improvement_plans/models.py:246
+msgid "No deliverable"
+msgstr "Sin entregable"
+
+#: apps/improvement_plans/models.py:248 apps/quality_processes/models.py:531
+msgid "Submitted"
+msgstr "Enviado"
+
+#: apps/improvement_plans/services.py:37
 msgid "Only draft plans can be activated."
 msgstr "Solo los planes en borrador pueden activarse."
 
-#: apps/improvement_plans/services.py:38
+#: apps/improvement_plans/services.py:39
 msgid "A plan needs at least one action."
 msgstr "Un plan requiere al menos una acción."
 
-#: apps/improvement_plans/services.py:50
+#: apps/improvement_plans/services.py:51
 msgid "Progress can only be recorded on active plans."
 msgstr "El avance solo puede registrarse en planes activos."
 
-#: apps/improvement_plans/services.py:52
+#: apps/improvement_plans/services.py:53
 msgid "The action is already finished."
 msgstr "La acción ya finalizó."
 
-#: apps/improvement_plans/services.py:54
+#: apps/improvement_plans/services.py:55
 msgid "Progress must be between 0 and 100."
 msgstr "El avance debe estar entre 0 y 100."
 
-#: apps/improvement_plans/services.py:82
+#: apps/improvement_plans/services.py:83
 msgid "Only completed actions can be verified."
 msgstr "Solo las acciones completadas pueden verificarse."
 
-#: apps/improvement_plans/services.py:84
+#: apps/improvement_plans/services.py:85
 msgid "Link at least one evidence version before verifying."
 msgstr "Vincule al menos una versión de evidencia antes de verificar."
 
-#: apps/improvement_plans/services.py:99
+#: apps/improvement_plans/services.py:100
 msgid "Only active plans can be closed."
 msgstr "Solo los planes activos pueden cerrarse."
 
-#: apps/improvement_plans/services.py:102
+#: apps/improvement_plans/services.py:103
 msgid "All actions must be verified or cancelled before closing the plan."
 msgstr ""
 "Todas las acciones deben estar verificadas o canceladas antes de cerrar el "
 "plan."
 
-#: apps/improvement_plans/services.py:162
+#: apps/improvement_plans/services.py:168
 msgid "Actions cannot be added to a closed or cancelled plan."
 msgstr "No se pueden agregar acciones a un plan cerrado o cancelado."
+
+#: apps/improvement_plans/services.py:180
+msgid "The objective belongs to another plan."
+msgstr "El objetivo pertenece a otro plan."
+
+#: apps/indicators/analytics.py:124
+msgid "Choose validated or rejected."
+msgstr "Elija validado o rechazado."
+
+#: apps/indicators/analytics.py:126
+msgid "Explain what must be corrected."
+msgstr "Explique qué debe corregirse."
+
+#: apps/indicators/analytics.py:129
+msgid "The observation has no data."
+msgstr "La observación no tiene datos."
+
+#: apps/indicators/analytics.py:131
+msgid "Data cannot be validated by the person who recorded it."
+msgstr "Los datos no pueden ser validados por quien los registró."
+
+#: apps/indicators/analytics.py:151
+#, python-format
+msgid "%(field)s is not a number."
+msgstr "%(field)s no es un número."
+
+#: apps/indicators/analytics.py:166 apps/indicators/services.py:321
+msgid "Observations require a current published definition."
+msgstr "Las observaciones requieren una definición publicada vigente."
+
+#: apps/indicators/analytics.py:168
+msgid "The file is too large."
+msgstr "El archivo es demasiado grande."
+
+#: apps/indicators/analytics.py:172
+msgid "The file must be UTF-8 text."
+msgstr "El archivo debe ser texto UTF-8."
+
+#: apps/indicators/analytics.py:180
+#, python-format
+msgid "Missing columns: %(columns)s."
+msgstr "Faltan columnas: %(columns)s."
+
+#: apps/indicators/analytics.py:193
+msgid "The file has too many rows."
+msgstr "El archivo tiene demasiadas filas."
+
+#: apps/indicators/analytics.py:198
+msgid "The period is empty."
+msgstr "El periodo está vacío."
+
+#: apps/indicators/analytics.py:201
+msgid "Unknown unit or outside the indicator scope."
+msgstr "Unidad desconocida o fuera del alcance del indicador."
+
+#: apps/indicators/analytics.py:203
+msgid "You cannot record data for this unit."
+msgstr "No puede registrar datos para esta unidad."
+
+#: apps/indicators/analytics.py:213
+msgid "The source is empty."
+msgstr "La fuente está vacía."
+
+#: apps/indicators/analytics.py:221
+msgid "Duplicate period and unit in the file."
+msgstr "Periodo y unidad duplicados en el archivo."
+
+#: apps/indicators/analytics.py:231
+msgid "An observation already exists for this period and unit."
+msgstr "Ya existe una observación para este periodo y unidad."
+
+#: apps/indicators/analytics.py:233
+msgid "The existing observation belongs to another definition version."
+msgstr "La observación existente pertenece a otra versión de la definición."
+
+#: apps/indicators/analytics.py:235
+msgid "There is no observation to revise for this period and unit."
+msgstr "No hay observación para revisar en este periodo y unidad."
+
+#: apps/indicators/analytics.py:274
+msgid "Only the person who uploaded the file can apply it."
+msgstr "Solo quien cargó el archivo puede aplicarlo."
+
+#: apps/indicators/analytics.py:276 apps/indicators/analytics.py:326
+msgid "The import was already applied or discarded."
+msgstr "La importación ya se aplicó o se descartó."
+
+#: apps/indicators/analytics.py:278
+msgid "Fix the errors in the file and upload it again."
+msgstr "Corrija los errores del archivo y cárguelo de nuevo."
+
+#: apps/indicators/analytics.py:280
+msgid "The file has no rows."
+msgstr "El archivo no tiene filas."
+
+#: apps/indicators/analytics.py:324
+msgid "Only the person who uploaded the file can discard it."
+msgstr "Solo quien cargó el archivo puede descartarlo."
 
 #: apps/indicators/models.py:10
 msgid "Count"
@@ -577,136 +1124,188 @@ msgstr "Razón"
 msgid "Currency"
 msgstr "Moneda"
 
-#: apps/indicators/models.py:19
+#: apps/indicators/models.py:16
+msgid "Qualitative"
+msgstr "Cualitativo"
+
+#: apps/indicators/models.py:20
+msgid "Higher is better"
+msgstr "Mayor es mejor"
+
+#: apps/indicators/models.py:21
+msgid "Lower is better"
+msgstr "Menor es mejor"
+
+#: apps/indicators/models.py:22
+msgid "Within a target range"
+msgstr "Dentro de un rango meta"
+
+#: apps/indicators/models.py:23 apps/quality_processes/models.py:309
+msgid "Not applicable"
+msgstr "No aplica"
+
+#: apps/indicators/models.py:27
 msgid "Monthly"
 msgstr "Mensual"
 
-#: apps/indicators/models.py:20
+#: apps/indicators/models.py:28
 msgid "Quarterly"
 msgstr "Trimestral"
 
-#: apps/indicators/models.py:21
+#: apps/indicators/models.py:29
 msgid "Semester"
 msgstr "Semestral"
 
-#: apps/indicators/models.py:22
+#: apps/indicators/models.py:30
 msgid "Annual"
 msgstr "Anual"
 
-#: apps/indicators/models.py:23
+#: apps/indicators/models.py:31
 msgid "Event-based"
 msgstr "Por evento"
 
-#: apps/indicators/models.py:30
+#: apps/indicators/models.py:38 apps/master_tables/models.py:19
 msgid "Retired"
 msgstr "Retirado"
 
-#: apps/indicators/models.py:100 apps/indicators/serializers.py:100
-#: apps/indicators/services.py:300
+#: apps/indicators/models.py:65
+msgid "Dimensions the data can be broken down by."
+msgstr "Dimensiones por las que se pueden desagregar los datos."
+
+#: apps/indicators/models.py:71
+msgid "Factors, characteristics or aspects the indicator informs."
+msgstr "Factores, características o aspectos que el indicador informa."
+
+#: apps/indicators/models.py:129 apps/indicators/serializers.py:110
+#: apps/indicators/services.py:332
 msgid "The responsible unit is inactive."
 msgstr "La unidad responsable está inactiva."
 
-#: apps/indicators/models.py:109 apps/indicators/serializers.py:92
+#: apps/indicators/models.py:138 apps/indicators/serializers.py:102
 msgid "Calculated indicators must define their numerator and denominator."
 msgstr ""
 "Los indicadores calculados deben definir su numerador y su denominador."
 
-#: apps/indicators/models.py:122
+#: apps/indicators/models.py:151
 msgid "Published or retired definitions cannot be edited."
 msgstr "Las definiciones publicadas o retiradas no se pueden editar."
 
-#: apps/indicators/models.py:153
+#: apps/indicators/models.py:182
 msgid "An observation cannot be overwritten; add a revision."
 msgstr "No se puede sobrescribir una observación; agregue una revisión."
 
-#: apps/indicators/models.py:157
+#: apps/indicators/models.py:186
 msgid "Indicator observations cannot be deleted."
 msgstr "No se pueden eliminar las observaciones de indicadores."
 
-#: apps/indicators/models.py:195
+#: apps/indicators/models.py:229
 msgid "Observation revisions cannot be modified."
 msgstr "No se pueden modificar las revisiones de observaciones."
 
-#: apps/indicators/models.py:199
+#: apps/indicators/models.py:233
 msgid "Observation revisions cannot be deleted."
 msgstr "No se pueden eliminar las revisiones de observaciones."
 
-#: apps/indicators/serializers.py:175 apps/indicators/services.py:291
+#: apps/indicators/models.py:237
+msgid "Validated"
+msgstr "Validado"
+
+#: apps/indicators/models.py:238
+msgid "Rejected (needs correction)"
+msgstr "Rechazado (requiere corrección)"
+
+#: apps/indicators/models.py:267
+msgid "Preview"
+msgstr "Vista previa"
+
+#: apps/indicators/models.py:268 apps/regulatory_framework/models.py:663
+msgid "Applied"
+msgstr "Aplicada"
+
+#: apps/indicators/models.py:269
+msgid "Discarded"
+msgstr "Descartada"
+
+#: apps/indicators/serializers.py:197 apps/indicators/services.py:323
 msgid "Enter the period this observation represents."
 msgstr "Ingrese el periodo que representa esta observación."
 
-#: apps/indicators/serializers.py:180 apps/indicators/services.py:249
+#: apps/indicators/serializers.py:202 apps/indicators/services.py:280
 msgid "Describe the source of this observation."
 msgstr "Describa la fuente de esta observación."
 
-#: apps/indicators/serializers.py:192
+#: apps/indicators/serializers.py:215
 msgid "Describe the source for this revision."
 msgstr "Describa la fuente de esta revisión."
 
-#: apps/indicators/serializers.py:201 apps/indicators/services.py:107
+#: apps/indicators/serializers.py:224 apps/indicators/services.py:122
 msgid "Explain why a new version is needed."
 msgstr "Explique por qué se necesita una nueva versión."
 
-#: apps/indicators/services.py:60
+#: apps/indicators/services.py:64
 msgid "Only draft indicator definitions can be edited."
 msgstr "Solo se pueden editar definiciones de indicadores en borrador."
 
-#: apps/indicators/services.py:105
+#: apps/indicators/services.py:120
 msgid "A new version can only start from the current published version."
 msgstr "Una nueva versión solo puede partir de la versión publicada vigente."
 
-#: apps/indicators/services.py:110
+#: apps/indicators/services.py:125
 msgid ""
 "A draft version already exists for this indicator; edit or retire it first."
 msgstr ""
 "Ya existe una versión en borrador de este indicador; edítela o retírela "
 "primero."
 
-#: apps/indicators/services.py:152
+#: apps/indicators/services.py:177
 msgid "Only a draft indicator definition can be published."
 msgstr "Solo se puede publicar una definición de indicador en borrador."
 
-#: apps/indicators/services.py:162
+#: apps/indicators/services.py:187
 msgid "A new version must start after the current version."
 msgstr "Una nueva versión debe iniciar después de la versión vigente."
 
-#: apps/indicators/services.py:192
+#: apps/indicators/services.py:217
 msgid "Only the current published definition can be retired."
 msgstr "Solo se puede retirar la definición publicada vigente."
 
-#: apps/indicators/services.py:216
+#: apps/indicators/services.py:238
+msgid "Describe the qualitative result."
+msgstr "Describa el resultado cualitativo."
+
+#: apps/indicators/services.py:240
+msgid "A qualitative indicator has no numeric value."
+msgstr "Un indicador cualitativo no tiene valor numérico."
+
+#: apps/indicators/services.py:247
 msgid "Enter numerator and denominator, not a value."
 msgstr "Ingrese el numerador y el denominador, no un valor directo."
 
-#: apps/indicators/services.py:219
+#: apps/indicators/services.py:250
 msgid "This measurement needs both numerator and denominator."
 msgstr "Esta medición requiere numerador y denominador."
 
-#: apps/indicators/services.py:222
+#: apps/indicators/services.py:253
 msgid "The denominator must be greater than zero."
 msgstr "El denominador debe ser mayor que cero."
 
-#: apps/indicators/services.py:229
+#: apps/indicators/services.py:260
 msgid "Enter a value for this measurement type."
 msgstr "Ingrese un valor para este tipo de medición."
 
-#: apps/indicators/services.py:232
+#: apps/indicators/services.py:263
 msgid "This measurement type accepts a direct value only."
 msgstr "Este tipo de medición solo acepta un valor directo."
 
-#: apps/indicators/services.py:235
+#: apps/indicators/services.py:266
 msgid "A count cannot be negative."
 msgstr "Un conteo no puede ser negativo."
 
-#: apps/indicators/services.py:289
-msgid "Observations require a current published definition."
-msgstr "Las observaciones requieren una definición publicada vigente."
-
-#: apps/indicators/services.py:298
+#: apps/indicators/services.py:330
 msgid "The unit is outside the indicator scope."
 msgstr "La unidad está fuera del alcance del indicador."
 
-#: apps/indicators/services.py:312
+#: apps/indicators/services.py:344
 msgid "An observation already exists for this definition, period and unit."
 msgstr "Ya existe una observación para esta definición, periodo y unidad."
 
@@ -770,6 +1369,145 @@ msgstr "La versión de destino ya tiene resultados."
 msgid "This parameter is required."
 msgstr "Este parámetro es obligatorio."
 
+#: apps/master_tables/models.py:29
+msgid "Regulatory or institutional source of the format (pending validation)."
+msgstr ""
+"Fuente normativa o institucional del formato (pendiente de validación)."
+
+#: apps/master_tables/models.py:62 apps/master_tables/views.py:169
+msgid "A published format cannot change; create a new version."
+msgstr "Un formato publicado no puede cambiar; cree una nueva versión."
+
+#: apps/master_tables/models.py:66
+msgid "Text"
+msgstr "Texto"
+
+#: apps/master_tables/models.py:67
+msgid "Integer"
+msgstr "Entero"
+
+#: apps/master_tables/models.py:68
+msgid "Decimal"
+msgstr "Decimal"
+
+#: apps/master_tables/models.py:69 apps/surveys/models.py:137
+msgid "Date"
+msgstr "Fecha"
+
+#: apps/master_tables/models.py:70
+msgid "Yes/No"
+msgstr "Sí/No"
+
+#: apps/master_tables/models.py:71
+msgid "Choice"
+msgstr "Lista de opciones"
+
+#: apps/master_tables/models.py:84
+msgid "Key columns identify a row; their combination is unique."
+msgstr "Las columnas clave identifican una fila; su combinación es única."
+
+#: apps/master_tables/models.py:167 apps/master_tables/services.py:185
+#: apps/master_tables/views.py:247
+msgid "Only draft tables can change."
+msgstr "Solo los cuadros en borrador pueden cambiar."
+
+#: apps/master_tables/services.py:39
+msgid "Only draft formats can be published."
+msgstr "Solo se pueden publicar formatos en borrador."
+
+#: apps/master_tables/services.py:42
+msgid "Define at least one column."
+msgstr "Defina al menos una columna."
+
+#: apps/master_tables/services.py:45
+#, python-format
+msgid "%(col)s needs its list of choices."
+msgstr "%(col)s necesita su lista de opciones."
+
+#: apps/master_tables/services.py:63 apps/surveys/services.py:82
+msgid "A draft version already exists."
+msgstr "Ya existe una versión en borrador."
+
+#: apps/master_tables/services.py:95
+msgid "Required."
+msgstr "Obligatorio."
+
+#: apps/master_tables/services.py:107
+msgid "Not a valid date (YYYY-MM-DD)."
+msgstr "No es una fecha válida (AAAA-MM-DD)."
+
+#: apps/master_tables/services.py:114
+msgid "Use yes or no."
+msgstr "Use sí o no."
+
+#: apps/master_tables/services.py:117
+msgid "Not one of the allowed values."
+msgstr "No es uno de los valores permitidos."
+
+#: apps/master_tables/services.py:122
+msgid "Not a valid number."
+msgstr "No es un número válido."
+
+#: apps/master_tables/services.py:124
+msgid "Below the minimum allowed."
+msgstr "Por debajo del mínimo permitido."
+
+#: apps/master_tables/services.py:126
+msgid "Above the maximum allowed."
+msgstr "Por encima del máximo permitido."
+
+#: apps/master_tables/services.py:148
+#, python-format
+msgid "Unknown columns: %(cols)s."
+msgstr "Columnas desconocidas: %(cols)s."
+
+#: apps/master_tables/services.py:152
+#, python-format
+msgid "Duplicates row %(row)s."
+msgstr "Duplica la fila %(row)s."
+
+#: apps/master_tables/services.py:166
+msgid "Use a published format."
+msgstr "Use un formato publicado."
+
+#: apps/master_tables/services.py:168
+msgid "The unit is outside the format's scope."
+msgstr "La unidad está fuera del alcance del formato."
+
+#: apps/master_tables/services.py:231
+msgid "Only drafts can be submitted."
+msgstr "Solo se pueden enviar borradores."
+
+#: apps/master_tables/services.py:234
+msgid "The table has no rows."
+msgstr "El cuadro no tiene filas."
+
+#: apps/master_tables/services.py:237
+#, python-format
+msgid "%(count)s rows have problems; fix them first."
+msgstr "%(count)s filas tienen problemas; corríjalas primero."
+
+#: apps/master_tables/services.py:253
+msgid "Only submitted tables can be reviewed."
+msgstr "Solo se pueden revisar cuadros enviados."
+
+#: apps/master_tables/services.py:255
+msgid "The table cannot be approved by whoever submitted it."
+msgstr "El cuadro no puede ser aprobado por quien lo envió."
+
+#: apps/master_tables/services.py:257
+#: apps/quality_processes/judgment_services.py:622
+msgid "Explain what must change."
+msgstr "Explique qué debe cambiar."
+
+#: apps/master_tables/views.py:58
+msgid "Expected a list of texts."
+msgstr "Se esperaba una lista de textos."
+
+#: apps/master_tables/views.py:245
+msgid "Only the notes can be edited."
+msgstr "Solo se pueden editar las notas."
+
 #: apps/module_registry/services.py:28 apps/module_registry/services.py:44
 msgid "Unknown module."
 msgstr "Módulo desconocido."
@@ -787,6 +1525,66 @@ msgstr "Los módulos fundamentales no pueden desactivarse."
 #, python-format
 msgid "Modules that depend on it are still enabled: %(modules)s."
 msgstr "Aún hay módulos activos que dependen de él: %(modules)s."
+
+#: apps/notifications/models.py:10
+msgid "Assignment"
+msgstr "Asignación"
+
+#: apps/notifications/models.py:11
+msgid "Upcoming deadline"
+msgstr "Vencimiento próximo"
+
+#: apps/notifications/models.py:12
+msgid "Overdue work"
+msgstr "Trabajo vencido"
+
+#: apps/notifications/models.py:13
+msgid "Evidence request"
+msgstr "Solicitud de evidencia"
+
+#: apps/notifications/models.py:14
+msgid "Review request"
+msgstr "Solicitud de revisión"
+
+#: apps/notifications/models.py:15
+msgid "Approval request"
+msgstr "Solicitud de aprobación"
+
+#: apps/notifications/models.py:16
+msgid "Deliberation invitation"
+msgstr "Invitación a deliberación"
+
+#: apps/notifications/models.py:17
+msgid "Meeting"
+msgstr "Reunión"
+
+#: apps/notifications/models.py:18
+msgid "Improvement follow-up"
+msgstr "Seguimiento de mejoramiento"
+
+#: apps/notifications/models.py:19
+msgid "Process transition"
+msgstr "Cambio de etapa del proceso"
+
+#: apps/notifications/models.py:20
+msgid "Survey"
+msgstr "Encuesta"
+
+#: apps/notifications/models.py:24
+msgid "Not requested"
+msgstr "No solicitado"
+
+#: apps/notifications/models.py:26 apps/surveys/models.py:207
+msgid "Sent"
+msgstr "Enviado"
+
+#: apps/notifications/models.py:27
+msgid "Failed"
+msgstr "Fallido"
+
+#: apps/notifications/models.py:37
+msgid "Application path."
+msgstr "Ruta en la aplicación."
 
 #: apps/organization/models.py:98
 msgid "Teacher"
@@ -990,6 +1788,272 @@ msgstr "El logo debe ser una imagen PNG o JPEG."
 msgid "An inactive period cannot be the current one."
 msgstr "Un periodo inactivo no puede ser el actual."
 
+#: apps/quality_processes/activity_services.py:49
+msgid "The parent activity belongs to another process."
+msgstr "La actividad padre pertenece a otro proceso."
+
+#: apps/quality_processes/activity_services.py:51
+#: apps/quality_processes/judgment_services.py:168
+#: apps/quality_processes/serializers.py:257
+msgid "The requirement belongs to another process."
+msgstr "El requisito pertenece a otro proceso."
+
+#: apps/quality_processes/activity_services.py:54
+msgid "Dependencies must be in the same process."
+msgstr "Las dependencias deben estar en el mismo proceso."
+
+#: apps/quality_processes/activity_services.py:56
+msgid "An activity cannot depend on itself."
+msgstr "Una actividad no puede depender de sí misma."
+
+#: apps/quality_processes/activity_services.py:64
+msgid "The dependencies would form a cycle."
+msgstr "Las dependencias formarían un ciclo."
+
+#: apps/quality_processes/activity_services.py:89
+#: apps/quality_processes/activity_services.py:127
+#: apps/quality_processes/activity_services.py:183
+#: apps/quality_processes/judgment_services.py:157
+#: apps/quality_processes/judgment_services.py:358
+#: apps/quality_processes/judgment_services.py:548
+#: apps/quality_processes/judgment_services.py:564
+#: apps/quality_processes/judgment_services.py:639
+#: apps/quality_processes/services.py:228
+#: apps/quality_processes/services.py:256
+#: apps/quality_processes/services.py:371
+msgid "The process can no longer change."
+msgstr "El proceso ya no puede cambiar."
+
+#: apps/quality_processes/activity_services.py:129
+msgid "Finished activities cannot be replanned."
+msgstr "Las actividades terminadas no se pueden replanificar."
+
+#: apps/quality_processes/activity_services.py:186
+msgid "The activity is already finished."
+msgstr "La actividad ya terminó."
+
+#: apps/quality_processes/activity_services.py:195
+#, python-format
+msgid "Finish the activities it depends on first: %(names)s."
+msgstr "Termine primero las actividades de las que depende: %(names)s."
+
+#: apps/quality_processes/activity_services.py:200
+msgid "Explain what blocks the activity."
+msgstr "Explique qué bloquea la actividad."
+
+#: apps/quality_processes/activity_services.py:214
+msgid "Attach the deliverable (an evidence version)."
+msgstr "Adjunte el entregable (una versión de evidencia)."
+
+#: apps/quality_processes/activity_services.py:228
+msgid "A reviewer must accept the deliverable."
+msgstr "Un revisor debe aceptar el entregable."
+
+#: apps/quality_processes/activity_services.py:230
+msgid "You cannot approve your own deliverable."
+msgstr "No puede aprobar su propio entregable."
+
+#: apps/quality_processes/activity_services.py:235
+msgid "Explain what must change in the deliverable."
+msgstr "Explique qué debe cambiar en el entregable."
+
+#: apps/quality_processes/activity_services.py:267
+msgid "Write the comment."
+msgstr "Escriba el comentario."
+
+#: apps/quality_processes/judgment_services.py:113
+msgid "The process has no evaluation model; record a qualitative level."
+msgstr ""
+"El proceso no tiene modelo de evaluación; registre un nivel cualitativo."
+
+#: apps/quality_processes/judgment_services.py:126
+#, python-format
+msgid "The value must be between %(min)s and %(max)s."
+msgstr "El valor debe estar entre %(min)s y %(max)s."
+
+#: apps/quality_processes/judgment_services.py:136
+msgid ""
+"Your account is not linked to an institutional person; ask an administrator."
+msgstr ""
+"Su cuenta no está vinculada a una persona de la institución; solicítelo a un "
+"administrador."
+
+#: apps/quality_processes/judgment_services.py:162
+msgid "Add the person as an evaluator, member or reviewer of the process."
+msgstr "Agregue a la persona como evaluador, miembro o revisor del proceso."
+
+#: apps/quality_processes/judgment_services.py:216
+msgid "Only participants of the process can assess it."
+msgstr "Solo los participantes del proceso pueden valorarlo."
+
+#: apps/quality_processes/judgment_services.py:223
+msgid "You are not assigned to assess this requirement."
+msgstr "No tiene asignada la valoración de este requisito."
+
+#: apps/quality_processes/judgment_services.py:240
+msgid ""
+"Individual assessments are recorded during evidence collection and "
+"evaluation."
+msgstr ""
+"Las valoraciones individuales se registran durante la recolección de "
+"evidencias y la evaluación."
+
+#: apps/quality_processes/judgment_services.py:259
+msgid ""
+"The assessment was submitted; it can change only if a revision is requested."
+msgstr ""
+"La valoración fue enviada; solo puede cambiar si se solicita una revisión."
+
+#: apps/quality_processes/judgment_services.py:283
+#: apps/quality_processes/judgment_views.py:126
+msgid "Only the author can change an individual assessment."
+msgstr "Solo su autor puede cambiar una valoración individual."
+
+#: apps/quality_processes/judgment_services.py:292
+#: apps/quality_processes/judgment_services.py:336
+msgid "The process no longer accepts assessments."
+msgstr "El proceso ya no admite valoraciones."
+
+#: apps/quality_processes/judgment_services.py:294
+msgid "Only drafts or assessments under revision can be submitted."
+msgstr "Solo se pueden enviar borradores o valoraciones en revisión."
+
+#: apps/quality_processes/judgment_services.py:297
+msgid "Write the argument that supports your valuation."
+msgstr "Escriba el argumento que sustenta su valoración."
+
+#: apps/quality_processes/judgment_services.py:299
+msgid "Record a value or a qualitative level."
+msgstr "Registre un valor o un nivel cualitativo."
+
+#: apps/quality_processes/judgment_services.py:334
+msgid "You cannot review your own assessment."
+msgstr "No puede revisar su propia valoración."
+
+#: apps/quality_processes/judgment_services.py:339
+msgid "Only submitted assessments can be returned."
+msgstr "Solo se pueden devolver valoraciones enviadas."
+
+#: apps/quality_processes/judgment_services.py:341
+msgid "Explain what must be revised."
+msgstr "Explique qué debe revisarse."
+
+#: apps/quality_processes/judgment_services.py:360
+msgid "The assessment is already withdrawn."
+msgstr "La valoración ya fue retirada."
+
+#: apps/quality_processes/judgment_services.py:414
+msgid "Deliberations take place during evaluation, consolidation or review."
+msgstr ""
+"Las deliberaciones se realizan durante la evaluación, la consolidación o la "
+"revisión."
+
+#: apps/quality_processes/judgment_services.py:419
+msgid "This requirement already has an open deliberation."
+msgstr "Este requisito ya tiene una deliberación abierta."
+
+#: apps/quality_processes/judgment_services.py:431
+msgid "Only members of the deliberating committee can take part."
+msgstr "Solo los miembros del comité que delibera pueden participar."
+
+#: apps/quality_processes/judgment_services.py:435
+msgid "Only participants of the process can take part."
+msgstr "Solo los participantes del proceso pueden participar."
+
+#: apps/quality_processes/judgment_services.py:454
+msgid "The deliberation is closed."
+msgstr "La deliberación está cerrada."
+
+#: apps/quality_processes/judgment_services.py:456
+msgid "Choose a valid kind of contribution."
+msgstr "Elija un tipo de intervención válido."
+
+#: apps/quality_processes/judgment_services.py:458
+msgid "Write the contribution."
+msgstr "Escriba la intervención."
+
+#: apps/quality_processes/judgment_services.py:460
+msgid "Only proposals carry a value."
+msgstr "Solo las propuestas llevan un valor."
+
+#: apps/quality_processes/judgment_services.py:495
+msgid "The deliberation is already closed."
+msgstr "La deliberación ya está cerrada."
+
+#: apps/quality_processes/judgment_services.py:497
+msgid "Record the kind of agreement reached."
+msgstr "Registre el tipo de acuerdo alcanzado."
+
+#: apps/quality_processes/judgment_services.py:500
+msgid "Record the conclusion reached."
+msgstr "Registre la conclusión alcanzada."
+
+#: apps/quality_processes/judgment_services.py:503
+msgid "Summarize the dissenting positions."
+msgstr "Resuma las posiciones disidentes."
+
+#: apps/quality_processes/judgment_services.py:505
+msgid "A decision with recorded dissent is not unanimous."
+msgstr "Una decisión con disenso registrado no es unánime."
+
+#: apps/quality_processes/judgment_services.py:530
+msgid "The deliberation is about another requirement."
+msgstr "La deliberación trata sobre otro requisito."
+
+#: apps/quality_processes/judgment_services.py:552
+msgid "Judgments are drafted during evaluation, consolidation or review."
+msgstr ""
+"Los juicios se redactan durante la evaluación, la consolidación o la "
+"revisión."
+
+#: apps/quality_processes/judgment_services.py:557
+msgid "An approved judgment exists; register a correction instead."
+msgstr "Ya existe un juicio aprobado; registre una corrección."
+
+#: apps/quality_processes/judgment_services.py:562
+msgid "The judgment is in review; return it to draft to edit it."
+msgstr "El juicio está en revisión; devuélvalo a borrador para editarlo."
+
+#: apps/quality_processes/judgment_services.py:595
+msgid "Only draft judgments can be sent to review."
+msgstr "Solo los juicios en borrador pueden enviarse a revisión."
+
+#: apps/quality_processes/judgment_services.py:598
+msgid "Write the academic justification."
+msgstr "Escriba la justificación académica."
+
+#: apps/quality_processes/judgment_services.py:600
+msgid "Record the judgment: a value or a qualitative level."
+msgstr "Registre el juicio: un valor o un nivel cualitativo."
+
+#: apps/quality_processes/judgment_services.py:603
+msgid "Link the deliberation that supports the judgment."
+msgstr "Vincule la deliberación que sustenta el juicio."
+
+#: apps/quality_processes/judgment_services.py:605
+msgid "Close the deliberation first."
+msgstr "Cierre primero la deliberación."
+
+#: apps/quality_processes/judgment_services.py:620
+msgid "Only judgments in review can be returned."
+msgstr "Solo se pueden devolver juicios en revisión."
+
+#: apps/quality_processes/judgment_services.py:637
+msgid "Only judgments in review can be approved."
+msgstr "Solo se pueden aprobar juicios en revisión."
+
+#: apps/quality_processes/judgment_services.py:670
+msgid "Only approved judgments can be corrected."
+msgstr "Solo se pueden corregir juicios aprobados."
+
+#: apps/quality_processes/judgment_services.py:672
+msgid "Explain why the judgment must be corrected."
+msgstr "Explique por qué debe corregirse el juicio."
+
+#: apps/quality_processes/judgment_services.py:677
+msgid "A correction is already in progress."
+msgstr "Ya hay una corrección en curso."
+
 #: apps/quality_processes/models.py:15
 msgid "High-quality accreditation (CNA)"
 msgstr "Acreditación en alta calidad (CNA)"
@@ -1025,10 +2089,6 @@ msgstr "Consolidación"
 #: apps/quality_processes/models.py:34
 msgid "Review"
 msgstr "Revisión"
-
-#: apps/quality_processes/models.py:35
-msgid "Approved"
-msgstr "Aprobado"
 
 #: apps/quality_processes/models.py:36
 msgid "Submitted (external procedure)"
@@ -1068,275 +2128,518 @@ msgstr ""
 msgid "The pinned version is not published or the answer was provisional."
 msgstr "La versión fijada no está publicada o la respuesta fue provisional."
 
-#: apps/quality_processes/models.py:135
+#: apps/quality_processes/models.py:134
+msgid ""
+"Depth of the requirement tree (0 = top level) at which an approved formal "
+"judgment is required before review. Empty: judgments are optional. An "
+"institutional decision."
+msgstr ""
+"Nivel del árbol de requisitos (0 = nivel superior) en el que se exige un "
+"juicio formal aprobado antes de la revisión. Vacío: los juicios son "
+"opcionales. Es una decisión institucional."
+
+#: apps/quality_processes/models.py:140
+msgid "Data cutoff date for the evaluation."
+msgstr "Fecha de corte de la información para la evaluación."
+
+#: apps/quality_processes/models.py:147
 msgid "external filing reference"
 msgstr "número de radicado"
 
-#: apps/quality_processes/models.py:187
+#: apps/quality_processes/models.py:199
 msgid "Continues a previous process"
 msgstr "Continúa un proceso anterior"
 
-#: apps/quality_processes/models.py:188
+#: apps/quality_processes/models.py:200
 msgid "Prepares a renewal"
 msgstr "Prepara una renovación"
 
-#: apps/quality_processes/models.py:189
+#: apps/quality_processes/models.py:201
 msgid "Uses as reference"
 msgstr "Usa como referencia"
 
-#: apps/quality_processes/models.py:245
+#: apps/quality_processes/models.py:257
 #, python-format
 msgid "The process is %(status)s; its content can no longer change."
 msgstr ""
 "El proceso está en estado %(status)s; su contenido ya no puede cambiar."
 
-#: apps/quality_processes/models.py:251
+#: apps/quality_processes/models.py:263
 msgid "Coordinator"
 msgstr "Coordinación"
 
-#: apps/quality_processes/models.py:252
+#: apps/quality_processes/models.py:264
 msgid "Committee member"
 msgstr "Integrante del comité"
 
-#: apps/quality_processes/models.py:253
+#: apps/quality_processes/models.py:265
 msgid "Evaluator"
 msgstr "Evaluador"
 
-#: apps/quality_processes/models.py:254
+#: apps/quality_processes/models.py:266
 msgid "Reviewer"
 msgstr "Revisor"
 
-#: apps/quality_processes/models.py:255
+#: apps/quality_processes/models.py:267
 msgid "Informant (students, graduates, employers…)"
 msgstr "Informante (estudiantes, egresados, empleadores…)"
 
-#: apps/quality_processes/models.py:256
+#: apps/quality_processes/models.py:268
 msgid "External peer"
 msgstr "Par externo"
 
-#: apps/quality_processes/models.py:294
-msgid "Not started"
-msgstr "Sin iniciar"
-
-#: apps/quality_processes/models.py:296
+#: apps/quality_processes/models.py:308
 msgid "Ready"
 msgstr "Listo"
 
-#: apps/quality_processes/models.py:297
-msgid "Not applicable"
-msgstr "No aplica"
-
-#: apps/quality_processes/models.py:347
+#: apps/quality_processes/models.py:359
 msgid "Strength"
 msgstr "Fortaleza"
 
-#: apps/quality_processes/models.py:348
+#: apps/quality_processes/models.py:360
 msgid "Weakness / improvement opportunity"
 msgstr "Debilidad / oportunidad de mejora"
 
-#: apps/quality_processes/models.py:349
+#: apps/quality_processes/models.py:361
 msgid "External recommendation"
 msgstr "Recomendación externa"
 
-#: apps/quality_processes/models.py:350
+#: apps/quality_processes/models.py:362 apps/quality_processes/models.py:681
 msgid "Observation"
 msgstr "Observación"
 
-#: apps/quality_processes/models.py:355
+#: apps/quality_processes/models.py:367
 msgid "Peer visit"
 msgstr "Visita de pares"
 
-#: apps/quality_processes/models.py:356
+#: apps/quality_processes/models.py:368
 msgid "External decision"
 msgstr "Decisión externa"
 
-#: apps/quality_processes/models.py:402
+#: apps/quality_processes/models.py:414
 msgid "Granted"
 msgstr "Otorgado"
 
-#: apps/quality_processes/models.py:403
+#: apps/quality_processes/models.py:415
 msgid "Renewed"
 msgstr "Renovado"
 
-#: apps/quality_processes/models.py:404
+#: apps/quality_processes/models.py:416
 msgid "Denied"
 msgstr "Negado"
 
-#: apps/quality_processes/models.py:405
+#: apps/quality_processes/models.py:417
 msgid "Other (see notes)"
 msgstr "Otro (ver notas)"
 
-#: apps/quality_processes/serializers.py:223
+#: apps/quality_processes/models.py:463
+msgid "Activation"
+msgstr "Activación"
+
+#: apps/quality_processes/models.py:464
+msgid "Approval"
+msgstr "Aprobación"
+
+#: apps/quality_processes/models.py:465
+msgid "Authorized correction"
+msgstr "Corrección autorizada"
+
+#: apps/quality_processes/models.py:482
+msgid "Snapshots cannot be modified."
+msgstr "Las instantáneas no se pueden modificar."
+
+#: apps/quality_processes/models.py:486
+msgid "Snapshots cannot be deleted."
+msgstr "Las instantáneas no se pueden eliminar."
+
+#: apps/quality_processes/models.py:532
+msgid "Revision requested"
+msgstr "Revisión solicitada"
+
+#: apps/quality_processes/models.py:533
+msgid "Withdrawn"
+msgstr "Retirada"
+
+#: apps/quality_processes/models.py:623
+msgid "Unanimous"
+msgstr "Unanimidad"
+
+#: apps/quality_processes/models.py:624
+msgid "Consensus"
+msgstr "Consenso"
+
+#: apps/quality_processes/models.py:625
+msgid "Majority (with dissent recorded)"
+msgstr "Mayoría (con disenso registrado)"
+
+#: apps/quality_processes/models.py:626
+msgid "No agreement (escalated)"
+msgstr "Sin acuerdo (escalado)"
+
+#: apps/quality_processes/models.py:682
+msgid "Objection / disagreement"
+msgstr "Objeción / desacuerdo"
+
+#: apps/quality_processes/models.py:683
+msgid "Request for additional evidence"
+msgstr "Solicitud de evidencia adicional"
+
+#: apps/quality_processes/models.py:684
+msgid "Proposed resolution"
+msgstr "Propuesta de decisión"
+
+#: apps/quality_processes/models.py:685
+msgid "Dissenting opinion"
+msgstr "Opinión disidente"
+
+#: apps/quality_processes/models.py:703
+msgid "Deliberation entries cannot be modified."
+msgstr "Las intervenciones de la deliberación no se pueden modificar."
+
+#: apps/quality_processes/models.py:707
+msgid "Deliberation entries cannot be deleted."
+msgstr "Las intervenciones de la deliberación no se pueden eliminar."
+
+#: apps/quality_processes/models.py:712 apps/regulatory_framework/models.py:63
+msgid "In review"
+msgstr "En revisión"
+
+#: apps/quality_processes/models.py:714
+msgid "Superseded by a correction"
+msgstr "Reemplazado por una corrección"
+
+#: apps/quality_processes/models.py:797
+msgid "An approved judgment is immutable."
+msgstr "Un juicio aprobado es inmutable."
+
+#: apps/quality_processes/models.py:801
+msgid "Judgments cannot be deleted."
+msgstr "Los juicios no se pueden eliminar."
+
+#: apps/quality_processes/models.py:808
+msgid "Task"
+msgstr "Tarea"
+
+#: apps/quality_processes/models.py:809
+msgid "Milestone"
+msgstr "Hito"
+
+#: apps/quality_processes/models.py:810
+msgid "Deliverable"
+msgstr "Entregable"
+
+#: apps/quality_processes/models.py:816
+msgid "Blocked"
+msgstr "Bloqueada"
+
+#: apps/quality_processes/models.py:817
+msgid "Awaiting review"
+msgstr "En espera de revisión"
+
+#: apps/quality_processes/models.py:875
+msgid "Where the activity comes from (e.g. a meeting commitment)."
+msgstr "Origen de la actividad (p. ej., un compromiso de reunión)."
+
+#: apps/quality_processes/models.py:925
+msgid "Comments cannot be modified."
+msgstr "Los comentarios no se pueden modificar."
+
+#: apps/quality_processes/models.py:929
+msgid "Comments cannot be deleted."
+msgstr "Los comentarios no se pueden eliminar."
+
+#: apps/quality_processes/reports.py:54
+msgid "Requirements"
+msgstr "Requisitos"
+
+#: apps/quality_processes/reports.py:56
+msgid "Code"
+msgstr "Código"
+
+#: apps/quality_processes/reports.py:57
+msgid "Name"
+msgstr "Nombre"
+
+#: apps/quality_processes/reports.py:58 apps/quality_processes/reports.py:119
+msgid "Status"
+msgstr "Estado"
+
+#: apps/quality_processes/reports.py:59
+msgid "Evidence"
+msgstr "Evidencias"
+
+#: apps/quality_processes/reports.py:60
+msgid "Judgment value"
+msgstr "Valor del juicio"
+
+#: apps/quality_processes/reports.py:61
+msgid "Judgment level"
+msgstr "Nivel del juicio"
+
+#: apps/quality_processes/reports.py:62
+msgid "Justification"
+msgstr "Justificación"
+
+#: apps/quality_processes/reports.py:78
+msgid "Findings"
+msgstr "Hallazgos"
+
+#: apps/quality_processes/reports.py:79 apps/quality_processes/reports.py:119
+msgid "Kind"
+msgstr "Tipo"
+
+#: apps/quality_processes/reports.py:79
+msgid "Requirement"
+msgstr "Requisito"
+
+#: apps/quality_processes/reports.py:79
+msgid "Description"
+msgstr "Descripción"
+
+#: apps/quality_processes/reports.py:79
+msgid "Source"
+msgstr "Fuente"
+
+#: apps/quality_processes/reports.py:85
+msgid "Improvement"
+msgstr "Mejoramiento"
+
+#: apps/quality_processes/reports.py:87
+msgid "Plan"
+msgstr "Plan"
+
+#: apps/quality_processes/reports.py:88
+msgid "Actions"
+msgstr "Acciones"
+
+#: apps/quality_processes/reports.py:89
+msgid "Verified %"
+msgstr "% verificado"
+
+#: apps/quality_processes/reports.py:90
+msgid "Deliverables accepted"
+msgstr "Entregables aceptados"
+
+#: apps/quality_processes/reports.py:91
+msgid "Objectives"
+msgstr "Objetivos"
+
+#: apps/quality_processes/reports.py:92
+msgid "Objectives evaluated"
+msgstr "Objetivos evaluados"
+
+#: apps/quality_processes/reports.py:120
+msgid "Unit"
+msgstr "Unidad"
+
+#: apps/quality_processes/reports.py:120
+msgid "Subject"
+msgstr "Objeto"
+
+#: apps/quality_processes/reports.py:121
+msgid "Framework version"
+msgstr "Versión del marco"
+
+#: apps/quality_processes/reports.py:122
+msgid "provisional"
+msgstr "provisional"
+
+#: apps/quality_processes/reports.py:123
+#, python-format
+msgid ""
+"Generated from recorded data on %(when)s. It is not proof of any external "
+"filing."
+msgstr ""
+"Generado a partir de los datos registrados el %(when)s. No constituye prueba "
+"de ninguna radicación externa."
+
+#: apps/quality_processes/reports.py:126
+msgid "Summary"
+msgstr "Resumen"
+
+#: apps/quality_processes/reports.py:129
+msgid "Quality process report"
+msgstr "Informe del proceso de calidad"
+
+#: apps/quality_processes/serializers.py:226
 msgid "Explain why the requirement does not apply."
 msgstr "Explique por qué el requisito no aplica."
 
-#: apps/quality_processes/serializers.py:254
-msgid "The requirement belongs to another process."
-msgstr "El requisito pertenece a otro proceso."
-
-#: apps/quality_processes/serializers.py:258
+#: apps/quality_processes/serializers.py:261
 msgid "External recommendations are recorded with the decision."
 msgstr "Las recomendaciones externas se registran con la decisión."
 
-#: apps/quality_processes/services.py:90
+#: apps/quality_processes/services.py:93
 msgid "Accreditation and registration need the external procedure."
 msgstr "La acreditación y el registro calificado requieren el trámite externo."
 
-#: apps/quality_processes/services.py:94
+#: apps/quality_processes/services.py:97
 msgid "The procedure does not belong to this kind of process."
 msgstr "El trámite no corresponde a este tipo de proceso."
 
-#: apps/quality_processes/services.py:98
+#: apps/quality_processes/services.py:101
 msgid "Choose the academic program."
 msgstr "Elija el programa académico."
 
-#: apps/quality_processes/services.py:100
+#: apps/quality_processes/services.py:103
 msgid "An institutional process has no program."
 msgstr "Un proceso institucional no tiene programa."
 
-#: apps/quality_processes/services.py:108
+#: apps/quality_processes/services.py:111
 msgid "A previous process can only be selected once."
 msgstr "Un proceso anterior solo puede seleccionarse una vez."
 
-#: apps/quality_processes/services.py:115
+#: apps/quality_processes/services.py:118
 msgid "One or more selected processes do not exist."
 msgstr "Uno o más procesos seleccionados no existen."
 
-#: apps/quality_processes/services.py:119
+#: apps/quality_processes/services.py:122
 msgid "A process cannot refer to itself."
 msgstr "Un proceso no puede relacionarse consigo mismo."
 
-#: apps/quality_processes/services.py:124
+#: apps/quality_processes/services.py:127
 msgid "Only closed or archived processes can be linked as history."
 msgstr ""
 "Solo se pueden relacionar como historial procesos cerrados o archivados."
 
-#: apps/quality_processes/services.py:137
+#: apps/quality_processes/services.py:140
 msgid "Previous processes must have the same institutional subject."
 msgstr ""
 "Los procesos anteriores deben corresponder al mismo sujeto institucional."
 
-#: apps/quality_processes/services.py:152
-#: apps/quality_processes/services.py:252
+#: apps/quality_processes/services.py:155
+#: apps/quality_processes/services.py:258
 msgid "Choose a valid relationship type."
 msgstr "Elija un tipo de relación válido."
 
-#: apps/quality_processes/services.py:185
+#: apps/quality_processes/services.py:188
 msgid "Choose the responsible unit."
 msgstr "Elija la unidad responsable."
 
-#: apps/quality_processes/services.py:222
-#: apps/quality_processes/services.py:250
-#: apps/quality_processes/services.py:365
-msgid "The process can no longer change."
-msgstr "El proceso ya no puede cambiar."
-
-#: apps/quality_processes/services.py:229
+#: apps/quality_processes/services.py:235
 msgid "The reference date decides the version; it is fixed now."
 msgstr "La fecha de referencia determina la versión; ya no puede cambiar."
 
-#: apps/quality_processes/services.py:284
+#: apps/quality_processes/services.py:290
 msgid "The version can only be chosen during draft or planning."
 msgstr "La versión solo puede elegirse en borrador o planeación."
 
-#: apps/quality_processes/services.py:286
+#: apps/quality_processes/services.py:292
 msgid "Requirements are already mapped from the current version."
 msgstr "Los requisitos ya se cargaron desde la versión actual."
 
-#: apps/quality_processes/services.py:298
+#: apps/quality_processes/services.py:304
 #, python-format
 msgid "Version pinned for quality process #%(id)s"
 msgstr "Versión fijada para el proceso de calidad #%(id)s"
 
-#: apps/quality_processes/services.py:305
+#: apps/quality_processes/services.py:311
 msgid "No version could be determined: choose one and explain why."
 msgstr "No fue posible determinar una versión: elija una y explique por qué."
 
-#: apps/quality_processes/services.py:309
+#: apps/quality_processes/services.py:315
 msgid "Explain why this version is used instead of the engine's answer."
 msgstr ""
 "Explique por qué se usa esta versión en lugar de la respuesta del motor."
 
-#: apps/quality_processes/services.py:333
+#: apps/quality_processes/services.py:339
 msgid "The evaluation model can no longer change."
 msgstr "El modelo de evaluación ya no puede cambiar."
 
-#: apps/quality_processes/services.py:336
+#: apps/quality_processes/services.py:342
 msgid "Only published evaluation models can be used."
 msgstr "Solo se pueden usar modelos de evaluación publicados."
 
-#: apps/quality_processes/services.py:342
+#: apps/quality_processes/services.py:348
 msgid "The model was built for a different framework version."
 msgstr "El modelo se construyó para otra versión del marco."
 
-#: apps/quality_processes/services.py:363
+#: apps/quality_processes/services.py:369
 msgid "Pin a framework version first."
 msgstr "Fije primero una versión del marco."
 
-#: apps/quality_processes/services.py:432
+#: apps/quality_processes/services.py:479
+msgid "Close the open deliberations."
+msgstr "Cierre las deliberaciones abiertas."
+
+#: apps/quality_processes/services.py:484
+#, python-format
+msgid "%(count)s judgments are not approved yet."
+msgstr "%(count)s juicios aún no están aprobados."
+
+#: apps/quality_processes/services.py:494
+#, python-format
+msgid "%(count)s requirements still need an approved formal judgment."
+msgstr "%(count)s requisitos aún necesitan un juicio formal aprobado."
+
+#: apps/quality_processes/services.py:541
 msgid "Pin the framework version."
 msgstr "Fije la versión del marco."
 
-#: apps/quality_processes/services.py:434
+#: apps/quality_processes/services.py:543
 msgid "Name at least one coordinator."
 msgstr "Designe al menos una persona de coordinación."
 
-#: apps/quality_processes/services.py:437
+#: apps/quality_processes/services.py:546
 msgid "Map the requirements of the framework version."
 msgstr "Cargue los requisitos de la versión del marco."
 
-#: apps/quality_processes/services.py:440
+#: apps/quality_processes/services.py:549
 msgid "Close the evaluation first."
 msgstr "Cierre primero la evaluación."
 
-#: apps/quality_processes/services.py:447
+#: apps/quality_processes/services.py:556
 #, python-format
 msgid "%(count)s requirements are not ready or marked not applicable."
 msgstr "%(count)s requisitos no están listos o marcados como no aplicables."
 
-#: apps/quality_processes/services.py:451
+#: apps/quality_processes/services.py:560
 msgid "Record the strengths and weaknesses found."
 msgstr "Registre las fortalezas y debilidades encontradas."
 
-#: apps/quality_processes/services.py:455
+#: apps/quality_processes/services.py:566
 msgid "The framework version is provisional (not published or not validated)."
 msgstr "La versión del marco es provisional (no publicada o no validada)."
 
-#: apps/quality_processes/services.py:462
+#: apps/quality_processes/services.py:573
 msgid "Record the authority's decision."
 msgstr "Registre la decisión de la autoridad."
 
-#: apps/quality_processes/services.py:481
+#: apps/quality_processes/services.py:592
 #, python-format
 msgid "A process cannot go from %(from)s to %(to)s."
 msgstr "Un proceso no puede pasar de %(from)s a %(to)s."
 
-#: apps/quality_processes/services.py:486
-msgid "Explain why."
-msgstr "Explique el motivo."
-
-#: apps/quality_processes/services.py:493
+#: apps/quality_processes/services.py:604
 msgid "Record the filing date."
 msgstr "Registre la fecha de radicación."
 
-#: apps/quality_processes/services.py:530
+#: apps/quality_processes/services.py:645
 msgid "Only accreditation and registration processes have decisions."
 msgstr ""
 "Solo los procesos de acreditación y registro calificado tienen decisiones."
 
-#: apps/quality_processes/services.py:532
+#: apps/quality_processes/services.py:647
 msgid "Record the decision after the process was submitted."
 msgstr "Registre la decisión después de radicar el proceso."
 
-#: apps/quality_processes/services.py:534
+#: apps/quality_processes/services.py:649
 msgid "The decision is already recorded."
 msgstr "La decisión ya está registrada."
 
-#: apps/quality_processes/services.py:587
+#: apps/quality_processes/services.py:702
 msgid ""
 "Choose weaknesses or recommendations of this process that have no plan yet."
 msgstr ""
 "Elija debilidades o recomendaciones de este proceso que aún no tengan plan."
+
+#: apps/quality_processes/views.py:232
+msgid "Choose pdf, xlsx or csv."
+msgstr "Elija pdf, xlsx o csv."
+
+#: apps/quality_processes/views.py:247
+msgid "Choose the process to compare with."
+msgstr "Elija el proceso con el que desea comparar."
 
 #: apps/regulatory_framework/admin.py:90
 msgid "Submit selected versions for review"
@@ -1395,10 +2698,6 @@ msgstr "Decreto"
 msgid "Resolution"
 msgstr "Resolución"
 
-#: apps/regulatory_framework/models.py:32
-msgid "Agreement"
-msgstr "Acuerdo"
-
 #: apps/regulatory_framework/models.py:33
 msgid "Circular"
 msgstr "Circular"
@@ -1450,10 +2749,6 @@ msgstr "CNA - Acreditación de alta calidad"
 #: apps/regulatory_framework/models.py:57
 msgid "MEN - Qualified registration"
 msgstr "MEN - Registro calificado"
-
-#: apps/regulatory_framework/models.py:63
-msgid "In review"
-msgstr "En revisión"
 
 #: apps/regulatory_framework/models.py:91
 msgid "Direct reading of the source text"
@@ -1659,10 +2954,6 @@ msgstr "Una regla validada es inmutable; campos modificados: %(fields)s."
 msgid "Applicability rules are deactivated, never deleted."
 msgstr "Las reglas de aplicabilidad se desactivan, nunca se eliminan."
 
-#: apps/regulatory_framework/models.py:663
-msgid "Applied"
-msgstr "Aplicada"
-
 #: apps/regulatory_framework/models.py:664
 msgid "No changes (already imported)"
 msgstr "Sin cambios (ya importado)"
@@ -1730,6 +3021,179 @@ msgstr "El registro ya tiene este estado de verificación."
 #: apps/regulatory_framework/services.py:170
 msgid "Explain why the rule is activated or deactivated."
 msgstr "Explique por qué se activa o desactiva la regla."
+
+#: apps/surveys/models.py:48
+msgid "Published (collecting)"
+msgstr "Publicada (recolectando)"
+
+#: apps/surveys/models.py:64
+msgid "Purpose and legal basis shown to respondents (data-protection notice)."
+msgstr ""
+"Finalidad y base legal mostradas a quienes responden (aviso de protección de "
+"datos)."
+
+#: apps/surveys/models.py:69
+msgid "Groups with fewer responses are not reported."
+msgstr "Los grupos con menos respuestas no se reportan."
+
+#: apps/surveys/models.py:110
+msgid "A published survey cannot change; create a new version."
+msgstr "Una encuesta publicada no puede cambiar; cree una nueva versión."
+
+#: apps/surveys/models.py:132
+msgid "Single choice"
+msgstr "Selección única"
+
+#: apps/surveys/models.py:133
+msgid "Multiple choice"
+msgstr "Selección múltiple"
+
+#: apps/surveys/models.py:134
+msgid "Rating scale"
+msgstr "Escala de valoración"
+
+#: apps/surveys/models.py:135
+msgid "Number"
+msgstr "Número"
+
+#: apps/surveys/models.py:136
+msgid "Open text"
+msgstr "Texto abierto"
+
+#: apps/surveys/models.py:206
+msgid "Not sent"
+msgstr "No enviada"
+
+#: apps/surveys/models.py:208
+msgid "Answered"
+msgstr "Respondida"
+
+#: apps/surveys/models.py:209
+msgid "Revoked"
+msgstr "Revocada"
+
+#: apps/surveys/models.py:221
+msgid "Population group used for comparisons."
+msgstr "Grupo poblacional usado para comparar."
+
+#: apps/surveys/models.py:262
+msgid "Responses cannot be modified."
+msgstr "Las respuestas no se pueden modificar."
+
+#: apps/surveys/models.py:266
+msgid "Responses cannot be deleted."
+msgstr "Las respuestas no se pueden eliminar."
+
+#: apps/surveys/services.py:137
+msgid "Add at least one question."
+msgstr "Agregue al menos una pregunta."
+
+#: apps/surveys/services.py:139
+msgid "Write the data-protection notice shown to respondents."
+msgstr "Escriba el aviso de protección de datos que verán quienes respondan."
+
+#: apps/surveys/services.py:144
+#, python-format
+msgid "%(code)s needs at least two options."
+msgstr "%(code)s necesita al menos dos opciones."
+
+#: apps/surveys/services.py:149
+#, python-format
+msgid ""
+"%(code)s: a rating scale needs at least two options with numeric values."
+msgstr ""
+"%(code)s: una escala de valoración necesita al menos dos opciones con "
+"valores numéricos."
+
+#: apps/surveys/services.py:156
+#, python-format
+msgid "%(code)s depends on a question that is not a choice question."
+msgstr "%(code)s depende de una pregunta que no es de selección."
+
+#: apps/surveys/services.py:161
+#, python-format
+msgid "%(code)s must come after the question it depends on."
+msgstr "%(code)s debe ir después de la pregunta de la que depende."
+
+#: apps/surveys/services.py:167
+#, python-format
+msgid "%(code)s: the condition uses values that are not options."
+msgstr "%(code)s: la condición usa valores que no son opciones."
+
+#: apps/surveys/services.py:182
+msgid "Only drafts can be published."
+msgstr "Solo se pueden publicar borradores."
+
+#: apps/surveys/services.py:203
+msgid "Only published surveys can be closed."
+msgstr "Solo se pueden cerrar encuestas publicadas."
+
+#: apps/surveys/services.py:226
+msgid "The survey is closed."
+msgstr "La encuesta está cerrada."
+
+#: apps/surveys/services.py:262
+msgid "Publish the survey before sending invitations."
+msgstr "Publique la encuesta antes de enviar invitaciones."
+
+#: apps/surveys/services.py:279
+#, python-format
+msgid "Survey: %(title)s"
+msgstr "Encuesta: %(title)s"
+
+#: apps/surveys/services.py:315 apps/surveys/services.py:375
+msgid "The link is not valid or was already used."
+msgstr "El enlace no es válido o ya fue usado."
+
+#: apps/surveys/services.py:322
+msgid "The survey is not open."
+msgstr "La encuesta no está abierta."
+
+#: apps/surveys/services.py:341
+msgid "Choose one of the options."
+msgstr "Elija una de las opciones."
+
+#: apps/surveys/services.py:343
+msgid "Choose only one option."
+msgstr "Elija solo una opción."
+
+#: apps/surveys/services.py:349
+msgid "Enter a number."
+msgstr "Ingrese un número."
+
+#: apps/surveys/services.py:353
+msgid "The number is out of range."
+msgstr "El número está fuera del rango."
+
+#: apps/surveys/services.py:358
+msgid "Enter a valid date."
+msgstr "Ingrese una fecha válida."
+
+#: apps/surveys/services.py:362
+msgid "The answer is too long."
+msgstr "La respuesta es demasiado larga."
+
+#: apps/surveys/services.py:388
+msgid "This question is required."
+msgstr "Esta pregunta es obligatoria."
+
+#: apps/surveys/views.py:367
+msgid "Choose the version to compare with."
+msgstr "Elija la versión con la que desea comparar."
+
+#: apps/surveys/views.py:496
+msgid "Answer the survey."
+msgstr "Responda la encuesta."
+
+#: apps/workspace/reminders.py:41
+#, python-format
+msgid "Overdue: %(title)s"
+msgstr "Vencido: %(title)s"
+
+#: apps/workspace/reminders.py:43
+#, python-format
+msgid "Due %(date)s: %(title)s"
+msgstr "Vence el %(date)s: %(title)s"
 
 #: common/immutability.py:19
 msgid "This record can only be changed while its parent is a draft."

@@ -103,8 +103,44 @@ set secure cookies. For a local trial over plain HTTP only:
 The Django admin at `/admin/` is the temporary interface for managing regulatory data until the
 dedicated administration screens exist. Restrict network access to it according to local policy.
 
-Backup/restore procedures and scripts are not implemented yet. Back up the `db_data` and
-`private_files` volumes together once evidence storage exists.
+## Scheduled jobs
+
+Background work is plain management commands; schedule them with the host's cron or a systemd
+timer (no broker or worker service is needed). Run them in the `app` container:
+
+```cron
+# Daily at 06:00: deadline/overdue reminders (idempotent) and pending notification e-mails
+0 6 * * *   cd /opt/curman && docker compose exec -T app python manage.py send_reminders
+# Every 15 minutes: deliver notification e-mails (failed ones are retried up to three times)
+*/15 * * * * cd /opt/curman && docker compose exec -T app python manage.py send_notification_emails
+```
+
+E-mail is optional: without `CURMAN_EMAIL_HOST` notifications stay in the application only.
+
+## Backup and restore
+
+`scripts/backup.sh [DIR]` writes, into `DIR/<project>-<UTC stamp>/` (default `./backups`, ignored
+by Git), a `pg_dump` custom-format database dump, a tarball of the private evidence volume, a
+manifest (commit, PostgreSQL version, latest migrations) and SHA-256 checksums. It only reads
+from the running deployment. Backups contain personal data: encrypt them, keep a copy off the
+host, restrict access and apply the institution's retention policy.
+
+`scripts/restore.sh BACKUP_DIR --confirm <project>` verifies the checksums, loads the dump into a
+staging database, then swaps it in. It is non-destructive: the previous database is kept as
+`curman_pre_restore_<stamp>` and previous files under `/app/private/.pre-restore-<stamp>/`; delete
+them manually after verifying the restored system. It finishes with `docker compose up -d`, so
+newer migrations are applied when restoring an older backup.
+
+Both scripts accept `CURMAN_COMPOSE_PROJECT` (default `curman`) and `CURMAN_COMPOSE_FILE`. The
+procedure was drilled end to end against an isolated Compose project (`curman-drill`, throwaway
+volumes): data created after the backup was gone, pre-backup data and files were back, the
+previous database and files were preserved, and the application reported ready. Repeat the drill
+periodically on a non-production host.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs `scripts/check.sh` on pushes to `main` and on pull requests, with a
+PostgreSQL 18 service container. It needs no secrets and does not deploy.
 
 ## Known limitations
 

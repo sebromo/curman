@@ -34,7 +34,14 @@
       "academic": "Académico",
       "reference": "Referentes normativos",
       "administration": "Administración"
-    }
+    },
+    "myWork": "Mi trabajo",
+    "notifications": "Notificaciones",
+    "qualityWork": "Valoración y seguimiento",
+    "governance": "Comités y reuniones",
+    "evidenceRequests": "Solicitudes de evidencia",
+    "surveys": "Encuestas",
+    "masterTables": "Cuadros maestros"
   },
   "status": {
     "loading": "Cargando…"

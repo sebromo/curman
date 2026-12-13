@@ -56,6 +56,14 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         view_permission="audit.view_auditrecord",
     ),
     ModuleDefinition(
+        "notifications",
+        "Notificaciones",
+        "Notifications",
+        "Avisos en la aplicación y por correo",
+        requires=("identity",),
+        foundational=True,
+    ),
+    ModuleDefinition(
         "regulatory_framework",
         "Marco regulatorio",
         "Regulatory framework",
@@ -69,7 +77,7 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         "Evidencias",
         "Evidence",
         "Repositorio institucional de evidencias",
-        requires=("organization",),
+        requires=("organization", "notifications"),
         view_permission="evidence.view_evidenceitem",
     ),
     ModuleDefinition(
@@ -101,7 +109,7 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         "Planes de mejoramiento",
         "Improvement plans",
         "Planes, acciones y seguimiento",
-        requires=("organization", "evidence"),
+        requires=("organization", "evidence", "indicators"),
         view_permission="improvement_plans.view_improvementplan",
     ),
     ModuleDefinition(
@@ -126,6 +134,43 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
             "improvement_plans",
         ),
         view_permission="quality_processes.view_qualityprocess",
+    ),
+    ModuleDefinition(
+        "governance",
+        "Comités y reuniones",
+        "Committees and meetings",
+        "Reuniones, actas, decisiones y compromisos",
+        requires=("organization", "quality_processes", "notifications"),
+        view_permission="governance.view_meeting",
+    ),
+    ModuleDefinition(
+        "workspace",
+        "Mi trabajo",
+        "My work",
+        "Tablero personal de pendientes y recordatorios",
+        requires=(
+            "quality_processes",
+            "evidence",
+            "governance",
+            "improvement_plans",
+            "notifications",
+        ),
+    ),
+    ModuleDefinition(
+        "surveys",
+        "Encuestas",
+        "Surveys",
+        "Diseño, aplicación y análisis de encuestas",
+        requires=("organization", "quality_processes", "indicators", "notifications"),
+        view_permission="surveys.view_survey",
+    ),
+    ModuleDefinition(
+        "master_tables",
+        "Cuadros maestros",
+        "Master tables",
+        "Formatos configurables y versionados de información institucional por periodo",
+        requires=("organization", "quality_processes"),
+        view_permission="master_tables.view_mastertabledefinition",
     ),
 )
 

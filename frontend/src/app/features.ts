@@ -2,13 +2,20 @@ import {
   Catalog,
   Certificate,
   ChartLineData,
+  Chat,
+  DataTable,
   DocumentMultiple_01,
+  DocumentTasks,
   Education,
   Enterprise,
+  Events,
   Growth,
+  Notification,
   Rule,
   Scales,
   Settings,
+  Task,
+  TaskApproved,
 } from "@carbon/icons-react";
 import { lazy } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
@@ -23,16 +30,38 @@ export interface FeatureDefinition {
   path: string;
   /** Translation key (common namespace) for the navigation label. */
   labelKey: string;
-  /** Permission needed to see the feature; the backend enforces it independently. */
-  permission: string;
+  /**
+   * Permission needed to see the feature; the backend enforces it independently. Omitted for
+   * personal features (my work, notifications) that every signed-in user has.
+   */
+  permission?: string;
   /** Side-navigation group and Carbon icon. */
   group: NavGroup;
   icon: ComponentType;
   Component: LazyExoticComponent<ComponentType>;
+  /** Routed but not listed in the side navigation (reached from the header or links). */
+  hidden?: boolean;
 }
 
 // Each feature is its own chunk. Register a new module's screens here (see docs/MODULES.md).
 export const FEATURES: FeatureDefinition[] = [
+  {
+    moduleCode: "workspace",
+    path: "my-work",
+    labelKey: "nav.myWork",
+    group: "quality",
+    icon: Task,
+    Component: lazy(() => import("@/features/workspace/MyWorkPage")),
+  },
+  {
+    moduleCode: "notifications",
+    path: "notifications",
+    labelKey: "nav.notifications",
+    group: "quality",
+    icon: Notification,
+    hidden: true,
+    Component: lazy(() => import("@/features/notifications/NotificationsPage")),
+  },
   {
     moduleCode: "organization",
     path: "organization",
@@ -70,6 +99,24 @@ export const FEATURES: FeatureDefinition[] = [
     Component: lazy(() => import("@/features/quality/QualityPage")),
   },
   {
+    moduleCode: "quality_processes",
+    path: "quality-work",
+    labelKey: "nav.qualityWork",
+    permission: "quality_processes.view_qualityprocess",
+    group: "quality",
+    icon: TaskApproved,
+    Component: lazy(() => import("@/features/quality/QualityWorkPage")),
+  },
+  {
+    moduleCode: "governance",
+    path: "governance",
+    labelKey: "nav.governance",
+    permission: "governance.view_meeting",
+    group: "quality",
+    icon: Events,
+    Component: lazy(() => import("@/features/governance/GovernancePage")),
+  },
+  {
     moduleCode: "evidence",
     path: "evidence",
     labelKey: "nav.evidence",
@@ -77,6 +124,33 @@ export const FEATURES: FeatureDefinition[] = [
     group: "quality",
     icon: DocumentMultiple_01,
     Component: lazy(() => import("@/features/evidence/EvidencePage")),
+  },
+  {
+    moduleCode: "evidence",
+    path: "evidence-requests",
+    labelKey: "nav.evidenceRequests",
+    permission: "evidence.view_evidencerequest",
+    group: "quality",
+    icon: DocumentTasks,
+    Component: lazy(() => import("@/features/evidence/EvidenceRequestsPage")),
+  },
+  {
+    moduleCode: "surveys",
+    path: "surveys",
+    labelKey: "nav.surveys",
+    permission: "surveys.view_survey",
+    group: "quality",
+    icon: Chat,
+    Component: lazy(() => import("@/features/surveys/SurveysPage")),
+  },
+  {
+    moduleCode: "master_tables",
+    path: "master-tables",
+    labelKey: "nav.masterTables",
+    permission: "master_tables.view_mastertabledefinition",
+    group: "quality",
+    icon: DataTable,
+    Component: lazy(() => import("@/features/master-tables/MasterTablesPage")),
   },
   {
     moduleCode: "evaluation_engine",

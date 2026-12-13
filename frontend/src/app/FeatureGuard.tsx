@@ -20,7 +20,10 @@ export default function FeatureGuard({
 
   if (!authReady || !access.ready) return <p role="status">{t("status.loading")}</p>;
   if (!user) return <Navigate to="/login" replace />;
-  if (!access.isModuleEnabled(feature.moduleCode) || !access.can(feature.permission)) {
+  if (
+    !access.isModuleEnabled(feature.moduleCode) ||
+    (feature.permission !== undefined && !access.can(feature.permission))
+  ) {
     return (
       <section className="card" role="alert">
         <h1>{t("access.forbiddenTitle")}</h1>

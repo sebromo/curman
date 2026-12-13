@@ -1,0 +1,125 @@
+{
+  "title": "Encuestas",
+  "description": "Diseñe encuestas versionadas, invite a la población, recolecte respuestas y analice resultados protegiendo a quienes responden.",
+  "sections": {
+    "surveys": "Encuestas",
+    "versions": "Versiones"
+  },
+  "fields": {
+    "code": "Código",
+    "title": "Título",
+    "purpose": "Propósito",
+    "unit": "Unidad responsable",
+    "latestVersion": "Última versión",
+    "status": "Estado",
+    "survey": "Encuesta",
+    "version": "Versión",
+    "anonymous": "Anónima",
+    "responses": "Respuestas",
+    "invitations": "Invitaciones",
+    "privacyNotice": "Aviso de protección de datos",
+    "emails": "Correos electrónicos",
+    "position": "Orden",
+    "question": "Pregunta",
+    "kind": "Tipo",
+    "required": "Obligatoria",
+    "hint": "Ayuda",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "options": "Opciones"
+  },
+  "help": {
+    "privacy": "Texto que verán quienes respondan: finalidad, responsable del tratamiento, derechos y canal de contacto. Debe validarlo el área jurídica de la institución.",
+    "emails": "Un correo por línea o separados por comas. Cada persona recibe un enlace personal de un solo uso."
+  },
+  "actions": {
+    "open": "Abrir",
+    "newVersion": "Nueva versión",
+    "setPrivacy": "Aviso de privacidad",
+    "publish": "Publicar",
+    "invite": "Invitar",
+    "send": "Enviar invitaciones",
+    "close": "Cerrar",
+    "showResults": "Ver resultados",
+    "hideResults": "Ocultar resultados",
+    "exportCsv": "Exportar CSV",
+    "setOptions": "Definir opciones",
+    "delete": "Eliminar"
+  },
+  "confirm": {
+    "newVersion": "Se creará un borrador copiando la última versión; las versiones publicadas no cambian.",
+    "publish": "Una vez publicada, la versión no podrá modificarse.",
+    "send": "Se enviarán los enlaces a las invitaciones pendientes.",
+    "close": "La encuesta dejará de recibir respuestas.",
+    "deleteQuestion": "¿Eliminar esta pregunta del borrador?"
+  },
+  "version": {
+    "title": "{{survey}} · versión {{number}}",
+    "anonymous": "Anónima",
+    "identified": "Identificada",
+    "minGroup_one": "grupos de al menos {{count}} respuesta",
+    "minGroup_other": "grupos de al menos {{count}} respuestas",
+    "responses_one": "{{count}} respuesta",
+    "responses_other": "{{count}} respuestas",
+    "noPrivacy": "Falta el aviso de protección de datos; no se puede publicar sin él."
+  },
+  "builder": {
+    "questions": "Preguntas",
+    "help": "Agregue preguntas al borrador. Las de selección y escala necesitan opciones.",
+    "locked": "La versión está publicada o cerrada; sus preguntas no cambian.",
+    "problems": "Antes de publicar, corrija:",
+    "optionsHelp": "Una opción por línea con el formato valor=Etiqueta (p. ej. 5=Totalmente de acuerdo). En escalas el valor debe ser numérico."
+  },
+  "results": {
+    "title": "Resultados",
+    "summary": "Resumen de participación",
+    "responses": "Respuestas",
+    "invited": "Invitados",
+    "rate": "Tasa de respuesta",
+    "group": "Grupo",
+    "allGroups": "Todos los grupos",
+    "noGroup": "Sin grupo",
+    "suppressed_one": "Hay menos de {{count}} respuesta: los resultados no se muestran para proteger a quienes respondieron.",
+    "suppressed_other": "Hay menos de {{count}} respuestas: los resultados no se muestran para proteger a quienes respondieron.",
+    "answered_one": "{{count}} respuesta",
+    "answered_other": "{{count}} respuestas",
+    "option": "Opción",
+    "count": "Respuestas",
+    "share": "Porcentaje",
+    "mean": "Media",
+    "median": "Mediana",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "noTexts": "Sin respuestas abiertas."
+  },
+  "public": {
+    "privacyTitle": "Tratamiento de datos personales",
+    "anonymous": "Sus respuestas son anónimas: no se guarda quién respondió.",
+    "identified": "Esta encuesta es identificada: sus respuestas quedan asociadas a su nombre.",
+    "submit": "Enviar respuestas",
+    "thanks": "Gracias. Sus respuestas fueron registradas.",
+    "required": "Esta pregunta es obligatoria.",
+    "failed": "No se pudieron enviar las respuestas.",
+    "invalid": "El enlace no es válido o ya fue usado.",
+    "datePlaceholder": "aaaa-mm-dd"
+  },
+  "enums": {
+    "kind": {
+      "single_choice": "Selección única",
+      "multiple_choice": "Selección múltiple",
+      "scale": "Escala de valoración",
+      "number": "Número",
+      "text": "Texto abierto",
+      "date": "Fecha"
+    },
+    "versionStatus": {
+      "draft": "Borrador",
+      "published": "Publicada",
+      "closed": "Cerrada"
+    }
+  },
+  "errors": {
+    "load": "No se pudo cargar la encuesta.",
+    "results": "No se pudieron cargar los resultados."
+  }
+}

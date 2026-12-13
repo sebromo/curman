@@ -144,5 +144,22 @@ module to `styles/index.scss`, for example:
   applicability panels, unit types, institution settings, evidence review) still use native form
   controls. They are themed with Carbon tokens through `_patterns.scss` but are not Carbon
   components. Convert them as those screens are next changed.
-- Dark mode and high-contrast themes are not provided.
+- Dark mode and high-contrast themes are not provided (decision below).
+
+## Decision: no dark mode in this release
+
+Dark mode is deliberately **not** shipped. Reasons:
+
+1. The institution's configurable primary colour is accepted only if white text on it reaches
+   4.5:1, a check made against the light (g10) surfaces. A dark theme needs a second, validated
+   brand map (Carbon g100 + dark overrides) and a second contrast rule for institutional colours;
+   shipping it unvalidated would risk failing WCAG 2.2 AA (1.4.3, 1.4.11) for some institutions.
+2. WCAG 2.2 AA does not require a dark theme; it requires sufficient contrast, which the light
+   theme meets.
+3. Users who need it can rely on operating-system high-contrast modes: custom graphics (the
+   indicator trend chart) switch to system colours under `forced-colors: active`.
+
+Path when requested: add a `g100`-based map with validated dark overrides in `_theme.scss`, emit it
+under a `[data-theme="dark"]` scope, extend the institution-colour check to the dark surface, and
+offer the choice (default: follow `prefers-color-scheme`) in the user menu.
 - The main JavaScript chunk grew from about 389 kB to about 498 kB (155 kB gzip) with Carbon.

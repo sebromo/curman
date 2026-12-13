@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 
 import { useAccess } from "@/app/AccessContext";
 import { apiRequest } from "@/shared/api/client";
@@ -8,6 +9,8 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { FieldOption, Row } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
 import { KpiTile, PageHeader, StatusTag } from "@/design-system";
+
+import PlanFollowUp from "./PlanFollowUp";
 
 interface Summary {
   total: number;
@@ -73,6 +76,8 @@ export default function ImprovementPage() {
   const format = useFormatters();
   const [summary, setSummary] = useState<Summary | null>(null);
   const [refresh, setRefresh] = useState(0);
+  const [params, setParams] = useSearchParams();
+  const selectedPlan = Number(params.get("plan")) || null;
 
   useEffect(() => {
     let cancelled = false;
@@ -157,6 +162,13 @@ export default function ImprovementPage() {
         ]}
         rowActions={[
           {
+            label: t("actions.followUp"),
+            run: (row) => {
+              setParams({ plan: display(row.id) });
+              return Promise.resolve();
+            },
+          },
+          {
             label: t("actions.activate"),
             visible: (row) =>
               row.status === "draft" && can("improvement_plans.change_improvementplan"),
@@ -176,6 +188,7 @@ export default function ImprovementPage() {
           },
         ]}
       />
+      {selectedPlan !== null && <PlanFollowUp key={selectedPlan} planId={selectedPlan} />}
       <ResourceList
         title={t("sections.actions")}
         endpoint="/api/v1/improvement-plans/actions/"
@@ -216,6 +229,13 @@ export default function ImprovementPage() {
             required: true,
           },
           { name: "deadline", label: t("columns.deadline"), type: "date", required: true },
+          { name: "start_date", label: t("fields.startDate"), type: "date" },
+          {
+            name: "expected_deliverable",
+            label: t("fields.expectedDeliverable"),
+            type: "textarea",
+          },
+          { name: "resources", label: t("fields.resources"), type: "textarea" },
           {
             name: "priority",
             label: t("fields.priority"),
@@ -224,6 +244,37 @@ export default function ImprovementPage() {
           },
         ]}
         rowActions={[
+          {
+            label: t("actions.acceptDeliverable"),
+            visible: (row) =>
+              row.deliverable_status === "submitted" &&
+              can("improvement_plans.verify_improvementaction"),
+            confirm: () => t("confirm.acceptDeliverable"),
+            run: (row) =>
+              apiRequest(
+                `/api/v1/improvement-plans/actions/${display(row.id)}/review-deliverable/`,
+                {
+                  method: "POST",
+                  body: { accept: true },
+                },
+              ).finally(() => setRefresh((n) => n + 1)),
+          },
+          {
+            label: t("actions.rejectDeliverable"),
+            danger: true,
+            visible: (row) =>
+              row.deliverable_status === "submitted" &&
+              can("improvement_plans.verify_improvementaction"),
+            input: { label: t("fields.reviewNotes"), type: "textarea", required: true },
+            run: (row, notes) =>
+              apiRequest(
+                `/api/v1/improvement-plans/actions/${display(row.id)}/review-deliverable/`,
+                {
+                  method: "POST",
+                  body: { accept: false, notes },
+                },
+              ).finally(() => setRefresh((n) => n + 1)),
+          },
           {
             label: t("actions.verify"),
             visible: (row) =>

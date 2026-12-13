@@ -22,6 +22,20 @@ import esRegulatory from "@/locales/es/regulatory.json";
 import esQuality from "@/locales/es/quality.json";
 import esIndicators from "@/locales/es/indicators.json";
 import esOutcomes from "@/locales/es/outcomes.json";
+import enWorkspace from "@/locales/en/workspace.json";
+import esWorkspace from "@/locales/es/workspace.json";
+import enNotifications from "@/locales/en/notifications.json";
+import esNotifications from "@/locales/es/notifications.json";
+import enGovernance from "@/locales/en/governance.json";
+import esGovernance from "@/locales/es/governance.json";
+import enEvidenceRequests from "@/locales/en/evidenceRequests.json";
+import esEvidenceRequests from "@/locales/es/evidenceRequests.json";
+import enSurveys from "@/locales/en/surveys.json";
+import esSurveys from "@/locales/es/surveys.json";
+import enMasterTables from "@/locales/en/masterTables.json";
+import esMasterTables from "@/locales/es/masterTables.json";
+import enQualityWork from "@/locales/en/qualityWork.json";
+import esQualityWork from "@/locales/es/qualityWork.json";
 import enCommon from "@/locales/en/common.json";
 import enHome from "@/locales/en/home.json";
 import enIdentity from "@/locales/en/identity.json";
@@ -50,6 +64,13 @@ export const resources = {
     quality: esQuality,
     indicators: esIndicators,
     outcomes: esOutcomes,
+    workspace: esWorkspace,
+    notifications: esNotifications,
+    governance: esGovernance,
+    evidenceRequests: esEvidenceRequests,
+    surveys: esSurveys,
+    masterTables: esMasterTables,
+    qualityWork: esQualityWork,
   },
   en: {
     common: enCommon,
@@ -65,6 +86,13 @@ export const resources = {
     quality: enQuality,
     indicators: enIndicators,
     outcomes: enOutcomes,
+    workspace: enWorkspace,
+    notifications: enNotifications,
+    governance: enGovernance,
+    evidenceRequests: enEvidenceRequests,
+    surveys: enSurveys,
+    masterTables: enMasterTables,
+    qualityWork: enQualityWork,
   },
 } as const;
 

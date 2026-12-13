@@ -1,0 +1,185 @@
+"""Master tables (cuadros maestros): institutional data tables whose structure is configured as
+versioned definitions, filled per period and unit, validated, approved and exported.
+
+The structure is data on purpose: the columns required by MEN/CNA formats and by each
+institution change over time and must not need code changes. Values are stored per row as JSON
+validated against the published column definitions (see docs/adr/0002-master-tables.md)."""
+
+from typing import Any
+
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+
+class DefinitionStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    PUBLISHED = "published", _("Published")
+    RETIRED = "retired", _("Retired")
+
+
+class MasterTableDefinition(models.Model):
+    code = models.SlugField(max_length=60)
+    version = models.PositiveIntegerField(default=1)
+    name = models.CharField(max_length=300)
+    purpose = models.TextField(blank=True)
+    source_reference = models.TextField(
+        blank=True,
+        help_text=_("Regulatory or institutional source of the format (pending validation)."),
+    )
+    data_sources = models.TextField(blank=True)
+    responsible_unit = models.ForeignKey(
+        "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="+"
+    )
+    status = models.CharField(
+        max_length=10, choices=DefinitionStatus.choices, default=DefinitionStatus.DRAFT
+    )
+    published_at = models.DateTimeField(null=True, blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["code", "-version"]
+        permissions = [("publish_mastertabledefinition", "Can publish master table formats")]
+        constraints = [
+            models.UniqueConstraint(fields=["code", "version"], name="master_table_unique_version")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.code} v{self.version}: {self.name}"
+
+
+def ensure_definition_draft(definition_id: int) -> None:
+    status = (
+        MasterTableDefinition.objects.filter(pk=definition_id)
+        .values_list("status", flat=True)
+        .first()
+    )
+    if status is not None and status != DefinitionStatus.DRAFT:
+        raise ValidationError(_("A published format cannot change; create a new version."))
+
+
+class ColumnType(models.TextChoices):
+    TEXT = "text", _("Text")
+    INTEGER = "integer", _("Integer")
+    DECIMAL = "decimal", _("Decimal")
+    DATE = "date", _("Date")
+    BOOLEAN = "boolean", _("Yes/No")
+    CHOICE = "choice", _("Choice")
+
+
+class MasterTableColumn(models.Model):
+    definition = models.ForeignKey(
+        MasterTableDefinition, on_delete=models.PROTECT, related_name="columns"
+    )
+    code = models.SlugField(max_length=60)
+    label = models.CharField(max_length=200)
+    help_text = models.TextField(blank=True)
+    data_type = models.CharField(max_length=10, choices=ColumnType.choices)
+    required = models.BooleanField(default=True)
+    is_key = models.BooleanField(
+        default=False, help_text=_("Key columns identify a row; their combination is unique.")
+    )
+    choices = models.JSONField(default=list, blank=True)
+    min_value = models.DecimalField(max_digits=16, decimal_places=4, null=True, blank=True)
+    max_value = models.DecimalField(max_digits=16, decimal_places=4, null=True, blank=True)
+    position = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["definition", "position", "id"]
+        constraints = [
+            models.UniqueConstraint(fields=["definition", "code"], name="master_column_unique")
+        ]
+
+    def __str__(self) -> str:
+        return self.label
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_definition_draft(self.definition_id)
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        ensure_definition_draft(self.definition_id)
+        return super().delete(*args, **kwargs)
+
+
+class SnapshotStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    SUBMITTED = "submitted", _("Submitted for review")
+    APPROVED = "approved", _("Approved")
+
+
+class MasterTableSnapshot(models.Model):
+    """The table's content for one period and unit, frozen once approved."""
+
+    definition = models.ForeignKey(
+        MasterTableDefinition, on_delete=models.PROTECT, related_name="snapshots"
+    )
+    period = models.CharField(max_length=40)
+    unit = models.ForeignKey(
+        "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="+"
+    )
+    process = models.ForeignKey(
+        "quality_processes.QualityProcess",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    status = models.CharField(
+        max_length=10, choices=SnapshotStatus.choices, default=SnapshotStatus.DRAFT
+    )
+    notes = models.TextField(blank=True)
+    review_notes = models.TextField(blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    approved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["definition", "-period"]
+        permissions = [("approve_mastertablesnapshot", "Can approve master tables")]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["definition", "period", "unit"], name="master_snapshot_unique_period_unit"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.definition.code} {self.period} {self.unit}"
+
+
+def ensure_snapshot_draft(snapshot_id: int) -> None:
+    status = (
+        MasterTableSnapshot.objects.filter(pk=snapshot_id).values_list("status", flat=True).first()
+    )
+    if status is not None and status != SnapshotStatus.DRAFT:
+        raise ValidationError(_("Only draft tables can change."))
+
+
+class MasterTableRow(models.Model):
+    snapshot = models.ForeignKey(MasterTableSnapshot, on_delete=models.PROTECT, related_name="rows")
+    position = models.PositiveIntegerField(default=0)
+    values = models.JSONField(default=dict)
+    source_note = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        ordering = ["snapshot", "position", "id"]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_snapshot_draft(self.snapshot_id)
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        ensure_snapshot_draft(self.snapshot_id)
+        return super().delete(*args, **kwargs)

@@ -53,6 +53,7 @@ export interface FieldDef {
     | "textarea"
     | "number"
     | "date"
+    | "datetime-local"
     | "checkbox"
     | "select"
     | "relation";
@@ -66,9 +67,21 @@ export interface FieldDef {
   helperText?: string;
 }
 
+export interface ActionInput {
+  label: string;
+  required?: boolean;
+  /** Free text (default), long text or a choice among options. */
+  type?: "text" | "textarea" | "select";
+  options?: FieldOption[];
+  helperText?: string;
+}
+
 export interface RowAction {
   label: string;
-  run: (row: Row) => Promise<unknown>;
+  /** `input` is the value typed in the confirmation dialog when the action declares one. */
+  run: (row: Row, input: string) => Promise<unknown>;
+  /** Asks for a value (a reason, notes, a decision) in the confirmation dialog. */
+  input?: ActionInput;
   visible?: (row: Row) => boolean;
   /**
    * Text of a confirmation dialog shown before running the action. Use it for irreversible or
@@ -223,6 +236,56 @@ function FieldInput({ field, error }: { field: FieldDef; error?: string }) {
   }
 }
 
+function ActionInputField({
+  input,
+  value,
+  onChange,
+}: {
+  input: ActionInput;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const id = useId();
+  const labelText = input.required ? `${input.label} *` : input.label;
+  if (input.type === "select") {
+    return (
+      <Select
+        id={id}
+        labelText={labelText}
+        value={value}
+        helperText={input.helperText}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        <SelectItem value="" text="" />
+        {input.options?.map((o) => (
+          <SelectItem key={o.value} value={o.value} text={o.label} />
+        ))}
+      </Select>
+    );
+  }
+  if (input.type === "textarea") {
+    return (
+      <TextArea
+        id={id}
+        labelText={labelText}
+        rows={4}
+        value={value}
+        helperText={input.helperText}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    );
+  }
+  return (
+    <TextInput
+      id={id}
+      labelText={labelText}
+      value={value}
+      helperText={input.helperText}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  );
+}
+
 function RelationSelect({ field, error }: { field: FieldDef; error?: string }) {
   const current = useRelationOptions(field);
   const empty = current !== null && !current.error && current.options.length === 0;
@@ -374,6 +437,7 @@ export default function ResourceList({
   const [actionError, setActionError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [pending, setPending] = useState<{ action: RowAction; row: Row } | null>(null);
+  const [actionInput, setActionInput] = useState("");
   const [running, setRunning] = useState(false);
 
   const offset = (page - 1) * pageSize;
@@ -416,11 +480,11 @@ export default function ResourceList({
     reload();
   }
 
-  async function runAction(action: RowAction, row: Row) {
+  async function runAction(action: RowAction, row: Row, input = "") {
     setActionError(null);
     setRunning(true);
     try {
-      await action.run(row);
+      await action.run(row, input);
       reload();
     } catch (error) {
       setActionError(error instanceof ApiError ? error.message : t("errors.generic"));
@@ -505,8 +569,10 @@ export default function ResourceList({
                             size="sm"
                             disabled={running}
                             onClick={() => {
-                              if (action.confirm) setPending({ action, row });
-                              else void runAction(action, row);
+                              if (action.confirm || action.input) {
+                                setActionInput("");
+                                setPending({ action, row });
+                              } else void runAction(action, row);
                             }}
                           >
                             {action.label}
@@ -549,10 +615,20 @@ export default function ResourceList({
           confirmLabel={pending.action.label}
           danger={pending.action.danger}
           busy={running}
-          onConfirm={() => void runAction(pending.action, pending.row)}
+          onConfirm={() => {
+            if (pending.action.input?.required && actionInput.trim() === "") return;
+            void runAction(pending.action, pending.row, actionInput);
+          }}
           onCancel={() => setPending(null)}
         >
-          <p>{pending.action.confirm?.(pending.row)}</p>
+          {pending.action.confirm && <p>{pending.action.confirm(pending.row)}</p>}
+          {pending.action.input && (
+            <ActionInputField
+              input={pending.action.input}
+              value={actionInput}
+              onChange={setActionInput}
+            />
+          )}
         </ConfirmDialog>
       )}
     </section>

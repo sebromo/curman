@@ -1,0 +1,44 @@
+{
+  "title": "My work",
+  "description": "What you have pending across quality processes: tasks, assessments, requests, commitments and reviews.",
+  "notLinked": "Your account is not linked to an institutional person, so some assignments will not appear. Ask an administrator to link it.",
+  "empty": "Nothing pending here.",
+  "noDate": "No date",
+  "overdue": "overdue",
+  "errors": {
+    "load": "Your pending work could not be loaded."
+  },
+  "sections": {
+    "counts": "Summary",
+    "overdue": "Overdue",
+    "todo": "To do",
+    "review": "Waiting for my review",
+    "upcoming": "Next 14 days"
+  },
+  "counts": {
+    "todo": "To do",
+    "overdue": "Overdue",
+    "review": "To review",
+    "upcoming": "Upcoming",
+    "unread": "Unread notifications"
+  },
+  "columns": {
+    "kind": "Type",
+    "title": "Item",
+    "detail": "Detail",
+    "due": "Due"
+  },
+  "kinds": {
+    "activity": "Activity",
+    "assessment": "Individual assessment",
+    "assessment_revision": "Assessment to revise",
+    "commitment": "Meeting commitment",
+    "deliberation": "Open deliberation",
+    "deliverable_review": "Deliverable to review",
+    "evidence_request": "Evidence request",
+    "evidence_review": "Evidence response to review",
+    "improvement_action": "Improvement action",
+    "judgment_approval": "Judgment to approve",
+    "minutes_approval": "Minutes to approve"
+  }
+}

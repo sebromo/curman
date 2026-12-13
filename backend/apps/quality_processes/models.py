@@ -127,6 +127,18 @@ class QualityProcess(models.Model):
         related_name="+",
     )
 
+    judgment_depth = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        help_text=_(
+            "Depth of the requirement tree (0 = top level) at which an approved formal judgment "
+            "is required before review. Empty: judgments are optional. An institutional decision."
+        ),
+    )
+    objectives = models.TextField(blank=True)
+    cutoff_date = models.DateField(
+        null=True, blank=True, help_text=_("Data cutoff date for the evaluation.")
+    )
     status = models.CharField(
         max_length=24, choices=ProcessStatus.choices, default=ProcessStatus.DRAFT
     )
@@ -438,3 +450,480 @@ class ExternalDecision(models.Model):
 
     def __str__(self) -> str:
         return f"{self.get_outcome_display()} {self.resolution_number}"
+
+
+# --- Configuration snapshot ------------------------------------------------------------------
+
+
+class ProcessSnapshot(models.Model):
+    """Frozen copy of the configuration a process worked with, taken at activation and at
+    approval. Later edits to models, frameworks, periods or people never rewrite it."""
+
+    class Moment(models.TextChoices):
+        ACTIVATION = "activation", _("Activation")
+        APPROVAL = "approval", _("Approval")
+        CORRECTION = "correction", _("Authorized correction")
+
+    process = models.ForeignKey(QualityProcess, on_delete=models.PROTECT, related_name="snapshots")
+    moment = models.CharField(max_length=12, choices=Moment.choices)
+    data = models.JSONField()
+    reason = models.TextField(blank=True)
+    taken_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    taken_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["process", "-taken_at", "-id"]
+        default_permissions = ("view",)
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise ValidationError(_("Snapshots cannot be modified."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("Snapshots cannot be deleted."))
+
+
+# --- Individual assessments, deliberation and formal judgments --------------------------------
+#
+# Individual valuations, committee deliberation and the formal academic judgment are three
+# different records. Nothing in CurMan derives a judgment from individual values: summaries are
+# shown to inform the deliberation, and the judgment is written and approved by people.
+
+
+class AssessmentAssignment(models.Model):
+    """Who must assess what. Without requirement it covers the whole process; with one, that
+    requirement and its descendants. Once a process has active assignments, only assigned people
+    can record individual assessments. Ended, never deleted."""
+
+    process = models.ForeignKey(
+        QualityProcess, on_delete=models.PROTECT, related_name="assessment_assignments"
+    )
+    requirement = models.ForeignKey(
+        Requirement, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    assessor = models.ForeignKey("organization.Person", on_delete=models.PROTECT, related_name="+")
+    due_date = models.DateField(null=True, blank=True)
+    instructions = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+    assigned_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    assigned_at = models.DateTimeField(auto_now_add=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["process", "assigned_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["process", "requirement", "assessor"],
+                condition=models.Q(is_active=True),
+                nulls_distinct=False,
+                name="quality_assessment_assignment_unique_active",
+            )
+        ]
+
+
+class AssessmentStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    SUBMITTED = "submitted", _("Submitted")
+    REVISION_REQUESTED = "revision_requested", _("Revision requested")
+    WITHDRAWN = "withdrawn", _("Withdrawn")
+
+
+class IndividualAssessment(models.Model):
+    """One person's valuation of one requirement, with arguments. Never a committee decision."""
+
+    process = models.ForeignKey(
+        QualityProcess, on_delete=models.PROTECT, related_name="individual_assessments"
+    )
+    requirement = models.ForeignKey(
+        Requirement, on_delete=models.PROTECT, related_name="individual_assessments"
+    )
+    assessor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    assessor_person = models.ForeignKey(
+        "organization.Person", on_delete=models.PROTECT, related_name="+"
+    )
+    status = models.CharField(
+        max_length=20, choices=AssessmentStatus.choices, default=AssessmentStatus.DRAFT
+    )
+    value = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    level_label = models.CharField(max_length=200, blank=True)
+    argument = models.TextField(blank=True)
+    strengths = models.TextField(blank=True)
+    weaknesses = models.TextField(blank=True)
+    evidence_gaps = models.TextField(blank=True)
+    improvement_proposals = models.TextField(blank=True)
+    revision = models.PositiveIntegerField(default=0)
+    review_notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    submitted_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["requirement__position", "assessor_person_id", "id"]
+        permissions = [("review_individualassessment", "Can request revisions of assessments")]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["requirement", "assessor"],
+                condition=~models.Q(status="withdrawn"),
+                name="quality_assessment_one_live_per_assessor",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=AssessmentStatus.values),
+                name="quality_assessment_status_valid",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.requirement.code} · {self.assessor_person}"
+
+
+class AssessmentRevision(models.Model):
+    """Append-only copy of each submitted version of an individual assessment."""
+
+    assessment = models.ForeignKey(
+        IndividualAssessment, on_delete=models.PROTECT, related_name="revisions"
+    )
+    revision = models.PositiveIntegerField()
+    data = models.JSONField()
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["assessment", "revision"]
+        default_permissions = ("view",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=["assessment", "revision"], name="quality_assessment_revision_unique"
+            )
+        ]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise ValidationError(_("History records cannot be modified."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("History records cannot be deleted."))
+
+
+class DeliberationStatus(models.TextChoices):
+    OPEN = "open", _("Open")
+    CLOSED = "closed", _("Closed")
+
+
+class ConsensusKind(models.TextChoices):
+    UNANIMOUS = "unanimous", _("Unanimous")
+    CONSENSUS = "consensus", _("Consensus")
+    MAJORITY = "majority", _("Majority (with dissent recorded)")
+    NO_AGREEMENT = "no_agreement", _("No agreement (escalated)")
+
+
+class Deliberation(models.Model):
+    """The committee's discussion of one requirement."""
+
+    process = models.ForeignKey(
+        QualityProcess, on_delete=models.PROTECT, related_name="deliberations"
+    )
+    requirement = models.ForeignKey(
+        Requirement, on_delete=models.PROTECT, related_name="deliberations"
+    )
+    committee = models.ForeignKey(
+        "organization.Committee", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    status = models.CharField(
+        max_length=8, choices=DeliberationStatus.choices, default=DeliberationStatus.OPEN
+    )
+    consensus = models.CharField(max_length=14, choices=ConsensusKind.choices, blank=True)
+    conclusion = models.TextField(blank=True)
+    dissent_summary = models.TextField(blank=True)
+    opened_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    opened_at = models.DateTimeField(auto_now_add=True)
+    closed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    closed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["process", "requirement__position", "-opened_at"]
+        permissions = [("close_deliberation", "Can close deliberations")]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["requirement"],
+                condition=models.Q(status="open"),
+                name="quality_deliberation_one_open_per_requirement",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status="open")
+                | (~models.Q(consensus="") & ~models.Q(conclusion="")),
+                name="quality_deliberation_closed_has_conclusion",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(consensus="majority") | ~models.Q(dissent_summary=""),
+                name="quality_deliberation_majority_records_dissent",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.requirement.code} ({self.get_status_display()})"
+
+
+class EntryKind(models.TextChoices):
+    OBSERVATION = "observation", _("Observation")
+    OBJECTION = "objection", _("Objection / disagreement")
+    EVIDENCE_REQUEST = "evidence_request", _("Request for additional evidence")
+    PROPOSAL = "proposal", _("Proposed resolution")
+    DISSENT = "dissent", _("Dissenting opinion")
+
+
+class DeliberationEntry(models.Model):
+    """Append-only contribution to a deliberation."""
+
+    deliberation = models.ForeignKey(Deliberation, on_delete=models.PROTECT, related_name="entries")
+    kind = models.CharField(max_length=20, choices=EntryKind.choices)
+    text = models.TextField()
+    proposed_value = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["deliberation", "created_at", "id"]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise ValidationError(_("Deliberation entries cannot be modified."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("Deliberation entries cannot be deleted."))
+
+
+class JudgmentStatus(models.TextChoices):
+    DRAFT = "draft", _("Draft")
+    IN_REVIEW = "in_review", _("In review")
+    APPROVED = "approved", _("Approved")
+    SUPERSEDED = "superseded", _("Superseded by a correction")
+
+
+class AcademicJudgment(models.Model):
+    """The formal, justified judgment on one requirement, issued by a deciding body after
+    deliberation. Approved judgments are immutable; corrections create a new version that
+    supersedes the old one, with a recorded reason."""
+
+    process = models.ForeignKey(QualityProcess, on_delete=models.PROTECT, related_name="judgments")
+    requirement = models.ForeignKey(Requirement, on_delete=models.PROTECT, related_name="judgments")
+    version = models.PositiveIntegerField(default=1)
+    status = models.CharField(
+        max_length=12, choices=JudgmentStatus.choices, default=JudgmentStatus.DRAFT
+    )
+    deliberation = models.ForeignKey(
+        Deliberation, on_delete=models.PROTECT, null=True, blank=True, related_name="judgments"
+    )
+    deciding_committee = models.ForeignKey(
+        "organization.Committee", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    value = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    level_label = models.CharField(max_length=200, blank=True)
+    scale_description = models.CharField(max_length=300, blank=True)
+    justification = models.TextField(blank=True)
+    strengths = models.TextField(blank=True)
+    findings = models.TextField(blank=True)
+    opportunities = models.TextField(blank=True)
+    decided_on = models.DateField(null=True, blank=True)
+    supersedes = models.OneToOneField(
+        "self", on_delete=models.PROTECT, null=True, blank=True, related_name="superseded_by"
+    )
+    correction_reason = models.TextField(blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    approved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["process", "requirement__position", "-version"]
+        permissions = [("approve_academicjudgment", "Can approve academic judgments")]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["requirement"],
+                condition=models.Q(status="approved"),
+                name="quality_judgment_one_approved_per_requirement",
+            ),
+            models.UniqueConstraint(
+                fields=["requirement"],
+                condition=models.Q(status__in=["draft", "in_review"]),
+                name="quality_judgment_one_open_per_requirement",
+            ),
+            models.UniqueConstraint(
+                fields=["requirement", "version"], name="quality_judgment_unique_version"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(status__in=["draft"])
+                | (
+                    ~models.Q(justification="")
+                    & (models.Q(value__isnull=False) | ~models.Q(level_label=""))
+                ),
+                name="quality_judgment_reviewed_needs_justification",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(version__gt=1) | ~models.Q(correction_reason=""),
+                name="quality_judgment_correction_needs_reason",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.requirement.code} v{self.version}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk:
+            stored = type(self).objects.filter(pk=self.pk).values_list("status", flat=True).first()
+            # The only change an approved judgment admits is being superseded.
+            if stored == JudgmentStatus.SUPERSEDED or (
+                stored == JudgmentStatus.APPROVED and self.status != JudgmentStatus.SUPERSEDED
+            ):
+                raise ValidationError(_("An approved judgment is immutable."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("Judgments cannot be deleted."))
+
+
+# --- Activities, schedule and responsibilities -----------------------------------------------
+
+
+class ActivityKind(models.TextChoices):
+    TASK = "task", _("Task")
+    MILESTONE = "milestone", _("Milestone")
+    DELIVERABLE = "deliverable", _("Deliverable")
+
+
+class ActivityStatus(models.TextChoices):
+    PENDING = "pending", _("Pending")
+    IN_PROGRESS = "in_progress", _("In progress")
+    BLOCKED = "blocked", _("Blocked")
+    AWAITING_REVIEW = "awaiting_review", _("Awaiting review")
+    DONE = "done", _("Done")
+    CANCELLED = "cancelled", _("Cancelled")
+
+
+OPEN_ACTIVITY_STATUSES = (
+    ActivityStatus.PENDING,
+    ActivityStatus.IN_PROGRESS,
+    ActivityStatus.BLOCKED,
+    ActivityStatus.AWAITING_REVIEW,
+)
+
+
+class ProcessActivity(models.Model):
+    """Planned work of a process: tasks, subtasks, milestones and deliverables, with
+    dependencies. Completing a deliverable needs an evidence version and a reviewer."""
+
+    process = models.ForeignKey(QualityProcess, on_delete=models.PROTECT, related_name="activities")
+    parent = models.ForeignKey(
+        "self", on_delete=models.PROTECT, null=True, blank=True, related_name="subtasks"
+    )
+    requirement = models.ForeignKey(
+        Requirement, on_delete=models.PROTECT, null=True, blank=True, related_name="activities"
+    )
+    kind = models.CharField(max_length=12, choices=ActivityKind.choices, default=ActivityKind.TASK)
+    title = models.CharField(max_length=300)
+    description = models.TextField(blank=True)
+    responsible = models.ForeignKey(
+        "organization.Person", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    collaborators = models.ManyToManyField("organization.Person", blank=True, related_name="+")
+    start_date = models.DateField(null=True, blank=True)
+    due_date = models.DateField(null=True, blank=True)
+    priority = models.CharField(
+        max_length=8,
+        choices=[("low", _("Low")), ("medium", _("Medium")), ("high", _("High"))],
+        default="medium",
+    )
+    status = models.CharField(
+        max_length=16, choices=ActivityStatus.choices, default=ActivityStatus.PENDING
+    )
+    progress = models.PositiveSmallIntegerField(default=0)
+    depends_on = models.ManyToManyField(
+        "self", symmetrical=False, blank=True, related_name="dependents"
+    )
+    requires_deliverable = models.BooleanField(default=False)
+    deliverable_version = models.ForeignKey(
+        "evidence.EvidenceVersion",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    blocked_reason = models.TextField(blank=True)
+    completion_notes = models.TextField(blank=True)
+    source_reference = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text=_("Where the activity comes from (e.g. a meeting commitment)."),
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    reviewed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+
+    class Meta:
+        ordering = ["process", "due_date", "id"]
+        verbose_name_plural = "process activities"
+        indexes = [models.Index(fields=["status", "due_date"])]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(progress__lte=100), name="quality_activity_progress_range"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(due_date__isnull=True)
+                | models.Q(start_date__isnull=True)
+                | models.Q(due_date__gte=models.F("start_date")),
+                name="quality_activity_dates_ordered",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status="blocked") | ~models.Q(blocked_reason=""),
+                name="quality_activity_blocked_needs_reason",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(parent=models.F("id")), name="quality_activity_not_own_parent"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class ActivityComment(models.Model):
+    activity = models.ForeignKey(ProcessActivity, on_delete=models.PROTECT, related_name="comments")
+    text = models.TextField()
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["activity", "created_at", "id"]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if not self._state.adding:
+            raise ValidationError(_("Comments cannot be modified."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("Comments cannot be deleted."))

@@ -61,7 +61,24 @@ included in each `location` (an `add_header` inside a location would otherwise d
 server-level ones). The single-page application additionally gets a Content Security Policy
 (`docker/nginx/spa-csp.conf`): only same-origin scripts, styles, fonts, images (plus `data:`) and
 API calls; no inline scripts; no framing. The proxied Django admin is excluded from that CSP
-because it uses inline scripts. HSTS is set by Django in production.
+because it uses inline scripts. HSTS is set by Django in production (one year, subdomains
+included). `manage.py check --deploy` passes without errors (a test enforces it); its remaining
+warning, `SECURE_HSTS_PRELOAD`, is left off on purpose: browser preload lists are hard to leave and
+the decision belongs to the institution that owns the domain.
+
+Without `CURMAN_EMAIL_HOST`, the mail backend is `common.mail.DisabledEmailBackend`, which raises
+on any send attempt, so a message is never silently dropped; password reset by e-mail and
+notification e-mails are disabled in that case.
+
+## Exports and personal data
+
+CSV/XLSX exports (process reports, master tables, survey results) neutralise spreadsheet formulas:
+text cells starting with `=`, `+`, `-`, `@`, tab or carriage return are prefixed with `'`. Survey
+results respect the minimum group size; identified survey answers require
+`surveys.view_identified_responses`, which no seeded role holds and wildcard grants never include.
+Each survey version must carry a data-protection notice before publication (its wording must be
+validated by the institution against Law 1581/2012). Backups contain personal data (see
+`docs/DEVELOPMENT.md`).
 
 ## Evidence uploads
 

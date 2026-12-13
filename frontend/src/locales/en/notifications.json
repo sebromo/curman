@@ -1,0 +1,38 @@
+{
+  "title": "Notifications",
+  "inbox": "Inbox",
+  "bell": "Notifications",
+  "bellUnread_one": "Notifications: {{count}} unread",
+  "bellUnread_other": "Notifications: {{count}} unread",
+  "markAllRead": "Mark all as read",
+  "markRead": "Mark as read",
+  "open": "Open",
+  "unreadOnly": "Unread only",
+  "empty": "You have no notifications.",
+  "saved": "Preferences saved.",
+  "errors": {
+    "load": "Notifications could not be loaded.",
+    "save": "Preferences could not be saved."
+  },
+  "preferences": {
+    "title": "Preferences",
+    "kind": "Kind of notice",
+    "inApp": "In the app",
+    "email": "By email",
+    "save": "Save preferences",
+    "help": "Email is sent only when the server has email delivery configured."
+  },
+  "kinds": {
+    "assignment": "Assignment",
+    "deadline": "Upcoming deadline",
+    "overdue": "Overdue work",
+    "evidence_request": "Evidence request",
+    "review_request": "Review request",
+    "approval_request": "Approval request",
+    "deliberation": "Deliberation invitation",
+    "meeting": "Meeting",
+    "improvement": "Improvement follow-up",
+    "process": "Process transition",
+    "survey": "Survey"
+  }
+}

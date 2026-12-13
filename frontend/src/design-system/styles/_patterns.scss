@@ -218,6 +218,7 @@
 
 // ---------------------------------------------------------------- forms
 .cm-form,
+.cm-inline-form,
 .inline-form {
   display: grid;
   gap: $spacing-05;
@@ -554,4 +555,180 @@
 
 .cm-required {
   color: $text-error;
+}
+
+// ---------------------------------------------------------------- work, follow-up and records
+.cm-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+  align-items: center;
+  margin-block: $spacing-03;
+}
+
+.cm-overdue {
+  color: $text-error;
+  font-weight: 600;
+}
+
+.cm-preformatted {
+  white-space: pre-wrap;
+}
+
+.cm-notification-list,
+.cm-timeline {
+  display: grid;
+  gap: $spacing-03;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    padding: $spacing-04 $spacing-05;
+    border-inline-start: 3px solid $border-subtle-01;
+    background: $layer-01;
+  }
+}
+
+.cm-notification-list > li.cm-unread {
+  border-inline-start-color: $border-interactive;
+}
+
+.cm-timeline {
+  counter-reset: none;
+}
+
+.cm-result {
+  margin-block: $spacing-06;
+}
+
+.cm-texts {
+  display: grid;
+  gap: $spacing-02;
+  padding-inline-start: $spacing-06;
+  list-style: disc;
+}
+
+// Proportion bar beside a number; decorative (the percentage is always printed).
+.cm-bar {
+  display: inline-block;
+  inline-size: 6rem;
+  block-size: $spacing-03;
+  vertical-align: middle;
+  background: $layer-accent-01;
+
+  > span {
+    display: block;
+    block-size: 100%;
+    background: $border-interactive;
+  }
+}
+
+.cm-survey-form {
+  display: grid;
+  gap: $spacing-07;
+  max-width: 48rem;
+  margin-block-start: $spacing-06;
+}
+
+.cm-table-scroll {
+  overflow-x: auto;
+}
+
+.cm-simple-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  @include type-style("body-compact-01");
+
+  caption {
+    @include type-style("heading-compact-01");
+    padding-block: $spacing-03;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: $spacing-03 $spacing-04;
+    border-block-end: 1px solid $border-subtle-01;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: $layer-accent-01;
+  }
+
+  tr.cm-row-error {
+    background: var(--cds-notification-background-error, #fff1f1);
+  }
+}
+
+// Indicator trend: thin line, 8px markers, recessive grid; text uses text tokens only.
+.cm-trend {
+  position: relative;
+  max-width: 48rem;
+  margin: $spacing-05 0;
+
+  svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  &__grid {
+    stroke: $border-subtle-01;
+    stroke-width: 1;
+  }
+
+  &__axis,
+  &__label {
+    fill: $text-secondary;
+    font-size: 12px;
+  }
+
+  &__ref {
+    stroke: $text-secondary;
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+
+  &__line {
+    fill: none;
+    stroke: $border-interactive;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  &__cross {
+    stroke: $border-strong-01;
+    stroke-width: 1;
+  }
+
+  &__dot {
+    fill: $border-interactive;
+    stroke: $background;
+    stroke-width: 2;
+  }
+
+  &__dot--other {
+    fill: $background;
+    stroke: $border-interactive;
+  }
+
+  &__tooltip {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    padding: $spacing-03 $spacing-04;
+    background: $background-inverse;
+    color: $text-inverse;
+    @include type-style("body-compact-01");
+  }
+}
+
+@media (forced-colors: active) {
+  .cm-trend__line,
+  .cm-trend__dot {
+    stroke: CanvasText;
+  }
 }

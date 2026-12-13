@@ -1,0 +1,98 @@
+{
+  "title": "Master tables",
+  "description": "Configurable, versioned formats of institutional data, filled in per period and unit, reviewed and approved.",
+  "validationNotice": "Each format's structure is institutional configuration. If it replicates an MEN or CNA format, record its source and have it validated: CurMan ships no official formats.",
+  "sections": {
+    "formats": "Formats",
+    "columns": "Format columns",
+    "tables": "Tables per period"
+  },
+  "fields": {
+    "code": "Code",
+    "version": "Version",
+    "name": "Name",
+    "status": "Status",
+    "unit": "Unit",
+    "purpose": "Purpose",
+    "sourceReference": "Format source",
+    "dataSources": "Data sources",
+    "position": "Order",
+    "label": "Header",
+    "type": "Data type",
+    "required": "Required",
+    "isKey": "Key",
+    "min": "Minimum",
+    "max": "Maximum",
+    "help": "Help",
+    "choices": "Allowed values",
+    "format": "Format",
+    "period": "Period",
+    "rows": "Rows",
+    "approvedBy": "Approved by",
+    "notes": "Notes",
+    "reviewNotes": "Review notes"
+  },
+  "help": {
+    "sourceReference": "Regulation, guide or institutional decision the format comes from (pending validation).",
+    "columns": "Columns can only be edited while the format is a draft.",
+    "choices": "One value per line."
+  },
+  "actions": {
+    "columns": "Columns",
+    "publish": "Publish",
+    "newVersion": "New version",
+    "setChoices": "Allowed values",
+    "delete": "Delete",
+    "open": "Open",
+    "submit": "Submit for review",
+    "approve": "Approve",
+    "return": "Return",
+    "exportXlsx": "Export XLSX",
+    "exportCsv": "Export CSV"
+  },
+  "confirm": {
+    "publish": "Once published the format cannot change; the previous version will be retired.",
+    "newVersion": "A draft copying its columns will be created.",
+    "deleteColumn": "Delete this column from the draft?",
+    "submit": "The table will be locked while under review.",
+    "approve": "An approved table is frozen as the record for the period."
+  },
+  "editor": {
+    "title": "{{name}} · {{period}}",
+    "completeness": "completeness {{value}}",
+    "problems_one": "{{count}} row with problems",
+    "problems_other": "{{count}} rows with problems",
+    "reviewNotes": "Review notes",
+    "actions": "Actions",
+    "cell": "Row {{row}}, {{column}}",
+    "removeRow": "Remove row",
+    "rowProblem": "Row {{row}}",
+    "saved": "Table saved.",
+    "addRow": "Add row",
+    "save": "Save and check"
+  },
+  "enums": {
+    "definition": {
+      "draft": "Draft",
+      "published": "Published",
+      "retired": "Retired"
+    },
+    "snapshot": {
+      "draft": "Draft",
+      "submitted": "Under review",
+      "approved": "Approved"
+    },
+    "type": {
+      "text": "Text",
+      "integer": "Integer",
+      "decimal": "Decimal",
+      "date": "Date",
+      "boolean": "Yes/No",
+      "choice": "Choice list"
+    }
+  },
+  "errors": {
+    "load": "The table could not be loaded.",
+    "save": "The table could not be saved."
+  }
+}

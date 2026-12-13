@@ -1,0 +1,98 @@
+{
+  "title": "Cuadros maestros",
+  "description": "Formatos configurables y versionados de información institucional, diligenciados por periodo y unidad, revisados y aprobados.",
+  "validationNotice": "La estructura de cada formato es configuración institucional. Si replica un formato del MEN o del CNA, registre su fuente y hágala validar: CurMan no trae formatos oficiales precargados.",
+  "sections": {
+    "formats": "Formatos",
+    "columns": "Columnas del formato",
+    "tables": "Cuadros por periodo"
+  },
+  "fields": {
+    "code": "Código",
+    "version": "Versión",
+    "name": "Nombre",
+    "status": "Estado",
+    "unit": "Unidad",
+    "purpose": "Propósito",
+    "sourceReference": "Fuente del formato",
+    "dataSources": "Fuentes de datos",
+    "position": "Orden",
+    "label": "Encabezado",
+    "type": "Tipo de dato",
+    "required": "Obligatoria",
+    "isKey": "Clave",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "help": "Ayuda",
+    "choices": "Valores permitidos",
+    "format": "Formato",
+    "period": "Periodo",
+    "rows": "Filas",
+    "approvedBy": "Aprobado por",
+    "notes": "Notas",
+    "reviewNotes": "Observaciones"
+  },
+  "help": {
+    "sourceReference": "Norma, guía o decisión institucional de la que proviene el formato (queda pendiente de validación).",
+    "columns": "Las columnas solo se editan mientras el formato está en borrador.",
+    "choices": "Un valor por línea."
+  },
+  "actions": {
+    "columns": "Columnas",
+    "publish": "Publicar",
+    "newVersion": "Nueva versión",
+    "setChoices": "Valores permitidos",
+    "delete": "Eliminar",
+    "open": "Abrir",
+    "submit": "Enviar a revisión",
+    "approve": "Aprobar",
+    "return": "Devolver",
+    "exportXlsx": "Exportar XLSX",
+    "exportCsv": "Exportar CSV"
+  },
+  "confirm": {
+    "publish": "Publicado, el formato no podrá cambiar; la versión anterior quedará retirada.",
+    "newVersion": "Se creará un borrador copiando sus columnas.",
+    "deleteColumn": "¿Eliminar esta columna del borrador?",
+    "submit": "El cuadro quedará bloqueado mientras se revisa.",
+    "approve": "El cuadro aprobado queda congelado como registro del periodo."
+  },
+  "editor": {
+    "title": "{{name}} · {{period}}",
+    "completeness": "completitud {{value}}",
+    "problems_one": "{{count}} fila con problemas",
+    "problems_other": "{{count}} filas con problemas",
+    "reviewNotes": "Observaciones de la revisión",
+    "actions": "Acciones",
+    "cell": "Fila {{row}}, {{column}}",
+    "removeRow": "Quitar fila",
+    "rowProblem": "Fila {{row}}",
+    "saved": "Cuadro guardado.",
+    "addRow": "Agregar fila",
+    "save": "Guardar y verificar"
+  },
+  "enums": {
+    "definition": {
+      "draft": "Borrador",
+      "published": "Publicado",
+      "retired": "Retirado"
+    },
+    "snapshot": {
+      "draft": "Borrador",
+      "submitted": "En revisión",
+      "approved": "Aprobado"
+    },
+    "type": {
+      "text": "Texto",
+      "integer": "Entero",
+      "decimal": "Decimal",
+      "date": "Fecha",
+      "boolean": "Sí/No",
+      "choice": "Lista de opciones"
+    }
+  },
+  "errors": {
+    "load": "No se pudo cargar el cuadro.",
+    "save": "No se pudo guardar el cuadro."
+  }
+}

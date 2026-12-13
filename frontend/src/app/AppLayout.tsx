@@ -32,6 +32,8 @@ const GROUP_ICONS: Record<NavGroup, ComponentType> = {
   reference: Rule,
   administration: Settings,
 };
+import NotificationBell from "@/features/notifications/NotificationBell";
+
 import LanguageSwitcher from "./LanguageSwitcher";
 
 /**
@@ -39,6 +41,11 @@ import LanguageSwitcher from "./LanguageSwitcher";
  * side navigation grouped by area, showing only enabled modules the user may open (the backend
  * enforces the same rules). Below the `lg` breakpoint the side navigation becomes a menu.
  */
+/** True on the feature's own page and its sub-routes; "/quality" does not match "/quality-work". */
+function isWithin(pathname: string, path: string): boolean {
+  return pathname === `/${path}` || pathname.startsWith(`/${path}/`);
+}
+
 export default function AppLayout() {
   const { t } = useTranslation();
   const { ready, user, signOut } = useAuth();
@@ -69,7 +76,10 @@ export default function AppLayout() {
   const visible: FeatureDefinition[] =
     user && access.ready
       ? FEATURES.filter(
-          (feature) => access.isModuleEnabled(feature.moduleCode) && access.can(feature.permission),
+          (feature) =>
+            !feature.hidden &&
+            access.isModuleEnabled(feature.moduleCode) &&
+            (feature.permission === undefined || access.can(feature.permission)),
         )
       : [];
   const showNav = Boolean(user);
@@ -105,6 +115,7 @@ export default function AppLayout() {
             {ready &&
               (user ? (
                 <>
+                  {access.isModuleEnabled("notifications") && <NotificationBell />}
                   <HeaderGlobalAction
                     aria-label={t("nav.account")}
                     tooltipAlignment="end"
@@ -150,7 +161,7 @@ export default function AppLayout() {
             {NAV_GROUPS.map((group) => {
               const items = visible.filter((feature) => feature.group === group);
               if (items.length === 0) return null;
-              const active = items.some((f) => location.pathname.startsWith(`/${f.path}`));
+              const active = items.some((f) => isWithin(location.pathname, f.path));
               return (
                 <SideNavMenu
                   key={group}
@@ -164,7 +175,7 @@ export default function AppLayout() {
                       key={feature.path}
                       as={NavLink}
                       to={`/${feature.path}`}
-                      isActive={location.pathname.startsWith(`/${feature.path}`)}
+                      isActive={isWithin(location.pathname, feature.path)}
                     >
                       {t(feature.labelKey)}
                     </SideNavMenuItem>

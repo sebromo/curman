@@ -1,0 +1,74 @@
+{
+  "title": "Solicitudes de evidencia",
+  "description": "Pida evidencias a personas o unidades, reciba las respuestas como versiones de evidencia y revíselas.",
+  "sections": {
+    "all": "Solicitudes en mi alcance",
+    "mine": "Solicitudes dirigidas a mí"
+  },
+  "fields": {
+    "title": "Título",
+    "description": "Qué se necesita",
+    "justification": "Para qué se necesita",
+    "unit": "Unidad responsable",
+    "requestedFrom": "Dirigida a",
+    "dueDate": "Fecha límite",
+    "priority": "Prioridad",
+    "status": "Estado",
+    "item": "Evidencia",
+    "version": "Versión",
+    "notes": "Notas",
+    "reviewNotes": "Observaciones de la revisión",
+    "reason": "Motivo"
+  },
+  "help": {
+    "respond": "Cargue primero el documento como evidencia (o una nueva versión) y elíjalo aquí."
+  },
+  "actions": {
+    "open": "Abrir",
+    "respond": "Enviar respuesta",
+    "accept": "Aceptar",
+    "askCorrection": "Pedir corrección",
+    "reject": "Rechazar",
+    "cancel": "Cancelar solicitud",
+    "showMine": "Ver las dirigidas a mí",
+    "showAll": "Ver todas"
+  },
+  "confirm": {
+    "accept": "La versión enviada quedará aceptada como respuesta a la solicitud."
+  },
+  "detail": {
+    "due": "Vence el {{date}}",
+    "noDue": "Sin fecha límite",
+    "overdue": "Vencida",
+    "respond": "Responder",
+    "history": "Historial"
+  },
+  "enums": {
+    "status": {
+      "open": "Abierta",
+      "submitted": "Respondida",
+      "correction_requested": "Corrección solicitada",
+      "accepted": "Aceptada",
+      "rejected": "Rechazada",
+      "cancelled": "Cancelada"
+    },
+    "priority": {
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta"
+    },
+    "event": {
+      "created": "Creada",
+      "submitted": "Respuesta enviada",
+      "accepted": "Aceptada",
+      "correction_requested": "Corrección solicitada",
+      "rejected": "Rechazada",
+      "cancelled": "Cancelada",
+      "reassigned": "Reasignada"
+    }
+  },
+  "errors": {
+    "load": "No se pudo cargar la solicitud.",
+    "action": "No se pudo completar la acción."
+  }
+}

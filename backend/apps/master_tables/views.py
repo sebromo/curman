@@ -1,0 +1,307 @@
+"""Master table formats, their columns, filled tables per period and exports."""
+
+from typing import Any
+
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db.models import Count
+from django.http import HttpResponse
+from django.utils.translation import gettext as _
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
+from rest_framework import mixins, serializers
+from rest_framework.decorators import action
+from rest_framework.request import Request
+from rest_framework.response import Response
+
+from apps.access_control.drf import ScopedViewSet, convert_errors
+from apps.audit import services as audit
+from common import exports
+
+from . import services
+from .models import (
+    DefinitionStatus,
+    MasterTableColumn,
+    MasterTableDefinition,
+    MasterTableSnapshot,
+)
+
+MODULE = "master_tables"
+
+
+def _domain(fn: Any) -> Any:
+    try:
+        return fn()
+    except DjangoValidationError as exc:
+        raise convert_errors(exc) from exc
+
+
+class ColumnSerializer(serializers.ModelSerializer[MasterTableColumn]):
+    class Meta:
+        model = MasterTableColumn
+        fields = [
+            "id",
+            "definition",
+            "code",
+            "label",
+            "help_text",
+            "data_type",
+            "required",
+            "is_key",
+            "choices",
+            "min_value",
+            "max_value",
+            "position",
+        ]
+
+    def validate_choices(self, value: Any) -> list[str]:
+        if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+            raise serializers.ValidationError(_("Expected a list of texts."))
+        return value
+
+
+class DefinitionSerializer(serializers.ModelSerializer[MasterTableDefinition]):
+    columns = ColumnSerializer(many=True, read_only=True)
+    responsible_unit_label = serializers.CharField(
+        source="responsible_unit.__str__", read_only=True
+    )
+
+    class Meta:
+        model = MasterTableDefinition
+        fields = [
+            "id",
+            "code",
+            "version",
+            "name",
+            "purpose",
+            "source_reference",
+            "data_sources",
+            "responsible_unit",
+            "responsible_unit_label",
+            "status",
+            "published_at",
+            "created_at",
+            "columns",
+        ]
+        read_only_fields = ["version", "status", "published_at", "created_at"]
+
+
+class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
+    definition_label = serializers.CharField(source="definition.__str__", read_only=True)
+    unit_label = serializers.CharField(source="unit.__str__", read_only=True)
+    approved_by_username = serializers.CharField(
+        source="approved_by.username", read_only=True, default=None, allow_null=True
+    )
+    row_count = serializers.SerializerMethodField()
+
+    class Meta:
+        model = MasterTableSnapshot
+        fields = [
+            "id",
+            "definition",
+            "definition_label",
+            "period",
+            "unit",
+            "unit_label",
+            "process",
+            "status",
+            "notes",
+            "review_notes",
+            "created_at",
+            "approved_by_username",
+            "approved_at",
+            "row_count",
+        ]
+        read_only_fields = ["status", "review_notes", "created_at", "approved_at"]
+
+    def get_row_count(self, obj: MasterTableSnapshot) -> int:
+        annotated: int | None = getattr(obj, "row_total", None)  # set by the list queryset
+        return annotated if annotated is not None else obj.rows.count()
+
+
+class RowsSerializer(serializers.Serializer[None]):
+    rows = serializers.ListField(child=serializers.DictField())
+
+
+class ProblemSerializer(serializers.Serializer[None]):
+    row = serializers.IntegerField()
+    messages = serializers.DictField(child=serializers.CharField())
+
+
+class QualitySerializer(serializers.Serializer[None]):
+    rows = serializers.IntegerField()
+    completeness = serializers.FloatField(allow_null=True)
+    problems = ProblemSerializer(many=True)
+
+
+class RowsOutSerializer(serializers.Serializer[None]):
+    rows = serializers.ListField(child=serializers.DictField())
+    quality = QualitySerializer()
+
+
+class MasterTableReviewSerializer(serializers.Serializer[None]):
+    approve = serializers.BooleanField()
+    notes = serializers.CharField(required=False, allow_blank=True, default="")
+
+
+class DefinitionViewSet(ScopedViewSet):
+    module_code = MODULE
+    queryset = MasterTableDefinition.objects.select_related("responsible_unit").prefetch_related(
+        "columns"
+    )
+    serializer_class = DefinitionSerializer
+    unit_field = "responsible_unit"
+    filter_fields = ("code", "status", "responsible_unit")
+    search_fields = ("code", "name")
+    http_method_names = ["get", "post", "patch", "head", "options"]
+    action_permissions = {
+        "publish": services.PERM_PUBLISH,
+        "new_version": services.PERM_CHANGE_DEF,
+    }
+
+    def perform_create(self, serializer: Any) -> None:
+        self.check_scope_for_data(serializer.validated_data)
+        instance = serializer.save(created_by=self.actor)
+        audit.record(actor=self.actor, action="create", entity=instance)
+
+    def perform_update(self, serializer: Any) -> None:
+        if serializer.instance.status != DefinitionStatus.DRAFT:
+            raise convert_errors(
+                DjangoValidationError(_("A published format cannot change; create a new version."))
+            )
+        super().perform_update(serializer)
+
+    @extend_schema(request=None, responses=DefinitionSerializer)
+    @action(detail=True, methods=["post"])
+    def publish(self, request: Request, pk: str | None = None) -> Response:
+        obj = _domain(
+            lambda: services.publish_definition(
+                definition_id=self.get_object().pk, actor=self.actor
+            )
+        )
+        return Response(DefinitionSerializer(obj).data)
+
+    @extend_schema(request=None, responses={201: DefinitionSerializer})
+    @action(detail=True, methods=["post"], url_path="new-version")
+    def new_version(self, request: Request, pk: str | None = None) -> Response:
+        obj = _domain(
+            lambda: services.new_version(definition_id=self.get_object().pk, actor=self.actor)
+        )
+        return Response(DefinitionSerializer(obj).data, status=201)
+
+
+class ColumnViewSet(mixins.DestroyModelMixin, ScopedViewSet):
+    module_code = MODULE
+    queryset = MasterTableColumn.objects.select_related("definition__responsible_unit")
+    serializer_class = ColumnSerializer
+    unit_field = "definition__responsible_unit"
+    filter_fields = ("definition",)
+    http_method_names = ["get", "post", "patch", "delete", "head", "options"]
+
+    def required_permission(self) -> str | None:
+        if self.action in ("list", "retrieve"):
+            return "master_tables.view_mastertabledefinition"
+        return services.PERM_CHANGE_DEF
+
+    def perform_destroy(self, instance: MasterTableColumn) -> None:
+        _domain(instance.delete)
+        audit.record(actor=self.actor, action="delete", entity=instance.definition)
+
+
+def _table(snapshot: MasterTableSnapshot) -> exports.Table:
+    columns = list(snapshot.definition.columns.all())
+    return exports.Table(
+        title=snapshot.definition.code,
+        headers=[c.label for c in columns],
+        rows=[[r.values.get(c.code) for c in columns] for r in snapshot.rows.all()],
+    )
+
+
+class SnapshotViewSet(ScopedViewSet):
+    module_code = MODULE
+    queryset = MasterTableSnapshot.objects.select_related(
+        "definition", "unit", "approved_by"
+    ).annotate(row_total=Count("rows"))
+    serializer_class = SnapshotSerializer
+    unit_field = "unit"
+    filter_fields = ("definition", "period", "unit", "status", "process")
+    search_fields = ("period", "definition__code", "definition__name")
+    http_method_names = ["get", "post", "put", "patch", "head", "options"]
+    action_permissions = {
+        "rows": "master_tables.view_mastertablesnapshot",
+        "set_rows": services.PERM_FILL,
+        "submit": services.PERM_FILL,
+        "review": services.PERM_APPROVE,
+        "export": "master_tables.view_mastertablesnapshot",
+    }
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.instance = _domain(
+            lambda: services.create_snapshot(data=dict(serializer.validated_data), actor=self.actor)
+        )
+
+    def perform_update(self, serializer: Any) -> None:
+        services_fields = {"notes"}
+        if set(serializer.validated_data) - services_fields:
+            raise convert_errors(DjangoValidationError(_("Only the notes can be edited.")))
+        if serializer.instance.status != "draft":
+            raise convert_errors(DjangoValidationError(_("Only draft tables can change.")))
+        super().perform_update(serializer)
+
+    @extend_schema(responses=RowsOutSerializer)
+    @action(detail=True, methods=["get"])
+    def rows(self, request: Request, pk: str | None = None) -> Response:
+        snapshot = self.get_object()
+        return Response(
+            {
+                "rows": [r.values for r in snapshot.rows.all()],
+                "quality": services.quality(snapshot),
+            }
+        )
+
+    @extend_schema(request=RowsSerializer, responses=QualitySerializer)
+    @rows.mapping.put
+    def set_rows(self, request: Request, pk: str | None = None) -> Response:
+        body = RowsSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        snapshot = self.get_object()
+        _domain(
+            lambda: services.replace_rows(
+                snapshot_id=snapshot.pk, rows=body.validated_data["rows"], actor=self.actor
+            )
+        )
+        return Response(services.quality(MasterTableSnapshot.objects.get(pk=snapshot.pk)))
+
+    @extend_schema(request=None, responses=SnapshotSerializer)
+    @action(detail=True, methods=["post"])
+    def submit(self, request: Request, pk: str | None = None) -> Response:
+        obj = _domain(lambda: services.submit(snapshot_id=self.get_object().pk, actor=self.actor))
+        return Response(SnapshotSerializer(obj).data)
+
+    @extend_schema(request=MasterTableReviewSerializer, responses=SnapshotSerializer)
+    @action(detail=True, methods=["post"])
+    def review(self, request: Request, pk: str | None = None) -> Response:
+        body = MasterTableReviewSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        obj = _domain(
+            lambda: services.review(
+                snapshot_id=self.get_object().pk,
+                approve=body.validated_data["approve"],
+                notes=body.validated_data["notes"],
+                actor=self.actor,
+            )
+        )
+        return Response(SnapshotSerializer(obj).data)
+
+    @extend_schema(
+        parameters=[OpenApiParameter("as", str, enum=["csv", "xlsx"], required=False)],
+        responses={(200, "application/octet-stream"): OpenApiTypes.BINARY},
+    )
+    @action(detail=True, methods=["get"])
+    def export(self, request: Request, pk: str | None = None) -> HttpResponse:
+        snapshot = self.get_object()
+        table = _table(snapshot)
+        name = f"{snapshot.definition.code}-{snapshot.period}".replace(" ", "_")
+        audit.record(actor=self.actor, action="master_tables.export", entity=snapshot)
+        if request.query_params.get("as") == "xlsx":
+            return exports.file_response(exports.xlsx_bytes([table]), exports.XLSX, f"{name}.xlsx")
+        return exports.file_response(exports.csv_bytes(table), exports.CSV, f"{name}.csv")

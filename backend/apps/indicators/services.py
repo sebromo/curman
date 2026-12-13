@@ -37,9 +37,13 @@ _CALCULATED_COMPONENT_TYPES = {
 def create_definition(*, data: dict[str, Any], actor: User) -> IndicatorDefinition:
     unit: OrganizationalUnit = data["responsible_unit"]
     require(actor, ADD_DEFINITION, unit)
+    data = dict(data)
+    nodes = data.pop("framework_nodes", None)
     definition = IndicatorDefinition(**data, created_by=actor)
     definition.full_clean()
     definition.save()
+    if nodes:
+        definition.framework_nodes.set(nodes)
     audit.record(
         actor=actor, action="create", entity=definition, changes=audit.snapshot(definition)
     )
@@ -71,6 +75,15 @@ def update_definition(
         "numerator_definition",
         "denominator_definition",
         "target",
+        "purpose",
+        "direction",
+        "baseline_value",
+        "baseline_period",
+        "threshold_warning",
+        "threshold_critical",
+        "calculation_rules",
+        "disaggregation",
+        "responsible_person",
         "responsible_unit",
         "effective_from",
         "effective_until",
@@ -78,6 +91,8 @@ def update_definition(
     ):
         if field in data:
             setattr(definition, field, data[field])
+    if "framework_nodes" in data:
+        definition.framework_nodes.set(data["framework_nodes"])
     if "responsible_unit" in data:
         require(actor, CHANGE_DEFINITION, data["responsible_unit"])
     definition.full_clean()
@@ -123,6 +138,15 @@ def new_definition_version(
         numerator_definition=current.numerator_definition,
         denominator_definition=current.denominator_definition,
         target=current.target,
+        purpose=current.purpose,
+        direction=current.direction,
+        baseline_value=current.baseline_value,
+        baseline_period=current.baseline_period,
+        threshold_warning=current.threshold_warning,
+        threshold_critical=current.threshold_critical,
+        calculation_rules=current.calculation_rules,
+        disaggregation=current.disaggregation,
+        responsible_person=current.responsible_person,
         responsible_unit=current.responsible_unit,
         effective_from=current.effective_from,
         effective_until=current.effective_until,
@@ -131,6 +155,7 @@ def new_definition_version(
     )
     version.full_clean()
     version.save()
+    version.framework_nodes.set(current.framework_nodes.all())
     audit.record(
         actor=actor,
         action="indicator.new_version",
@@ -206,8 +231,14 @@ def retire_definition(*, definition_id: int, actor: User) -> IndicatorDefinition
 
 def _measurement_values(
     definition: IndicatorDefinition, data: dict[str, Any]
-) -> tuple[Decimal, Decimal | None, Decimal | None]:
+) -> tuple[Decimal | None, Decimal | None, Decimal | None]:
     measurement_type = MeasurementType(definition.measurement_type)
+    if measurement_type == MeasurementType.QUALITATIVE:
+        if not str(data.get("qualitative_value", "")).strip():
+            raise ValidationError({"qualitative_value": _("Describe the qualitative result.")})
+        if data.get("value") is not None or data.get("numerator") is not None:
+            raise ValidationError({"value": _("A qualitative indicator has no numeric value.")})
+        return None, None, None
     value: Decimal | None = data.get("value")
     numerator: Decimal | None = data.get("numerator")
     denominator: Decimal | None = data.get("denominator")
@@ -231,7 +262,7 @@ def _measurement_values(
             raise ValidationError(
                 {"numerator": _("This measurement type accepts a direct value only.")}
             )
-    if measurement_type == MeasurementType.COUNT and value < 0:
+    if measurement_type == MeasurementType.COUNT and value is not None and value < 0:
         raise ValidationError({"value": _("A count cannot be negative.")})
     return value, numerator, denominator
 
@@ -253,6 +284,7 @@ def _create_revision(
         value=value,
         numerator=numerator,
         denominator=denominator,
+        qualitative_value=str(data.get("qualitative_value", "")).strip(),
         source=source,
         notes=data.get("notes", "").strip(),
         created_by=actor,
@@ -264,7 +296,7 @@ def _create_revision(
         changes={
             "observation": observation.pk,
             "revision": revision,
-            "value": str(value),
+            "value": str(value) if value is not None else row.qualitative_value[:200],
             "source": row.source,
         },
     )
