@@ -26,6 +26,7 @@ dev = [
     "django-stubs[compatible-mypy]~=6.1",
     "djangorestframework-stubs[compatible-mypy]~=3.18",
     "types-openpyxl>=3.1.5.20261204",
+    "pip-audit~=2.10",
 ]
 
 [tool.uv]

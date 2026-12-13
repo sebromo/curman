@@ -151,6 +151,13 @@ GitHub Actions and Docker base images (TypeScript is held at 6.0.x, see `AGENTS.
 | `security.yml` | CodeQL (`security-extended`) for Python, TypeScript and the workflows; `pip-audit` on `uv.lock`; `npm audit` (high/critical advisories in production dependencies fail, dev dependencies are reported); gitleaks over the full history; dependency review of new dependencies on pull requests. Also weekly. |
 | `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). Also weekly. |
 
+`pip-audit` is a locked dev dependency, so the Python audit also runs locally after `uv sync`:
+
+```bash
+uv export --frozen --all-groups --no-hashes --no-emit-project --format requirements-txt > /tmp/req.txt
+.venv/bin/pip-audit --strict --disable-pip --no-deps -r /tmp/req.txt
+```
+
 Reviewed false positives are recorded in `.gitleaksignore` (by fingerprint) and `.hadolint.yaml`;
 add to them only after checking each finding. The `--deploy` check tolerates only
 `security.W021` (HSTS preload is an operator opt-in).

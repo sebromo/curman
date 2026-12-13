@@ -52,11 +52,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen
+      # pip-audit itself is a locked dev dependency (pyproject.toml), so CI and local runs match.
       - name: Audit locked dependencies (runtime and dev)
         run: |
           uv export --frozen --all-groups --no-hashes --no-emit-project --format requirements-txt \
             > "$RUNNER_TEMP/requirements.txt"
-          uvx pip-audit@2.10.1 --strict --disable-pip --no-deps -r "$RUNNER_TEMP/requirements.txt"
+          .venv/bin/pip-audit --strict --disable-pip --no-deps -r "$RUNNER_TEMP/requirements.txt"
 
   npm-audit:
     name: npm dependency audit
