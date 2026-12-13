@@ -166,6 +166,19 @@ volumes): data created after the backup was gone, pre-backup data and files were
 previous database and files were preserved, and the application reported ready. Repeat the drill
 periodically on a non-production host.
 
+## Test coverage baseline
+
+Branch coverage (statements and branches) is measured on every `scripts/check.sh` run and in
+`quality.yml`. `scripts/coverage-gate.py` compares each **critical module** (access control,
+audit, evidence, improvement plans, indicators, quality processes, regulatory framework,
+surveys) with its floor in `backend/coverage-baseline.json` and fails if one falls below it.
+Other modules are measured but never block.
+
+The initial floors were measured on 2026-12-13 (rounded down to 0.1 %). After adding tests, raise
+them with `scripts/coverage-gate.py REPORT.json --update` and commit the reviewed diff. Lowering a
+floor is a deliberate change that must be justified in review. Coverage is a regression control,
+not proof of correctness or academic validity.
+
 ## Continuous integration
 
 Four GitHub Actions workflows run on pushes to `main` and on pull requests, plus a reusable one,
@@ -178,7 +191,7 @@ GitHub Actions and Docker base images (TypeScript is held at 6.0.x, see `AGENTS.
 | --- | --- |
 | `translations.yml` | Called by `ci.yml` and `quality.yml`, the only CI job that installs gettext: compiles every catalogue with `compilemessages` (`msgfmt --check-format`, so a broken catalogue fails) and hands the compiled files to the test jobs. |
 | `ci.yml` | `scripts/check.sh` against a PostgreSQL 18 service container, with the compiled catalogues from `translations.yml`: the gates every change must pass locally too. |
-| `quality.yml` | Backend branch coverage (summary in the run page, `coverage.xml` artifact; no minimum yet); on pull requests, that no existing migration was modified, renamed or deleted; `actionlint` and `zizmor` on the workflows. |
+| `quality.yml` | Backend branch coverage (summary in the run page, `coverage.xml` artifact) and the coverage baseline of critical modules (below); on pull requests, that no existing migration was modified, renamed or deleted; `actionlint` and `zizmor` on the workflows. |
 | `security.yml` | CodeQL (`security-extended`) for Python, TypeScript and the workflows; `pip-audit` on `uv.lock`; `npm audit` (high/critical advisories in production dependencies fail, dev dependencies are reported); gitleaks over the full history; dependency review of new dependencies on pull requests. Also weekly. |
 | `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). Also weekly. |
 

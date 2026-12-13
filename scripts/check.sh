@@ -20,7 +20,10 @@ fi
 "$PY/ruff" check backend
 "$PY/ruff" format --check backend
 (cd backend && "../$PY/mypy" .)
-"$PY/python" -m pytest -q
+# Branch coverage is measured on every run; critical modules must not fall below their
+# reviewed floors (backend/coverage-baseline.json).
+"$PY/python" -m pytest -q --cov --cov-branch --cov-report= --cov-report=json:/tmp/curman-coverage.json
+"$PY/python" scripts/coverage-gate.py /tmp/curman-coverage.json
 
 echo "== OpenAPI schema is current =="
 "$PY/python" backend/manage.py spectacular --file /tmp/curman-schema.yaml --validate --fail-on-warn

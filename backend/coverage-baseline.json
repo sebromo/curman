@@ -1,0 +1,14 @@
+{
+  "description": "Branch-coverage floors (statements + branches, %) of critical modules. Enforced by scripts/coverage-gate.py in scripts/check.sh and quality.yml. Raise after adding tests; lowering is an explicit, reviewed change. Coverage is a regression control, not proof of correctness or academic validity.",
+  "measured": "2026-12-13",
+  "modules": {
+    "backend/apps/access_control": 96.1,
+    "backend/apps/audit": 95.5,
+    "backend/apps/evidence": 88.0,
+    "backend/apps/improvement_plans": 86.7,
+    "backend/apps/indicators": 83.6,
+    "backend/apps/quality_processes": 82.1,
+    "backend/apps/regulatory_framework": 92.6,
+    "backend/apps/surveys": 80.7
+  }
+}

@@ -30,6 +30,17 @@ package, runtime and dev: no known vulnerabilities. Four GitHub Actions workflow
 `quality.yml`, `security.yml`, `containers.yml`, see DEVELOPMENT.md) were pushed with `main`;
 their first results on GitHub have not been reviewed yet.
 
+**Update 2026-12-13 (later):** four improvements from the production-readiness plan were
+implemented and pass the full gate (`scripts/check.sh`, 357 backend and 128 frontend tests):
+regulatory source documents with checksums, a separate verification step, and stricter
+publication blockers (verified copy, legal status, issue date) (§3.2: mechanism only, the content
+is still pending validation); an absolute session lifetime (§21); `scripts/verify-backup.sh`,
+called by `backup.sh`, plus a backup/verify/restore drill in `containers.yml` (§25.1–25.2;
+the drill passed locally in an isolated Compose project, its first GitHub run has not been reviewed);
+branch-coverage floors for critical modules (§24.1). Not addressed: the Trivy findings of the
+`Containers` workflow (exact findings not yet available) and branch protection for `main`
+(a repository setting; documenting it does not enforce it).
+
 **Not run:**
 - load and concurrency testing;
 - manual screen-reader testing;
