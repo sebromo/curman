@@ -180,5 +180,7 @@ add to them only after checking each finding. The `--deploy` check tolerates onl
 ## Known limitations
 
 - CSRF failures return Django's HTML 403 page rather than a JSON error.
-- Login throttling uses Django's in-process cache (per worker); a shared cache is a future decision.
+- Login throttling and the lockout counters use Django's database cache (table `curman_cache`,
+  shared by all gunicorn workers, no extra service). Request throttling is therefore global per
+  client, not per worker.
 - Logs carry a request id but are not structured JSON.

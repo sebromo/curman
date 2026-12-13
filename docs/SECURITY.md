@@ -14,8 +14,13 @@ in [AUTHORIZATION.md](AUTHORIZATION.md); deployment hardening in [DEPLOYMENT.md]
   stored with Django's default hasher. An account created without an initial password has an
   unusable password until it is reset or set by an administrator.
 - **Session expiry:** a session ends after `CURMAN_SESSION_IDLE_SECONDS` (default 7200) without
-  activity (`SESSION_SAVE_EVERY_REQUEST`). Changing one's password keeps the current session and
-  invalidates the others (`update_session_auth_hash`).
+  activity (`SESSION_SAVE_EVERY_REQUEST`), and in any case `CURMAN_SESSION_ABSOLUTE_SECONDS`
+  (default 43200, 12 hours) after login, however active it is
+  (`identity.middleware.AbsoluteSessionLifetimeMiddleware`). The login time is stored in the
+  session at login and survives key rotation, so neither activity nor a password change extends
+  the lifetime; a session authenticated outside the API login (Django admin) starts its clock on
+  its first request. Changing one's password keeps the current session and invalidates the others
+  (`update_session_auth_hash`).
 - **Login protection:** request throttling (`login` 10/min per client) plus a per-username lockout:
   after `CURMAN_LOGIN_FAILURE_LIMIT` consecutive failures (default 5) logins for that username are
   refused (HTTP 429) for `CURMAN_LOGIN_LOCKOUT_SECONDS` (default 900), even with the right password.
@@ -110,5 +115,4 @@ audited (see REGULATORY-FRAMEWORK.md).
   provider is out of scope by architecture decision).
 - The lockout is per username; a distributed attack across many usernames is limited only by the
   per-client throttle.
-- No absolute session lifetime beyond the idle timeout.
 - Uploaded files are not scanned by an antivirus engine; content inspection is structural only.

@@ -14,6 +14,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.identity.middleware import mark_authenticated
 from apps.identity.models import User
 from apps.identity.serializers import SessionSerializer
 from apps.identity.views import session_payload
@@ -48,6 +49,7 @@ class AuthOptionsView(APIView):
             {
                 "password_reset_enabled": settings.PASSWORD_RESET_ENABLED,
                 "session_idle_seconds": settings.SESSION_COOKIE_AGE,
+                "session_absolute_seconds": settings.SESSION_ABSOLUTE_SECONDS,
             }
         )
 
@@ -77,6 +79,7 @@ class LoginView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         login(request._request, user)
+        mark_authenticated(request._request)
         return Response(session_payload(user))
 
 

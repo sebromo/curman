@@ -53,6 +53,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.identity.middleware.AbsoluteSessionLifetimeMiddleware",
     "apps.identity.middleware.UserLanguageMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -183,6 +184,8 @@ REGULATORY_SEPARATE_SOURCE_VERIFIER = env.bool(
 # Sessions end after this many seconds without activity (renewed on every request).
 SESSION_COOKIE_AGE = env.int("CURMAN_SESSION_IDLE_SECONDS", default=2 * 60 * 60)
 SESSION_SAVE_EVERY_REQUEST = True
+# Sessions also end this many seconds after login, however active (absolute lifetime).
+SESSION_ABSOLUTE_SECONDS = env.int("CURMAN_SESSION_ABSOLUTE_SECONDS", default=12 * 60 * 60)
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"

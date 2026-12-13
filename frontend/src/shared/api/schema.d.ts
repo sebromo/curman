@@ -5626,6 +5626,7 @@ export interface components {
         AuthOptions: {
             password_reset_enabled: boolean;
             session_idle_seconds: number;
+            session_absolute_seconds: number;
         };
         /**
          * @description * `text` - Lectura directa del texto de la fuente

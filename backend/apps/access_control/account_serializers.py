@@ -34,6 +34,7 @@ class PasswordSetSerializer(serializers.Serializer[None]):
 class AuthOptionsSerializer(serializers.Serializer[None]):
     password_reset_enabled = serializers.BooleanField()
     session_idle_seconds = serializers.IntegerField()
+    session_absolute_seconds = serializers.IntegerField()
 
 
 class AccountSerializer(serializers.ModelSerializer[User]):
