@@ -81,7 +81,7 @@ TEMPLATES = [
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "curman",
+        "NAME": env("CURMAN_DB_NAME", default="curman"),
         "USER": "curman",
         "PASSWORD": env("CURMAN_DB_PASSWORD", default=""),
         "HOST": env("CURMAN_DB_HOST", default="localhost"),

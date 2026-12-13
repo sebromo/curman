@@ -70,6 +70,10 @@ OpenAPI freshness, frontend typecheck/ESLint/Prettier/Vitest, a production build
 (cd frontend && npm run check)     # tsc, ESLint, Prettier, Vitest
 ```
 
+Browser end-to-end tests (Playwright) are not part of `check.sh`; run them with
+`cd frontend && npm run test:e2e` against the development PostgreSQL. They recreate their own
+`curman_e2e` database and never touch `curman`; see `docs/E2E-SCENARIOS.md`.
+
 Backend tests need PostgreSQL (the dev database above) and compiled messages. After changing API
 views or serializers run `./scripts/generate-api-types.sh` and commit the results.
 
@@ -190,7 +194,7 @@ GitHub Actions and Docker base images (TypeScript is held at 6.0.x, see `AGENTS.
 | Workflow | What it checks |
 | --- | --- |
 | `translations.yml` | Called by `ci.yml` and `quality.yml`, the only CI job that installs gettext: compiles every catalogue with `compilemessages` (`msgfmt --check-format`, so a broken catalogue fails) and hands the compiled files to the test jobs. |
-| `ci.yml` | `scripts/check.sh` against a PostgreSQL 18 service container, with the compiled catalogues from `translations.yml`: the gates every change must pass locally too. |
+| `ci.yml` | `scripts/check.sh` against a PostgreSQL 18 service container, with the compiled catalogues from `translations.yml`: the gates every change must pass locally too. A second job, `e2e`, runs the Playwright browser tests in Chromium and uploads the report and traces when they fail. |
 | `quality.yml` | Backend branch coverage (summary in the run page, `coverage.xml` artifact) and the coverage baseline of critical modules (below); on pull requests, that no existing migration was modified, renamed or deleted; `actionlint` and `zizmor` on the workflows. |
 | `security.yml` | CodeQL (`security-extended`) for Python, TypeScript and the workflows; `pip-audit` on `uv.lock`; `npm audit` (high/critical advisories in production dependencies fail, dev dependencies are reported); gitleaks over the full history; dependency review of new dependencies on pull requests. Also weekly. |
 | `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). Also weekly. |

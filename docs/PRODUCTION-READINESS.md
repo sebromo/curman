@@ -79,10 +79,10 @@ Statuses:
 | 20.5 | Usability validation with users | Open | Requires institutional users |
 | 20.6 | Dark mode | Done (decision) | Deliberately not shipped; reasons and path in DESIGN-SYSTEM.md |
 | 21.1–21.3 | Application security, personal data, verification | Partial | See Gate D |
-| 22.1–22.4 | Performance, scalability, reliability, browser support | Partial | N+1 fixes with tests. No load tests. Main JS bundle 552 kB minified (169 kB gzip); lazy-loading the non-default locale is a known optimisation. Browser matrix not tested beyond Chromium |
+| 22.1–22.4 | Performance, scalability, reliability, browser support | Partial | N+1 fixes with tests. No load tests. Main JS bundle 552 kB minified (169 kB gzip); lazy-loading the non-default locale is a known optimisation. Browser matrix not tested beyond Chromium (Playwright runs Chromium only) |
 | 23 | Background jobs | Done | management commands and cron documentation |
 | 24.1 | CI | Partial | Four workflows (gates, coverage, security scanning, container smoke test) pushed; first GitHub results not yet reviewed |
-| 24.3 | Mandatory end-to-end scenarios | Partial | E2E-SCENARIOS.md: 9 verified, 6 partial, 1 not verified (real users) |
+| 24.3 | Mandatory end-to-end scenarios | Partial | E2E-SCENARIOS.md: 9 verified, 6 partial, 1 not verified (real users); browser-driven Playwright journeys for scenarios 1–5, 7, 9 and 13 in CI |
 | 25.1–25.2 | Backup and restoration | Done | scripts and drill |
 | 25.3 | Monitoring and diagnostics | Partial | Liveness and readiness endpoints, request-id logs. No metrics or alerting, and logs are not structured |
 | 25.4 | Deployment and upgrade procedures | Partial | DEVELOPMENT.md. The installed stack at `/opt/curman` was not rebuilt (not authorized) |

@@ -52,3 +52,8 @@ pgdata/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Playwright (browser end-to-end tests)
+frontend/e2e/.auth/
+frontend/test-results/
+frontend/playwright-report/

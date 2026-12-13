@@ -5,7 +5,16 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "coverage", "src/shared/api/schema.d.ts"] },
+  {
+    ignores: [
+      "dist",
+      "coverage",
+      "src/shared/api/schema.d.ts",
+      "test-results",
+      "playwright-report",
+      "e2e/.auth",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   reactHooks.configs.flat.recommended,
@@ -26,6 +35,11 @@ export default tseslint.config(
     files: ["src/**/*.tsx"],
     ignores: ["src/**/*.test.tsx"],
     ...i18next.configs["flat/recommended"],
+  },
+  {
+    // Browser tests run in Node.
+    files: ["e2e/**/*.ts", "playwright.config.ts"],
+    languageOptions: { globals: globals.node },
   },
   {
     files: ["*.config.{js,ts}"],

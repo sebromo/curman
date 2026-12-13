@@ -63,3 +63,61 @@ jobs:
         working-directory: frontend
       - name: Quality gates
         run: bash scripts/check.sh
+
+  e2e:
+    # Browser end-to-end tests (frontend/e2e): a real Chromium against the built frontend and a
+    # Django server on a disposable, seeded database. See docs/E2E-SCENARIOS.md.
+    needs: translations
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: curman
+          POSTGRES_DB: curman
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U curman" --health-interval 5s --health-timeout 3s
+          --health-retries 20
+    env:
+      CURMAN_DB_PASSWORD: ci-only-password
+      CURMAN_DB_HOST: 127.0.0.1
+      CURMAN_DB_PORT: "5433"
+      IBM_TELEMETRY_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compiled translation catalogues
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: translation-catalogues
+          path: backend/locale/
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Backend dependencies
+        run: uv sync --frozen
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend dependencies
+        run: npm ci
+        working-directory: frontend
+      - name: Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Browser end-to-end tests
+        run: npx playwright test
+        working-directory: frontend
+      - name: Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 7
