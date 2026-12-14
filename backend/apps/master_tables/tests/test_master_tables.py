@@ -121,6 +121,9 @@ def test_fill_check_submit_approve(
         services.review(snapshot_id=snapshot.pk, approve=False, actor=approver)
     approved = services.review(snapshot_id=snapshot.pk, approve=True, actor=approver)
     assert approved.status == SnapshotStatus.APPROVED
+    from apps.master_tables.views import SnapshotSerializer
+
+    assert SnapshotSerializer(approved).data["reviewed"] is True
     with pytest.raises(ValidationError):
         snapshot.rows.first().delete()  # type: ignore[union-attr]
 
@@ -159,6 +162,8 @@ def test_format_without_approval_finalizes_on_submit(
     assert final.approved_at is not None
     with pytest.raises(ValidationError):
         services.replace_rows(snapshot_id=snapshot.pk, rows=[], actor=editor)
+    shown = client.get(f"/api/v1/master-tables/tables/{snapshot.pk}/").json()
+    assert shown["status"] == "approved" and shown["reviewed"] is False
 
 
 def test_api_scope_and_exports(

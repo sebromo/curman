@@ -28,6 +28,7 @@ from .models import (
     MasterTableDefinition,
     MasterTableSnapshot,
     ReportBlock,
+    SnapshotStatus,
     TableChart,
     TableIndicatorFeed,
     TableView,
@@ -104,6 +105,8 @@ class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
         source="approved_by.username", read_only=True, default=None, allow_null=True
     )
     row_count = serializers.SerializerMethodField()
+    # Approved by a second person, as opposed to finalized by whoever submitted it.
+    reviewed = serializers.SerializerMethodField()
 
     class Meta:
         model = MasterTableSnapshot
@@ -122,6 +125,7 @@ class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
             "created_at",
             "approved_by_username",
             "approved_at",
+            "reviewed",
             "row_count",
         ]
         read_only_fields = ["status", "review_notes", "created_at", "approved_at"]
@@ -130,6 +134,12 @@ class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
         annotated: int | None = getattr(obj, "row_total", None)  # set by the list queryset
         return annotated if annotated is not None else obj.rows.count()
 
+    def get_reviewed(self, obj: MasterTableSnapshot) -> bool:
+        return (
+            obj.status == SnapshotStatus.APPROVED
+            and obj.approved_by_id is not None
+            and obj.approved_by_id != obj.submitted_by_id
+        )
 
 class RowsSerializer(serializers.Serializer[None]):
     rows = serializers.ListField(child=serializers.DictField())

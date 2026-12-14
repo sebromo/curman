@@ -27715,6 +27715,9 @@ components:
           format: date-time
           readOnly: true
           nullable: true
+        reviewed:
+          type: boolean
+          readOnly: true
         row_count:
           type: integer
           readOnly: true
@@ -27728,6 +27731,7 @@ components:
       - period
       - requires_approval
       - review_notes
+      - reviewed
       - row_count
       - status
       - unit

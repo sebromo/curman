@@ -10973,6 +10973,7 @@ export interface components {
             readonly approved_by_username: string | null;
             /** Format: date-time */
             readonly approved_at: string | null;
+            readonly reviewed: boolean;
             readonly row_count: number;
         };
         SnapshotRequest: {

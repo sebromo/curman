@@ -215,7 +215,17 @@ export default function MasterTablesPage() {
           { key: "period", label: t("fields.period") },
           { key: "unit_label", label: t("fields.unit") },
           { key: "row_count", label: t("fields.rows") },
-          { key: "status", label: t("fields.status"), render: statusTag("snapshot") },
+          {
+            key: "status",
+            label: t("fields.status"),
+            // Finalized by whoever submitted it (no review) reads differently from approved.
+            render: (row) =>
+              row.status === "approved" && row.reviewed === false ? (
+                <StatusTag status="approved" label={t("enums.snapshot.finalized")} />
+              ) : (
+                statusTag("snapshot")(row)
+              ),
+          },
           { key: "approved_by_username", label: t("fields.approvedBy") },
         ]}
         fields={[
