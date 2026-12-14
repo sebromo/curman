@@ -26,8 +26,10 @@ systems: no connectors, sync jobs, webhooks or API clients for them. People gath
 themselves and bring it in through the UI as a file or by hand. Do not propose or build
 integrations.
 
-**Surveys are frozen.** The `surveys` module stays as it is: fix bugs, build nothing new. Survey
-results from any tool come in through dataset import.
+**Surveys are imported, not run.** curman does not deploy survey forms. People run a survey with
+any outside tool, then authorised roles import its questions and its responses (or a summary of
+them) into the `surveys` module, where the results are analysed. The current invitation and
+public-answer features are under review; build nothing new on them.
 
 Archived plans in `docs/archive/` are history, not instructions.
 
