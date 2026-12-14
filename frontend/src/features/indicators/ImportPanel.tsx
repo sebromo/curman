@@ -5,6 +5,12 @@ import {
   RadioButtonGroup,
   Select,
   SelectItem,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@carbon/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -102,29 +108,29 @@ export default function ImportPanel({ onApplied }: { onApplied: () => void }) {
           <h3>{t("import.previewTitle", { file: batch.filename })}</h3>
           {batch.status === "applied" && <Notice kind="success">{t("import.applied")}</Notice>}
           <div className="cm-table-scroll">
-            <table className="cm-simple-table">
+            <Table size="sm">
               <caption>{t("import.rowsCaption")}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t("import.line")}</th>
-                  <th scope="col">{t("columns.period")}</th>
-                  <th scope="col">{t("columns.unit")}</th>
-                  <th scope="col">{t("columns.value")}</th>
-                  <th scope="col">{t("import.problems")}</th>
-                </tr>
-              </thead>
-              <tbody>
+              <TableHead>
+                <TableRow>
+                  <TableHeader scope="col">{t("import.line")}</TableHeader>
+                  <TableHeader scope="col">{t("columns.period")}</TableHeader>
+                  <TableHeader scope="col">{t("columns.unit")}</TableHeader>
+                  <TableHeader scope="col">{t("columns.value")}</TableHeader>
+                  <TableHeader scope="col">{t("import.problems")}</TableHeader>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {batch.rows.map((r) => (
-                  <tr key={r.line} className={r.problems.length ? "cm-row-error" : ""}>
-                    <th scope="row">{r.line}</th>
-                    <td>{r.period}</td>
-                    <td>{r.unit_code}</td>
-                    <td>{r.computed_value ?? "—"}</td>
-                    <td>{r.problems.join(" ") || t("import.ok")}</td>
-                  </tr>
+                  <TableRow key={r.line} className={r.problems.length ? "cm-row-error" : ""}>
+                    <TableHeader scope="row">{r.line}</TableHeader>
+                    <TableCell>{r.period}</TableCell>
+                    <TableCell>{r.unit_code}</TableCell>
+                    <TableCell>{r.computed_value ?? "—"}</TableCell>
+                    <TableCell>{r.problems.join(" ") || t("import.ok")}</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
           {batch.status === "preview" && (
             <div className="cm-row-actions">

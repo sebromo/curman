@@ -1,3 +1,4 @@
+import { Button, TextInput } from "@carbon/react";
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -171,15 +172,18 @@ export default function CurriculumPage() {
           <h2 id="new-draft">{t("draft.title", { label: draftOf.label })}</h2>
           <p className="muted">{t("draft.help")}</p>
           <form className="inline-form" onSubmit={(e) => void createDraft(e)}>
-            <div className="field">
-              <label htmlFor="draft-label">{t("columns.label")}</label>
-              <input id="draft-label" name="version_label" required maxLength={60} />
-            </div>
+            <TextInput
+              id="draft-label"
+              labelText={t("columns.label")}
+              name="version_label"
+              required
+              maxLength={60}
+            />
             <div className="form-actions">
-              <button type="submit">{t("draft.submit")}</button>
-              <button type="button" className="secondary" onClick={() => setDraftOf(null)}>
+              <Button type="submit">{t("draft.submit")}</Button>
+              <Button type="button" kind="secondary" onClick={() => setDraftOf(null)}>
                 {t("draft.cancel")}
-              </button>
+              </Button>
             </div>
           </form>
         </section>
@@ -188,9 +192,9 @@ export default function CurriculumPage() {
         <section className="card" aria-labelledby="comparison">
           <div className="card-header">
             <h2 id="comparison">{t("compare.title", { label: comparison.label })}</h2>
-            <button type="button" className="secondary" onClick={() => setComparison(null)}>
+            <Button type="button" kind="secondary" onClick={() => setComparison(null)}>
               {t("compare.close")}
-            </button>
+            </Button>
           </div>
           <dl className="facts">
             <dt>{t("compare.added")}</dt>

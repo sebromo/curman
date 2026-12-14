@@ -1,3 +1,13 @@
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TextInput,
+} from "@carbon/react";
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -111,7 +121,9 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
       <div className="card-header">
         <h2 id="unit-types-title">{t("sections.unitTypes")}</h2>
         {canCreate && (
-          <button
+          <Button
+            kind="tertiary"
+            size="sm"
             type="button"
             onClick={() => {
               setEditing(null);
@@ -119,31 +131,41 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
             }}
           >
             {t("actions.createUnitType")}
-          </button>
+          </Button>
         )}
       </div>
       {showForm && (
         <form className="inline-form" onSubmit={(event) => void save(event)}>
-          <div className="field">
-            <label htmlFor="unit-type-code">{t("columns.code")}</label>
-            <input id="unit-type-code" name="code" required defaultValue={editing?.code ?? ""} />
-          </div>
-          <div className="field">
-            <label htmlFor="unit-type-name">{t("columns.name")}</label>
-            <input id="unit-type-name" name="name" required defaultValue={editing?.name ?? ""} />
-          </div>
-          <div className="field">
-            <label htmlFor="unit-type-name-en">{t("columns.nameEnglish")}</label>
-            <input id="unit-type-name-en" name="name_en" defaultValue={editing?.name_en ?? ""} />
-          </div>
+          <TextInput
+            id="unit-type-code"
+            labelText={t("columns.code")}
+            name="code"
+            required
+            defaultValue={editing?.code ?? ""}
+          />
+          <TextInput
+            id="unit-type-name"
+            labelText={t("columns.name")}
+            name="name"
+            required
+            defaultValue={editing?.name ?? ""}
+          />
+          <TextInput
+            id="unit-type-name-en"
+            labelText={t("columns.nameEnglish")}
+            name="name_en"
+            defaultValue={editing?.name_en ?? ""}
+          />
           {formError && (
             <p className="error" role="alert">
               {formError}
             </p>
           )}
           <div className="form-actions">
-            <button type="submit">{t("actions.saveUnitType")}</button>
-            <button
+            <Button type="submit">{t("actions.saveUnitType")}</Button>
+            <Button
+              kind="tertiary"
+              size="sm"
               type="button"
               onClick={() => {
                 setEditing(null);
@@ -152,7 +174,7 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
               }}
             >
               {t("actions.cancelUnitType")}
-            </button>
+            </Button>
           </div>
         </form>
       )}
@@ -166,28 +188,34 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
       {!loading && !error && rows.length > 0 && (
         <>
           <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">{t("columns.code")}</th>
-                  <th scope="col">{t("columns.name")}</th>
-                  <th scope="col">{t("columns.nameEnglish")}</th>
-                  <th scope="col">{t("columns.active")}</th>
-                  {(canChange || canCreate) && <th scope="col">{t("common:table.actions")}</th>}
-                </tr>
-              </thead>
-              <tbody>
+            <Table size="sm">
+              <TableHead>
+                <TableRow>
+                  <TableHeader scope="col">{t("columns.code")}</TableHeader>
+                  <TableHeader scope="col">{t("columns.name")}</TableHeader>
+                  <TableHeader scope="col">{t("columns.nameEnglish")}</TableHeader>
+                  <TableHeader scope="col">{t("columns.active")}</TableHeader>
+                  {(canChange || canCreate) && (
+                    <TableHeader scope="col">{t("common:table.actions")}</TableHeader>
+                  )}
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {rows.map((unitType) => (
-                  <tr key={unitType.id}>
-                    <td>{unitType.code}</td>
-                    <td>{unitType.name}</td>
-                    <td>{unitType.name_en ?? ""}</td>
-                    <td>{unitType.is_active ? t("state.active") : t("state.inactive")}</td>
+                  <TableRow key={unitType.id}>
+                    <TableCell>{unitType.code}</TableCell>
+                    <TableCell>{unitType.name}</TableCell>
+                    <TableCell>{unitType.name_en ?? ""}</TableCell>
+                    <TableCell>
+                      {unitType.is_active ? t("state.active") : t("state.inactive")}
+                    </TableCell>
                     {(canChange || canCreate) && (
-                      <td>
+                      <TableCell>
                         {canChange && (
                           <>
-                            <button
+                            <Button
+                              kind="tertiary"
+                              size="sm"
                               type="button"
                               onClick={() => {
                                 setShowCreate(false);
@@ -196,38 +224,44 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
                               }}
                             >
                               {t("actions.editUnitType")}
-                            </button>
-                            <button
+                            </Button>
+                            <Button
+                              kind="tertiary"
+                              size="sm"
                               type="button"
                               onClick={() => void setActive(unitType, !unitType.is_active)}
                             >
                               {unitType.is_active ? t("actions.deactivate") : t("actions.activate")}
-                            </button>
+                            </Button>
                           </>
                         )}
-                      </td>
+                      </TableCell>
                     )}
-                  </tr>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
           <nav className="pager" aria-label={t("sections.unitTypes")}>
             <span>{t("common:table.count", { count: page?.count ?? 0 })}</span>
-            <button
+            <Button
+              kind="tertiary"
+              size="sm"
               type="button"
               disabled={offset === 0}
               onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
             >
               {t("common:table.previous")}
-            </button>
-            <button
+            </Button>
+            <Button
+              kind="tertiary"
+              size="sm"
               type="button"
               disabled={offset + PAGE_SIZE >= (page?.count ?? 0)}
               onClick={() => setOffset(offset + PAGE_SIZE)}
             >
               {t("common:table.next")}
-            </button>
+            </Button>
           </nav>
         </>
       )}

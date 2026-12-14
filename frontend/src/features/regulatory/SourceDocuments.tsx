@@ -1,3 +1,4 @@
+import { Button, Select, SelectItem, Tag, TextArea, TextInput } from "@carbon/react";
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -100,7 +101,9 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
               ) : (
                 doc.original_filename
               )}{" "}
-              <span className="badge">{t(`enums.accessKind.${doc.access_kind}`)}</span>{" "}
+              <Tag size="sm" type="gray">
+                {t(`enums.accessKind.${doc.access_kind}`)}
+              </Tag>{" "}
               <span className="muted">
                 {t("documents.provenance", {
                   publisher: doc.publisher,
@@ -123,27 +126,37 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
                 <>
                   <span className="warning">{t("documents.notVerified")}</span>{" "}
                   {can(VALIDATE_PERMISSION) && verifying !== doc.id && (
-                    <button type="button" onClick={() => setVerifying(doc.id)}>
+                    <Button
+                      kind="tertiary"
+                      size="sm"
+                      type="button"
+                      onClick={() => setVerifying(doc.id)}
+                    >
                       {t("documents.verify")}
-                    </button>
+                    </Button>
                   )}
                 </>
               )}
               {verifying === doc.id && (
                 <form className="inline-form" onSubmit={(event) => void verify(event, doc.id)}>
-                  <div className="field">
-                    <label htmlFor={`verify-notes-${String(doc.id)}`}>
-                      {t("documents.verifyNotes")}
-                    </label>
-                    <textarea id={`verify-notes-${String(doc.id)}`} name="notes" required />
-                  </div>
+                  <TextArea
+                    id={`verify-notes-${String(doc.id)}`}
+                    labelText={t("documents.verifyNotes")}
+                    name="notes"
+                    required
+                  />
                   <div className="form-actions">
-                    <button type="submit" disabled={busy}>
+                    <Button type="submit" disabled={busy}>
                       {t("documents.verify")}
-                    </button>
-                    <button type="button" onClick={() => setVerifying(null)}>
+                    </Button>
+                    <Button
+                      kind="tertiary"
+                      size="sm"
+                      type="button"
+                      onClick={() => setVerifying(null)}
+                    >
                       {tc("table.cancel")}
-                    </button>
+                    </Button>
                   </div>
                 </form>
               )}
@@ -153,41 +166,52 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
       )}
       {can(ADD_DOCUMENT_PERMISSION) && (
         <form className="inline-form" onSubmit={(event) => void upload(event)}>
-          <div className="field">
-            <label htmlFor="document-file">{t("documents.file")}</label>
-            <input id="document-file" name="file" type="file" accept=".pdf,.docx,.txt" required />
-          </div>
-          <div className="field">
-            <label htmlFor="document-access-kind">{t("documents.accessKind")}</label>
-            <select id="document-access-kind" name="access_kind" required defaultValue="">
-              <option value="" />
-              {ACCESS_KINDS.map((kind) => (
-                <option key={kind} value={kind}>
-                  {t(`enums.accessKind.${kind}`)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="document-publisher">{t("documents.publisher")}</label>
-            <input id="document-publisher" name="publisher" required maxLength={200} />
-          </div>
-          <div className="field">
-            <label htmlFor="document-url">{t("documents.sourceUrl")}</label>
-            <input id="document-url" name="source_url" type="url" maxLength={500} />
-          </div>
-          <div className="field">
-            <label htmlFor="document-accessed">{t("documents.accessedOn")}</label>
-            <input id="document-accessed" name="accessed_on" type="date" required />
-          </div>
-          <div className="field">
-            <label htmlFor="document-notes">{t("documents.notes")}</label>
-            <textarea id="document-notes" name="notes" />
-          </div>
+          <TextInput
+            id="document-file"
+            labelText={t("documents.file")}
+            name="file"
+            type="file"
+            accept=".pdf,.docx,.txt"
+            required
+          />
+          <Select
+            id="document-access-kind"
+            labelText={t("documents.accessKind")}
+            name="access_kind"
+            required
+            defaultValue=""
+          >
+            <SelectItem value="" text="" />
+            {ACCESS_KINDS.map((kind) => (
+              <SelectItem key={kind} value={kind} text={t(`enums.accessKind.${kind}`)} />
+            ))}
+          </Select>
+          <TextInput
+            id="document-publisher"
+            labelText={t("documents.publisher")}
+            name="publisher"
+            required
+            maxLength={200}
+          />
+          <TextInput
+            id="document-url"
+            labelText={t("documents.sourceUrl")}
+            name="source_url"
+            type="url"
+            maxLength={500}
+          />
+          <TextInput
+            id="document-accessed"
+            labelText={t("documents.accessedOn")}
+            name="accessed_on"
+            type="date"
+            required
+          />
+          <TextArea id="document-notes" labelText={t("documents.notes")} name="notes" />
           <div className="form-actions">
-            <button type="submit" disabled={busy}>
+            <Button type="submit" disabled={busy}>
               {t("documents.upload")}
-            </button>
+            </Button>
           </div>
         </form>
       )}

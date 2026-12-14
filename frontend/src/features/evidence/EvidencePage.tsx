@@ -1,3 +1,4 @@
+import { FileUploaderButton } from "@carbon/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -79,9 +80,12 @@ export default function EvidencePage() {
             label: t("columns.upload"),
             render: (row) =>
               can("evidence.add_evidenceversion") ? (
-                <input
-                  type="file"
-                  aria-label={t("columns.upload")}
+                <FileUploaderButton
+                  id={`evidence-upload-${display(row.id)}`}
+                  labelText={t("columns.upload")}
+                  buttonKind="tertiary"
+                  size="sm"
+                  disableLabelChanges
                   onChange={(event) => void upload(display(row.id), event.target.files?.[0])}
                 />
               ) : null,
