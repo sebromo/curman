@@ -157,7 +157,8 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
   dependent modules. No export view for disabled modules.
 - Audit trail is protected by ORM guards and a database trigger, not cryptographically; the
   database owner could drop the trigger. Only create/update and key service operations are audited.
-- No SIS/LMS integrations and no structured JSON logging (logs carry the request id).
+- No structured JSON logging (logs carry the request id). There are no SIS/LMS integrations, by
+  design: institutional data comes in through file import.
 - Background work (reminders, notification e-mails) runs as management commands scheduled by the
   operator (cron or a systemd timer); there is no in-process scheduler. See `docs/DEVELOPMENT.md`.
 - Exports are generated synchronously in the request; very large reports are bounded by request
@@ -166,7 +167,7 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
   pending validation and loaded only on request. Quality processes (`quality_processes`) and
   `EvaluationModel` pin the framework version they use; the applicability engine reports, but
   never changes, a pin.
-- Most frontend screens are list/create views per module (search, pagination, key actions), with
+- Most frontend screens are list/create views per module (search, sorting, pagination, key actions), with
   detail screens for quality processes, evaluations and indicators. The home page shows scoped
   counts only; there are no institution-wide analytical dashboards. Exports (PDF/XLSX/CSV) exist
   per quality process, master table and survey, not as institution-wide reports. Some feature

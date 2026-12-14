@@ -225,7 +225,7 @@ class VersionViewSet(EditorialMixin, VerifyMixin, ScopedViewSet):
         return self._fresh(version.pk)
 
     @extend_schema(request=None, responses=FrameworkTreeNodeSerializer(many=True))
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get"], pagination_class=None)
     def tree(self, request: Request, pk: str | None = None) -> Response:
         return Response(selectors.version_tree(self.get_object()))
 

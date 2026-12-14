@@ -1,5 +1,6 @@
 import { apiRequest } from "@/shared/api/client";
 import type { components } from "@/shared/api/schema";
+import { api, unwrap } from "@/shared/api/typed";
 
 export const QUALITY = "/api/v1/quality";
 export type QualityProcess = components["schemas"]["QualityProcess"];
@@ -35,19 +36,28 @@ export const PARTICIPANT_ROLES = [
 ] as const;
 export const DECISION_OUTCOMES = ["granted", "renewed", "denied", "other"] as const;
 
+const byId = (id: number) => ({ params: { path: { id } } });
+
 export const getProcess = (id: number) =>
-  apiRequest<QualityProcess>(`${QUALITY}/processes/${String(id)}/`);
+  unwrap(api.GET("/api/v1/quality/processes/{id}/", byId(id)));
 export const getReadiness = (id: number) =>
-  apiRequest<Readiness>(`${QUALITY}/processes/${String(id)}/readiness/`);
+  unwrap(api.GET("/api/v1/quality/processes/{id}/readiness/", byId(id)));
 export const getHistory = (id: number) =>
-  apiRequest<StatusChange[]>(`${QUALITY}/processes/${String(id)}/history/`);
+  unwrap(api.GET("/api/v1/quality/processes/{id}/history/", byId(id)));
 export const getPreviousProcesses = (id: number) =>
-  apiRequest<PaginatedQualityProcessRelationList>(
-    `${QUALITY}/processes/${String(id)}/previous-processes/?limit=200`,
+  unwrap(
+    api.GET("/api/v1/quality/processes/{id}/previous-processes/", {
+      params: { path: { id }, query: { limit: 200 } },
+    }),
   );
 export const getFindings = (id: number) =>
-  apiRequest<PaginatedFindingList>(`${QUALITY}/findings/?process=${String(id)}&limit=200`);
+  unwrap(
+    api.GET("/api/v1/quality/findings/", {
+      params: { query: { process: String(id), limit: 200 } },
+    }),
+  );
+/** `action` names one of the process's lifecycle endpoints, chosen at run time. */
 export const processAction = (id: number, action: string, body?: unknown) =>
   apiRequest<unknown>(`${QUALITY}/processes/${String(id)}/${action}/`, { method: "POST", body });
 export const updateProcess = (id: number, body: Partial<QualityProcessRequest>) =>
-  apiRequest<QualityProcess>(`${QUALITY}/processes/${String(id)}/`, { method: "PATCH", body });
+  unwrap(api.PATCH("/api/v1/quality/processes/{id}/", { ...byId(id), body }));

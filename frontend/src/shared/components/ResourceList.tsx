@@ -27,6 +27,7 @@ import { useTranslation } from "react-i18next";
 import { useAccess } from "@/app/AccessContext";
 import { ConfirmDialog, EmptyState, LoadingState, Notice } from "@/design-system";
 import { ApiError, apiRequest } from "@/shared/api/client";
+import orderingFields from "@/shared/api/ordering.json";
 import Prerequisites from "@/shared/components/Prerequisites";
 import type { Prerequisite, PrerequisiteStatus } from "@/shared/components/Prerequisites";
 import { useFormatters } from "@/shared/i18n/format";
@@ -38,6 +39,17 @@ export interface Column {
   key: string;
   label: string;
   render?: (row: Row) => ReactNode;
+  /** Set to false to turn off sorting on a column the API could sort. */
+  sortable?: boolean;
+}
+
+type SortDirection = "ASC" | "DESC";
+
+const SORTABLE: Record<string, readonly string[] | undefined> = orderingFields;
+
+/** Fields the endpoint's list can be sorted by (generated from the OpenAPI schema). */
+export function sortableFields(endpoint: string): readonly string[] {
+  return SORTABLE[endpoint.split("?")[0] ?? endpoint] ?? [];
 }
 
 export interface FieldOption {
@@ -796,6 +808,7 @@ export default function ResourceList({
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(initialPageSize);
   const [search, setSearch] = useState(initialSearch);
+  const [sort, setSort] = useState<{ key: string; direction: SortDirection } | null>(null);
   const [reloads, setReloads] = useState(0);
   const [loaded, setLoaded] = useState<{
     key: string;
@@ -812,11 +825,13 @@ export default function ResourceList({
   const [running, setRunning] = useState(false);
 
   const offset = (page - 1) * pageSize;
-  const requestKey = `${endpoint}|${pageSize}|${offset}|${search}|${reloads}|${refreshKey}`;
+  const ordering = sort ? `${sort.direction === "DESC" ? "-" : ""}${sort.key}` : "";
+  const requestKey = `${endpoint}|${pageSize}|${offset}|${search}|${ordering}|${reloads}|${refreshKey}`;
   useEffect(() => {
     let cancelled = false;
     const params = new URLSearchParams({ limit: String(pageSize), offset: String(offset) });
     if (search) params.set("search", search);
+    if (ordering) params.set("ordering", ordering);
     apiRequest<Page>(withQuery(endpoint, params))
       .then((result) => {
         if (!cancelled) {
@@ -832,7 +847,18 @@ export default function ResourceList({
     return () => {
       cancelled = true;
     };
-  }, [endpoint, offset, search, pageSize, requestKey, t]);
+  }, [endpoint, offset, search, ordering, pageSize, requestKey, t]);
+
+  const sortable = new Set(sortableFields(endpoint));
+  const isSortable = (column: Column) => column.sortable !== false && sortable.has(column.key);
+  // Carbon's cycle: none → ascending → descending → none.
+  function toggleSort(key: string) {
+    setPage(1);
+    setSort((current) => {
+      if (current?.key !== key) return { key, direction: "ASC" };
+      return current.direction === "ASC" ? { key, direction: "DESC" } : null;
+    });
+  }
 
   const rows = loaded?.rows ?? [];
   const count = loaded?.count ?? 0;
@@ -954,11 +980,24 @@ export default function ResourceList({
           <Table size="md" useZebraStyles={false} aria-labelledby={headingId}>
             <TableHead>
               <TableRow>
-                {columns.map((c) => (
-                  <TableHeader key={c.key} scope="col">
-                    {c.label}
-                  </TableHeader>
-                ))}
+                {columns.map((c) =>
+                  isSortable(c) ? (
+                    <TableHeader
+                      key={c.key}
+                      scope="col"
+                      isSortable
+                      isSortHeader={sort?.key === c.key}
+                      sortDirection={sort?.key === c.key ? sort.direction : "NONE"}
+                      onClick={() => toggleSort(c.key)}
+                    >
+                      {c.label}
+                    </TableHeader>
+                  ) : (
+                    <TableHeader key={c.key} scope="col">
+                      {c.label}
+                    </TableHeader>
+                  ),
+                )}
                 {hasActions && <TableHeader scope="col">{t("table.actions")}</TableHeader>}
               </TableRow>
             </TableHead>
