@@ -299,6 +299,17 @@
     "kind",
     "target"
   ],
+  "/api/v1/master-tables/charts/": [
+    "category",
+    "created_at",
+    "id",
+    "is_active",
+    "kind",
+    "position",
+    "series",
+    "title",
+    "view_name"
+  ],
   "/api/v1/master-tables/columns/": [
     "code",
     "data_type",
@@ -332,6 +343,14 @@
     "period",
     "review_notes",
     "status"
+  ],
+  "/api/v1/master-tables/views/": [
+    "created_at",
+    "description",
+    "id",
+    "is_active",
+    "name",
+    "updated_at"
   ],
   "/api/v1/organization/appointments/": ["end_date", "id", "position", "start_date"],
   "/api/v1/organization/committees/": [

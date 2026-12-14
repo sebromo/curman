@@ -6879,6 +6879,18 @@ paths:
       description: Charts of dataset views. Their data is the view's result for the
         reader.
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -6891,6 +6903,43 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - category
+          - created_at
+          - id
+          - is_active
+          - kind
+          - position
+          - series
+          - title
+          - view_name
+          - -category
+          - -created_at
+          - -id
+          - -is_active
+          - -kind
+          - -position
+          - -series
+          - -title
+          - -view_name
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: view
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -7754,6 +7803,18 @@ paths:
         Saved dataset views and their results. Results only include rows of tables the reader
         may see, whoever saved the view.
       parameters:
+      - name: definition
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -7766,6 +7827,31 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - description
+          - id
+          - is_active
+          - name
+          - updated_at
+          - -created_at
+          - -description
+          - -id
+          - -is_active
+          - -name
+          - -updated_at
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -15889,7 +15975,6 @@ components:
           readOnly: true
         code:
           type: string
-          title: Código
           maxLength: 20
         name:
           type: string
@@ -15897,21 +15982,18 @@ components:
           maxLength: 120
         kind:
           type: string
-          title: Tipo
-          description: p. ej. semestre, año, trimestre
+          description: e.g. semestre, año, trimestre
           maxLength: 40
         start_date:
           type: string
           format: date
-          title: Fecha de inicio
         end_date:
           type: string
           format: date
-          title: Fecha de fin
         is_current:
           type: boolean
           readOnly: true
-          title: Actual
+          title: Current
         is_active:
           type: boolean
       required:
@@ -15927,7 +16009,6 @@ components:
         code:
           type: string
           minLength: 1
-          title: Código
           maxLength: 20
         name:
           type: string
@@ -15936,17 +16017,14 @@ components:
           maxLength: 120
         kind:
           type: string
-          title: Tipo
-          description: p. ej. semestre, año, trimestre
+          description: e.g. semestre, año, trimestre
           maxLength: 40
         start_date:
           type: string
           format: date
-          title: Fecha de inicio
         end_date:
           type: string
           format: date
-          title: Fecha de fin
         is_active:
           type: boolean
       required:
@@ -15961,9 +16039,9 @@ components:
       - secondary_copy
       type: string
       description: |-
-        * `official_publisher` - Publicación oficial (autoridad emisora)
-        * `official_compilation` - Compilación normativa oficial
-        * `secondary_copy` - Copia secundaria (no oficial)
+        * `official_publisher` - Official publisher (issuing authority)
+        * `official_compilation` - Official legal compilation
+        * `secondary_copy` - Secondary copy (non-official)
     Account:
       type: object
       description: |-
@@ -16081,10 +16159,10 @@ components:
       - deactivated
       type: string
       description: |-
-        * `pending` - Pendiente
-        * `active` - Activo
-        * `suspended` - Suspendida
-        * `deactivated` - Desactivada
+        * `pending` - Pending
+        * `active` - Active
+        * `suspended` - Suspended
+        * `deactivated` - Deactivated
     Achievement:
       type: object
       properties:
@@ -16244,13 +16322,13 @@ components:
       - reassigned
       type: string
       description: |-
-        * `created` - Solicitada
-        * `submitted` - Respuesta enviada
-        * `correction_requested` - Corrección solicitada
-        * `accepted` - Aceptada
-        * `rejected` - Rechazada
-        * `cancelled` - Cancelado
-        * `reassigned` - Reasignada
+        * `created` - Requested
+        * `submitted` - Response submitted
+        * `correction_requested` - Correction requested
+        * `accepted` - Accepted
+        * `rejected` - Rejected
+        * `cancelled` - Cancelled
+        * `reassigned` - Reassigned
     ActionRequest:
       type: object
       properties:
@@ -16372,9 +16450,9 @@ components:
       - deliverable
       type: string
       description: |-
-        * `task` - Tarea
-        * `milestone` - Hito
-        * `deliverable` - Entregable
+        * `task` - Task
+        * `milestone` - Milestone
+        * `deliverable` - Deliverable
     ActivityStatusEnum:
       enum:
       - pending
@@ -16385,12 +16463,12 @@ components:
       - cancelled
       type: string
       description: |-
-        * `pending` - Pendiente
-        * `in_progress` - En progreso
-        * `blocked` - Bloqueada
-        * `awaiting_review` - En espera de revisión
-        * `done` - Terminada
-        * `cancelled` - Cancelado
+        * `pending` - Pending
+        * `in_progress` - In progress
+        * `blocked` - Blocked
+        * `awaiting_review` - Awaiting review
+        * `done` - Done
+        * `cancelled` - Cancelled
     ActivityStatusRequest:
       type: object
       properties:
@@ -16591,7 +16669,6 @@ components:
           readOnly: true
         code:
           type: string
-          title: Código
           maxLength: 80
           pattern: ^[-a-zA-Z0-9_]+$
         process_type:
@@ -16622,8 +16699,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Los números menores prevalecen cuando coinciden varias reglas
-            obligatorias.
+          description: Lower numbers win when several mandatory rules match.
         source_instrument:
           type: integer
         source_label:
@@ -16636,10 +16712,10 @@ components:
           allOf:
           - $ref: '#/components/schemas/BasisEnum'
           description: |-
-            Indica si la regla reproduce el texto de la fuente o lo interpreta.
+            Whether the rule restates the source text or interprets it.
 
-            * `text` - Lectura directa del texto de la fuente
-            * `interpretation` - Interpretación institucional
+            * `text` - Direct reading of the source text
+            * `interpretation` - Institutional interpretation
         notes:
           type: string
         notes_en:
@@ -16667,7 +16743,6 @@ components:
         code:
           type: string
           minLength: 1
-          title: Código
           maxLength: 80
           pattern: ^[-a-zA-Z0-9_]+$
         process_type:
@@ -16692,8 +16767,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Los números menores prevalecen cuando coinciden varias reglas
-            obligatorias.
+          description: Lower numbers win when several mandatory rules match.
         source_instrument:
           type: integer
         source_reference:
@@ -16703,10 +16777,10 @@ components:
           allOf:
           - $ref: '#/components/schemas/BasisEnum'
           description: |-
-            Indica si la regla reproduce el texto de la fuente o lo interpreta.
+            Whether the rule restates the source text or interprets it.
 
-            * `text` - Lectura directa del texto de la fuente
-            * `interpretation` - Interpretación institucional
+            * `text` - Direct reading of the source text
+            * `interpretation` - Institutional interpretation
         notes:
           type: string
         notes_en:
@@ -16981,10 +17055,10 @@ components:
       - withdrawn
       type: string
       description: |-
-        * `draft` - Borrador
-        * `submitted` - Enviado
-        * `revision_requested` - Revisión solicitada
-        * `withdrawn` - Retirada
+        * `draft` - Draft
+        * `submitted` - Submitted
+        * `revision_requested` - Revision requested
+        * `withdrawn` - Withdrawn
     AssessmentSummary:
       type: object
       properties:
@@ -17140,10 +17214,10 @@ components:
       - excused
       type: string
       description: |-
-        * `invited` - Invitado
-        * `present` - Presente
-        * `absent` - Ausente
-        * `excused` - Excusado
+        * `invited` - Invited
+        * `present` - Present
+        * `absent` - Absent
+        * `excused` - Excused
     AuditRecord:
       type: object
       properties:
@@ -17161,7 +17235,6 @@ components:
           maxLength: 150
         action:
           type: string
-          title: Acción
           maxLength: 80
         entity_type:
           type: string
@@ -17203,8 +17276,8 @@ components:
       - interpretation
       type: string
       description: |-
-        * `text` - Lectura directa del texto de la fuente
-        * `interpretation` - Interpretación institucional
+        * `text` - Direct reading of the source text
+        * `interpretation` - Institutional interpretation
     CloseDeliberationRequest:
       type: object
       properties:
@@ -17241,8 +17314,7 @@ components:
           type: boolean
         is_key:
           type: boolean
-          description: Las columnas clave identifican una fila; su combinación es
-            única.
+          description: Key columns identify a row; their combination is unique.
         choices: {}
         min_value:
           type: string
@@ -17286,8 +17358,7 @@ components:
           type: boolean
         is_key:
           type: boolean
-          description: Las columnas clave identifican una fila; su combinación es
-            única.
+          description: Key columns identify a row; their combination is unique.
         choices: {}
         min_value:
           type: string
@@ -17357,7 +17428,7 @@ components:
           type: integer
           readOnly: true
           nullable: true
-          description: La actividad del proceso creada para hacer seguimiento al compromiso.
+          description: The process activity created to follow up the commitment.
         is_overdue:
           type: boolean
           readOnly: true
@@ -17400,10 +17471,10 @@ components:
       - cancelled
       type: string
       description: |-
-        * `open` - Abierta
-        * `in_progress` - En progreso
-        * `done` - Terminada
-        * `cancelled` - Cancelado
+        * `open` - Open
+        * `in_progress` - In progress
+        * `done` - Done
+        * `cancelled` - Cancelled
     CommitmentStatusRequest:
       type: object
       properties:
@@ -17515,10 +17586,10 @@ components:
       - advisor
       type: string
       description: |-
-        * `member` - Miembro
-        * `chair` - Presidencia / coordinación
-        * `secretary` - Secretaría
-        * `advisor` - Asesor
+        * `member` - Member
+        * `chair` - Chair / coordinator
+        * `secretary` - Secretary
+        * `advisor` - Advisor
     CommitteeRequest:
       type: object
       properties:
@@ -17562,15 +17633,15 @@ components:
       - other
       type: string
       description: |-
-        * `academic` - Comité académico
-        * `curriculum` - Comité de currículo
-        * `self_evaluation` - Comité de autoevaluación
-        * `accreditation` - Comité de acreditación
-        * `quality` - Grupo de aseguramiento de la calidad
-        * `academic_support` - Grupo de apoyo académico
-        * `working_group` - Grupo de trabajo
-        * `special_commission` - Comisión especial
-        * `other` - Otro
+        * `academic` - Academic committee
+        * `curriculum` - Curriculum committee
+        * `self_evaluation` - Self-evaluation committee
+        * `accreditation` - Accreditation committee
+        * `quality` - Quality-assurance group
+        * `academic_support` - Academic support group
+        * `working_group` - Working group
+        * `special_commission` - Special commission
+        * `other` - Other
     ComparedQuestion:
       type: object
       properties:
@@ -17651,9 +17722,9 @@ components:
       - confidential
       type: string
       description: |-
-        * `internal` - Interna
-        * `restricted` - Restringida
-        * `confidential` - Confidencial
+        * `internal` - Internal
+        * `restricted` - Restricted
+        * `confidential` - Confidential
     ConsensusKindEnum:
       enum:
       - unanimous
@@ -17662,10 +17733,10 @@ components:
       - no_agreement
       type: string
       description: |-
-        * `unanimous` - Unanimidad
-        * `consensus` - Consenso
-        * `majority` - Mayoría (con disenso registrado)
-        * `no_agreement` - Sin acuerdo (escalado)
+        * `unanimous` - Unanimous
+        * `consensus` - Consensus
+        * `majority` - Majority (with dissent recorded)
+        * `no_agreement` - No agreement (escalated)
     Context:
       type: object
       properties:
@@ -17962,25 +18033,25 @@ components:
       - superseded
       type: string
       description: |-
-        * `draft` - Borrador
-        * `published` - Publicado
-        * `superseded` - Sustituido
+        * `draft` - Draft
+        * `published` - Published
+        * `superseded` - Superseded
     DataValidationDecisionEnum:
       enum:
       - validated
       - rejected
       type: string
       description: |-
-        * `validated` - Validado
-        * `rejected` - Rechazado (requiere corrección)
+        * `validated` - Validated
+        * `rejected` - Rejected (needs correction)
     DateBasisEnum:
       enum:
       - filing_date
       - process_start_date
       type: string
       description: |-
-        * `filing_date` - Fecha de radicación
-        * `process_start_date` - Fecha de inicio del proceso
+        * `filing_date` - Filing date
+        * `process_start_date` - Process start date
     Decision:
       type: object
       properties:
@@ -18116,8 +18187,7 @@ components:
           type: string
         source_reference:
           type: string
-          description: Fuente normativa o institucional del formato (pendiente de
-            validación).
+          description: Regulatory or institutional source of the format (pending validation).
         data_sources:
           type: string
         responsible_unit:
@@ -18170,8 +18240,7 @@ components:
           type: string
         source_reference:
           type: string
-          description: Fuente normativa o institucional del formato (pendiente de
-            validación).
+          description: Regulatory or institutional source of the format (pending validation).
         data_sources:
           type: string
         responsible_unit:
@@ -18284,11 +18353,11 @@ components:
       - dissent
       type: string
       description: |-
-        * `observation` - Observación
-        * `objection` - Objeción / desacuerdo
-        * `evidence_request` - Solicitud de evidencia adicional
-        * `proposal` - Propuesta de decisión
-        * `dissent` - Opinión disidente
+        * `observation` - Observation
+        * `objection` - Objection / disagreement
+        * `evidence_request` - Request for additional evidence
+        * `proposal` - Proposed resolution
+        * `dissent` - Dissenting opinion
     DeliberationEntryRequest:
       type: object
       properties:
@@ -18360,11 +18429,11 @@ components:
       - rejected
       type: string
       description: |-
-        * `not_applicable` - Sin entregable
-        * `pending` - Pendiente
-        * `submitted` - Enviado
-        * `accepted` - Aceptada
-        * `rejected` - Rechazada
+        * `not_applicable` - No deliverable
+        * `pending` - Pending
+        * `submitted` - Submitted
+        * `accepted` - Accepted
+        * `rejected` - Rejected
     Deliverables:
       type: object
       properties:
@@ -18388,10 +18457,10 @@ components:
       - manual
       type: string
       description: |-
-        * `sent` - Enviado
-        * `failed` - El envío falló
-        * `not_configured` - Correo electrónico no configurado
-        * `manual` - Entregado por el operador
+        * `sent` - Sent
+        * `failed` - Delivery failed
+        * `not_configured` - E-mail delivery not configured
+        * `manual` - Delivered by the operator
     DocumentTypeEnum:
       enum:
       - law
@@ -18403,13 +18472,13 @@ components:
       - other
       type: string
       description: |-
-        * `law` - Ley
-        * `decree` - Decreto
-        * `resolution` - Resolución
-        * `agreement` - Acuerdo
+        * `law` - Law
+        * `decree` - Decree
+        * `resolution` - Resolution
+        * `agreement` - Agreement
         * `circular` - Circular
-        * `guideline` - Lineamiento
-        * `other` - Otro
+        * `guideline` - Guideline
+        * `other` - Other
     DocumentVerificationRequest:
       type: object
       properties:
@@ -18425,9 +18494,9 @@ components:
       - other
       type: string
       description: |-
-        * `cna` - CNA - Acreditación de alta calidad
-        * `men` - MEN - Registro calificado
-        * `other` - Otro
+        * `cna` - CNA - High-quality accreditation
+        * `men` - MEN - Qualified registration
+        * `other` - Other
     DraftRequest:
       type: object
       properties:
@@ -18443,8 +18512,8 @@ components:
       - optional
       type: string
       description: |-
-        * `mandatory` - Obligatoria
-        * `optional` - Opcional (la institución puede elegir)
+        * `mandatory` - Mandatory
+        * `optional` - Optional (institution may choose)
     EffectivenessEvaluation:
       type: object
       properties:
@@ -18531,8 +18600,8 @@ components:
       - approved
       type: string
       description: |-
-        * `draft` - Borrador
-        * `approved` - Aprobado
+        * `draft` - Draft
+        * `approved` - Approved
     EffectivenessJudgmentEnum:
       enum:
       - not_evaluated
@@ -18542,11 +18611,11 @@ components:
       - inconclusive
       type: string
       description: |-
-        * `not_evaluated` - Sin evaluar
-        * `effective` - Eficaz
-        * `partially_effective` - Parcialmente eficaz
-        * `not_effective` - No eficaz
-        * `inconclusive` - No concluyente
+        * `not_evaluated` - Not evaluated
+        * `effective` - Effective
+        * `partially_effective` - Partially effective
+        * `not_effective` - Not effective
+        * `inconclusive` - Inconclusive
     EffectivenessSummary:
       type: object
       properties:
@@ -18575,10 +18644,10 @@ components:
       - failed
       type: string
       description: |-
-        * `not_requested` - No solicitado
-        * `pending` - Pendiente
-        * `sent` - Enviado
-        * `failed` - Fallido
+        * `not_requested` - Not requested
+        * `pending` - Pending
+        * `sent` - Sent
+        * `failed` - Failed
     Evaluation:
       type: object
       properties:
@@ -18743,8 +18812,8 @@ components:
       - published
       type: string
       description: |-
-        * `draft` - Borrador
-        * `published` - Publicado
+        * `draft` - Draft
+        * `published` - Published
     EvaluationRequest:
       type: object
       properties:
@@ -18943,8 +19012,8 @@ components:
           maxLength: 300
         reuse_justification:
           type: string
-          description: Por qué la evidencia fuera de su vigencia, o ya usada en otro
-            lugar, sigue siendo pertinente.
+          description: Why evidence outside its validity period, or already used elsewhere,
+            still applies.
         linked_by:
           type: integer
           readOnly: true
@@ -18979,8 +19048,8 @@ components:
           maxLength: 300
         reuse_justification:
           type: string
-          description: Por qué la evidencia fuera de su vigencia, o ya usada en otro
-            lugar, sigue siendo pertinente.
+          description: Why evidence outside its validity period, or already used elsewhere,
+            still applies.
       required:
       - target_id
       - target_type
@@ -19154,12 +19223,12 @@ components:
       - cancelled
       type: string
       description: |-
-        * `open` - Solicitada
-        * `submitted` - Enviado a revisión
-        * `correction_requested` - Corrección solicitada
-        * `accepted` - Aceptada
-        * `rejected` - Rechazada
-        * `cancelled` - Cancelado
+        * `open` - Requested
+        * `submitted` - Submitted for review
+        * `correction_requested` - Correction requested
+        * `accepted` - Accepted
+        * `rejected` - Rejected
+        * `cancelled` - Cancelled
     EvidenceReview:
       type: object
       properties:
@@ -19192,9 +19261,9 @@ components:
       - rejected
       type: string
       description: |-
-        * `unverified` - Sin verificar
-        * `verified` - Verificada
-        * `rejected` - Rechazada
+        * `unverified` - Unverified
+        * `verified` - Verified
+        * `rejected` - Rejected
     EvidenceVersion:
       type: object
       properties:
@@ -19346,7 +19415,6 @@ components:
           readOnly: true
         provider:
           type: string
-          title: Proveedor
           maxLength: 40
         status:
           $ref: '#/components/schemas/ExternalIdentityStatusEnum'
@@ -19372,8 +19440,8 @@ components:
       - revoked
       type: string
       description: |-
-        * `active` - Activo
-        * `revoked` - Revocada
+        * `active` - Active
+        * `revoked` - Revoked
     Finding:
       type: object
       properties:
@@ -19424,10 +19492,10 @@ components:
       - observation
       type: string
       description: |-
-        * `strength` - Fortaleza
-        * `weakness` - Debilidad / oportunidad de mejora
-        * `recommendation` - Recomendación externa
-        * `observation` - Observación
+        * `strength` - Strength
+        * `weakness` - Weakness / improvement opportunity
+        * `recommendation` - External recommendation
+        * `observation` - Observation
     FindingRequest:
       type: object
       properties:
@@ -19455,10 +19523,10 @@ components:
       - replace
       type: string
       description: |-
-        * `continue` - Continuar
-        * `modify` - Modificar
+        * `continue` - Continue
+        * `modify` - Modify
         * `close` - Cerrar
-        * `replace` - Reemplazar por una nueva acción
+        * `replace` - Replace with a new action
     FormatEnum:
       enum:
       - csv
@@ -19512,7 +19580,7 @@ components:
           readOnly: true
         source_reference:
           type: string
-          description: Artículo, anexo, página o sección de la fuente.
+          description: Article, annex, page or section of the source.
           maxLength: 200
         verification_status:
           allOf:
@@ -19561,7 +19629,7 @@ components:
           nullable: true
         source_reference:
           type: string
-          description: Artículo, anexo, página o sección de la fuente.
+          description: Article, annex, page or section of the source.
           maxLength: 200
       required:
       - code
@@ -19588,7 +19656,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Profundidad en la jerarquía; 0 es el nivel superior.
+          description: Depth in the hierarchy; 0 is the top level.
       required:
       - code
       - id
@@ -19613,7 +19681,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Profundidad en la jerarquía; 0 es el nivel superior.
+          description: Depth in the hierarchy; 0 is the top level.
       required:
       - code
       - level
@@ -19666,17 +19734,15 @@ components:
           readOnly: true
         label:
           type: string
-          title: Etiqueta de la versión
+          title: Version label
           maxLength: 60
         description:
           type: string
-          title: Descripción
         description_en:
           type: string
-          title: Traducción al inglés de la descripción
+          title: English translation of the description
         transitional_provisions:
           type: string
-          title: Disposiciones transitorias
         instruments:
           type: array
           items:
@@ -19689,17 +19755,14 @@ components:
           allOf:
           - $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
           readOnly: true
-          title: Estado de verificación
         effective_from:
           type: string
           format: date
           nullable: true
-          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
-          title: Vigente hasta
         supersedes:
           type: integer
           nullable: true
@@ -19746,17 +19809,15 @@ components:
         label:
           type: string
           minLength: 1
-          title: Etiqueta de la versión
+          title: Version label
           maxLength: 60
         description:
           type: string
-          title: Descripción
         description_en:
           type: string
-          title: Traducción al inglés de la descripción
+          title: English translation of the description
         transitional_provisions:
           type: string
-          title: Disposiciones transitorias
         instruments:
           type: array
           items:
@@ -19765,12 +19826,10 @@ components:
           type: string
           format: date
           nullable: true
-          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
-          title: Vigente hasta
         supersedes:
           type: integer
           nullable: true
@@ -19785,10 +19844,10 @@ components:
       - superseded
       type: string
       description: |-
-        * `draft` - Borrador
-        * `in_review` - En revisión
-        * `published` - Publicado
-        * `superseded` - Sustituido
+        * `draft` - Draft
+        * `in_review` - In review
+        * `published` - Published
+        * `superseded` - Superseded
     HealthStatus:
       type: object
       properties:
@@ -19960,8 +20019,8 @@ components:
       - unchanged
       type: string
       description: |-
-        * `applied` - Aplicada
-        * `unchanged` - Sin cambios (ya importado)
+        * `applied` - Applied
+        * `unchanged` - No changes (already imported)
     ImportLineError:
       type: object
       properties:
@@ -20067,11 +20126,11 @@ components:
       - cancelled
       type: string
       description: |-
-        * `pending` - Pendiente
-        * `in_progress` - En progreso
-        * `completed` - Completada, pendiente de verificación
-        * `verified` - Verificada
-        * `cancelled` - Cancelado
+        * `pending` - Pending
+        * `in_progress` - In progress
+        * `completed` - Completed, awaiting verification
+        * `verified` - Verified
+        * `cancelled` - Cancelled
     ImprovementPlanRequestRequest:
       type: object
       properties:
@@ -20103,10 +20162,10 @@ components:
       - cancelled
       type: string
       description: |-
-        * `draft` - Borrador
-        * `active` - Activo
-        * `closed` - Cerrado
-        * `cancelled` - Cancelado
+        * `draft` - Draft
+        * `active` - Active
+        * `closed` - Closed
+        * `cancelled` - Cancelled
     IndicatorDefinition:
       type: object
       properties:
@@ -20175,13 +20234,13 @@ components:
           type: string
         disaggregation:
           type: string
-          description: Dimensiones por las que se pueden desagregar los datos.
+          description: Dimensions the data can be broken down by.
           maxLength: 300
         framework_nodes:
           type: array
           items:
             type: integer
-          description: Factores, características o aspectos que el indicador informa.
+          description: Factors, characteristics or aspects the indicator informs.
         responsible_person:
           type: integer
           nullable: true
@@ -20324,13 +20383,13 @@ components:
           type: string
         disaggregation:
           type: string
-          description: Dimensiones por las que se pueden desagregar los datos.
+          description: Dimensions the data can be broken down by.
           maxLength: 300
         framework_nodes:
           type: array
           items:
             type: integer
-          description: Factores, características o aspectos que el indicador informa.
+          description: Factors, characteristics or aspects the indicator informs.
         responsible_person:
           type: integer
           nullable: true
@@ -20363,9 +20422,9 @@ components:
       - retired
       type: string
       description: |-
-        * `draft` - Borrador
-        * `published` - Publicado
-        * `retired` - Retirado
+        * `draft` - Draft
+        * `published` - Published
+        * `retired` - Retired
     IndicatorDirectionEnum:
       enum:
       - higher
@@ -20374,10 +20433,10 @@ components:
       - none
       type: string
       description: |-
-        * `higher` - Mayor es mejor
-        * `lower` - Menor es mejor
-        * `range` - Dentro de un rango meta
-        * `none` - No aplica
+        * `higher` - Higher is better
+        * `lower` - Lower is better
+        * `range` - Within a target range
+        * `none` - Not applicable
     IndicatorFrequencyEnum:
       enum:
       - monthly
@@ -20388,12 +20447,12 @@ components:
       - other
       type: string
       description: |-
-        * `monthly` - Mensual
-        * `quarterly` - Trimestral
-        * `semester` - Semestral
-        * `annual` - Anual
-        * `event_based` - Por evento
-        * `other` - Otro
+        * `monthly` - Monthly
+        * `quarterly` - Quarterly
+        * `semester` - Semester
+        * `annual` - Annual
+        * `event_based` - Event-based
+        * `other` - Other
     IndicatorImportStatusEnum:
       enum:
       - preview
@@ -20401,9 +20460,9 @@ components:
       - discarded
       type: string
       description: |-
-        * `preview` - Vista previa
-        * `applied` - Aplicada
-        * `discarded` - Descartada
+        * `preview` - Preview
+        * `applied` - Applied
+        * `discarded` - Discarded
     IndicatorMeasurementTypeEnum:
       enum:
       - count
@@ -20415,13 +20474,13 @@ components:
       - qualitative
       type: string
       description: |-
-        * `count` - Conteo
-        * `percentage` - Porcentaje
-        * `rate` - Tasa
-        * `average` - Promedio
-        * `ratio` - Razón
-        * `currency` - Moneda
-        * `qualitative` - Cualitativo
+        * `count` - Count
+        * `percentage` - Percentage
+        * `rate` - Rate
+        * `average` - Average
+        * `ratio` - Ratio
+        * `currency` - Currency
+        * `qualitative` - Qualitative
     IndicatorObservation:
       type: object
       properties:
@@ -20636,28 +20695,23 @@ components:
           maxLength: 300
         short_name:
           type: string
-          title: Nombre corto
           maxLength: 60
         legal_character:
           type: string
-          title: Carácter institucional
-          description: Tal como figura en el registro oficial, p. ej. 'Institución
-            Universitaria'.
+          title: Institutional character
+          description: As stated in the official record, e.g. 'Institución Universitaria'.
           maxLength: 120
         snies_code:
           type: string
-          title: Código SNIES
           maxLength: 20
         tax_id:
           type: string
-          title: Identificación tributaria (NIT)
+          title: Tax identification (NIT)
           maxLength: 30
         city:
           type: string
-          title: Ciudad
           maxLength: 120
         website:
-          title: Sitio web
           oneOf:
           - type: string
             format: uri
@@ -20666,11 +20720,9 @@ components:
             maxLength: 0
         primary_color:
           type: string
-          title: Color primario
           maxLength: 7
         secondary_color:
           type: string
-          title: Color secundario
           maxLength: 7
         has_logo:
           type: boolean
@@ -20693,28 +20745,23 @@ components:
           maxLength: 300
         short_name:
           type: string
-          title: Nombre corto
           maxLength: 60
         legal_character:
           type: string
-          title: Carácter institucional
-          description: Tal como figura en el registro oficial, p. ej. 'Institución
-            Universitaria'.
+          title: Institutional character
+          description: As stated in the official record, e.g. 'Institución Universitaria'.
           maxLength: 120
         snies_code:
           type: string
-          title: Código SNIES
           maxLength: 20
         tax_id:
           type: string
-          title: Identificación tributaria (NIT)
+          title: Tax identification (NIT)
           maxLength: 30
         city:
           type: string
-          title: Ciudad
           maxLength: 120
         website:
-          title: Sitio web
           oneOf:
           - type: string
             format: uri
@@ -20724,12 +20771,10 @@ components:
         primary_color:
           type: string
           minLength: 1
-          title: Color primario
           maxLength: 7
         secondary_color:
           type: string
           minLength: 1
-          title: Color secundario
           maxLength: 7
       required:
       - name
@@ -20758,28 +20803,24 @@ components:
           allOf:
           - $ref: '#/components/schemas/AccessKindEnum'
           readOnly: true
-          title: Obtenida de
+          title: Obtained from
         is_official_copy:
           type: boolean
           readOnly: true
         publisher:
           type: string
           readOnly: true
-          title: Editor
         source_url:
           type: string
           format: uri
           readOnly: true
-          title: URL de origen
         accessed_on:
           type: string
           format: date
           readOnly: true
-          title: Consultada el
         notes:
           type: string
           readOnly: true
-          title: Notas
         uploaded_by:
           type: integer
           readOnly: true
@@ -20971,10 +21012,10 @@ components:
       - superseded
       type: string
       description: |-
-        * `draft` - Borrador
-        * `in_review` - En revisión
-        * `approved` - Aprobado
-        * `superseded` - Reemplazado por una corrección
+        * `draft` - Draft
+        * `in_review` - In review
+        * `approved` - Approved
+        * `superseded` - Superseded by a correction
     LanguageRequest:
       type: object
       properties:
@@ -20990,10 +21031,10 @@ components:
       - repealed
       type: string
       description: |-
-        * `unverified` - Sin verificar
-        * `in_force` - Vigente
-        * `superseded` - Sustituido
-        * `repealed` - Derogado
+        * `unverified` - Unverified
+        * `in_force` - In force
+        * `superseded` - Superseded
+        * `repealed` - Repealed
     Level:
       type: object
       properties:
@@ -21042,12 +21083,12 @@ components:
       - doctorate
       type: string
       description: |-
-        * `technical` - Técnico profesional
-        * `technological` - Tecnológico
-        * `undergraduate` - Universitario (pregrado)
-        * `specialization` - Especialización
-        * `masters` - Maestría
-        * `doctorate` - Doctorado
+        * `technical` - Technical
+        * `technological` - Technological
+        * `undergraduate` - Undergraduate
+        * `specialization` - Specialization
+        * `masters` - Master's
+        * `doctorate` - Doctorate
     LevelRequest:
       type: object
       properties:
@@ -21153,9 +21194,9 @@ components:
         * `text` - Texto
         * `integer` - Entero
         * `decimal` - Decimal
-        * `date` - Fecha
-        * `boolean` - Sí/No
-        * `choice` - Lista de opciones
+        * `date` - Date
+        * `boolean` - Yes/No
+        * `choice` - Choice
     MasterTableReviewRequest:
       type: object
       properties:
@@ -21173,9 +21214,9 @@ components:
       - approved
       type: string
       description: |-
-        * `draft` - Borrador
-        * `submitted` - Enviado a revisión
-        * `approved` - Aprobado
+        * `draft` - Draft
+        * `submitted` - Submitted for review
+        * `approved` - Approved
     Measurement:
       type: object
       properties:
@@ -21333,9 +21374,9 @@ components:
       - recommendation
       type: string
       description: |-
-        * `decision` - Decisión
-        * `agreement` - Acuerdo
-        * `recommendation` - Recomendación
+        * `decision` - Decision
+        * `agreement` - Agreement
+        * `recommendation` - Recommendation
     MeetingRequest:
       type: object
       properties:
@@ -21369,9 +21410,9 @@ components:
       - cancelled
       type: string
       description: |-
-        * `scheduled` - Programada
-        * `held` - Realizada
-        * `cancelled` - Cancelado
+        * `scheduled` - Scheduled
+        * `held` - Held
+        * `cancelled` - Cancelled
     MeetingStatusRequest:
       type: object
       properties:
@@ -21404,9 +21445,9 @@ components:
       - approved
       type: string
       description: |-
-        * `none` - Sin iniciar
-        * `draft` - Borrador
-        * `approved` - Aprobado
+        * `none` - Not started
+        * `draft` - Draft
+        * `approved` - Approved
     MissingPolicyEnum:
       enum:
       - ignore
@@ -21414,9 +21455,9 @@ components:
       - error
       type: string
       description: |-
-        * `ignore` - Ignorar puntajes faltantes y redistribuir los pesos
-        * `zero` - Tratar los puntajes faltantes como el mínimo de la escala
-        * `error` - Rechazar el cálculo si faltan puntajes
+        * `ignore` - Ignore missing scores and redistribute weights
+        * `zero` - Treat missing scores as the scale minimum
+        * `error` - Reject calculation when scores are missing
     ModalityEnum:
       enum:
       - on_site
@@ -21425,10 +21466,10 @@ components:
       - distance
       type: string
       description: |-
-        * `on_site` - Presencial
+        * `on_site` - On-site
         * `virtual` - Virtual
-        * `blended` - Híbrida
-        * `distance` - A distancia
+        * `blended` - Blended
+        * `distance` - Distance
     Module:
       type: object
       properties:
@@ -21474,9 +21515,9 @@ components:
       - correction
       type: string
       description: |-
-        * `activation` - Activación
-        * `approval` - Aprobación
-        * `correction` - Corrección autorizada
+        * `activation` - Activation
+        * `approval` - Approval
+        * `correction` - Authorized correction
     NewVersionRequest:
       type: object
       properties:
@@ -21510,7 +21551,7 @@ components:
         link:
           type: string
           readOnly: true
-          description: Ruta en la aplicación.
+          description: Application path.
         entity_type:
           type: string
           readOnly: true
@@ -21556,17 +21597,17 @@ components:
       - survey
       type: string
       description: |-
-        * `assignment` - Asignación
-        * `deadline` - Vencimiento próximo
-        * `overdue` - Trabajo vencido
-        * `evidence_request` - Solicitud de evidencia
-        * `review_request` - Solicitud de revisión
-        * `approval_request` - Solicitud de aprobación
-        * `deliberation` - Invitación a deliberación
-        * `meeting` - Reunión
-        * `improvement` - Seguimiento de mejoramiento
-        * `process` - Cambio de etapa del proceso
-        * `survey` - Encuesta
+        * `assignment` - Assignment
+        * `deadline` - Upcoming deadline
+        * `overdue` - Overdue work
+        * `evidence_request` - Evidence request
+        * `review_request` - Review request
+        * `approval_request` - Approval request
+        * `deliberation` - Deliberation invitation
+        * `meeting` - Meeting
+        * `improvement` - Improvement follow-up
+        * `process` - Process transition
+        * `survey` - Survey
     OIDCProvider:
       type: object
       properties:
@@ -21704,10 +21745,10 @@ components:
       - qualitative
       type: string
       description: |-
-        * `increase` - Aumentar
-        * `decrease` - Disminuir
-        * `maintain` - Mantener
-        * `qualitative` - Cambio cualitativo
+        * `increase` - Increase
+        * `decrease` - Decrease
+        * `maintain` - Maintain
+        * `qualitative` - Qualitative change
     ObjectiveRequest:
       type: object
       properties:
@@ -21835,8 +21876,8 @@ components:
       - closed
       type: string
       description: |-
-        * `open` - Abierta
-        * `closed` - Cerrado
+        * `open` - Open
+        * `closed` - Closed
     Option:
       type: object
       properties:
@@ -21972,13 +22013,13 @@ components:
       - other
       type: string
       description: |-
-        * `self_evaluation` - Autoevaluación
-        * `accreditation` - Acreditación de alta calidad
-        * `qualified_registration` - Registro calificado
-        * `curricular` - Vigilancia curricular
-        * `learning_outcomes` - Evaluación de RAP/RAA
-        * `indicator` - Indicador institucional
-        * `other` - Otro
+        * `self_evaluation` - Self-evaluation
+        * `accreditation` - High-quality accreditation
+        * `qualified_registration` - Qualified registration
+        * `curricular` - Curricular surveillance
+        * `learning_outcomes` - RAP/RAA evaluation
+        * `indicator` - Institutional indicator
+        * `other` - Other
     Outcome:
       type: object
       properties:
@@ -22006,8 +22047,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Logro esperado en la misma escala de los resultados de valoración;
-            lo define el programa.
+          description: Expected achievement on the same scale as assessment results;
+            set by the program.
       required:
       - code
       - curriculum_version
@@ -22020,8 +22061,8 @@ components:
       - raa
       type: string
       description: |-
-        * `rap` - Resultado de aprendizaje del programa (RAP)
-        * `raa` - Resultado de aprendizaje de la asignatura (RAA)
+        * `rap` - Program learning outcome (RAP)
+        * `raa` - Course learning outcome (RAA)
     OutcomeRequest:
       type: object
       properties:
@@ -22048,8 +22089,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Logro esperado en la misma escala de los resultados de valoración;
-            lo define el programa.
+          description: Expected achievement on the same scale as assessment results;
+            set by the program.
       required:
       - code
       - curriculum_version
@@ -23959,12 +24000,12 @@ components:
       - external_peer
       type: string
       description: |-
-        * `coordinator` - Coordinación
-        * `member` - Integrante del comité
-        * `evaluator` - Evaluador
-        * `reviewer` - Revisor
-        * `informant` - Informante (estudiantes, egresados, empleadores…)
-        * `external_peer` - Par externo
+        * `coordinator` - Coordinator
+        * `member` - Committee member
+        * `evaluator` - Evaluator
+        * `reviewer` - Reviewer
+        * `informant` - Informant (students, graduates, employers…)
+        * `external_peer` - External peer
     PasswordChangeRequest:
       type: object
       properties:
@@ -24052,7 +24093,6 @@ components:
         code:
           type: string
           minLength: 1
-          title: Código
           maxLength: 20
         name:
           type: string
@@ -24061,17 +24101,14 @@ components:
           maxLength: 120
         kind:
           type: string
-          title: Tipo
-          description: p. ej. semestre, año, trimestre
+          description: e.g. semestre, año, trimestre
           maxLength: 40
         start_date:
           type: string
           format: date
-          title: Fecha de inicio
         end_date:
           type: string
           format: date
-          title: Fecha de fin
         is_active:
           type: boolean
     PatchedActionRequest:
@@ -24123,7 +24160,6 @@ components:
         code:
           type: string
           minLength: 1
-          title: Código
           maxLength: 80
           pattern: ^[-a-zA-Z0-9_]+$
         process_type:
@@ -24148,8 +24184,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Los números menores prevalecen cuando coinciden varias reglas
-            obligatorias.
+          description: Lower numbers win when several mandatory rules match.
         source_instrument:
           type: integer
         source_reference:
@@ -24159,10 +24194,10 @@ components:
           allOf:
           - $ref: '#/components/schemas/BasisEnum'
           description: |-
-            Indica si la regla reproduce el texto de la fuente o lo interpreta.
+            Whether the rule restates the source text or interprets it.
 
-            * `text` - Lectura directa del texto de la fuente
-            * `interpretation` - Interpretación institucional
+            * `text` - Direct reading of the source text
+            * `interpretation` - Institutional interpretation
         notes:
           type: string
         notes_en:
@@ -24239,8 +24274,7 @@ components:
           type: boolean
         is_key:
           type: boolean
-          description: Las columnas clave identifican una fila; su combinación es
-            única.
+          description: Key columns identify a row; their combination is unique.
         choices: {}
         min_value:
           type: string
@@ -24383,8 +24417,7 @@ components:
           type: string
         source_reference:
           type: string
-          description: Fuente normativa o institucional del formato (pendiente de
-            validación).
+          description: Regulatory or institutional source of the format (pending validation).
         data_sources:
           type: string
         responsible_unit:
@@ -24572,7 +24605,7 @@ components:
           nullable: true
         source_reference:
           type: string
-          description: Artículo, anexo, página o sección de la fuente.
+          description: Article, annex, page or section of the source.
           maxLength: 200
     PatchedFrameworkVersionRequest:
       type: object
@@ -24582,17 +24615,15 @@ components:
         label:
           type: string
           minLength: 1
-          title: Etiqueta de la versión
+          title: Version label
           maxLength: 60
         description:
           type: string
-          title: Descripción
         description_en:
           type: string
-          title: Traducción al inglés de la descripción
+          title: English translation of the description
         transitional_provisions:
           type: string
-          title: Disposiciones transitorias
         instruments:
           type: array
           items:
@@ -24601,12 +24632,10 @@ components:
           type: string
           format: date
           nullable: true
-          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
-          title: Vigente hasta
         supersedes:
           type: integer
           nullable: true
@@ -24677,13 +24706,13 @@ components:
           type: string
         disaggregation:
           type: string
-          description: Dimensiones por las que se pueden desagregar los datos.
+          description: Dimensions the data can be broken down by.
           maxLength: 300
         framework_nodes:
           type: array
           items:
             type: integer
-          description: Factores, características o aspectos que el indicador informa.
+          description: Factors, characteristics or aspects the indicator informs.
         responsible_person:
           type: integer
           nullable: true
@@ -24880,8 +24909,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Logro esperado en la misma escala de los resultados de valoración;
-            lo define el programa.
+          description: Expected achievement on the same scale as assessment results;
+            set by the program.
     PatchedParticipantRequest:
       type: object
       properties:
@@ -25055,13 +25084,10 @@ components:
         code:
           type: string
           minLength: 1
-          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          allOf:
-          - $ref: '#/components/schemas/DomainEnum'
-          title: Dominio
+          $ref: '#/components/schemas/DomainEnum'
         name:
           type: string
           minLength: 1
@@ -25069,11 +25095,10 @@ components:
           maxLength: 300
         name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 300
         description:
           type: string
-          title: Descripción
         is_active:
           type: boolean
     PatchedProgramRequest:
@@ -25104,18 +25129,15 @@ components:
       type: object
       properties:
         kind:
-          allOf:
-          - $ref: '#/components/schemas/QualityProcessKindEnum'
-          title: Tipo
+          $ref: '#/components/schemas/QualityProcessKindEnum'
         process_type:
           type: integer
           nullable: true
-          description: El trámite externo (obligatorio para acreditación y registro
-            calificado).
+          description: The external procedure (required for accreditation and registration).
         subject_kind:
           allOf:
           - $ref: '#/components/schemas/QualitySubjectKindEnum'
-          title: Sujeto
+          title: Subject
         program:
           type: integer
           nullable: true
@@ -25131,14 +25153,12 @@ components:
           maxLength: 300
         description:
           type: string
-          title: Descripción
         reference_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de referencia
-          description: Fecha prevista o real de radicación; determina la versión aplicable
-            del marco.
+          description: Planned or actual filing date; decides the applicable framework
+            version.
         planned_start:
           type: string
           format: date
@@ -25161,15 +25181,15 @@ components:
           type: string
           format: date
           nullable: true
-          description: Fecha de corte de la información para la evaluación.
+          description: Data cutoff date for the evaluation.
         judgment_depth:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          description: 'Nivel del árbol de requisitos (0 = nivel superior) en el que
-            se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios
-            son opcionales. Es una decisión institucional.'
+          description: 'Depth of the requirement tree (0 = top level) at which an
+            approved formal judgment is required before review. Empty: judgments are
+            optional. An institutional decision.'
         previous_processes:
           type: array
           items:
@@ -25235,13 +25255,10 @@ components:
         code:
           type: string
           minLength: 1
-          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          allOf:
-          - $ref: '#/components/schemas/DomainEnum'
-          title: Dominio
+          $ref: '#/components/schemas/DomainEnum'
         name:
           type: string
           minLength: 1
@@ -25249,78 +25266,66 @@ components:
           maxLength: 300
         name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 300
         description:
           type: string
-          title: Descripción
         description_en:
           type: string
-          title: Traducción al inglés de la descripción
+          title: English translation of the description
     PatchedRegulatoryInstrumentRequest:
       type: object
       properties:
         issuing_authority:
           type: string
           minLength: 1
-          title: Autoridad emisora
           maxLength: 120
         document_type:
-          allOf:
-          - $ref: '#/components/schemas/DocumentTypeEnum'
-          title: Tipo de documento
+          $ref: '#/components/schemas/DocumentTypeEnum'
         number:
           type: string
           default: ''
-          title: Número
           maxLength: 40
         year:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          title: Año
         official_name:
           type: string
           minLength: 1
-          title: Nombre oficial
           maxLength: 500
         official_name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 500
         summary:
           type: string
-          title: Resumen
         summary_en:
           type: string
-          title: Traducción al inglés del resumen
+          title: English translation of the summary
         issue_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de expedición
         publication_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de publicación
         gazette_reference:
           type: string
-          title: Referencia del Diario Oficial
+          title: Official gazette reference
           maxLength: 200
         effective_from:
           type: string
           format: date
           nullable: true
-          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
-          title: Vigente hasta
         source_url:
-          title: URL de la fuente oficial
+          title: Official source URL
           oneOf:
           - type: string
             format: uri
@@ -25328,17 +25333,12 @@ components:
           - type: string
             maxLength: 0
         source_kind:
-          allOf:
-          - $ref: '#/components/schemas/SourceKindEnum'
-          title: Tipo de fuente
+          $ref: '#/components/schemas/SourceKindEnum'
         legal_status:
-          allOf:
-          - $ref: '#/components/schemas/LegalStatusEnum'
-          title: Estado jurídico
+          $ref: '#/components/schemas/LegalStatusEnum'
         provenance_notes:
           type: string
-          title: Notas de procedencia
-          description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
+          description: What was checked, discrepancies between sources and open questions.
     PatchedRequirementRequest:
       type: object
       properties:
@@ -25512,8 +25512,8 @@ components:
           type: string
         privacy_notice:
           type: string
-          description: Finalidad y base legal mostradas a quienes responden (aviso
-            de protección de datos).
+          description: Purpose and legal basis shown to respondents (data-protection
+            notice).
         opens_on:
           type: string
           format: date
@@ -25526,7 +25526,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Los grupos con menos respuestas no se reportan.
+          description: Groups with fewer responses are not reported.
         requirements:
           type: array
           items:
@@ -25549,8 +25549,7 @@ components:
         category:
           type: string
           minLength: 1
-          description: Columna del resultado en el eje de categorías (o porciones
-            de la torta).
+          description: Output column on the category axis (or pie slices).
           maxLength: 60
         values:
           type: array
@@ -25561,8 +25560,7 @@ components:
           minItems: 1
         series:
           type: string
-          description: Columna opcional del resultado cuyos valores dividen los datos
-            en series.
+          description: Optional output column whose values split the data into series.
           maxLength: 60
         position:
           type: integer
@@ -25727,13 +25725,13 @@ components:
       - other
       type: string
       description: |-
-        * `teacher` - Docente
-        * `academic_director` - Dirección académica
-        * `program_coordinator` - Coordinación de programa
-        * `department_director` - Dirección de departamento
-        * `administrative` - Personal administrativo
-        * `academic_support` - Personal de apoyo académico
-        * `other` - Otro
+        * `teacher` - Teacher
+        * `academic_director` - Academic director
+        * `program_coordinator` - Program coordinator
+        * `department_director` - Department director
+        * `administrative` - Administrative staff
+        * `academic_support` - Academic support staff
+        * `other` - Other
     PersonWithAccount:
       type: object
       description: |-
@@ -26018,9 +26016,9 @@ components:
       - reference
       type: string
       description: |-
-        * `continuity` - Continúa un proceso anterior
-        * `renewal` - Prepara una renovación
-        * `reference` - Usa como referencia
+        * `continuity` - Continues a previous process
+        * `renewal` - Prepares a renewal
+        * `reference` - Uses as reference
     PriorityEnum:
       enum:
       - low
@@ -26028,9 +26026,9 @@ components:
       - high
       type: string
       description: |-
-        * `low` - Baja
-        * `medium` - Media
-        * `high` - Alta
+        * `low` - Low
+        * `medium` - Medium
+        * `high` - High
     Problem:
       type: object
       properties:
@@ -26118,7 +26116,7 @@ components:
         source_reference:
           type: string
           readOnly: true
-          description: Origen de la actividad (p. ej., un compromiso de reunión).
+          description: Where the activity comes from (e.g. a meeting commitment).
         is_overdue:
           type: boolean
           readOnly: true
@@ -26267,24 +26265,20 @@ components:
           readOnly: true
         code:
           type: string
-          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          allOf:
-          - $ref: '#/components/schemas/DomainEnum'
-          title: Dominio
+          $ref: '#/components/schemas/DomainEnum'
         name:
           type: string
           title: Nombre
           maxLength: 300
         name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 300
         description:
           type: string
-          title: Descripción
         is_active:
           type: boolean
       required:
@@ -26298,13 +26292,10 @@ components:
         code:
           type: string
           minLength: 1
-          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          allOf:
-          - $ref: '#/components/schemas/DomainEnum'
-          title: Dominio
+          $ref: '#/components/schemas/DomainEnum'
         name:
           type: string
           minLength: 1
@@ -26312,11 +26303,10 @@ components:
           maxLength: 300
         name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 300
         description:
           type: string
-          title: Descripción
         is_active:
           type: boolean
       required:
@@ -26533,10 +26523,10 @@ components:
       - other
       type: string
       description: |-
-        * `granted` - Otorgado
-        * `renewed` - Renovado
-        * `denied` - Negado
-        * `other` - Otro (ver notas)
+        * `granted` - Granted
+        * `renewed` - Renewed
+        * `denied` - Denied
+        * `other` - Other (see notes)
     QualityProcess:
       type: object
       properties:
@@ -26544,14 +26534,11 @@ components:
           type: integer
           readOnly: true
         kind:
-          allOf:
-          - $ref: '#/components/schemas/QualityProcessKindEnum'
-          title: Tipo
+          $ref: '#/components/schemas/QualityProcessKindEnum'
         process_type:
           type: integer
           nullable: true
-          description: El trámite externo (obligatorio para acreditación y registro
-            calificado).
+          description: The external procedure (required for accreditation and registration).
         process_type_code:
           type: string
           readOnly: true
@@ -26559,7 +26546,7 @@ components:
         subject_kind:
           allOf:
           - $ref: '#/components/schemas/QualitySubjectKindEnum'
-          title: Sujeto
+          title: Subject
         program:
           type: integer
           nullable: true
@@ -26585,14 +26572,12 @@ components:
           maxLength: 300
         description:
           type: string
-          title: Descripción
         reference_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de referencia
-          description: Fecha prevista o real de radicación; determina la versión aplicable
-            del marco.
+          description: Planned or actual filing date; decides the applicable framework
+            version.
         planned_start:
           type: string
           format: date
@@ -26615,15 +26600,15 @@ components:
           type: string
           format: date
           nullable: true
-          description: Fecha de corte de la información para la evaluación.
+          description: Data cutoff date for the evaluation.
         judgment_depth:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          description: 'Nivel del árbol de requisitos (0 = nivel superior) en el que
-            se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios
-            son opcionales. Es una decisión institucional.'
+          description: 'Depth of the requirement tree (0 = top level) at which an
+            approved formal judgment is required before review. Empty: judgments are
+            optional. An institutional decision.'
         framework_version:
           type: integer
           readOnly: true
@@ -26639,7 +26624,7 @@ components:
         pin_provisional:
           type: boolean
           readOnly: true
-          description: La versión fijada no está publicada o la respuesta fue provisional.
+          description: The pinned version is not published or the answer was provisional.
         pin_reason:
           type: string
           readOnly: true
@@ -26667,7 +26652,7 @@ components:
         external_reference:
           type: string
           readOnly: true
-          title: Número de radicado
+          title: External filing reference
         decision:
           allOf:
           - $ref: '#/components/schemas/ExternalDecision'
@@ -26706,9 +26691,9 @@ components:
       - qualified_registration
       type: string
       description: |-
-        * `self_evaluation` - Autoevaluación
-        * `accreditation` - Acreditación en alta calidad (CNA)
-        * `qualified_registration` - Registro calificado (MEN)
+        * `self_evaluation` - Self-evaluation
+        * `accreditation` - High-quality accreditation (CNA)
+        * `qualified_registration` - Qualified registration (MEN)
     QualityProcessRelation:
       type: object
       properties:
@@ -26752,18 +26737,15 @@ components:
       type: object
       properties:
         kind:
-          allOf:
-          - $ref: '#/components/schemas/QualityProcessKindEnum'
-          title: Tipo
+          $ref: '#/components/schemas/QualityProcessKindEnum'
         process_type:
           type: integer
           nullable: true
-          description: El trámite externo (obligatorio para acreditación y registro
-            calificado).
+          description: The external procedure (required for accreditation and registration).
         subject_kind:
           allOf:
           - $ref: '#/components/schemas/QualitySubjectKindEnum'
-          title: Sujeto
+          title: Subject
         program:
           type: integer
           nullable: true
@@ -26779,14 +26761,12 @@ components:
           maxLength: 300
         description:
           type: string
-          title: Descripción
         reference_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de referencia
-          description: Fecha prevista o real de radicación; determina la versión aplicable
-            del marco.
+          description: Planned or actual filing date; decides the applicable framework
+            version.
         planned_start:
           type: string
           format: date
@@ -26809,15 +26789,15 @@ components:
           type: string
           format: date
           nullable: true
-          description: Fecha de corte de la información para la evaluación.
+          description: Data cutoff date for the evaluation.
         judgment_depth:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          description: 'Nivel del árbol de requisitos (0 = nivel superior) en el que
-            se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios
-            son opcionales. Es una decisión institucional.'
+          description: 'Depth of the requirement tree (0 = top level) at which an
+            approved formal judgment is required before review. Empty: judgments are
+            optional. An institutional decision.'
         previous_processes:
           type: array
           items:
@@ -26848,26 +26828,26 @@ components:
       - cancelled
       type: string
       description: |-
-        * `draft` - Borrador
-        * `planning` - Planeación
-        * `active` - Activo
-        * `evidence_collection` - Recolección de evidencias
-        * `evaluation` - Evaluación
-        * `consolidation` - Consolidación
-        * `review` - Revisión
-        * `approved` - Aprobado
-        * `submitted` - Radicado (trámite externo)
-        * `closed` - Cerrado
-        * `archived` - Archivado
-        * `cancelled` - Cancelado
+        * `draft` - Draft
+        * `planning` - Planning
+        * `active` - Active
+        * `evidence_collection` - Evidence collection
+        * `evaluation` - Evaluation
+        * `consolidation` - Consolidation
+        * `review` - Review
+        * `approved` - Approved
+        * `submitted` - Submitted (external procedure)
+        * `closed` - Closed
+        * `archived` - Archived
+        * `cancelled` - Cancelled
     QualitySubjectKindEnum:
       enum:
       - program
       - institution
       type: string
       description: |-
-        * `program` - Programa académico
-        * `institution` - Institución
+        * `program` - Academic program
+        * `institution` - Institution
     Question:
       type: object
       properties:
@@ -26934,12 +26914,12 @@ components:
       - date
       type: string
       description: |-
-        * `single_choice` - Selección única
-        * `multiple_choice` - Selección múltiple
-        * `scale` - Escala de valoración
-        * `number` - Número
-        * `text` - Texto abierto
-        * `date` - Fecha
+        * `single_choice` - Single choice
+        * `multiple_choice` - Multiple choice
+        * `scale` - Rating scale
+        * `number` - Number
+        * `text` - Open text
+        * `date` - Date
     QuestionRequest:
       type: object
       properties:
@@ -27117,27 +27097,23 @@ components:
           readOnly: true
         code:
           type: string
-          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          allOf:
-          - $ref: '#/components/schemas/DomainEnum'
-          title: Dominio
+          $ref: '#/components/schemas/DomainEnum'
         name:
           type: string
           title: Nombre
           maxLength: 300
         name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 300
         description:
           type: string
-          title: Descripción
         description_en:
           type: string
-          title: Traducción al inglés de la descripción
+          title: English translation of the description
         node_types:
           type: array
           items:
@@ -27155,13 +27131,10 @@ components:
         code:
           type: string
           minLength: 1
-          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          allOf:
-          - $ref: '#/components/schemas/DomainEnum'
-          title: Dominio
+          $ref: '#/components/schemas/DomainEnum'
         name:
           type: string
           minLength: 1
@@ -27169,14 +27142,13 @@ components:
           maxLength: 300
         name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 300
         description:
           type: string
-          title: Descripción
         description_en:
           type: string
-          title: Traducción al inglés de la descripción
+          title: English translation of the description
       required:
       - code
       - domain
@@ -27192,63 +27164,52 @@ components:
           readOnly: true
         issuing_authority:
           type: string
-          title: Autoridad emisora
           maxLength: 120
         document_type:
-          allOf:
-          - $ref: '#/components/schemas/DocumentTypeEnum'
-          title: Tipo de documento
+          $ref: '#/components/schemas/DocumentTypeEnum'
         number:
           type: string
           default: ''
-          title: Número
           maxLength: 40
         year:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          title: Año
         official_name:
           type: string
-          title: Nombre oficial
           maxLength: 500
         official_name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 500
         summary:
           type: string
-          title: Resumen
         summary_en:
           type: string
-          title: Traducción al inglés del resumen
+          title: English translation of the summary
         issue_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de expedición
         publication_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de publicación
         gazette_reference:
           type: string
-          title: Referencia del Diario Oficial
+          title: Official gazette reference
           maxLength: 200
         effective_from:
           type: string
           format: date
           nullable: true
-          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
-          title: Vigente hasta
         source_url:
-          title: URL de la fuente oficial
+          title: Official source URL
           oneOf:
           - type: string
             format: uri
@@ -27256,22 +27217,16 @@ components:
           - type: string
             maxLength: 0
         source_kind:
-          allOf:
-          - $ref: '#/components/schemas/SourceKindEnum'
-          title: Tipo de fuente
+          $ref: '#/components/schemas/SourceKindEnum'
         legal_status:
-          allOf:
-          - $ref: '#/components/schemas/LegalStatusEnum'
-          title: Estado jurídico
+          $ref: '#/components/schemas/LegalStatusEnum'
         verification_status:
           allOf:
           - $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
           readOnly: true
-          title: Estado de verificación
         provenance_notes:
           type: string
-          title: Notas de procedencia
-          description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
+          description: What was checked, discrepancies between sources and open questions.
         sources:
           type: array
           items:
@@ -27309,64 +27264,53 @@ components:
         issuing_authority:
           type: string
           minLength: 1
-          title: Autoridad emisora
           maxLength: 120
         document_type:
-          allOf:
-          - $ref: '#/components/schemas/DocumentTypeEnum'
-          title: Tipo de documento
+          $ref: '#/components/schemas/DocumentTypeEnum'
         number:
           type: string
           default: ''
-          title: Número
           maxLength: 40
         year:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          title: Año
         official_name:
           type: string
           minLength: 1
-          title: Nombre oficial
           maxLength: 500
         official_name_en:
           type: string
-          title: Traducción al inglés del nombre
+          title: English translation of the name
           maxLength: 500
         summary:
           type: string
-          title: Resumen
         summary_en:
           type: string
-          title: Traducción al inglés del resumen
+          title: English translation of the summary
         issue_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de expedición
         publication_date:
           type: string
           format: date
           nullable: true
-          title: Fecha de publicación
         gazette_reference:
           type: string
-          title: Referencia del Diario Oficial
+          title: Official gazette reference
           maxLength: 200
         effective_from:
           type: string
           format: date
           nullable: true
-          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
-          title: Vigente hasta
         source_url:
-          title: URL de la fuente oficial
+          title: Official source URL
           oneOf:
           - type: string
             format: uri
@@ -27374,17 +27318,12 @@ components:
           - type: string
             maxLength: 0
         source_kind:
-          allOf:
-          - $ref: '#/components/schemas/SourceKindEnum'
-          title: Tipo de fuente
+          $ref: '#/components/schemas/SourceKindEnum'
         legal_status:
-          allOf:
-          - $ref: '#/components/schemas/LegalStatusEnum'
-          title: Estado jurídico
+          $ref: '#/components/schemas/LegalStatusEnum'
         provenance_notes:
           type: string
-          title: Notas de procedencia
-          description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
+          description: What was checked, discrepancies between sources and open questions.
       required:
       - document_type
       - issuing_authority
@@ -27396,9 +27335,9 @@ components:
       - any
       type: string
       description: |-
-        * `program` - Programa académico
-        * `institution` - Institución
-        * `any` - Cualquiera
+        * `program` - Academic program
+        * `institution` - Institution
+        * `any` - Any
     RegulatoryVerificationStatusEnum:
       enum:
       - pending_validation
@@ -27406,9 +27345,9 @@ components:
       - officially_verified
       type: string
       description: |-
-        * `pending_validation` - Pendiente de validación
-        * `institutionally_validated` - Validado institucionalmente
-        * `officially_verified` - Verificado oficialmente
+        * `pending_validation` - Pending validation
+        * `institutionally_validated` - Institutionally validated
+        * `officially_verified` - Officially verified
     RelationTypeEnum:
       enum:
       - amends
@@ -27420,13 +27359,13 @@ components:
       - references
       type: string
       description: |-
-        * `amends` - Modifica
-        * `repeals` - Deroga
-        * `replaces` - Reemplaza
-        * `supersedes` - Sustituye
-        * `implements` - Implementa
-        * `develops` - Desarrolla
-        * `references` - Referencia
+        * `amends` - Amends
+        * `repeals` - Repeals
+        * `replaces` - Replaces
+        * `supersedes` - Supersedes
+        * `implements` - Implements
+        * `develops` - Develops
+        * `references` - References
     RequestCancelRequest:
       type: object
       properties:
@@ -27535,10 +27474,10 @@ components:
       - not_applicable
       type: string
       description: |-
-        * `not_started` - Sin iniciar
-        * `in_progress` - En progreso
-        * `ready` - Listo
-        * `not_applicable` - No aplica
+        * `not_started` - Not started
+        * `in_progress` - In progress
+        * `ready` - Ready
+        * `not_applicable` - Not applicable
     ResolutionRecord:
       type: object
       properties:
@@ -27593,13 +27532,13 @@ components:
         subject_reference:
           type: string
           readOnly: true
-          description: Sobre qué se hizo la consulta, p. ej. un programa.
+          description: What the question was about, e.g. a program.
         purpose:
           type: string
           readOnly: true
         snapshot:
           readOnly: true
-          description: Respuesta completa del motor en el momento del registro.
+          description: Full engine answer at the time it was recorded.
         recorded_by_username:
           type: string
           readOnly: true
@@ -28077,8 +28016,8 @@ components:
       - unit
       type: string
       description: |-
-        * `institution` - Toda la institución
-        * `unit` - Unidad organizacional y sus dependientes
+        * `institution` - Whole institution
+        * `unit` - Organizational unit and its descendants
     Score:
       type: object
       properties:
@@ -28318,9 +28257,9 @@ components:
       - external_decision
       type: string
       description: |-
-        * `self_evaluation` - Autoevaluación
-        * `peer_visit` - Visita de pares
-        * `external_decision` - Decisión externa
+        * `self_evaluation` - Self-evaluation
+        * `peer_visit` - Peer visit
+        * `external_decision` - External decision
     SourceKindEnum:
       enum:
       - official_instrument
@@ -28328,9 +28267,9 @@ components:
       - institutional_interpretation
       type: string
       description: |-
-        * `official_instrument` - Instrumento normativo oficial
-        * `official_guidance` - Interpretación u orientación oficial
-        * `institutional_interpretation` - Interpretación institucional
+        * `official_instrument` - Official regulatory instrument
+        * `official_guidance` - Official interpretation or guidance
+        * `institutional_interpretation` - Institutional interpretation
     StatusChange:
       type: object
       properties:
@@ -28519,8 +28458,8 @@ components:
           type: string
         privacy_notice:
           type: string
-          description: Finalidad y base legal mostradas a quienes responden (aviso
-            de protección de datos).
+          description: Purpose and legal basis shown to respondents (data-protection
+            notice).
         opens_on:
           type: string
           format: date
@@ -28533,7 +28472,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Los grupos con menos respuestas no se reportan.
+          description: Groups with fewer responses are not reported.
         requirements:
           type: array
           items:
@@ -28593,8 +28532,8 @@ components:
           type: string
         privacy_notice:
           type: string
-          description: Finalidad y base legal mostradas a quienes responden (aviso
-            de protección de datos).
+          description: Purpose and legal basis shown to respondents (data-protection
+            notice).
         opens_on:
           type: string
           format: date
@@ -28607,7 +28546,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Los grupos con menos respuestas no se reportan.
+          description: Groups with fewer responses are not reported.
         requirements:
           type: array
           items:
@@ -28623,9 +28562,9 @@ components:
       - closed
       type: string
       description: |-
-        * `draft` - Borrador
-        * `published` - Publicada (recolectando)
-        * `closed` - Cerrado
+        * `draft` - Draft
+        * `published` - Published (collecting)
+        * `closed` - Closed
     TableChart:
       type: object
       properties:
@@ -28644,8 +28583,7 @@ components:
           $ref: '#/components/schemas/TableChartKindEnum'
         category:
           type: string
-          description: Columna del resultado en el eje de categorías (o porciones
-            de la torta).
+          description: Output column on the category axis (or pie slices).
           maxLength: 60
         values:
           type: array
@@ -28655,8 +28593,7 @@ components:
           minItems: 1
         series:
           type: string
-          description: Columna opcional del resultado cuyos valores dividen los datos
-            en series.
+          description: Optional output column whose values split the data into series.
           maxLength: 60
         position:
           type: integer
@@ -28688,14 +28625,14 @@ components:
       - scatter
       type: string
       description: |-
-        * `bar` - Barras
-        * `grouped_bar` - Barras agrupadas
-        * `stacked_bar` - Barras apiladas
-        * `line` - Línea
-        * `area` - Área
-        * `donut` - Dona
-        * `pie` - Torta
-        * `scatter` - Dispersión
+        * `bar` - Bars
+        * `grouped_bar` - Grouped bars
+        * `stacked_bar` - Stacked bars
+        * `line` - Line
+        * `area` - Area
+        * `donut` - Donut
+        * `pie` - Pie
+        * `scatter` - Scatter
     TableChartRequest:
       type: object
       properties:
@@ -28710,8 +28647,7 @@ components:
         category:
           type: string
           minLength: 1
-          description: Columna del resultado en el eje de categorías (o porciones
-            de la torta).
+          description: Output column on the category axis (or pie slices).
           maxLength: 60
         values:
           type: array
@@ -28722,8 +28658,7 @@ components:
           minItems: 1
         series:
           type: string
-          description: Columna opcional del resultado cuyos valores dividen los datos
-            en series.
+          description: Optional output column whose values split the data into series.
           maxLength: 60
         position:
           type: integer
@@ -29261,7 +29196,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/PreferredLanguageEnum'
           readOnly: true
-          title: Idioma preferido
       required:
       - email
       - first_name
