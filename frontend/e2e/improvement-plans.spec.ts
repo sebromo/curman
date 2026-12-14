@@ -29,7 +29,9 @@ test("a weakness of the process becomes an improvement plan", async ({ page }) =
 
   const form = page.getByRole("form", { name: "Crear plan de mejoramiento" });
   await expect(form.getByRole("button", { name: "Crear plan" })).toBeDisabled();
-  await form.getByRole("checkbox", { name: WEAKNESS }).check();
+  // Carbon draws the checkbox on its label, which receives the click.
+  await form.getByText(WEAKNESS).click();
+  await expect(form.getByRole("checkbox", { name: WEAKNESS })).toBeChecked();
   await form.getByLabel("Título del plan").fill(PLAN);
   await form.getByLabel("Inicio", { exact: true }).fill("2026-03-01");
   await form.getByLabel("Fin", { exact: true }).fill("2027-02-28");
