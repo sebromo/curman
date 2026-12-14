@@ -1,3 +1,4 @@
+import { Button } from "@carbon/react";
 import { useTranslation } from "react-i18next";
 
 import ResourceList from "@/shared/components/ResourceList";
@@ -24,9 +25,9 @@ export default function ModelDetail({ id, label, editable, onClose }: Props) {
     <section className="card" aria-labelledby="evaluation-model-title">
       <div className="card-header">
         <h2 id="evaluation-model-title">{label}</h2>
-        <button type="button" onClick={onClose}>
+        <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("actions.closePanel")}
-        </button>
+        </Button>
       </div>
       {!editable && <p className="muted">{t("model.locked")}</p>}
       <ResourceList

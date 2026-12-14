@@ -1,3 +1,4 @@
+import { Button, Tab, TabList, Tabs } from "@carbon/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -22,27 +23,29 @@ export default function QualityPage() {
   return (
     <>
       <PageHeader title={t("title")} description={t("intro")} />
-      <div role="tablist" aria-label={t("title")} className="tabs">
-        {KINDS.map((k) => (
-          <button
-            key={k}
-            type="button"
-            role="tab"
-            aria-selected={kind === k}
-            onClick={() => {
-              setKind(k);
-              setSelected(null);
-            }}
-          >
-            {t(`kind.${k}`)}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        selectedIndex={KINDS.indexOf(kind)}
+        onChange={({ selectedIndex }) => {
+          setKind(KINDS[selectedIndex] ?? kind);
+          setSelected(null);
+        }}
+      >
+        <TabList aria-label={t("title")}>
+          {KINDS.map((k) => (
+            <Tab key={k}>{t(`kind.${k}`)}</Tab>
+          ))}
+        </TabList>
+      </Tabs>
       {can("quality_processes.add_qualityprocess") && (
         <div className="form-actions">
-          <button type="button" onClick={() => setCreating((current) => !current)}>
+          <Button
+            kind="tertiary"
+            size="sm"
+            type="button"
+            onClick={() => setCreating((current) => !current)}
+          >
             {t("wizard.title")}
-          </button>
+          </Button>
         </div>
       )}
       {creating && (

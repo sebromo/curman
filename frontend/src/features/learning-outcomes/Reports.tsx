@@ -1,3 +1,14 @@
+import {
+  Tab,
+  TabList,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+} from "@carbon/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -49,29 +60,29 @@ function CoverageView({ data }: { data: Coverage }) {
         <p className="muted">{t("reports.emptyMatrix")}</p>
       ) : (
         <div className="table-wrap">
-          <table>
+          <Table size="sm">
             <caption>{t("reports.matrix")}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t("reports.rap")}</th>
+            <TableHead>
+              <TableRow>
+                <TableHeader scope="col">{t("reports.rap")}</TableHeader>
                 {raas.map((raa) => (
-                  <th key={raa} scope="col">
+                  <TableHeader key={raa} scope="col">
                     {raa}
-                  </th>
+                  </TableHeader>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {raps.map((rap) => (
-                <tr key={rap}>
-                  <th scope="row">{rap}</th>
+                <TableRow key={rap}>
+                  <TableHeader scope="row">{rap}</TableHeader>
                   {raas.map((raa) => (
-                    <td key={raa}>{data.matrix[rap]?.[raa] ?? ""}</td>
+                    <TableCell key={raa}>{data.matrix[rap]?.[raa] ?? ""}</TableCell>
                   ))}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       )}
       <CodeList label={t("reports.unmappedRaps")} codes={data.unmapped_raps} />
@@ -94,36 +105,38 @@ function AchievementView({ data }: { data: Achievement }) {
         <p className="muted">{t("reports.emptyOutcomes")}</p>
       ) : (
         <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t("columns.code")}</th>
-                <th scope="col">{t("columns.kind")}</th>
-                <th scope="col">{t("columns.course")}</th>
-                <th scope="col">{t("columns.target")}</th>
-                <th scope="col">{t("reports.latest")}</th>
-                <th scope="col">{t("reports.met")}</th>
-                <th scope="col">{t("reports.indicative")}</th>
-                <th scope="col">{t("reports.history")}</th>
-              </tr>
-            </thead>
-            <tbody>
+          <Table size="sm">
+            <TableHead>
+              <TableRow>
+                <TableHeader scope="col">{t("columns.code")}</TableHeader>
+                <TableHeader scope="col">{t("columns.kind")}</TableHeader>
+                <TableHeader scope="col">{t("columns.course")}</TableHeader>
+                <TableHeader scope="col">{t("columns.target")}</TableHeader>
+                <TableHeader scope="col">{t("reports.latest")}</TableHeader>
+                <TableHeader scope="col">{t("reports.met")}</TableHeader>
+                <TableHeader scope="col">{t("reports.indicative")}</TableHeader>
+                <TableHeader scope="col">{t("reports.history")}</TableHeader>
+              </TableRow>
+            </TableHead>
+            <TableBody>
               {data.outcomes.map((row) => (
-                <tr key={row.id}>
-                  <td>{row.code}</td>
-                  <td>{t(`enums.kind.${row.kind}`)}</td>
-                  <td>{row.course ?? "—"}</td>
-                  <td>{row.target ?? "—"}</td>
-                  <td>
+                <TableRow key={row.id}>
+                  <TableCell>{row.code}</TableCell>
+                  <TableCell>{t(`enums.kind.${row.kind}`)}</TableCell>
+                  <TableCell>{row.course ?? "—"}</TableCell>
+                  <TableCell>{row.target ?? "—"}</TableCell>
+                  <TableCell>
                     <Latest row={row.latest} />
-                  </td>
-                  <td>{row.met === null ? "—" : row.met ? t("reports.yes") : t("reports.no")}</td>
-                  <td>{row.indicative_from_raa ?? "—"}</td>
-                  <td>{row.history.length}</td>
-                </tr>
+                  </TableCell>
+                  <TableCell>
+                    {row.met === null ? "—" : row.met ? t("reports.yes") : t("reports.no")}
+                  </TableCell>
+                  <TableCell>{row.indicative_from_raa ?? "—"}</TableCell>
+                  <TableCell>{row.history.length}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       )}
     </>
@@ -202,23 +215,20 @@ export default function Reports({ version }: { version: number }) {
   return (
     <section className="card" aria-labelledby="outcome-reports">
       <h2 id="outcome-reports">{t("sections.reports")}</h2>
-      <div role="tablist" aria-label={t("sections.reports")} className="tabs">
-        {TABS.map((name) => (
-          <button
-            key={name}
-            type="button"
-            role="tab"
-            aria-selected={tab === name}
-            onClick={() => {
-              setError(null);
-              setTab(name);
-            }}
-          >
-            {t(`reports.tabs.${name}`)}
-          </button>
-        ))}
-      </div>
-      <div role="tabpanel">
+      <Tabs
+        selectedIndex={TABS.indexOf(tab)}
+        onChange={({ selectedIndex }) => {
+          setError(null);
+          setTab(TABS[selectedIndex] ?? tab);
+        }}
+      >
+        <TabList aria-label={t("sections.reports")}>
+          {TABS.map((name) => (
+            <Tab key={name}>{t(`reports.tabs.${name}`)}</Tab>
+          ))}
+        </TabList>
+      </Tabs>
+      <div>
         {error ? (
           <p className="error" role="alert">
             {error}

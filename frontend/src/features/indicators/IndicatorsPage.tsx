@@ -1,4 +1,4 @@
-import { Button } from "@carbon/react";
+import { Button, TextArea } from "@carbon/react";
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -54,20 +54,22 @@ function NewVersionForm({
     <section className="card">
       <h2>{t("version.title")}</h2>
       <form className="inline-form compact" onSubmit={(event) => void submit(event)}>
-        <label>
-          {t("fields.changeReason")}
-          <textarea name="change_reason" required />
-        </label>
+        <TextArea
+          id="indicator-change-reason"
+          labelText={t("fields.changeReason")}
+          name="change_reason"
+          required
+        />
         {error && (
           <p className="error" role="alert">
             {error}
           </p>
         )}
         <div className="form-actions">
-          <button type="submit">{t("actions.createVersion")}</button>
-          <button type="button" onClick={onCancel}>
+          <Button type="submit">{t("actions.createVersion")}</Button>
+          <Button kind="secondary" type="button" onClick={onCancel}>
             {t("actions.cancel")}
-          </button>
+          </Button>
         </div>
       </form>
     </section>

@@ -1,3 +1,4 @@
+import { Button, Checkbox, Select, SelectItem, TextArea, TextInput } from "@carbon/react";
 import { useEffect, useMemo, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -222,12 +223,17 @@ export default function ProcessCreateWizard({
           {loadingError}
         </p>
         <div className="form-actions">
-          <button type="button" onClick={() => setRetry((current) => current + 1)}>
+          <Button
+            kind="tertiary"
+            size="sm"
+            type="button"
+            onClick={() => setRetry((current) => current + 1)}
+          >
             {t("actions.retry")}
-          </button>
-          <button type="button" onClick={onCancel}>
+          </Button>
+          <Button kind="secondary" type="button" onClick={onCancel}>
             {t("actions.cancel")}
-          </button>
+          </Button>
         </div>
       </section>
     );
@@ -271,9 +277,9 @@ export default function ProcessCreateWizard({
       <section className="card" aria-labelledby="process-create-title">
         <div className="card-header">
           <h2 id="process-create-title">{t("wizard.title")}</h2>
-          <button type="button" onClick={onCancel}>
+          <Button kind="secondary" type="button" onClick={onCancel}>
             {t("actions.cancel")}
-          </button>
+          </Button>
         </div>
         <Prerequisites
           action={t(`kind.${kind}`)}
@@ -294,9 +300,9 @@ export default function ProcessCreateWizard({
     <section className="card" aria-labelledby="process-create-title">
       <div className="card-header">
         <h2 id="process-create-title">{t("wizard.title")}</h2>
-        <button type="button" onClick={onCancel}>
+        <Button kind="secondary" type="button" onClick={onCancel}>
           {t("actions.cancel")}
-        </button>
+        </Button>
       </div>
       <ol className="wizard-steps" aria-label={t("wizard.steps")}>
         {(["scope", "timeframe", "history"] as const).map((key, index) => (
@@ -309,176 +315,155 @@ export default function ProcessCreateWizard({
         {step === 0 && (
           <fieldset>
             <legend>{t("wizard.scope")}</legend>
-            <div className="field">
-              <label htmlFor="process-name">{t("columns.name")}</label>
-              <input
-                id="process-name"
+            <TextInput
+              id="process-name"
+              labelText={t("columns.name")}
+              required
+              maxLength={300}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+            <Select
+              id="process-subject"
+              labelText={t("columns.subject")}
+              value={subject}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "program" || value === "institution") {
+                  setSubject(value);
+                  setProgramId("");
+                  setUnitId("");
+                  setPreviousProcessIds([]);
+                }
+              }}
+            >
+              {(["program", "institution"] as const).map((value) => (
+                <SelectItem
+                  key={value}
+                  value={value}
+                  disabled={(value === "program" ? status.programs : status.units) !== "complete"}
+                  text={t(`subject.${value}`)}
+                />
+              ))}
+            </Select>
+            {subject === "program" ? (
+              <Select
+                id="process-program"
+                labelText={t("columns.program")}
                 required
-                maxLength={300}
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="process-subject">{t("columns.subject")}</label>
-              <select
-                id="process-subject"
-                value={subject}
+                value={programId}
                 onChange={(event) => {
-                  const value = event.target.value;
-                  if (value === "program" || value === "institution") {
-                    setSubject(value);
-                    setProgramId("");
-                    setUnitId("");
-                    setPreviousProcessIds([]);
-                  }
+                  setProgramId(event.target.value);
+                  setPreviousProcessIds([]);
                 }}
               >
-                {(["program", "institution"] as const).map((value) => (
-                  <option
-                    key={value}
-                    value={value}
-                    disabled={(value === "program" ? status.programs : status.units) !== "complete"}
-                  >
-                    {t(`subject.${value}`)}
-                  </option>
+                <SelectItem value="" text="" />
+                {options.programs.map((program) => (
+                  <SelectItem
+                    key={program.id}
+                    value={program.id}
+                    text={`${program.code} — ${program.name}`}
+                  />
                 ))}
-              </select>
-            </div>
-            {subject === "program" ? (
-              <div className="field">
-                <label htmlFor="process-program">{t("columns.program")}</label>
-                <select
-                  id="process-program"
-                  required
-                  value={programId}
-                  onChange={(event) => {
-                    setProgramId(event.target.value);
-                    setPreviousProcessIds([]);
-                  }}
-                >
-                  <option value="" />
-                  {options.programs.map((program) => (
-                    <option key={program.id} value={program.id}>
-                      {program.code} — {program.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              </Select>
             ) : (
-              <div className="field">
-                <label htmlFor="process-unit">{t("columns.unit")}</label>
-                <select
-                  id="process-unit"
-                  required
-                  value={unitId}
-                  onChange={(event) => {
-                    setUnitId(event.target.value);
-                    setPreviousProcessIds([]);
-                  }}
-                >
-                  <option value="" />
-                  {options.units.map((unit) => (
-                    <option key={unit.id} value={unit.id}>
-                      {unit.code} — {unit.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <Select
+                id="process-unit"
+                labelText={t("columns.unit")}
+                required
+                value={unitId}
+                onChange={(event) => {
+                  setUnitId(event.target.value);
+                  setPreviousProcessIds([]);
+                }}
+              >
+                <SelectItem value="" text="" />
+                {options.units.map((unit) => (
+                  <SelectItem key={unit.id} value={unit.id} text={`${unit.code} — ${unit.name}`} />
+                ))}
+              </Select>
             )}
             {kind !== "self_evaluation" && (
-              <div className="field">
-                <label htmlFor="process-type">{t("columns.procedure")}</label>
-                <select
-                  id="process-type"
-                  required
-                  value={processTypeId}
-                  onChange={(event) => setProcessTypeId(event.target.value)}
-                >
-                  <option value="" />
-                  {options.processTypes.map((processType) => (
-                    <option key={processType.id} value={processType.id}>
-                      {processType.code} — {processType.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-            <div className="field">
-              <label htmlFor="process-period">{t("wizard.period")}</label>
-              <select
-                id="process-period"
-                value={periodId}
-                onChange={(event) => setPeriodId(event.target.value)}
+              <Select
+                id="process-type"
+                labelText={t("columns.procedure")}
+                required
+                value={processTypeId}
+                onChange={(event) => setProcessTypeId(event.target.value)}
               >
-                <option value="" />
-                {options.periods.map((period) => (
-                  <option key={period.id} value={period.id}>
-                    {period.name} ({format.day(period.start_date)} – {format.day(period.end_date)})
-                  </option>
+                <SelectItem value="" text="" />
+                {options.processTypes.map((processType) => (
+                  <SelectItem
+                    key={processType.id}
+                    value={processType.id}
+                    text={`${processType.code} — ${processType.name}`}
+                  />
                 ))}
-              </select>
-            </div>
+              </Select>
+            )}
+            <Select
+              id="process-period"
+              labelText={t("wizard.period")}
+              value={periodId}
+              onChange={(event) => setPeriodId(event.target.value)}
+            >
+              <SelectItem value="" text="" />
+              {options.periods.map((period) => (
+                <SelectItem
+                  key={period.id}
+                  value={period.id}
+                  text={`${period.name} (${format.day(period.start_date)} – ${format.day(period.end_date)})`}
+                />
+              ))}
+            </Select>
           </fieldset>
         )}
         {step === 1 && (
           <fieldset>
             <legend>{t("wizard.timeframe")}</legend>
-            <div className="field">
-              <label htmlFor="process-description">{t("columns.description")}</label>
-              <textarea
-                id="process-description"
-                value={description}
-                onChange={(event) => setDescription(event.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="process-reference">{t("columns.referenceDate")}</label>
-              <input
-                id="process-reference"
-                type="date"
-                value={referenceDate}
-                onChange={(event) => setReferenceDate(event.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="process-planned-start">{t("wizard.plannedStart")}</label>
-              <input
-                id="process-planned-start"
-                type="date"
-                value={plannedStart}
-                onChange={(event) => setPlannedStart(event.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="process-planned-end">{t("wizard.plannedEnd")}</label>
-              <input
-                id="process-planned-end"
-                type="date"
-                min={plannedStart || undefined}
-                value={plannedEnd}
-                onChange={(event) => setPlannedEnd(event.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="process-observation-start">{t("wizard.observationStart")}</label>
-              <input
-                id="process-observation-start"
-                type="date"
-                value={observationStart}
-                onChange={(event) => setObservationStart(event.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="process-observation-end">{t("wizard.observationEnd")}</label>
-              <input
-                id="process-observation-end"
-                type="date"
-                min={observationStart || undefined}
-                value={observationEnd}
-                onChange={(event) => setObservationEnd(event.target.value)}
-              />
-            </div>
+            <TextArea
+              id="process-description"
+              labelText={t("columns.description")}
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+            <TextInput
+              id="process-reference"
+              labelText={t("columns.referenceDate")}
+              type="date"
+              value={referenceDate}
+              onChange={(event) => setReferenceDate(event.target.value)}
+            />
+            <TextInput
+              id="process-planned-start"
+              labelText={t("wizard.plannedStart")}
+              type="date"
+              value={plannedStart}
+              onChange={(event) => setPlannedStart(event.target.value)}
+            />
+            <TextInput
+              id="process-planned-end"
+              labelText={t("wizard.plannedEnd")}
+              type="date"
+              min={plannedStart || undefined}
+              value={plannedEnd}
+              onChange={(event) => setPlannedEnd(event.target.value)}
+            />
+            <TextInput
+              id="process-observation-start"
+              labelText={t("wizard.observationStart")}
+              type="date"
+              value={observationStart}
+              onChange={(event) => setObservationStart(event.target.value)}
+            />
+            <TextInput
+              id="process-observation-end"
+              labelText={t("wizard.observationEnd")}
+              type="date"
+              min={observationStart || undefined}
+              value={observationEnd}
+              onChange={(event) => setObservationEnd(event.target.value)}
+            />
           </fieldset>
         )}
         {step === 2 && (
@@ -489,40 +474,39 @@ export default function ProcessCreateWizard({
               <p>{t("wizard.noPreviousProcesses")}</p>
             ) : (
               <>
-                <div className="field">
-                  <label htmlFor="previous-relation">{t("wizard.relationType")}</label>
-                  <select
-                    id="previous-relation"
-                    value={previousProcessRelation}
-                    onChange={(event) => {
-                      const value = event.target.value;
-                      if (value === "continuity" || value === "renewal" || value === "reference") {
-                        setPreviousProcessRelation(value);
-                      }
-                    }}
-                  >
-                    {(["continuity", "renewal", "reference"] as const).map((value) => (
-                      <option key={value} value={value}>
-                        {t(`wizard.relation.${value}`)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <Select
+                  id="previous-relation"
+                  labelText={t("wizard.relationType")}
+                  value={previousProcessRelation}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    if (value === "continuity" || value === "renewal" || value === "reference") {
+                      setPreviousProcessRelation(value);
+                    }
+                  }}
+                >
+                  {(["continuity", "renewal", "reference"] as const).map((value) => (
+                    <SelectItem key={value} value={value} text={t(`wizard.relation.${value}`)} />
+                  ))}
+                </Select>
                 {previousOptions.map((previous) => (
-                  <label className="check-option" key={previous.id}>
-                    <input
-                      type="checkbox"
-                      checked={previousProcessIds.includes(previous.id)}
-                      onChange={(event) => {
-                        setPreviousProcessIds((current) =>
-                          event.target.checked
-                            ? [...current, previous.id]
-                            : current.filter((id) => id !== previous.id),
-                        );
-                      }}
-                    />
-                    {previous.name} — {t(`status.${previous.status}`)}
-                  </label>
+                  <Checkbox
+                    key={previous.id}
+                    id={`wizard-previous-${previous.id}`}
+                    labelText={
+                      <>
+                        {previous.name} — {t(`status.${previous.status}`)}
+                      </>
+                    }
+                    checked={previousProcessIds.includes(previous.id)}
+                    onChange={(event) => {
+                      setPreviousProcessIds((current) =>
+                        event.target.checked
+                          ? [...current, previous.id]
+                          : current.filter((id) => id !== previous.id),
+                      );
+                    }}
+                  />
                 ))}
               </>
             )}
@@ -535,13 +519,19 @@ export default function ProcessCreateWizard({
         )}
         <div className="form-actions">
           {step > 0 && (
-            <button type="button" onClick={() => setStep((current) => current - 1)} disabled={busy}>
+            <Button
+              kind="tertiary"
+              size="sm"
+              type="button"
+              onClick={() => setStep((current) => current - 1)}
+              disabled={busy}
+            >
               {t("wizard.back")}
-            </button>
+            </Button>
           )}
-          <button type="submit" disabled={busy}>
+          <Button type="submit" disabled={busy}>
             {busy ? t("common:status.loading") : step === 2 ? t("wizard.create") : t("wizard.next")}
-          </button>
+          </Button>
         </div>
       </form>
     </section>

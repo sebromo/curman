@@ -1,3 +1,17 @@
+import {
+  Button,
+  Checkbox,
+  Select,
+  SelectItem,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TextArea,
+  TextInput,
+} from "@carbon/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -107,9 +121,9 @@ export default function EvaluationDetail({ id, modelId, label, open, onClose }: 
     <section className="card" aria-labelledby="evaluation-detail-title">
       <div className="card-header">
         <h2 id="evaluation-detail-title">{label}</h2>
-        <button type="button" onClick={onClose}>
+        <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("actions.closePanel")}
-        </button>
+        </Button>
       </div>
       {error && (
         <p className="error" role="alert">
@@ -130,91 +144,105 @@ export default function EvaluationDetail({ id, modelId, label, open, onClose }: 
       {criteria === null && !error && <p>{t("detail.loading")}</p>}
       {criteria !== null && leaves.length === 0 && <p>{t("detail.noCriteria")}</p>}
       {leaves.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t("columns.code")}</th>
-              <th>{t("columns.name")}</th>
-              <th>{t("detail.value")}</th>
-              <th>{t("detail.applicable")}</th>
-              <th>{t("detail.narrative")}</th>
-              {canScore && <th>{t("detail.save")}</th>}
-            </tr>
-          </thead>
-          <tbody>
+        <Table size="sm">
+          <TableHead>
+            <TableRow>
+              <TableHeader>{t("columns.code")}</TableHeader>
+              <TableHeader>{t("columns.name")}</TableHeader>
+              <TableHeader>{t("detail.value")}</TableHeader>
+              <TableHeader>{t("detail.applicable")}</TableHeader>
+              <TableHeader>{t("detail.narrative")}</TableHeader>
+              {canScore && <TableHeader>{t("detail.save")}</TableHeader>}
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {leaves.map((criterion) => {
               const draft = draftFor(criterion.id);
               const name = `${criterion.code} ${criterion.name}`;
               return (
-                <tr key={criterion.id}>
-                  <td>{criterion.code}</td>
-                  <td>{criterion.name}</td>
-                  <td>
+                <TableRow key={criterion.id}>
+                  <TableCell>{criterion.code}</TableCell>
+                  <TableCell>{criterion.name}</TableCell>
+                  <TableCell>
                     {levels.length > 0 ? (
-                      <select
-                        aria-label={t("detail.valueFor", { name })}
+                      <Select
+                        id={`criterion-value-${criterion.id}`}
+                        labelText={t("detail.valueFor", { name })}
+                        hideLabel
+                        size="sm"
                         value={draft.value}
                         disabled={!canScore || !draft.applicable}
                         onChange={(event) => change(criterion.id, { value: event.target.value })}
                       >
-                        <option value="">—</option>
+                        <SelectItem value="" text="—" />
                         {levels.map((level) => (
-                          <option key={level.id} value={level.value}>
-                            {level.value} · {level.label}
-                          </option>
+                          <SelectItem
+                            key={level.id}
+                            value={level.value}
+                            text={`${level.value} · ${level.label}`}
+                          />
                         ))}
-                      </select>
+                      </Select>
                     ) : (
-                      <input
+                      <TextInput
+                        id={`criterion-value-${criterion.id}`}
                         type="number"
                         step="any"
-                        aria-label={t("detail.valueFor", { name })}
+                        size="sm"
+                        labelText={t("detail.valueFor", { name })}
+                        hideLabel
                         value={draft.value}
                         disabled={!canScore || !draft.applicable}
                         onChange={(event) => change(criterion.id, { value: event.target.value })}
                       />
                     )}
-                  </td>
-                  <td>
-                    <input
-                      type="checkbox"
-                      aria-label={t("detail.applicableFor", { name })}
+                  </TableCell>
+                  <TableCell>
+                    <Checkbox
+                      id={`criterion-applicable-${criterion.id}`}
+                      labelText={t("detail.applicableFor", { name })}
+                      hideLabel
                       checked={draft.applicable}
                       disabled={!canScore}
                       onChange={(event) =>
                         change(criterion.id, { applicable: event.target.checked })
                       }
                     />
-                  </td>
-                  <td>
-                    <textarea
-                      aria-label={t("detail.narrativeFor", { name })}
+                  </TableCell>
+                  <TableCell>
+                    <TextArea
+                      id={`criterion-narrative-${criterion.id}`}
+                      labelText={t("detail.narrativeFor", { name })}
+                      hideLabel
+                      rows={2}
                       value={draft.narrative}
                       disabled={!canScore}
                       onChange={(event) => change(criterion.id, { narrative: event.target.value })}
                     />
-                  </td>
+                  </TableCell>
                   {canScore && (
-                    <td>
-                      <button
+                    <TableCell>
+                      <Button
+                        kind="tertiary"
+                        size="sm"
                         type="button"
                         aria-label={t("detail.saveFor", { name })}
                         onClick={() => void save(criterion.id)}
                       >
                         {saved === criterion.id ? t("detail.saved") : t("detail.save")}
-                      </button>
-                    </td>
+                      </Button>
+                    </TableCell>
                   )}
-                </tr>
+                </TableRow>
               );
             })}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       )}
       {canScore && (
-        <button type="button" onClick={() => void calculate()}>
+        <Button kind="tertiary" size="sm" type="button" onClick={() => void calculate()}>
           {t("actions.calculate")}
-        </button>
+        </Button>
       )}
       <ResourceList
         title={t("detail.assignments")}

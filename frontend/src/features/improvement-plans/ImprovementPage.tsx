@@ -1,3 +1,4 @@
+import { Button, TextInput } from "@carbon/react";
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -50,15 +51,18 @@ function ProgressForm({ row, onDone }: { row: Row; onDone: () => void }) {
 
   return (
     <form onSubmit={(event) => void submit(event)} className="inline-form compact">
-      <input
+      <TextInput
+        id={`plan-progress-${display(row.id)}`}
+        hideLabel
+        size="sm"
         name="progress"
         type="number"
         min={0}
         max={100}
         defaultValue={display(row.progress)}
-        aria-label={t("columns.progress")}
+        labelText={t("columns.progress")}
       />
-      <button type="submit">{t("actions.updateProgress")}</button>
+      <Button type="submit">{t("actions.updateProgress")}</Button>
       {error && (
         <span className="error" role="alert">
           {error}

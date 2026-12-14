@@ -1,3 +1,4 @@
+import { Button, TextArea } from "@carbon/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -57,9 +58,9 @@ export default function ReviewPanel({ versionId, label, canVerify, onDone, onClo
     <section className="card" aria-labelledby="evidence-review-title">
       <div className="card-header">
         <h2 id="evidence-review-title">{t("review.title", { label })}</h2>
-        <button type="button" onClick={onClose}>
+        <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("review.close")}
-        </button>
+        </Button>
       </div>
       {error && (
         <p className="error" role="alert">
@@ -68,18 +69,20 @@ export default function ReviewPanel({ versionId, label, canVerify, onDone, onClo
       )}
       {canVerify && (
         <div className="form">
-          <label>
-            {t("review.notes")}
-            <textarea value={notes} onChange={(event) => setNotes(event.target.value)} />
-          </label>
-          <p className="muted">{t("review.notesHint")}</p>
+          <TextArea
+            id="evidence-review-notes"
+            labelText={t("review.notes")}
+            helperText={t("review.notesHint")}
+            value={notes}
+            onChange={(event) => setNotes(event.target.value)}
+          />
           <div className="actions">
-            <button type="button" onClick={() => void decide(true)}>
+            <Button kind="tertiary" size="sm" type="button" onClick={() => void decide(true)}>
               {t("review.approve")}
-            </button>
-            <button type="button" onClick={() => void decide(false)}>
+            </Button>
+            <Button kind="tertiary" size="sm" type="button" onClick={() => void decide(false)}>
               {t("review.reject")}
-            </button>
+            </Button>
           </div>
         </div>
       )}

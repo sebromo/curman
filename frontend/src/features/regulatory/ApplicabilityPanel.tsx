@@ -1,3 +1,4 @@
+import { Button, Checkbox, Select, SelectItem, Tag, TextInput } from "@carbon/react";
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -94,39 +95,44 @@ export default function ApplicabilityPanel() {
       <h2 id="resolve-title">{t("resolve.title")}</h2>
       <p className="muted">{t("resolve.help")}</p>
       <form className="inline-form" onSubmit={(event) => void handle(event)}>
-        <div className="field">
-          <label htmlFor="resolve-type">{t("resolve.processType")}</label>
-          <select id="resolve-type" name="process_type" required defaultValue="">
-            <option value="" />
-            {types.map((type) => (
-              <option key={type.code} value={type.code}>
-                {typeName(type)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="resolve-date">{t("resolve.referenceDate")}</label>
-          <input id="resolve-date" name="reference_date" type="date" required />
-        </div>
-        <div className="field">
-          <label htmlFor="resolve-subject">{t("resolve.subject")}</label>
-          <select id="resolve-subject" name="subject_kind" defaultValue="program">
-            {SUBJECTS.map((subject) => (
-              <option key={subject} value={subject}>
-                {t(`enums.subject.${subject}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="resolve-unvalidated">{t("resolve.includeUnvalidated")}</label>
-          <input id="resolve-unvalidated" name="include_unvalidated" type="checkbox" />
-        </div>
+        <Select
+          id="resolve-type"
+          labelText={t("resolve.processType")}
+          name="process_type"
+          required
+          defaultValue=""
+        >
+          <SelectItem value="" text="" />
+          {types.map((type) => (
+            <SelectItem key={type.code} value={type.code} text={typeName(type)} />
+          ))}
+        </Select>
+        <TextInput
+          id="resolve-date"
+          labelText={t("resolve.referenceDate")}
+          name="reference_date"
+          type="date"
+          required
+        />
+        <Select
+          id="resolve-subject"
+          labelText={t("resolve.subject")}
+          name="subject_kind"
+          defaultValue="program"
+        >
+          {SUBJECTS.map((subject) => (
+            <SelectItem key={subject} value={subject} text={t(`enums.subject.${subject}`)} />
+          ))}
+        </Select>
+        <Checkbox
+          id="resolve-unvalidated"
+          labelText={t("resolve.includeUnvalidated")}
+          name="include_unvalidated"
+        />
         <div className="form-actions">
-          <button type="submit" disabled={busy}>
+          <Button type="submit" disabled={busy}>
             {t("resolve.submit")}
-          </button>
+          </Button>
         </div>
       </form>
 
@@ -160,7 +166,11 @@ export default function ApplicabilityPanel() {
                 framework: result.version.framework_name,
                 label: result.version.label,
               })}{" "}
-              {result.effect && <span className="badge">{t(`enums.effect.${result.effect}`)}</span>}
+              {result.effect && (
+                <Tag size="sm" type="gray">
+                  {t(`enums.effect.${result.effect}`)}
+                </Tag>
+              )}
             </p>
           )}
           {result.options.length > 0 && (
@@ -203,9 +213,9 @@ export default function ApplicabilityPanel() {
             (recorded ? (
               <p role="status">{t("resolve.recorded")}</p>
             ) : (
-              <button type="button" onClick={() => void record()}>
+              <Button kind="tertiary" size="sm" type="button" onClick={() => void record()}>
                 {t("resolve.record")}
-              </button>
+              </Button>
             ))}
         </div>
       )}

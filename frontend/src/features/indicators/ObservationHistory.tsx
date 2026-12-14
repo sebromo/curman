@@ -1,3 +1,14 @@
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TextArea,
+  TextInput,
+} from "@carbon/react";
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -82,40 +93,40 @@ export default function ObservationHistory({
         <h2>
           {t("history.title", { code: observation.definition_code, period: observation.period })}
         </h2>
-        <button type="button" onClick={onClose}>
+        <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("actions.close")}
-        </button>
+        </Button>
       </div>
       {revisions.length === 0 && !error && <p role="status">{t("history.empty")}</p>}
       {revisions.length > 0 && (
         <>
           <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">{t("history.revision")}</th>
-                  <th scope="col">{t("history.value")}</th>
-                  <th scope="col">{t("history.source")}</th>
-                  <th scope="col">{t("history.author")}</th>
-                  <th scope="col">{t("history.date")}</th>
-                </tr>
-              </thead>
-              <tbody>
+            <Table size="sm">
+              <TableHead>
+                <TableRow>
+                  <TableHeader scope="col">{t("history.revision")}</TableHeader>
+                  <TableHeader scope="col">{t("history.value")}</TableHeader>
+                  <TableHeader scope="col">{t("history.source")}</TableHeader>
+                  <TableHeader scope="col">{t("history.author")}</TableHeader>
+                  <TableHeader scope="col">{t("history.date")}</TableHeader>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {revisions.map((revision) => (
-                  <tr key={revision.id}>
-                    <td>{format.number(revision.revision)}</td>
-                    <td>
+                  <TableRow key={revision.id}>
+                    <TableCell>{format.number(revision.revision)}</TableCell>
+                    <TableCell>
                       {revision.value === null
                         ? revision.qualitative_value
                         : format.number(Number(revision.value))}
-                    </td>
-                    <td>{revision.source}</td>
-                    <td>{revision.created_by_label}</td>
-                    <td>{format.dateTime(revision.created_at)}</td>
-                  </tr>
+                    </TableCell>
+                    <TableCell>{revision.source}</TableCell>
+                    <TableCell>{revision.created_by_label}</TableCell>
+                    <TableCell>{format.dateTime(revision.created_at)}</TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
           <nav
             className="pager"
@@ -125,58 +136,66 @@ export default function ObservationHistory({
             })}
           >
             <span>{t("history.count", { count: revisionCount })}</span>
-            <button
+            <Button
+              kind="tertiary"
+              size="sm"
               type="button"
               disabled={revisionOffset === 0}
               onClick={() => setRevisionOffset(Math.max(0, revisionOffset - 10))}
             >
               {t("history.previous")}
-            </button>
-            <button
+            </Button>
+            <Button
+              kind="tertiary"
+              size="sm"
               type="button"
               disabled={revisionOffset + 10 >= revisionCount}
               onClick={() => setRevisionOffset(revisionOffset + 10)}
             >
               {t("history.next")}
-            </button>
+            </Button>
           </nav>
         </>
       )}
       {can("indicators.change_indicatorobservation") && (
         <form className="inline-form" onSubmit={(event) => void revise(event)}>
           <h3>{t("history.addRevision")}</h3>
-          <label>
-            {t("fields.value")}
-            <input name="value" type="number" step="0.0001" />
-          </label>
-          <label>
-            {t("fields.numerator")}
-            <input name="numerator" type="number" step="0.0001" />
-          </label>
-          <label>
-            {t("fields.denominator")}
-            <input name="denominator" type="number" step="0.0001" />
-          </label>
-          <label>
-            {t("fields.qualitativeValue")}
-            <textarea name="qualitative_value" />
-          </label>
-          <label>
-            {t("fields.source")}
-            <input name="source" required />
-          </label>
-          <label>
-            {t("fields.notes")}
-            <textarea name="notes" />
-          </label>
+          <TextInput
+            id="revision-value"
+            labelText={t("fields.value")}
+            name="value"
+            type="number"
+            step="0.0001"
+          />
+          <TextInput
+            id="revision-numerator"
+            labelText={t("fields.numerator")}
+            name="numerator"
+            type="number"
+            step="0.0001"
+          />
+          <TextInput
+            id="revision-denominator"
+            labelText={t("fields.denominator")}
+            name="denominator"
+            type="number"
+            step="0.0001"
+          />
+          <TextArea
+            id="revision-qualitative-value"
+            labelText={t("fields.qualitativeValue")}
+            name="qualitative_value"
+          />
+          <TextInput id="revision-source" labelText={t("fields.source")} name="source" required />
+          <TextArea id="revision-notes" labelText={t("fields.notes")} name="notes" />
           {error && (
             <p className="error" role="alert">
               {error}
             </p>
           )}
-          <button type="submit" disabled={busy}>
+          <Button type="submit" disabled={busy}>
             {t("actions.addRevision")}
-          </button>
+          </Button>
         </form>
       )}
       {!can("indicators.change_indicatorobservation") && error && (
