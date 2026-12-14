@@ -2855,6 +2855,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/reports/{id}/reorder/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Saves the order of all the report's blocks in one transaction. */
+        post: operations["v1_master_tables_reports_reorder_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/master-tables/tables/": {
         parameters: {
             query?: never;
@@ -10670,6 +10687,9 @@ export interface components {
             values: string[];
             series: string;
         };
+        ReportOrderRequest: {
+            blocks: number[];
+        };
         RequestCancelRequest: {
             reason: string;
         };
@@ -17669,6 +17689,32 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RenderedReport"];
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_reorder_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este dataset report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportOrderRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {

@@ -8013,6 +8013,34 @@ paths:
               schema:
                 $ref: '#/components/schemas/RenderedReport'
           description: ''
+  /api/v1/master-tables/reports/{id}/reorder/:
+    post:
+      operationId: v1_master_tables_reports_reorder_create
+      description: Saves the order of all the report's blocks in one transaction.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportOrderRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RenderedReport'
+          description: ''
   /api/v1/master-tables/tables/:
     get:
       operationId: v1_master_tables_tables_list
@@ -26930,6 +26958,16 @@ components:
       - title
       - values
       - view
+    ReportOrderRequest:
+      type: object
+      properties:
+        blocks:
+          type: array
+          items:
+            type: integer
+          maxItems: 500
+      required:
+      - blocks
     RequestCancelRequest:
       type: object
       properties:

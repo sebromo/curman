@@ -9,10 +9,12 @@ report always matches the data.
 from typing import Any
 
 from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.db.models import QuerySet
 from django.utils.translation import gettext as _
 
 from apps.access_control.services import scope_q
+from apps.audit import services as audit
 from apps.identity.models import User
 from common import exports
 
@@ -100,3 +102,20 @@ def export_tables(report: DatasetReport, actor: User) -> list[exports.Table]:
             )
         )
     return tables
+
+
+@transaction.atomic
+def reorder(report: DatasetReport, block_ids: list[int], actor: User) -> None:
+    """Puts every block of the report in the given order at once, so a failure never leaves
+    half of a move applied."""
+    blocks = {b.pk: b for b in ReportBlock.objects.select_for_update().filter(report=report)}
+    if len(block_ids) != len(set(block_ids)) or set(block_ids) != set(blocks):
+        raise ValidationError({"blocks": _("List every block of the report once.")})
+    changed = []
+    for position, pk in enumerate(block_ids, start=1):
+        block = blocks[pk]
+        if block.position != position:
+            block.position = position
+            changed.append(block)
+    ReportBlock.objects.bulk_update(changed, ["position"])
+    audit.record(actor=actor, action="master_tables.report_reorder", entity=report)

@@ -184,3 +184,35 @@ def test_blocks_are_edited_with_the_reports_permission(
     assert reader_client.delete(f"{BLOCKS}{block.json()['id']}/").status_code == 403
     assert client_for(author).delete(f"{BLOCKS}{block.json()['id']}/").status_code == 204
     assert not ReportBlock.objects.filter(report_id=report_id).exists()
+
+
+def test_reorder_saves_the_whole_order_at_once(
+    author: User,
+    faculty: OrganizationalUnit,
+    make_user: Callable[..., User],
+    grant: Callable[..., Any],
+    client_for: Callable[..., APIClient],
+) -> None:
+    client = client_for(author)
+    report_id = _report(client, faculty)
+    ids = [
+        client.post(
+            BLOCKS, {"report": report_id, "kind": "text", "text": text}, format="json"
+        ).json()["id"]
+        for text in ("one", "two", "three")
+    ]
+    url = f"{REPORTS}{report_id}/reorder/"
+
+    res = client.post(url, {"blocks": [ids[2], ids[0], ids[1]]}, format="json")
+    assert res.status_code == 200, res.content
+    assert [b["text"] for b in res.json()["blocks"]] == ["three", "one", "two"]
+
+    # A list that leaves out a block, or names one twice, changes nothing.
+    for wrong in ([ids[0], ids[1]], [ids[0], ids[0], ids[1]]):
+        assert client.post(url, {"blocks": wrong}, format="json").status_code == 400
+    order = ReportBlock.objects.filter(report_id=report_id).order_by("position")
+    assert list(order.values_list("text", flat=True)) == ["three", "one", "two"]
+
+    reader = make_user("reader")
+    grant(reader, ["master_tables.view_datasetreport"], faculty)
+    assert client_for(reader).post(url, {"blocks": ids}, format="json").status_code == 403

@@ -721,6 +721,10 @@ class RenderedReportSerializer(serializers.Serializer[None]):
     blocks = RenderedBlockSerializer(many=True)
 
 
+class ReportOrderSerializer(serializers.Serializer[None]):
+    blocks = serializers.ListField(child=serializers.IntegerField(), max_length=500)
+
+
 class DatasetReportViewSet(ScopedViewSet):
     """Reports and dashboards: ordered text, tables and charts read from dataset views, run for
     the reader when opened."""
@@ -734,6 +738,7 @@ class DatasetReportViewSet(ScopedViewSet):
     action_permissions = {
         "render": "master_tables.view_datasetreport",
         "export": "master_tables.view_datasetreport",
+        "reorder": "master_tables.change_datasetreport",
     }
 
     def perform_create(self, serializer: Any) -> None:
@@ -744,6 +749,16 @@ class DatasetReportViewSet(ScopedViewSet):
     @action(detail=True, methods=["get"], pagination_class=None)
     def render(self, request: Request, pk: str | None = None) -> Response:
         return Response(reports.render(self.get_object(), self.actor))
+
+    @extend_schema(request=ReportOrderSerializer, responses=RenderedReportSerializer)
+    @action(detail=True, methods=["post"], pagination_class=None)
+    def reorder(self, request: Request, pk: str | None = None) -> Response:
+        """Saves the order of all the report's blocks in one transaction."""
+        body = ReportOrderSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        report = self.get_object()
+        reports.reorder(report, body.validated_data["blocks"], self.actor)
+        return Response(reports.render(report, self.actor))
 
     @extend_schema(
         parameters=[OpenApiParameter("as", str, enum=["xlsx"], required=False)],
