@@ -29,6 +29,7 @@ rules are tested but not as one continuous journey, or a step is missing; **Not 
 | 14 | Completed historical process stays consistent after the model and configuration change | Partial | Immutability is tested piecewise: `evaluation_engine::test_results_are_snapshots_and_reproducible`, `test_published_models_are_immutable`; `regulatory_framework::test_record_survives_later_rule_changes`; judgment immutability; process snapshots. No single journey test that changes the model after a closed process. |
 | 15 | Backup created and restored in an isolated environment; database and private files verified | Verified (manual drill) | `scripts/backup.sh` / `scripts/restore.sh` drilled on 2026-12-12 against an isolated `curman-drill` Compose project; see `docs/DEVELOPMENT.md` "Backup and restore". Not part of CI. |
 | 16 | Representative institutional users complete core workflows in the real UI | **Not verified** | Requires sessions with real academic users; cannot be carried out by the development team alone. |
+| 17 | A report built from dataset views: ordered text, view tables and charts, read for each reader, printed to PDF, exported to XLSX | Partial | `master_tables/tests/test_reports.py` (scope of readers and authors, block rules, rendering, failing views, XLSX export). Browser: `e2e/reports.spec.ts` (create, add and reorder blocks, print shows only the report). Table and chart blocks in the browser are covered by unit tests only. |
 
 Also automated in `tests_e2e`: `test_writes_without_csrf_token_are_refused`.
 
