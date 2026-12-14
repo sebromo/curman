@@ -88,6 +88,14 @@ jobs:
         run: |
           changed=$(git diff --name-only --diff-filter=MDR "$BASE_SHA"...HEAD -- \
             'backend/apps/*/migrations/0*.py')
+          # An app removed as a whole takes its migrations with it (a reviewed migration of
+          # another app drops its tables). Changes to migrations of apps that remain still fail.
+          kept=""
+          for file in $changed; do
+            app_dir=$(echo "$file" | cut -d/ -f1-3)
+            if [ -d "$app_dir" ]; then kept="$kept $file"; else echo "Removed app: $file"; fi
+          done
+          changed=$(echo "$kept" | xargs -n1)
           if [ -n "$changed" ]; then
             echo "::error::Existing migrations were modified, renamed or deleted:"
             echo "$changed"
