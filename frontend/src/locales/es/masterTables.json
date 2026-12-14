@@ -219,5 +219,24 @@
       "pie": "Torta",
       "scatter": "Dispersión"
     }
+  },
+  "feeds": {
+    "sectionTitle": "Indicadores alimentados por esta vista",
+    "help": "Cada fila del resultado se registra como la observación del indicador para su periodo (y unidad). Si el valor cambió, se agrega una revisión; nunca se sobrescribe.",
+    "none": "Esta vista todavía no alimenta indicadores.",
+    "new": "Alimentar un indicador",
+    "indicator": "Indicador (versión publicada vigente)",
+    "choose": "Seleccione…",
+    "period": "Columna del periodo",
+    "unit": "Columna con el código de la unidad",
+    "value": "Columna del valor",
+    "numerator": "Columna del numerador",
+    "denominator": "Columna del denominador",
+    "add": "Agregar",
+    "push": "Enviar al indicador",
+    "pushed": "Enviado: {{created}} observaciones nuevas, {{revised}} revisiones, {{unchanged}} sin cambios.",
+    "lastPushed": "último envío {{when}}",
+    "neverPushed": "sin envíos",
+    "failed": "No fue posible procesar el envío al indicador."
   }
 }

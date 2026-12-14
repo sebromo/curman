@@ -7417,6 +7417,220 @@ paths:
               schema:
                 $ref: '#/components/schemas/Definition'
           description: ''
+  /api/v1/master-tables/feeds/:
+    get:
+      operationId: v1_master_tables_feeds_list
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - name: indicator_code
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - denominator_column
+          - id
+          - indicator_code
+          - is_active
+          - last_pushed_at
+          - numerator_column
+          - period_column
+          - unit_column
+          - value_column
+          - view_name
+          - -created_at
+          - -denominator_column
+          - -id
+          - -indicator_code
+          - -is_active
+          - -last_pushed_at
+          - -numerator_column
+          - -period_column
+          - -unit_column
+          - -value_column
+          - -view_name
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: view
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTableIndicatorFeedList'
+          description: ''
+    post:
+      operationId: v1_master_tables_feeds_create
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableIndicatorFeedRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableIndicatorFeed'
+          description: ''
+  /api/v1/master-tables/feeds/{id}/:
+    get:
+      operationId: v1_master_tables_feeds_retrieve
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table indicator
+          feed.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableIndicatorFeed'
+          description: ''
+    put:
+      operationId: v1_master_tables_feeds_update
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table indicator
+          feed.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableIndicatorFeedRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableIndicatorFeed'
+          description: ''
+    patch:
+      operationId: v1_master_tables_feeds_partial_update
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table indicator
+          feed.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTableIndicatorFeedRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableIndicatorFeed'
+          description: ''
+  /api/v1/master-tables/feeds/{id}/push/:
+    post:
+      operationId: v1_master_tables_feeds_push_create
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table indicator
+          feed.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedPushResult'
+          description: ''
   /api/v1/master-tables/tables/:
     get:
       operationId: v1_master_tables_tables_list
@@ -18412,6 +18626,19 @@ components:
       description: |-
         * `active` - Activo
         * `revoked` - Revocada
+    FeedPushResult:
+      type: object
+      properties:
+        created:
+          type: integer
+        revised:
+          type: integer
+        unchanged:
+          type: integer
+      required:
+      - created
+      - revised
+      - unchanged
     Finding:
       type: object
       properties:
@@ -22636,6 +22863,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/TableChart'
+    PaginatedTableIndicatorFeedList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TableIndicatorFeed'
     PaginatedTableViewList:
       type: object
       required:
@@ -24326,6 +24576,37 @@ components:
           type: integer
           maximum: 2147483647
           minimum: 0
+        is_active:
+          type: boolean
+    PatchedTableIndicatorFeedRequest:
+      type: object
+      properties:
+        view:
+          type: integer
+        indicator_code:
+          type: string
+          minLength: 1
+          description: Código del indicador; se alimenta su versión publicada vigente.
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        period_column:
+          type: string
+          minLength: 1
+          maxLength: 60
+        unit_column:
+          type: string
+          description: Columna opcional del resultado con códigos de unidad; sin ella,
+            cada fila corresponde a la unidad del indicador.
+          maxLength: 60
+        value_column:
+          type: string
+          maxLength: 60
+        numerator_column:
+          type: string
+          maxLength: 60
+        denominator_column:
+          type: string
+          maxLength: 60
         is_active:
           type: boolean
     PatchedTableViewRequest:
@@ -26984,6 +27265,91 @@ components:
           default: replace
       required:
       - file
+    TableIndicatorFeed:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        view:
+          type: integer
+        view_name:
+          type: string
+          readOnly: true
+        indicator_code:
+          type: string
+          description: Código del indicador; se alimenta su versión publicada vigente.
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        period_column:
+          type: string
+          maxLength: 60
+        unit_column:
+          type: string
+          description: Columna opcional del resultado con códigos de unidad; sin ella,
+            cada fila corresponde a la unidad del indicador.
+          maxLength: 60
+        value_column:
+          type: string
+          maxLength: 60
+        numerator_column:
+          type: string
+          maxLength: 60
+        denominator_column:
+          type: string
+          maxLength: 60
+        is_active:
+          type: boolean
+        last_pushed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - indicator_code
+      - last_pushed_at
+      - view
+      - view_name
+    TableIndicatorFeedRequest:
+      type: object
+      properties:
+        view:
+          type: integer
+        indicator_code:
+          type: string
+          minLength: 1
+          description: Código del indicador; se alimenta su versión publicada vigente.
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        period_column:
+          type: string
+          minLength: 1
+          maxLength: 60
+        unit_column:
+          type: string
+          description: Columna opcional del resultado con códigos de unidad; sin ella,
+            cada fila corresponde a la unidad del indicador.
+          maxLength: 60
+        value_column:
+          type: string
+          maxLength: 60
+        numerator_column:
+          type: string
+          maxLength: 60
+        denominator_column:
+          type: string
+          maxLength: 60
+        is_active:
+          type: boolean
+      required:
+      - indicator_code
+      - view
     TableView:
       type: object
       properties:

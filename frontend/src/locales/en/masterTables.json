@@ -215,5 +215,24 @@
       "pie": "Pie",
       "scatter": "Scatter"
     }
+  },
+  "feeds": {
+    "sectionTitle": "Indicators fed by this view",
+    "help": "Each result row is recorded as the indicator's observation for its period (and unit). If the value changed, a revision is added; nothing is overwritten.",
+    "none": "This view does not feed any indicator yet.",
+    "new": "Feed an indicator",
+    "indicator": "Indicator (current published version)",
+    "choose": "Choose…",
+    "period": "Period column",
+    "unit": "Unit code column",
+    "value": "Value column",
+    "numerator": "Numerator column",
+    "denominator": "Denominator column",
+    "add": "Add",
+    "push": "Push to indicator",
+    "pushed": "Pushed: {{created}} new observations, {{revised}} revisions, {{unchanged}} unchanged.",
+    "lastPushed": "last pushed {{when}}",
+    "neverPushed": "never pushed",
+    "failed": "The indicator feed could not be processed."
   }
 }

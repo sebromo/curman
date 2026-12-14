@@ -32,6 +32,14 @@ calculation). There was no shared step between "rows" and "charts".
   Carbon Charts (`@carbon/charts-react`), lazy-loaded so the library only loads on chart screens.
   Checked in Chrome under the production Content-Security-Policy (`style-src 'self'`): no
   violations, tooltips work.
+- A `TableIndicatorFeed` belongs to a view and names an indicator by code plus the view's period
+  column, optional unit-code column, and value (or numerator and denominator) columns, checked
+  against the indicator's measurement type. Pushing runs the view for the person pushing and
+  calls `indicators.services.record_or_revise` for each row: a new period and unit gets an
+  observation, a changed value gets a revision, an equal value is left alone. The push is all or
+  nothing, and the indicators module checks the person's permission to record observations.
+  `master_tables` depends on `indicators`, never the reverse, so there is no cycle; the
+  indicator's own CSV import stays as a second path.
 
 ## Consequences
 

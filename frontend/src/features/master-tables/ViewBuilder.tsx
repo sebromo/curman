@@ -17,6 +17,7 @@ import type { components } from "@/shared/api/schema";
 import { useApiData } from "@/shared/api/useApiData";
 
 import ChartsPanel from "./ChartsPanel";
+import FeedsPanel from "./FeedsPanel";
 import ViewResults from "./ViewResults";
 import type { ViewResult } from "./ViewResults";
 
@@ -81,11 +82,14 @@ export default function ViewBuilder({
   view,
   onSaved,
   canChart = false,
+  canFeed = false,
 }: {
   view: TableView;
   onSaved: () => void;
   /** Whether the reader may add charts (the backend checks it again). */
   canChart?: boolean;
+  /** Whether the reader may feed indicators from the view (the backend checks it again). */
+  canFeed?: boolean;
 }) {
   const { t } = useTranslation("masterTables");
   const definition = useApiData<Definition>(
@@ -495,6 +499,7 @@ export default function ViewBuilder({
       </div>
       {result && <ViewResults result={result} label={view.name} />}
       <ChartsPanel key={chartsKey} viewId={view.id} canEdit={canChart} />
+      <FeedsPanel key={`feeds-${String(chartsKey)}`} viewId={view.id} canEdit={canFeed} />
     </Section>
   );
 }

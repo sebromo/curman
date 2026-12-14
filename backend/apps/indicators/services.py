@@ -364,3 +364,53 @@ def revise_observation(
         actor=actor,
         revision=(latest or 0) + 1,
     )
+
+
+def current_definition(code: str) -> IndicatorDefinition | None:
+    """The current published version of an indicator, if there is one."""
+    return IndicatorDefinition.objects.filter(
+        code=code, status=DefinitionStatus.PUBLISHED, is_current=True
+    ).first()
+
+
+@transaction.atomic
+def record_or_revise(
+    *,
+    definition_id: int,
+    period: str,
+    responsible_unit_id: int | None,
+    data: dict[str, Any],
+    actor: User,
+) -> str:
+    """Record an observation, or add a revision when the period and unit already have one.
+
+    Used by other modules that feed indicators (dataset views). Returns "created", "revised" or
+    "unchanged"; a value equal to the latest revision does not add a new one."""
+    definition = IndicatorDefinition.objects.select_related("responsible_unit").get(
+        pk=definition_id
+    )
+    unit_id = responsible_unit_id or definition.responsible_unit_id
+    observation = IndicatorObservation.objects.filter(
+        definition_id=definition_id, period=period.strip(), responsible_unit_id=unit_id
+    ).first()
+    if observation is None:
+        record_observation(
+            definition_id=definition_id,
+            period=period,
+            responsible_unit_id=unit_id,
+            data=data,
+            actor=actor,
+        )
+        return "created"
+    latest = observation.revisions.order_by("-revision").first()
+    value, numerator, denominator = _measurement_values(definition, data)
+    qualitative = str(data.get("qualitative_value", "")).strip()
+    if latest is not None and (
+        latest.value,
+        latest.numerator,
+        latest.denominator,
+        latest.qualitative_value,
+    ) == (value, numerator, denominator, qualitative):
+        return "unchanged"
+    revise_observation(observation_id=observation.pk, data=data, actor=actor)
+    return "revised"

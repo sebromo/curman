@@ -46,7 +46,12 @@ function SelectedView({ id, onChanged }: { id: number; onChanged: () => void }) 
   if (error) return <Notice kind="error">{error}</Notice>;
   if (!data) return <LoadingState />;
   return (
-    <ViewBuilder view={data} onSaved={onChanged} canChart={can("master_tables.add_tablechart")} />
+    <ViewBuilder
+      view={data}
+      onSaved={onChanged}
+      canChart={can("master_tables.add_tablechart")}
+      canFeed={can("master_tables.add_tableindicatorfeed")}
+    />
   );
 }
 

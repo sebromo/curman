@@ -8,4 +8,5 @@ router.register("columns", views.ColumnViewSet, basename="master-table-column")
 router.register("tables", views.SnapshotViewSet, basename="master-table-snapshot")
 router.register("views", views.TableViewViewSet, basename="master-table-view")
 router.register("charts", views.TableChartViewSet, basename="master-table-chart")
+router.register("feeds", views.TableIndicatorFeedViewSet, basename="master-table-feed")
 urlpatterns = router.urls

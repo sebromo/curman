@@ -334,6 +334,19 @@
     "status",
     "version"
   ],
+  "/api/v1/master-tables/feeds/": [
+    "created_at",
+    "denominator_column",
+    "id",
+    "indicator_code",
+    "is_active",
+    "last_pushed_at",
+    "numerator_column",
+    "period_column",
+    "unit_column",
+    "value_column",
+    "view_name"
+  ],
   "/api/v1/master-tables/tables/": [
     "approved_at",
     "approved_by_username",

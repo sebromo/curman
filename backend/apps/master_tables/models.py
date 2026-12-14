@@ -255,3 +255,38 @@ class TableChart(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+
+class TableIndicatorFeed(models.Model):
+    """Feeds an indicator from a view: each result row becomes the indicator's observation for
+    one period (and unit). Pushing records new observations, or revisions when the value
+    changed, through the indicators module; the indicator keeps its own history."""
+
+    view = models.ForeignKey(TableView, on_delete=models.PROTECT, related_name="feeds")
+    indicator_code = models.SlugField(
+        max_length=60, help_text=_("Code of the indicator; its current published version is fed.")
+    )
+    period_column = models.CharField(max_length=60, default="period")
+    unit_column = models.CharField(
+        max_length=60,
+        blank=True,
+        help_text=_(
+            "Optional output column with unit codes; without it, every row is for the "
+            "indicator's own unit."
+        ),
+    )
+    value_column = models.CharField(max_length=60, blank=True)
+    numerator_column = models.CharField(max_length=60, blank=True)
+    denominator_column = models.CharField(max_length=60, blank=True)
+    is_active = models.BooleanField(default=True)
+    last_pushed_at = models.DateTimeField(null=True, blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["view", "indicator_code", "id"]
+
+    def __str__(self) -> str:
+        return f"{self.view} → {self.indicator_code}"

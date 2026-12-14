@@ -18,13 +18,14 @@ from apps.access_control.drf import ScopedViewSet, convert_errors
 from apps.audit import services as audit
 from common import exports
 
-from . import analysis, imports, services
+from . import analysis, feeds, imports, services
 from .models import (
     DefinitionStatus,
     MasterTableColumn,
     MasterTableDefinition,
     MasterTableSnapshot,
     TableChart,
+    TableIndicatorFeed,
     TableView,
 )
 
@@ -588,3 +589,77 @@ class TableChartViewSet(ScopedViewSet):
     def data(self, request: Request, pk: str | None = None) -> Response:
         chart = self.get_object()
         return Response(_domain(lambda: analysis.run(chart.view, self.actor)))
+
+
+class TableIndicatorFeedSerializer(serializers.ModelSerializer[TableIndicatorFeed]):
+    view_name = serializers.CharField(source="view.name", read_only=True)
+
+    class Meta:
+        model = TableIndicatorFeed
+        fields = [
+            "id",
+            "view",
+            "view_name",
+            "indicator_code",
+            "period_column",
+            "unit_column",
+            "value_column",
+            "numerator_column",
+            "denominator_column",
+            "is_active",
+            "last_pushed_at",
+            "created_at",
+        ]
+        read_only_fields = ["last_pushed_at", "created_at"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instance = self.instance
+        fields = {
+            name: attrs.get(name, getattr(instance, name, ""))
+            for name in (
+                "view",
+                "indicator_code",
+                "period_column",
+                "unit_column",
+                "value_column",
+                "numerator_column",
+                "denominator_column",
+            )
+        }
+        if instance is not None and fields["view"] != instance.view:
+            raise serializers.ValidationError(
+                {"view": _("A feed cannot move to another view; create a new feed.")}
+            )
+        if not fields["period_column"]:
+            fields["period_column"] = "period"
+        _domain(lambda: feeds.check_feed(fields["view"], self.context["request"].user, fields))
+        return attrs
+
+
+class FeedPushResultSerializer(serializers.Serializer[None]):
+    created = serializers.IntegerField()
+    revised = serializers.IntegerField()
+    unchanged = serializers.IntegerField()
+
+
+class TableIndicatorFeedViewSet(ScopedViewSet):
+    """Feeds of indicators from dataset views. Pushing also needs permission to record the
+    indicator's observations, which the indicators module checks for every row."""
+
+    module_code = MODULE
+    queryset = TableIndicatorFeed.objects.select_related("view__definition")
+    serializer_class = TableIndicatorFeedSerializer
+    unit_field = "view__definition__responsible_unit"
+    filter_fields = ("view", "indicator_code", "is_active")
+    search_fields = ("indicator_code", "view__name")
+    action_permissions = {"push": "master_tables.change_tableindicatorfeed"}
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.validated_data["created_by"] = self.actor
+        super().perform_create(serializer)
+
+    @extend_schema(request=None, responses=FeedPushResultSerializer)
+    @action(detail=True, methods=["post"])
+    def push(self, request: Request, pk: str | None = None) -> Response:
+        feed = self.get_object()
+        return Response(_domain(lambda: feeds.push(feed_id=feed.pk, actor=self.actor)))

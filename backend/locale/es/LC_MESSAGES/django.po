@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:59+0000\n"
+"POT-Creation-Date: 2026-12-14 17:23+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1195,7 +1195,7 @@ msgstr "Faltan columnas: %(columns)s."
 msgid "The file has too many rows."
 msgstr "El archivo tiene demasiadas filas."
 
-#: apps/indicators/analytics.py:198
+#: apps/indicators/analytics.py:198 apps/master_tables/feeds.py:141
 msgid "The period is empty."
 msgstr "El periodo está vacío."
 
@@ -1610,6 +1610,7 @@ msgid "limit must be between 1 and %(max)s."
 msgstr "limit debe estar entre 1 y %(max)s."
 
 #: apps/master_tables/analysis.py:410 apps/master_tables/analysis.py:419
+#: apps/master_tables/feeds.py:48
 msgid "Choose a column of the view's result."
 msgstr "Elija una columna del resultado de la vista."
 
@@ -1617,7 +1618,7 @@ msgstr "Elija una columna del resultado de la vista."
 msgid "Choose at least one column to plot."
 msgstr "Elija al menos una columna para graficar."
 
-#: apps/master_tables/analysis.py:416
+#: apps/master_tables/analysis.py:416 apps/master_tables/feeds.py:55
 #, python-format
 msgid "%(code)s is not a number column of the view."
 msgstr "%(code)s no es una columna numérica de la vista."
@@ -1629,6 +1630,45 @@ msgstr "Los gráficos de torta y de dona grafican exactamente una columna."
 #: apps/master_tables/analysis.py:423
 msgid "Split into series only when plotting one column."
 msgstr "Divida en series solo cuando grafique una columna."
+
+#: apps/master_tables/feeds.py:34
+#, python-format
+msgid "%(code)s has no current published version."
+msgstr "%(code)s no tiene una versión publicada vigente."
+
+#: apps/master_tables/feeds.py:51
+#, python-format
+msgid "%(code)s is not in the view's result."
+msgstr "%(code)s no está en el resultado de la vista."
+
+#: apps/master_tables/feeds.py:81
+#, python-format
+msgid "Dataset view “%(view)s” (#%(id)s)"
+msgstr "Vista de datos «%(view)s» (#%(id)s)"
+
+#: apps/master_tables/feeds.py:107
+msgid "This feed is inactive."
+msgstr "Esta alimentación está inactiva."
+
+#: apps/master_tables/feeds.py:124
+#, python-format
+msgid ""
+"The view returns more than %(max)s rows; group it by period and unit first."
+msgstr "La vista devuelve más de %(max)s filas; agrúpela primero por periodo y unidad."
+
+#: apps/master_tables/feeds.py:128
+msgid "The view returns no rows for your units."
+msgstr "La vista no devuelve filas para sus unidades."
+
+#: apps/master_tables/feeds.py:145
+#, python-format
+msgid "Unknown unit code %(code)s."
+msgstr "Código de unidad desconocido: %(code)s."
+
+#: apps/master_tables/feeds.py:157
+#, python-format
+msgid "Row %(row)s (%(period)s): %(error)s"
+msgstr "Fila %(row)s (%(period)s): %(error)s"
 
 #: apps/master_tables/imports.py:43
 #, python-format
@@ -1690,7 +1730,7 @@ msgid "Regulatory or institutional source of the format (pending validation)."
 msgstr ""
 "Fuente normativa o institucional del formato (pendiente de validación)."
 
-#: apps/master_tables/models.py:62 apps/master_tables/views.py:199
+#: apps/master_tables/models.py:62 apps/master_tables/views.py:200
 msgid "A published format cannot change; create a new version."
 msgstr "Un formato publicado no puede cambiar; cree una nueva versión."
 
@@ -1723,7 +1763,7 @@ msgid "Key columns identify a row; their combination is unique."
 msgstr "Las columnas clave identifican una fila; su combinación es única."
 
 #: apps/master_tables/models.py:167 apps/master_tables/services.py:186
-#: apps/master_tables/services.py:285 apps/master_tables/views.py:279
+#: apps/master_tables/services.py:285 apps/master_tables/views.py:280
 msgid "Only draft tables can change."
 msgstr "Solo los cuadros en borrador pueden cambiar."
 
@@ -1773,6 +1813,16 @@ msgstr ""
 msgid "Optional output column whose values split the data into series."
 msgstr ""
 "Columna opcional del resultado cuyos valores dividen los datos en series."
+
+#: apps/master_tables/models.py:267
+msgid "Code of the indicator; its current published version is fed."
+msgstr "Código del indicador; se alimenta su versión publicada vigente."
+
+#: apps/master_tables/models.py:274
+msgid ""
+"Optional output column with unit codes; without it, every row is for the "
+"indicator's own unit."
+msgstr "Columna opcional del resultado con códigos de unidad; sin ella, cada fila corresponde a la unidad del indicador."
 
 #: apps/master_tables/services.py:40
 msgid "Only draft formats can be published."
@@ -1867,26 +1917,30 @@ msgstr "Asocie al menos una columna del archivo."
 msgid "The table would have more than %(max)s rows."
 msgstr "La tabla tendría más de %(max)s filas."
 
-#: apps/master_tables/views.py:61
+#: apps/master_tables/views.py:62
 msgid "Expected a list of texts."
 msgstr "Se esperaba una lista de textos."
 
-#: apps/master_tables/views.py:156
+#: apps/master_tables/views.py:157
 msgid "Use an object of column codes to file headers."
 msgstr ""
 "Use un objeto que asocie códigos de columna con encabezados del archivo."
 
-#: apps/master_tables/views.py:277
+#: apps/master_tables/views.py:278
 msgid "Only the notes can be edited."
 msgstr "Solo se pueden editar las notas."
 
-#: apps/master_tables/views.py:457
+#: apps/master_tables/views.py:458
 msgid "A view cannot move to another format; create a new view."
 msgstr "Una vista no puede pasar a otro formato; cree una vista nueva."
 
-#: apps/master_tables/views.py:556
+#: apps/master_tables/views.py:557
 msgid "A chart cannot move to another view; create a new chart."
 msgstr "Un gráfico no puede pasar a otra vista; cree un gráfico nuevo."
+
+#: apps/master_tables/views.py:631
+msgid "A feed cannot move to another view; create a new feed."
+msgstr "Una alimentación no puede pasar a otra vista; cree una nueva."
 
 #: apps/module_registry/services.py:28 apps/module_registry/services.py:45
 msgid "Unknown module."

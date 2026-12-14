@@ -2654,6 +2654,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/feeds/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Feeds of indicators from dataset views. Pushing also needs permission to record the
+         *     indicator's observations, which the indicators module checks for every row.
+         */
+        get: operations["v1_master_tables_feeds_list"];
+        put?: never;
+        /**
+         * @description Feeds of indicators from dataset views. Pushing also needs permission to record the
+         *     indicator's observations, which the indicators module checks for every row.
+         */
+        post: operations["v1_master_tables_feeds_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/feeds/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Feeds of indicators from dataset views. Pushing also needs permission to record the
+         *     indicator's observations, which the indicators module checks for every row.
+         */
+        get: operations["v1_master_tables_feeds_retrieve"];
+        /**
+         * @description Feeds of indicators from dataset views. Pushing also needs permission to record the
+         *     indicator's observations, which the indicators module checks for every row.
+         */
+        put: operations["v1_master_tables_feeds_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description Feeds of indicators from dataset views. Pushing also needs permission to record the
+         *     indicator's observations, which the indicators module checks for every row.
+         */
+        patch: operations["v1_master_tables_feeds_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/feeds/{id}/push/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Feeds of indicators from dataset views. Pushing also needs permission to record the
+         *     indicator's observations, which the indicators module checks for every row.
+         */
+        post: operations["v1_master_tables_feeds_push_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/master-tables/tables/": {
         parameters: {
             query?: never;
@@ -6710,6 +6782,11 @@ export interface components {
          * @enum {string}
          */
         ExternalIdentityStatusEnum: "active" | "revoked";
+        FeedPushResult: {
+            created: number;
+            revised: number;
+            unchanged: number;
+        };
         Finding: {
             readonly id: number;
             process: number;
@@ -8821,6 +8898,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["TableChart"][];
         };
+        PaginatedTableIndicatorFeedList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["TableIndicatorFeed"][];
+        };
         PaginatedTableViewList: {
             /** @example 123 */
             count: number;
@@ -9611,6 +9703,18 @@ export interface components {
             /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
             series?: string;
             position?: number;
+            is_active?: boolean;
+        };
+        PatchedTableIndicatorFeedRequest: {
+            view?: number;
+            /** @description Código del indicador; se alimenta su versión publicada vigente. */
+            indicator_code?: string;
+            period_column?: string;
+            /** @description Columna opcional del resultado con códigos de unidad; sin ella, cada fila corresponde a la unidad del indicador. */
+            unit_column?: string;
+            value_column?: string;
+            numerator_column?: string;
+            denominator_column?: string;
             is_active?: boolean;
         };
         PatchedTableViewRequest: {
@@ -10704,6 +10808,36 @@ export interface components {
             mapping?: unknown;
             /** @default replace */
             mode: components["schemas"]["TableImportUploadModeEnum"];
+        };
+        TableIndicatorFeed: {
+            readonly id: number;
+            view: number;
+            readonly view_name: string;
+            /** @description Código del indicador; se alimenta su versión publicada vigente. */
+            indicator_code: string;
+            period_column?: string;
+            /** @description Columna opcional del resultado con códigos de unidad; sin ella, cada fila corresponde a la unidad del indicador. */
+            unit_column?: string;
+            value_column?: string;
+            numerator_column?: string;
+            denominator_column?: string;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly last_pushed_at: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        TableIndicatorFeedRequest: {
+            view: number;
+            /** @description Código del indicador; se alimenta su versión publicada vigente. */
+            indicator_code: string;
+            period_column?: string;
+            /** @description Columna opcional del resultado con códigos de unidad; sin ella, cada fila corresponde a la unidad del indicador. */
+            unit_column?: string;
+            value_column?: string;
+            numerator_column?: string;
+            denominator_column?: string;
+            is_active?: boolean;
         };
         TableView: {
             readonly id: number;
@@ -16839,6 +16973,159 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Definition"];
+                };
+            };
+        };
+    };
+    v1_master_tables_feeds_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                indicator_code?: string;
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "denominator_column" | "id" | "indicator_code" | "is_active" | "last_pushed_at" | "numerator_column" | "period_column" | "unit_column" | "value_column" | "view_name" | "-created_at" | "-denominator_column" | "-id" | "-indicator_code" | "-is_active" | "-last_pushed_at" | "-numerator_column" | "-period_column" | "-unit_column" | "-value_column" | "-view_name";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                view?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTableIndicatorFeedList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_feeds_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableIndicatorFeedRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableIndicatorFeed"];
+                };
+            };
+        };
+    };
+    v1_master_tables_feeds_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table indicator feed. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableIndicatorFeed"];
+                };
+            };
+        };
+    };
+    v1_master_tables_feeds_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table indicator feed. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableIndicatorFeedRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableIndicatorFeed"];
+                };
+            };
+        };
+    };
+    v1_master_tables_feeds_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table indicator feed. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTableIndicatorFeedRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableIndicatorFeed"];
+                };
+            };
+        };
+    };
+    v1_master_tables_feeds_push_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table indicator feed. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedPushResult"];
                 };
             };
         };
