@@ -18,7 +18,7 @@ function RuleLine({ rule }: { rule: Rule }) {
     <li>
       <strong>{rule.code}</strong>{" "}
       {t("resolve.ruleSource", { source: rule.source_label, reference: rule.source_reference })}
-      {notes && <p className="muted">{notes}</p>}
+      {notes && <p className="cm-muted">{notes}</p>}
     </li>
   );
 }
@@ -91,10 +91,10 @@ export default function ApplicabilityPanel() {
     i18n.language.startsWith("en") && type.name_en ? type.name_en : type.name;
 
   return (
-    <section className="card" aria-labelledby="resolve-title">
+    <section className="cm-section" aria-labelledby="resolve-title">
       <h2 id="resolve-title">{t("resolve.title")}</h2>
-      <p className="muted">{t("resolve.help")}</p>
-      <form className="inline-form" onSubmit={(event) => void handle(event)}>
+      <p className="cm-muted">{t("resolve.help")}</p>
+      <form className="cm-form" onSubmit={(event) => void handle(event)}>
         <Select
           id="resolve-type"
           labelText={t("resolve.processType")}
@@ -129,7 +129,7 @@ export default function ApplicabilityPanel() {
           labelText={t("resolve.includeUnvalidated")}
           name="include_unvalidated"
         />
-        <div className="form-actions">
+        <div className="cm-actions">
           <Button type="submit" disabled={busy}>
             {t("resolve.submit")}
           </Button>
@@ -138,7 +138,7 @@ export default function ApplicabilityPanel() {
 
       {busy && <p role="status">{tc("status.loading")}</p>}
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
@@ -146,17 +146,17 @@ export default function ApplicabilityPanel() {
         <div aria-live="polite">
           <h3>{t(`enums.outcome.${result.outcome}`)}</h3>
           {result.provisional && (
-            <p className="warning" role="note">
+            <p className="cm-warning" role="note">
               {t("resolve.provisional")}
             </p>
           )}
           {result.interpretive && (
-            <p className="warning" role="note">
+            <p className="cm-warning" role="note">
               {t("resolve.interpretive")}
             </p>
           )}
           {result.warnings.map((warning) => (
-            <p className="warning" role="note" key={warning}>
+            <p className="cm-warning" role="note" key={warning}>
               {t(`enums.warning.${warning}`, warning)}
             </p>
           ))}

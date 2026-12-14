@@ -63,12 +63,12 @@ export default function LearningOutcomesPage() {
   return (
     <>
       <PageHeader title={t("title")} description={t("intro")} />
-      <section className="card">
-        <div className="field">
+      <section className="cm-section">
+        <div className="cm-field">
           {versions === null && !error ? (
-            <p className="muted">{t("loading")}</p>
+            <p className="cm-muted">{t("loading")}</p>
           ) : versions && versions.length === 0 ? (
-            <p className="muted">{t("emptyVersions")}</p>
+            <p className="cm-muted">{t("emptyVersions")}</p>
           ) : (
             <Select
               id="outcome-version"
@@ -86,15 +86,15 @@ export default function LearningOutcomesPage() {
             </Select>
           )}
         </div>
-        {version && version.status !== "draft" && <p className="warning">{t("readOnly")}</p>}
+        {version && version.status !== "draft" && <p className="cm-warning">{t("readOnly")}</p>}
         {error && (
-          <p className="error" role="alert">
+          <p className="cm-error" role="alert">
             {error}
           </p>
         )}
         {message && <p role="status">{message}</p>}
         {version && version.status === "draft" && can("learning_outcomes.add_learningoutcome") && (
-          <form className="inline-form compact" onSubmit={(e) => void copy(e)}>
+          <form className="cm-form cm-form--compact" onSubmit={(e) => void copy(e)}>
             <Select id="copy-from" labelText={t("copy.from")} name="from_version" required>
               <SelectItem value="" text={t("selectVersion")} />
               {(versions ?? [])
@@ -103,7 +103,7 @@ export default function LearningOutcomesPage() {
                   <SelectItem key={v.id} value={v.id} text={label(v)} />
                 ))}
             </Select>
-            <div className="form-actions">
+            <div className="cm-actions">
               <Button type="submit">{t("copy.submit")}</Button>
             </div>
           </form>

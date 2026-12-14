@@ -154,7 +154,7 @@ export default function TrendPanel({
           </div>
           {actionError && <Notice kind="error">{actionError}</Notice>}
           {rejecting !== null && (
-            <div className="cm-inline-form">
+            <div className="cm-form">
               <TextArea
                 id="reject-notes"
                 labelText={t("trend.rejectReason")}

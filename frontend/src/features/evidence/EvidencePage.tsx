@@ -46,7 +46,7 @@ export default function EvidencePage() {
     <>
       <PageHeader title={t("title")} />
       {uploadError && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {uploadError}
         </p>
       )}

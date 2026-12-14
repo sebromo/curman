@@ -26,7 +26,7 @@ frontend/src/design-system/
     _config.scss    Carbon Sass configuration (self-hosted IBM Plex Sans, no CDN)
     _theme.scss     CurMan theme: Carbon g10 with CurMan brand overrides
     _tokens.scss    emits Carbon tokens and CurMan layout variables (--cm-*) on :root
-    _shell.scss     application shell: header, side navigation, content area, skip link
+    _shell.scss     application shell: header, side navigation, content area, skip link, print
     _patterns.scss  page header, sections, KPI tiles, forms, tables, auth panel, etc.
     index.scss      entry point (imported once by main.tsx)
   components/       React components (below)
@@ -185,10 +185,13 @@ module to `styles/index.scss`, for example:
 
 ## Known limitations
 
-- Some feature panels (process detail, indicator editor, observation history, regulatory and
-  applicability panels, unit types, institution settings, evidence review) still use native form
-  controls. They are themed with Carbon tokens through `_patterns.scss` but are not Carbon
-  components. Convert them as those screens are next changed.
+- Every control, table and tag is a Carbon component except the institution's colour picker,
+  which stays a native `<input type="color">` because Carbon has none. `_patterns.scss` only
+  lays out CurMan's own patterns, all prefixed `cm-` (sections, facts, forms, trees, steps); the
+  unprefixed legacy aliases (`.card`, `.facts`, `.inline-form`, `.tree` and others) are gone.
+- Collection screens use `ResourceList`, built from Carbon's data table parts (`Table`,
+  sortable `TableHeader`, `Search`, `Pagination`) with sorting, search and paging done on the
+  server; it does not use the client-side `DataTable` wrapper, which would sort only the page.
 - Dark mode and high-contrast themes are not provided (decision below).
 
 ## Decision: no dark mode in this release
@@ -201,8 +204,8 @@ Dark mode is deliberately **not** shipped. Reasons:
    shipping it unvalidated would risk failing WCAG 2.2 AA (1.4.3, 1.4.11) for some institutions.
 2. WCAG 2.2 AA does not require a dark theme; it requires sufficient contrast, which the light
    theme meets.
-3. Users who need it can rely on operating-system high-contrast modes: custom graphics (the
-   indicator trend chart) switch to system colours under `forced-colors: active`.
+3. Users who need it can rely on operating-system high-contrast modes. Charts (Carbon Charts)
+   offer their data as a table from the chart toolbar.
 
 Path when requested: add a `g100`-based map with validated dark overrides in `_theme.scss`, emit it
 under a `[data-theme="dark"]` scope, extend the institution-colour check to the dark surface, and

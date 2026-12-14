@@ -118,15 +118,15 @@ export default function EvaluationDetail({ id, modelId, label, open, onClose }: 
   }
 
   return (
-    <section className="card" aria-labelledby="evaluation-detail-title">
-      <div className="card-header">
+    <section className="cm-section" aria-labelledby="evaluation-detail-title">
+      <div className="cm-section__header">
         <h2 id="evaluation-detail-title">{label}</h2>
         <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("actions.closePanel")}
         </Button>
       </div>
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}

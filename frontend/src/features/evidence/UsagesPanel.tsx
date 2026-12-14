@@ -44,15 +44,15 @@ export default function UsagesPanel({ itemId, label, onClose }: Props) {
   }, [itemId]);
 
   return (
-    <section className="card" aria-labelledby="evidence-usages-title">
-      <div className="card-header">
+    <section className="cm-section" aria-labelledby="evidence-usages-title">
+      <div className="cm-section__header">
         <h2 id="evidence-usages-title">{t("usages.title", { label })}</h2>
         <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("review.close")}
         </Button>
       </div>
       {failed && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {t("usages.loadFailed")}
         </p>
       )}

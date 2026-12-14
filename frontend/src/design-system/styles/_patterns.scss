@@ -1,5 +1,5 @@
-// CurMan functional patterns: page header, sections, KPI tiles, fact lists, forms, trees and the
-// token-based styling of native controls not yet replaced by Carbon components.
+// CurMan functional patterns: page header, sections, KPI tiles, fact lists, forms and trees. Every
+// class carries the `cm-` prefix; controls, tables and tags are Carbon components.
 @use "@carbon/react/scss/spacing" as *;
 @use "@carbon/react/scss/theme" as *;
 @use "@carbon/react/scss/type" as *;
@@ -68,9 +68,8 @@
   }
 }
 
-// A titled block of content. Replaces the former `.card`.
-.cm-section,
-.card {
+// A titled block of content.
+.cm-section {
   display: grid;
   gap: $spacing-05;
   min-width: 0;
@@ -97,12 +96,11 @@
   }
 }
 
-.card.narrow {
+.cm-section--narrow {
   max-width: var(--cm-form-max-width);
 }
 
-.cm-section__header,
-.card-header {
+.cm-section__header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -154,8 +152,7 @@
 }
 
 // ---------------------------------------------------------------- facts (definition lists)
-.cm-facts,
-.facts {
+.cm-facts {
   display: grid;
   grid-template-columns: minmax(8rem, max-content) 1fr;
   gap: $spacing-03 $spacing-06;
@@ -184,12 +181,11 @@
 }
 
 // ---------------------------------------------------------------- text helpers
-.muted,
 .cm-muted {
   color: $text-secondary;
 }
 
-.error {
+.cm-error {
   margin: 0;
   color: $text-error;
 }
@@ -200,7 +196,7 @@
 }
 
 // Inline caution message kept for short, non-dismissible warnings in tables and forms.
-.warning {
+.cm-warning {
   margin: 0;
   padding: $spacing-03 $spacing-05;
   border-inline-start: 3px solid $support-warning;
@@ -208,18 +204,8 @@
   color: $text-primary;
 }
 
-.status-ready {
-  color: $support-success;
-}
-
-.status-unavailable {
-  color: $text-error;
-}
-
 // ---------------------------------------------------------------- forms
-.cm-form,
-.cm-inline-form,
-.inline-form {
+.cm-form {
   display: grid;
   gap: $spacing-05;
   max-width: var(--cm-form-max-width);
@@ -239,19 +225,18 @@
   }
 }
 
-.inline-form.compact {
+.cm-form--compact {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   max-width: none;
 }
 
-.field {
+.cm-field {
   display: grid;
   gap: $spacing-03;
 }
 
-.form-actions,
 .cm-actions {
   display: flex;
   flex-wrap: wrap;
@@ -267,14 +252,7 @@
   background: $field-01;
 }
 
-// ---------------------------------------------------------------- wide tables
-.table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
 // ---------------------------------------------------------------- trees, steps, lists
-.tree,
 .cm-tree {
   margin: 0;
   padding: 0;
@@ -292,7 +270,7 @@
   }
 }
 
-.wizard-steps {
+.cm-steps {
   display: flex;
   flex-wrap: wrap;
   gap: $spacing-03 $spacing-06;
@@ -305,25 +283,18 @@
   }
 }
 
-.blockers {
+.cm-blockers {
   @include type-style("helper-text-01");
   margin: 0;
   padding-inline-start: $spacing-05;
 }
 
-.history,
-.transitions,
-.actions {
-  display: flex;
-  flex-wrap: wrap;
+.cm-history {
+  display: grid;
   gap: $spacing-03;
 }
 
-.history {
-  display: grid;
-}
-
-.logo-preview {
+.cm-logo-preview {
   max-height: 4rem;
   width: auto;
 }
@@ -458,6 +429,7 @@
 }
 
 .cm-table-scroll {
+  max-width: 100%;
   overflow-x: auto;
 }
 

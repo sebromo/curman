@@ -22,14 +22,14 @@ export default function ModelDetail({ id, label, editable, onClose }: Props) {
   const fixed = { model: id };
 
   return (
-    <section className="card" aria-labelledby="evaluation-model-title">
-      <div className="card-header">
+    <section className="cm-section" aria-labelledby="evaluation-model-title">
+      <div className="cm-section__header">
         <h2 id="evaluation-model-title">{label}</h2>
         <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("actions.closePanel")}
         </Button>
       </div>
-      {!editable && <p className="muted">{t("model.locked")}</p>}
+      {!editable && <p className="cm-muted">{t("model.locked")}</p>}
       <ResourceList
         title={t("model.criteria")}
         endpoint={`${BASE}/criteria/?model=${id}`}

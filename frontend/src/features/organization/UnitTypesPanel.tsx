@@ -117,8 +117,8 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
   const rows = page?.results ?? [];
 
   return (
-    <section className="card" id="unit-types" aria-labelledby="unit-types-title">
-      <div className="card-header">
+    <section className="cm-section" id="unit-types" aria-labelledby="unit-types-title">
+      <div className="cm-section__header">
         <h2 id="unit-types-title">{t("sections.unitTypes")}</h2>
         {canCreate && (
           <Button
@@ -135,7 +135,7 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
         )}
       </div>
       {showForm && (
-        <form className="inline-form" onSubmit={(event) => void save(event)}>
+        <form className="cm-form" onSubmit={(event) => void save(event)}>
           <TextInput
             id="unit-type-code"
             labelText={t("columns.code")}
@@ -157,11 +157,11 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
             defaultValue={editing?.name_en ?? ""}
           />
           {formError && (
-            <p className="error" role="alert">
+            <p className="cm-error" role="alert">
               {formError}
             </p>
           )}
-          <div className="form-actions">
+          <div className="cm-actions">
             <Button type="submit">{t("actions.saveUnitType")}</Button>
             <Button
               kind="tertiary"
@@ -179,15 +179,17 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
         </form>
       )}
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
       {loading && <p role="status">{t("common:status.loading")}</p>}
-      {!loading && !error && rows.length === 0 && <p className="muted">{t("unitTypes.empty")}</p>}
+      {!loading && !error && rows.length === 0 && (
+        <p className="cm-muted">{t("unitTypes.empty")}</p>
+      )}
       {!loading && !error && rows.length > 0 && (
         <>
-          <div className="table-wrap">
+          <div className="cm-table-scroll">
             <Table size="sm">
               <TableHead>
                 <TableRow>
@@ -242,7 +244,7 @@ export default function UnitTypesPanel({ onChanged }: { onChanged?: () => void }
               </TableBody>
             </Table>
           </div>
-          <nav className="pager" aria-label={t("sections.unitTypes")}>
+          <nav className="cm-actions" aria-label={t("sections.unitTypes")}>
             <span>{t("common:table.count", { count: page?.count ?? 0 })}</span>
             <Button
               kind="tertiary"

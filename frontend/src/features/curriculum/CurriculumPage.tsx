@@ -163,15 +163,15 @@ export default function CurriculumPage() {
         ]}
       />
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
       {draftOf && (
-        <section className="card narrow" aria-labelledby="new-draft">
+        <section className="cm-section cm-section--narrow" aria-labelledby="new-draft">
           <h2 id="new-draft">{t("draft.title", { label: draftOf.label })}</h2>
-          <p className="muted">{t("draft.help")}</p>
-          <form className="inline-form" onSubmit={(e) => void createDraft(e)}>
+          <p className="cm-muted">{t("draft.help")}</p>
+          <form className="cm-form" onSubmit={(e) => void createDraft(e)}>
             <TextInput
               id="draft-label"
               labelText={t("columns.label")}
@@ -179,7 +179,7 @@ export default function CurriculumPage() {
               required
               maxLength={60}
             />
-            <div className="form-actions">
+            <div className="cm-actions">
               <Button type="submit">{t("draft.submit")}</Button>
               <Button type="button" kind="secondary" onClick={() => setDraftOf(null)}>
                 {t("draft.cancel")}
@@ -189,14 +189,14 @@ export default function CurriculumPage() {
         </section>
       )}
       {comparison && (
-        <section className="card" aria-labelledby="comparison">
-          <div className="card-header">
+        <section className="cm-section" aria-labelledby="comparison">
+          <div className="cm-section__header">
             <h2 id="comparison">{t("compare.title", { label: comparison.label })}</h2>
             <Button type="button" kind="secondary" onClick={() => setComparison(null)}>
               {t("compare.close")}
             </Button>
           </div>
-          <dl className="facts">
+          <dl className="cm-facts">
             <dt>{t("compare.added")}</dt>
             <dd>{comparison.added.join(", ") || "—"}</dd>
             <dt>{t("compare.removed")}</dt>

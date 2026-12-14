@@ -51,9 +51,9 @@ function NewVersionForm({
   }
 
   return (
-    <section className="card">
+    <section className="cm-section">
       <h2>{t("version.title")}</h2>
-      <form className="inline-form compact" onSubmit={(event) => void submit(event)}>
+      <form className="cm-form cm-form--compact" onSubmit={(event) => void submit(event)}>
         <TextArea
           id="indicator-change-reason"
           labelText={t("fields.changeReason")}
@@ -61,11 +61,11 @@ function NewVersionForm({
           required
         />
         {error && (
-          <p className="error" role="alert">
+          <p className="cm-error" role="alert">
             {error}
           </p>
         )}
-        <div className="form-actions">
+        <div className="cm-actions">
           <Button type="submit">{t("actions.createVersion")}</Button>
           <Button kind="secondary" type="button" onClick={onCancel}>
             {t("actions.cancel")}
@@ -116,7 +116,7 @@ export default function IndicatorsPage() {
         <TrendPanel key={trendOf} definitionId={trendOf} onClose={() => setTrendOf(null)} />
       )}
       {actionError && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {actionError}
         </p>
       )}

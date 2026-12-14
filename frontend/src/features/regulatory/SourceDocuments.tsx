@@ -82,9 +82,9 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
   return (
     <>
       <h3>{t("documents.title")}</h3>
-      <p className="muted">{t("documents.help")}</p>
+      <p className="cm-muted">{t("documents.help")}</p>
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
@@ -104,7 +104,7 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
               <Tag size="sm" type="gray">
                 {t(`enums.accessKind.${doc.access_kind}`)}
               </Tag>{" "}
-              <span className="muted">
+              <span className="cm-muted">
                 {t("documents.provenance", {
                   publisher: doc.publisher,
                   date: format.day(doc.accessed_on),
@@ -112,7 +112,7 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
                 })}
               </span>
               <br />
-              <span className="muted">{t("documents.checksum", { sha256: doc.sha256 })}</span>
+              <span className="cm-muted">{t("documents.checksum", { sha256: doc.sha256 })}</span>
               <br />
               {doc.verified_at ? (
                 <span>
@@ -120,11 +120,11 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
                     user: doc.verified_by_name ?? "",
                     date: format.dateTime(doc.verified_at),
                   })}{" "}
-                  <span className="muted">{doc.verification_notes}</span>
+                  <span className="cm-muted">{doc.verification_notes}</span>
                 </span>
               ) : (
                 <>
-                  <span className="warning">{t("documents.notVerified")}</span>{" "}
+                  <span className="cm-warning">{t("documents.notVerified")}</span>{" "}
                   {can(VALIDATE_PERMISSION) && verifying !== doc.id && (
                     <Button
                       kind="tertiary"
@@ -138,14 +138,14 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
                 </>
               )}
               {verifying === doc.id && (
-                <form className="inline-form" onSubmit={(event) => void verify(event, doc.id)}>
+                <form className="cm-form" onSubmit={(event) => void verify(event, doc.id)}>
                   <TextArea
                     id={`verify-notes-${String(doc.id)}`}
                     labelText={t("documents.verifyNotes")}
                     name="notes"
                     required
                   />
-                  <div className="form-actions">
+                  <div className="cm-actions">
                     <Button type="submit" disabled={busy}>
                       {t("documents.verify")}
                     </Button>
@@ -165,7 +165,7 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
         </ul>
       )}
       {can(ADD_DOCUMENT_PERMISSION) && (
-        <form className="inline-form" onSubmit={(event) => void upload(event)}>
+        <form className="cm-form" onSubmit={(event) => void upload(event)}>
           <TextInput
             id="document-file"
             labelText={t("documents.file")}
@@ -208,7 +208,7 @@ export default function SourceDocuments({ instrumentId, documents: initial }: Pr
             required
           />
           <TextArea id="document-notes" labelText={t("documents.notes")} name="notes" />
-          <div className="form-actions">
+          <div className="cm-actions">
             <Button type="submit" disabled={busy}>
               {t("documents.upload")}
             </Button>

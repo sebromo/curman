@@ -33,7 +33,7 @@ function CodeList({ label, codes }: { label: string; codes: string[] }) {
 function Latest({ row }: { row: AssessmentRow | null }) {
   const { t } = useTranslation("outcomes");
   const format = useFormatters();
-  if (!row) return <span className="muted">{t("reports.notAssessed")}</span>;
+  if (!row) return <span className="cm-muted">{t("reports.notAssessed")}</span>;
   const rate =
     row.achievement_rate === null ? "" : ` · ${format.percent(row.achievement_rate / 100)}`;
   return (
@@ -49,7 +49,7 @@ function CoverageView({ data }: { data: Coverage }) {
   const raas = [...new Set(raps.flatMap((rap) => Object.keys(data.matrix[rap] ?? {})))].sort();
   return (
     <>
-      <p className="muted">
+      <p className="cm-muted">
         {t("reports.totals", {
           raps: data.totals.raps,
           raas: data.totals.raas,
@@ -57,9 +57,9 @@ function CoverageView({ data }: { data: Coverage }) {
         })}
       </p>
       {raps.length === 0 ? (
-        <p className="muted">{t("reports.emptyMatrix")}</p>
+        <p className="cm-muted">{t("reports.emptyMatrix")}</p>
       ) : (
-        <div className="table-wrap">
+        <div className="cm-table-scroll">
           <Table size="sm">
             <caption>{t("reports.matrix")}</caption>
             <TableHead>
@@ -97,14 +97,14 @@ function AchievementView({ data }: { data: Achievement }) {
   const { t } = useTranslation("outcomes");
   return (
     <>
-      <p className="muted">{t("reports.achievementNote")}</p>
+      <p className="cm-muted">{t("reports.achievementNote")}</p>
       <CodeList label={t("reports.belowTarget")} codes={data.summary.below_target} />
       <CodeList label={t("reports.notAssessedList")} codes={data.summary.not_assessed} />
       <CodeList label={t("reports.withoutTarget")} codes={data.summary.without_target} />
       {data.outcomes.length === 0 ? (
-        <p className="muted">{t("reports.emptyOutcomes")}</p>
+        <p className="cm-muted">{t("reports.emptyOutcomes")}</p>
       ) : (
-        <div className="table-wrap">
+        <div className="cm-table-scroll">
           <Table size="sm">
             <TableHead>
               <TableRow>
@@ -145,15 +145,15 @@ function AchievementView({ data }: { data: Achievement }) {
 
 function TraceabilityView({ rows }: { rows: TraceRow[] }) {
   const { t } = useTranslation("outcomes");
-  if (rows.length === 0) return <p className="muted">{t("reports.emptyOutcomes")}</p>;
+  if (rows.length === 0) return <p className="cm-muted">{t("reports.emptyOutcomes")}</p>;
   return (
-    <ul className="tree">
+    <ul className="cm-tree">
       {rows.map((rap) => (
         <li key={rap.code}>
           <p>
             <strong>{rap.code}</strong> — {rap.description}
           </p>
-          <p className="muted">
+          <p className="cm-muted">
             {t("reports.alignedTo")}:{" "}
             {rap.alignments.length
               ? rap.alignments
@@ -169,7 +169,7 @@ function TraceabilityView({ rows }: { rows: TraceRow[] }) {
             {t("reports.evidence", { count: rap.evidence })}
           </p>
           {rap.supporting.length === 0 ? (
-            <p className="warning">{t("reports.noSupport")}</p>
+            <p className="cm-warning">{t("reports.noSupport")}</p>
           ) : (
             <ul>
               {rap.supporting.map((raa) => (
@@ -213,7 +213,7 @@ export default function Reports({ version }: { version: number }) {
 
   const current = { coverage, achievement, traceability: trace }[tab];
   return (
-    <section className="card" aria-labelledby="outcome-reports">
+    <section className="cm-section" aria-labelledby="outcome-reports">
       <h2 id="outcome-reports">{t("sections.reports")}</h2>
       <Tabs
         selectedIndex={TABS.indexOf(tab)}
@@ -230,11 +230,11 @@ export default function Reports({ version }: { version: number }) {
       </Tabs>
       <div>
         {error ? (
-          <p className="error" role="alert">
+          <p className="cm-error" role="alert">
             {error}
           </p>
         ) : current === null ? (
-          <p className="muted">{t("reports.loading")}</p>
+          <p className="cm-muted">{t("reports.loading")}</p>
         ) : tab === "coverage" && coverage ? (
           <CoverageView data={coverage} />
         ) : tab === "achievement" && achievement ? (

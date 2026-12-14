@@ -88,8 +88,8 @@ export default function ObservationHistory({
   }
 
   return (
-    <section className="card">
-      <div className="card-header">
+    <section className="cm-section">
+      <div className="cm-section__header">
         <h2>
           {t("history.title", { code: observation.definition_code, period: observation.period })}
         </h2>
@@ -100,7 +100,7 @@ export default function ObservationHistory({
       {revisions.length === 0 && !error && <p role="status">{t("history.empty")}</p>}
       {revisions.length > 0 && (
         <>
-          <div className="table-wrap">
+          <div className="cm-table-scroll">
             <Table size="sm">
               <TableHead>
                 <TableRow>
@@ -129,7 +129,7 @@ export default function ObservationHistory({
             </Table>
           </div>
           <nav
-            className="pager"
+            className="cm-actions"
             aria-label={t("history.title", {
               code: observation.definition_code,
               period: observation.period,
@@ -158,7 +158,7 @@ export default function ObservationHistory({
         </>
       )}
       {can("indicators.change_indicatorobservation") && (
-        <form className="inline-form" onSubmit={(event) => void revise(event)}>
+        <form className="cm-form" onSubmit={(event) => void revise(event)}>
           <h3>{t("history.addRevision")}</h3>
           <TextInput
             id="revision-value"
@@ -189,7 +189,7 @@ export default function ObservationHistory({
           <TextInput id="revision-source" labelText={t("fields.source")} name="source" required />
           <TextArea id="revision-notes" labelText={t("fields.notes")} name="notes" />
           {error && (
-            <p className="error" role="alert">
+            <p className="cm-error" role="alert">
               {error}
             </p>
           )}
@@ -199,7 +199,7 @@ export default function ObservationHistory({
         </form>
       )}
       {!can("indicators.change_indicatorobservation") && error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}

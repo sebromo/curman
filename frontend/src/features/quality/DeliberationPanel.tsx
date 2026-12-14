@@ -114,7 +114,7 @@ export default function DeliberationPanel({
       {actionError && <Notice kind="error">{actionError}</Notice>}
       {open && (
         <form
-          className="cm-inline-form"
+          className="cm-form"
           onSubmit={(event) =>
             void send(event, "contribute", (f) => ({
               kind: field(f, "kind"),
@@ -160,7 +160,7 @@ export default function DeliberationPanel({
       )}
       {open && can("quality_processes.close_deliberation") && (
         <form
-          className="cm-inline-form"
+          className="cm-form"
           onSubmit={(event) =>
             void send(event, "close", (f) => ({
               consensus: field(f, "consensus"),

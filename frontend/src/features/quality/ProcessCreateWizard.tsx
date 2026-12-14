@@ -217,12 +217,12 @@ export default function ProcessCreateWizard({
 
   if (loadingError) {
     return (
-      <section className="card" aria-labelledby="process-create-title">
+      <section className="cm-section" aria-labelledby="process-create-title">
         <h2 id="process-create-title">{t("wizard.title")}</h2>
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {loadingError}
         </p>
-        <div className="form-actions">
+        <div className="cm-actions">
           <Button
             kind="tertiary"
             size="sm"
@@ -274,8 +274,8 @@ export default function ProcessCreateWizard({
       });
     }
     return (
-      <section className="card" aria-labelledby="process-create-title">
-        <div className="card-header">
+      <section className="cm-section" aria-labelledby="process-create-title">
+        <div className="cm-section__header">
           <h2 id="process-create-title">{t("wizard.title")}</h2>
           <Button kind="secondary" type="button" onClick={onCancel}>
             {t("actions.cancel")}
@@ -297,21 +297,21 @@ export default function ProcessCreateWizard({
   }
 
   return (
-    <section className="card" aria-labelledby="process-create-title">
-      <div className="card-header">
+    <section className="cm-section" aria-labelledby="process-create-title">
+      <div className="cm-section__header">
         <h2 id="process-create-title">{t("wizard.title")}</h2>
         <Button kind="secondary" type="button" onClick={onCancel}>
           {t("actions.cancel")}
         </Button>
       </div>
-      <ol className="wizard-steps" aria-label={t("wizard.steps")}>
+      <ol className="cm-steps" aria-label={t("wizard.steps")}>
         {(["scope", "timeframe", "history"] as const).map((key, index) => (
           <li key={key} aria-current={step === index ? "step" : undefined}>
             {t(`wizard.${key}`)}
           </li>
         ))}
       </ol>
-      <form className="inline-form" onSubmit={move}>
+      <form className="cm-form" onSubmit={move}>
         {step === 0 && (
           <fieldset>
             <legend>{t("wizard.scope")}</legend>
@@ -469,7 +469,7 @@ export default function ProcessCreateWizard({
         {step === 2 && (
           <fieldset>
             <legend>{t("wizard.history")}</legend>
-            <p className="muted">{t("wizard.historyHelp")}</p>
+            <p className="cm-muted">{t("wizard.historyHelp")}</p>
             {previousOptions.length === 0 ? (
               <p>{t("wizard.noPreviousProcesses")}</p>
             ) : (
@@ -513,11 +513,11 @@ export default function ProcessCreateWizard({
           </fieldset>
         )}
         {error && (
-          <p className="error" role="alert">
+          <p className="cm-error" role="alert">
             {error}
           </p>
         )}
-        <div className="form-actions">
+        <div className="cm-actions">
           {step > 0 && (
             <Button
               kind="tertiary"

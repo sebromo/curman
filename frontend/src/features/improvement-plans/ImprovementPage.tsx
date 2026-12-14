@@ -50,7 +50,7 @@ function ProgressForm({ row, onDone }: { row: Row; onDone: () => void }) {
   }
 
   return (
-    <form onSubmit={(event) => void submit(event)} className="inline-form compact">
+    <form onSubmit={(event) => void submit(event)} className="cm-form cm-form--compact">
       <TextInput
         id={`plan-progress-${display(row.id)}`}
         hideLabel
@@ -64,7 +64,7 @@ function ProgressForm({ row, onDone }: { row: Row; onDone: () => void }) {
       />
       <Button type="submit">{t("actions.updateProgress")}</Button>
       {error && (
-        <span className="error" role="alert">
+        <span className="cm-error" role="alert">
           {error}
         </span>
       )}

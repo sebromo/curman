@@ -66,11 +66,11 @@ export function ModulesPanel() {
   }
 
   return (
-    <section className="card" aria-labelledby="modules-title">
+    <section className="cm-section" aria-labelledby="modules-title">
       <h2 id="modules-title">{t("sections.modules")}</h2>
       <p>{t("modulesHelp")}</p>
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
