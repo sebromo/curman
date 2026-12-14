@@ -299,6 +299,17 @@
     "kind",
     "target"
   ],
+  "/api/v1/master-tables/charts/": [
+    "category",
+    "created_at",
+    "id",
+    "is_active",
+    "kind",
+    "position",
+    "series",
+    "title",
+    "view_name"
+  ],
   "/api/v1/master-tables/columns/": [
     "code",
     "data_type",
@@ -332,6 +343,14 @@
     "period",
     "review_notes",
     "status"
+  ],
+  "/api/v1/master-tables/views/": [
+    "created_at",
+    "description",
+    "id",
+    "is_active",
+    "name",
+    "updated_at"
   ],
   "/api/v1/organization/appointments/": ["end_date", "id", "position", "start_date"],
   "/api/v1/organization/committees/": [
@@ -639,35 +658,5 @@
     "verification_status"
   ],
   "/api/v1/roles/": ["code", "description", "id", "is_system", "name", "name_en"],
-  "/api/v1/surveys/questions/": [
-    "code",
-    "help_text",
-    "id",
-    "kind",
-    "max_length",
-    "max_value",
-    "min_value",
-    "position",
-    "required",
-    "text"
-  ],
-  "/api/v1/surveys/sections/": ["description", "id", "position", "title"],
-  "/api/v1/surveys/surveys/": ["code", "created_at", "description", "id", "purpose", "title"],
-  "/api/v1/surveys/versions/": [
-    "anonymous",
-    "closed_at",
-    "closes_on",
-    "id",
-    "introduction",
-    "min_group_size",
-    "number",
-    "opens_on",
-    "privacy_notice",
-    "published_at",
-    "sampling_notes",
-    "status",
-    "survey_title",
-    "target_population"
-  ],
   "/api/v1/users/": ["date_joined", "id", "is_superuser", "last_login", "status", "username"]
 }

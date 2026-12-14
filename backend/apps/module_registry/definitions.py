@@ -157,14 +157,6 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         ),
     ),
     ModuleDefinition(
-        "surveys",
-        "Encuestas",
-        "Surveys",
-        "Diseño, aplicación y análisis de encuestas",
-        requires=("organization", "quality_processes", "indicators", "notifications"),
-        view_permission="surveys.view_survey",
-    ),
-    ModuleDefinition(
         "master_tables",
         "Cuadros maestros",
         "Master tables",

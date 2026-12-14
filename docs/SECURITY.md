@@ -156,12 +156,8 @@ notification e-mails are disabled in that case.
 
 ## Exports and personal data
 
-CSV/XLSX exports (process reports, master tables, survey results) neutralise spreadsheet formulas:
-text cells starting with `=`, `+`, `-`, `@`, tab or carriage return are prefixed with `'`. Survey
-results respect the minimum group size; identified survey answers require
-`surveys.view_identified_responses`, which no seeded role holds and wildcard grants never include.
-Each survey version must carry a data-protection notice before publication (its wording must be
-validated by the institution against Law 1581/2012). Backups contain personal data (see
+CSV/XLSX exports (process reports, master tables) neutralise spreadsheet formulas: text cells
+starting with `=`, `+`, `-`, `@`, tab or carriage return are prefixed with `'`. Backups contain personal data (see
 `docs/DEVELOPMENT.md`).
 
 ## Uploads (evidence and regulatory source documents)

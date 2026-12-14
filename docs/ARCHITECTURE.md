@@ -90,7 +90,7 @@ them through the organization API or selectors; they never copy them or own thei
 | Institution profile, unit types, units, periods, people, appointments, committees, memberships | `organization` (foundational) | Configured in the **Institution** area (`/institution`). |
 | Academic programs | `curriculum` (functional) | A product decision keeps programs with the curriculum; quality processes therefore require the curriculum module. Moving programs to the core would also rename their audit entity type and permission identifiers. |
 | Academic levels and modalities | Fixed choices on `AcademicProgram` | Not configurable catalogs; making them configurable needs an institutional/legal decision. |
-| Evaluation models, indicator definitions, survey templates, evidence categories, master-table formats, regulatory process types | Their functional module (or `regulatory_framework`) | Functional configuration, not core data. |
+| Evaluation models, indicator definitions, evidence categories, master-table formats, regulatory process types | Their functional module (or `regulatory_framework`) | Functional configuration, not core data. |
 
 Four concepts are kept separate: a module being **enabled** (`module_registry`), a user being
 **authorized** (roles with organizational scope), a section being **configured** (it has usable
@@ -170,5 +170,5 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
 - Most frontend screens are list/create views per module (search, sorting, pagination, key actions), with
   detail screens for quality processes, evaluations and indicators. The home page shows scoped
   counts only; there are no institution-wide analytical dashboards. Exports (PDF/XLSX/CSV) exist
-  per quality process, master table and survey, not as institution-wide reports. Some feature
+  per quality process and master table, not as institution-wide reports. Some feature
   panels still use native form controls themed with Carbon tokens rather than Carbon components.

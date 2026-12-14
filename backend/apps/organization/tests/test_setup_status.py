@@ -120,7 +120,6 @@ def test_status_does_not_depend_on_functional_modules(
     for code in (
         "workspace",
         "governance",
-        "surveys",
         "master_tables",
         "quality_processes",
         "learning_outcomes",

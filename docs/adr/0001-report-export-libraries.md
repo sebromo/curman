@@ -5,7 +5,7 @@
 
 ## Context
 
-Process reports, master tables and survey results must be exportable as PDF, XLSX and CSV.
+Process reports and master tables must be exportable as PDF, XLSX and CSV.
 CSV is in the standard library. XLSX and PDF need libraries; the stack rules forbid new
 infrastructure but not ordinary Python dependencies.
 

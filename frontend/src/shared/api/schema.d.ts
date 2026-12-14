@@ -2498,6 +2498,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/charts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        get: operations["v1_master_tables_charts_list"];
+        put?: never;
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        post: operations["v1_master_tables_charts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/charts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        get: operations["v1_master_tables_charts_retrieve"];
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        put: operations["v1_master_tables_charts_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        patch: operations["v1_master_tables_charts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/charts/{id}/data/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        get: operations["v1_master_tables_charts_data_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/master-tables/columns/": {
         parameters: {
             query?: never;
@@ -2734,6 +2788,95 @@ export interface paths {
         put?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         post: operations["v1_master_tables_tables_submit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/views/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        get: operations["v1_master_tables_views_list"];
+        put?: never;
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        post: operations["v1_master_tables_views_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/views/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        get: operations["v1_master_tables_views_retrieve"];
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        put: operations["v1_master_tables_views_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        patch: operations["v1_master_tables_views_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/views/{id}/results/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        get: operations["v1_master_tables_views_results_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/views/preview/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Run an unsaved spec, to try a view while building it. */
+        post: operations["v1_master_tables_views_preview_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4927,326 +5070,6 @@ export interface paths {
         patch: operations["v1_roles_partial_update"];
         trace?: never;
     };
-    "/api/v1/surveys/questions/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_questions_list"];
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_questions_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/questions/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_questions_retrieve"];
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        put: operations["v1_surveys_questions_update"];
-        post?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        delete: operations["v1_surveys_questions_destroy"];
-        options?: never;
-        head?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        patch: operations["v1_surveys_questions_partial_update"];
-        trace?: never;
-    };
-    "/api/v1/surveys/respond/{token}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Public answering endpoint: the invitation token is the only credential. */
-        get: operations["v1_surveys_respond_retrieve"];
-        put?: never;
-        /** @description Public answering endpoint: the invitation token is the only credential. */
-        post: operations["v1_surveys_respond_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/sections/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_sections_list"];
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_sections_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/sections/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_sections_retrieve"];
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        put: operations["v1_surveys_sections_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        patch: operations["v1_surveys_sections_partial_update"];
-        trace?: never;
-    };
-    "/api/v1/surveys/surveys/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_surveys_list"];
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_surveys_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/surveys/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_surveys_retrieve"];
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        put: operations["v1_surveys_surveys_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        patch: operations["v1_surveys_surveys_partial_update"];
-        trace?: never;
-    };
-    "/api/v1/surveys/surveys/{id}/new-version/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_surveys_new_version_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_versions_list"];
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_versions_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_versions_retrieve"];
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        put: operations["v1_surveys_versions_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        patch: operations["v1_surveys_versions_partial_update"];
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/close/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_versions_close_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/compare/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_versions_compare_retrieve"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/export/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_versions_export_retrieve"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/invite/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_versions_invite_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/problems/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_versions_problems_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/publish/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_versions_publish_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/results/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        get: operations["v1_surveys_versions_results_retrieve"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/surveys/versions/{id}/send/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_surveys_versions_send_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/users/": {
         parameters: {
             query?: never;
@@ -6213,19 +6036,6 @@ export interface components {
          * @enum {string}
          */
         CommitteeTypeEnum: "academic" | "curriculum" | "self_evaluation" | "accreditation" | "quality" | "academic_support" | "working_group" | "special_commission" | "other";
-        ComparedQuestion: {
-            code: string;
-            comparable: boolean;
-            reason: string;
-            a: components["schemas"]["ResultQuestion"] | null;
-            b: components["schemas"]["ResultQuestion"] | null;
-        };
-        ComparedVersion: {
-            version: number;
-            version_label: string;
-            responses: number;
-            suppressed: boolean;
-        };
         ComparisonRow: {
             code: string;
             name: string;
@@ -6275,10 +6085,6 @@ export interface components {
         Count: {
             count: number;
         };
-        Counts: {
-            sent: number;
-            failed: number;
-        };
         Course: {
             readonly id: number;
             version: number;
@@ -6321,9 +6127,6 @@ export interface components {
             raps: number;
             raas: number;
             mappings: number;
-        };
-        Created: {
-            created: number;
         };
         CreatedId: {
             id: number;
@@ -7520,12 +7323,6 @@ export interface components {
             accessed_on?: string | null;
             notes?: string;
         };
-        InviteRequest: {
-            persons?: number[];
-            emails?: string[];
-            /** @default  */
-            group: string;
-        };
         /**
          * @description * `draft` - Borrador
          *     * `in_review` - En revisión
@@ -7784,10 +7581,9 @@ export interface components {
          *     * `meeting` - Reunión
          *     * `improvement` - Seguimiento de mejoramiento
          *     * `process` - Cambio de etapa del proceso
-         *     * `survey` - Encuesta
          * @enum {string}
          */
-        NotificationKindEnum: "assignment" | "deadline" | "overdue" | "evidence_request" | "review_request" | "approval_request" | "deliberation" | "meeting" | "improvement" | "process" | "survey";
+        NotificationKindEnum: "assignment" | "deadline" | "overdue" | "evidence_request" | "review_request" | "approval_request" | "deliberation" | "meeting" | "improvement" | "process";
         OIDCProvider: {
             code: string;
             name: string;
@@ -7902,21 +7698,6 @@ export interface components {
          * @enum {string}
          */
         OpenClosedStatusEnum: "open" | "closed";
-        Option: {
-            readonly id: number;
-            value: string;
-            label: string;
-            /** Format: decimal */
-            numeric_value?: string | null;
-            position?: number;
-        };
-        OptionRequest: {
-            value: string;
-            label: string;
-            /** Format: decimal */
-            numeric_value?: string | null;
-            position?: number;
-        };
         OrganizationalUnit: {
             readonly id: number;
             type: number;
@@ -8845,21 +8626,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["QualityProcessRelation"][];
         };
-        PaginatedQuestionList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["Question"][];
-        };
         PaginatedRegulatoryFrameworkList: {
             /** @example 123 */
             count: number;
@@ -9025,21 +8791,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Score"][];
         };
-        PaginatedSectionList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["Section"][];
-        };
         PaginatedSnapshotList: {
             /** @example 123 */
             count: number;
@@ -9055,7 +8806,7 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Snapshot"][];
         };
-        PaginatedSurveyList: {
+        PaginatedTableChartList: {
             /** @example 123 */
             count: number;
             /**
@@ -9068,9 +8819,9 @@ export interface components {
              * @example http://api.example.org/accounts/?offset=200&limit=100
              */
             previous?: string | null;
-            results: components["schemas"]["Survey"][];
+            results: components["schemas"]["TableChart"][];
         };
-        PaginatedSurveyVersionList: {
+        PaginatedTableViewList: {
             /** @example 123 */
             count: number;
             /**
@@ -9083,7 +8834,7 @@ export interface components {
              * @example http://api.example.org/accounts/?offset=200&limit=100
              */
             previous?: string | null;
-            results: components["schemas"]["SurveyVersion"][];
+            results: components["schemas"]["TableView"][];
         };
         PaginatedUnitReorganizationList: {
             /** @example 123 */
@@ -9730,24 +9481,6 @@ export interface components {
             previous_processes?: number[];
             previous_process_relation?: components["schemas"]["PreviousProcessRelationEnum"];
         };
-        PatchedQuestionRequest: {
-            version?: number;
-            section?: number | null;
-            code?: string;
-            position?: number;
-            text?: string;
-            help_text?: string;
-            kind?: components["schemas"]["QuestionKindEnum"];
-            required?: boolean;
-            /** Format: decimal */
-            min_value?: string | null;
-            /** Format: decimal */
-            max_value?: string | null;
-            max_length?: number | null;
-            show_if_question?: number | null;
-            show_if_values?: unknown;
-            options?: components["schemas"]["OptionRequest"][];
-        };
         PatchedRegulatoryFrameworkRequest: {
             /** Código */
             code?: string;
@@ -9861,12 +9594,6 @@ export interface components {
             label_en?: string;
             description?: string;
         };
-        PatchedSectionRequest: {
-            version?: number;
-            position?: number;
-            title?: string;
-            description?: string;
-        };
         PatchedSnapshotRequest: {
             definition?: number;
             period?: string;
@@ -9874,29 +9601,25 @@ export interface components {
             process?: number | null;
             notes?: string;
         };
-        PatchedSurveyRequest: {
-            code?: string;
+        PatchedTableChartRequest: {
+            view?: number;
             title?: string;
-            description?: string;
-            purpose?: string;
-            responsible_unit?: number;
-            process?: number | null;
+            kind?: components["schemas"]["TableChartKindEnum"];
+            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            category?: string;
+            values?: string[];
+            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            series?: string;
+            position?: number;
+            is_active?: boolean;
         };
-        PatchedSurveyVersionRequest: {
-            anonymous?: boolean;
-            target_population?: string;
-            sampling_notes?: string;
-            introduction?: string;
-            /** @description Finalidad y base legal mostradas a quienes responden (aviso de protección de datos). */
-            privacy_notice?: string;
-            /** Format: date */
-            opens_on?: string | null;
-            /** Format: date */
-            closes_on?: string | null;
-            /** @description Los grupos con menos respuestas no se reportan. */
-            min_group_size?: number;
-            requirements?: number[];
-            indicators?: number[];
+        PatchedTableViewRequest: {
+            definition?: number;
+            name?: string;
+            description?: string;
+            /** @description Filters, derived columns, grouping, aggregates, select, sort and limit (see master_tables/analysis.py). */
+            spec?: components["schemas"]["ViewSpecRequest"];
+            is_active?: boolean;
         };
         PatchedUnitTypeRequest: {
             code?: string;
@@ -10220,36 +9943,6 @@ export interface components {
             /** @default  */
             note: string;
         };
-        /**
-         * @description Answers keyed by question code: a choice value, a list of values, a number, a date or
-         *     text, depending on the question.
-         */
-        PublicAnswersRequest: {
-            answers: {
-                [key: string]: unknown;
-            };
-        };
-        PublicQuestion: {
-            code: string;
-            text: string;
-            hint: string;
-            kind: string;
-            is_required: boolean;
-            section: string | null;
-            min_value: string | null;
-            max_value: string | null;
-            max_length: number | null;
-            show_if_question: string | null;
-            show_if_values: string[];
-            options: components["schemas"]["Option"][];
-        };
-        PublicSurvey: {
-            title: string;
-            introduction: string;
-            privacy_notice: string;
-            anonymous: boolean;
-            questions: components["schemas"]["PublicQuestion"][];
-        };
         Quality: {
             rows: number;
             /** Format: double */
@@ -10403,53 +10096,6 @@ export interface components {
          * @enum {string}
          */
         QualitySubjectKindEnum: "program" | "institution";
-        Question: {
-            readonly id: number;
-            version: number;
-            section?: number | null;
-            code: string;
-            position?: number;
-            text: string;
-            help_text?: string;
-            kind: components["schemas"]["QuestionKindEnum"];
-            required?: boolean;
-            /** Format: decimal */
-            min_value?: string | null;
-            /** Format: decimal */
-            max_value?: string | null;
-            max_length?: number | null;
-            show_if_question?: number | null;
-            show_if_values?: unknown;
-            options?: components["schemas"]["Option"][];
-        };
-        /**
-         * @description * `single_choice` - Selección única
-         *     * `multiple_choice` - Selección múltiple
-         *     * `scale` - Escala de valoración
-         *     * `number` - Número
-         *     * `text` - Texto abierto
-         *     * `date` - Fecha
-         * @enum {string}
-         */
-        QuestionKindEnum: "single_choice" | "multiple_choice" | "scale" | "number" | "text" | "date";
-        QuestionRequest: {
-            version: number;
-            section?: number | null;
-            code: string;
-            position?: number;
-            text: string;
-            help_text?: string;
-            kind: components["schemas"]["QuestionKindEnum"];
-            required?: boolean;
-            /** Format: decimal */
-            min_value?: string | null;
-            /** Format: decimal */
-            max_value?: string | null;
-            max_length?: number | null;
-            show_if_question?: number | null;
-            show_if_values?: unknown;
-            options?: components["schemas"]["OptionRequest"][];
-        };
         Readiness: {
             requirement_count: number;
             by_status: {
@@ -10781,28 +10427,6 @@ export interface components {
             /** Format: decimal */
             max_value: string;
         };
-        ResultGroup: {
-            group: string;
-            responses: number | null;
-            suppressed: boolean;
-        };
-        ResultOption: {
-            value: string;
-            option_label: string;
-            count: number;
-        };
-        ResultQuestion: {
-            code: string;
-            text: string;
-            kind: string;
-            answered: number;
-            options?: components["schemas"]["ResultOption"][];
-            mean?: string;
-            median?: string;
-            min?: string;
-            max?: string;
-            texts?: string[];
-        };
         Review: {
             readonly id: number;
             program: number;
@@ -10934,23 +10558,6 @@ export interface components {
             /** @default  */
             narrative: string;
         };
-        Section: {
-            readonly id: number;
-            version: number;
-            position?: number;
-            title: string;
-            description?: string;
-        };
-        SectionRequest: {
-            version: number;
-            position?: number;
-            title: string;
-            description?: string;
-        };
-        SendRequest: {
-            /** @default false */
-            reminder: boolean;
-        };
         Session: {
             authenticated: boolean;
             user: components["schemas"]["User"] | null;
@@ -11027,99 +10634,46 @@ export interface components {
             /** @default  */
             reason: string;
         };
-        Survey: {
+        TableChart: {
             readonly id: number;
-            code: string;
+            view: number;
+            readonly view_name: string;
             title: string;
-            description?: string;
-            purpose?: string;
-            responsible_unit: number;
-            readonly unit_label: string;
-            process?: number | null;
-            readonly latest_version: number | null;
-            readonly latest_status: string | null;
+            kind?: components["schemas"]["TableChartKindEnum"];
+            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            category: string;
+            values: string[];
+            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            series?: string;
+            position?: number;
+            is_active?: boolean;
             /** Format: date-time */
             readonly created_at: string;
         };
-        SurveyComparison: {
-            a: components["schemas"]["ComparedVersion"];
-            b: components["schemas"]["ComparedVersion"];
-            questions: components["schemas"]["ComparedQuestion"][];
-        };
-        SurveyRequest: {
-            code: string;
-            title: string;
-            description?: string;
-            purpose?: string;
-            responsible_unit: number;
-            process?: number | null;
-        };
-        SurveyResults: {
-            version: number;
-            anonymous: boolean;
-            group: string;
-            responses: number;
-            invited: number;
-            /** Format: double */
-            response_rate: number | null;
-            min_group_size: number;
-            groups: components["schemas"]["ResultGroup"][];
-            suppressed: boolean;
-            questions: components["schemas"]["ResultQuestion"][];
-        };
-        SurveyVersion: {
-            readonly id: number;
-            readonly survey: number;
-            readonly survey_title: string;
-            /** @default 1 */
-            readonly number: number;
-            readonly status: components["schemas"]["SurveyVersionStatusEnum"];
-            anonymous?: boolean;
-            target_population?: string;
-            sampling_notes?: string;
-            introduction?: string;
-            /** @description Finalidad y base legal mostradas a quienes responden (aviso de protección de datos). */
-            privacy_notice?: string;
-            /** Format: date */
-            opens_on?: string | null;
-            /** Format: date */
-            closes_on?: string | null;
-            /** @description Los grupos con menos respuestas no se reportan. */
-            min_group_size?: number;
-            requirements?: number[];
-            indicators?: number[];
-            /** Format: date-time */
-            readonly published_at: string | null;
-            /** Format: date-time */
-            readonly closed_at: string | null;
-            readonly response_count: number;
-            readonly invitation_count: number;
-            readonly sections: components["schemas"]["Section"][];
-            readonly questions: components["schemas"]["Question"][];
-        };
-        SurveyVersionRequest: {
-            anonymous?: boolean;
-            target_population?: string;
-            sampling_notes?: string;
-            introduction?: string;
-            /** @description Finalidad y base legal mostradas a quienes responden (aviso de protección de datos). */
-            privacy_notice?: string;
-            /** Format: date */
-            opens_on?: string | null;
-            /** Format: date */
-            closes_on?: string | null;
-            /** @description Los grupos con menos respuestas no se reportan. */
-            min_group_size?: number;
-            requirements?: number[];
-            indicators?: number[];
-        };
         /**
-         * @description * `draft` - Borrador
-         *     * `published` - Publicada (recolectando)
-         *     * `closed` - Cerrado
+         * @description * `bar` - Barras
+         *     * `grouped_bar` - Barras agrupadas
+         *     * `stacked_bar` - Barras apiladas
+         *     * `line` - Línea
+         *     * `area` - Área
+         *     * `donut` - Dona
+         *     * `pie` - Torta
+         *     * `scatter` - Dispersión
          * @enum {string}
          */
-        SurveyVersionStatusEnum: "draft" | "published" | "closed";
+        TableChartKindEnum: "bar" | "grouped_bar" | "stacked_bar" | "line" | "area" | "donut" | "pie" | "scatter";
+        TableChartRequest: {
+            view: number;
+            title: string;
+            kind?: components["schemas"]["TableChartKindEnum"];
+            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            category: string;
+            values: string[];
+            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            series?: string;
+            position?: number;
+            is_active?: boolean;
+        };
         TableImportPreview: {
             format: components["schemas"]["FormatEnum"];
             headers: string[];
@@ -11150,6 +10704,28 @@ export interface components {
             mapping?: unknown;
             /** @default replace */
             mode: components["schemas"]["TableImportUploadModeEnum"];
+        };
+        TableView: {
+            readonly id: number;
+            definition: number;
+            readonly definition_label: string;
+            name: string;
+            description?: string;
+            /** @description Filters, derived columns, grouping, aggregates, select, sort and limit (see master_tables/analysis.py). */
+            spec?: components["schemas"]["ViewSpec"];
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        TableViewRequest: {
+            definition: number;
+            name: string;
+            description?: string;
+            /** @description Filters, derived columns, grouping, aggregates, select, sort and limit (see master_tables/analysis.py). */
+            spec?: components["schemas"]["ViewSpecRequest"];
+            is_active?: boolean;
         };
         TokenPasswordRequest: {
             token: string;
@@ -11365,6 +10941,145 @@ export interface components {
             /** @default  */
             notes: string;
         };
+        ViewAggregate: {
+            code: string;
+            fn: components["schemas"]["ViewAggregateFnEnum"];
+            column?: string;
+            label?: string;
+        };
+        /**
+         * @description * `avg` - avg
+         *     * `count` - count
+         *     * `count_distinct` - count_distinct
+         *     * `max` - max
+         *     * `min` - min
+         *     * `sum` - sum
+         * @enum {string}
+         */
+        ViewAggregateFnEnum: "avg" | "count" | "count_distinct" | "max" | "min" | "sum";
+        ViewAggregateRequest: {
+            code: string;
+            fn: components["schemas"]["ViewAggregateFnEnum"];
+            column?: string;
+            label?: string;
+        };
+        ViewArg: {
+            column?: string;
+            value?: unknown;
+        };
+        ViewArgRequest: {
+            column?: string;
+            value?: unknown;
+        };
+        ViewColumn: {
+            code: string;
+            label: string;
+            type: components["schemas"]["ViewColumnTypeEnum"];
+        };
+        /**
+         * @description * `text` - text
+         *     * `number` - number
+         *     * `date` - date
+         *     * `boolean` - boolean
+         * @enum {string}
+         */
+        ViewColumnTypeEnum: "text" | "number" | "date" | "boolean";
+        ViewDerived: {
+            code: string;
+            op: components["schemas"]["ViewDerivedOpEnum"];
+            args: components["schemas"]["ViewArg"][];
+            label?: string;
+        };
+        /**
+         * @description * `add` - add
+         *     * `concat` - concat
+         *     * `div` - div
+         *     * `month` - month
+         *     * `mul` - mul
+         *     * `pct` - pct
+         *     * `sub` - sub
+         *     * `year` - year
+         * @enum {string}
+         */
+        ViewDerivedOpEnum: "add" | "concat" | "div" | "month" | "mul" | "pct" | "sub" | "year";
+        ViewDerivedRequest: {
+            code: string;
+            op: components["schemas"]["ViewDerivedOpEnum"];
+            args: components["schemas"]["ViewArgRequest"][];
+            label?: string;
+        };
+        ViewFilter: {
+            column: string;
+            op: components["schemas"]["ViewFilterOpEnum"];
+            value?: unknown;
+        };
+        /**
+         * @description * `contains` - contains
+         *     * `empty` - empty
+         *     * `eq` - eq
+         *     * `gt` - gt
+         *     * `gte` - gte
+         *     * `in` - in
+         *     * `lt` - lt
+         *     * `lte` - lte
+         *     * `ne` - ne
+         *     * `not_empty` - not_empty
+         * @enum {string}
+         */
+        ViewFilterOpEnum: "contains" | "empty" | "eq" | "gt" | "gte" | "in" | "lt" | "lte" | "ne" | "not_empty";
+        ViewFilterRequest: {
+            column: string;
+            op: components["schemas"]["ViewFilterOpEnum"];
+            value?: unknown;
+        };
+        ViewPreviewRequest: {
+            definition: number;
+            spec: components["schemas"]["ViewSpecRequest"];
+        };
+        ViewResult: {
+            columns: components["schemas"]["ViewColumn"][];
+            rows: {
+                [key: string]: unknown;
+            }[];
+            truncated: boolean;
+        };
+        ViewSort: {
+            column: string;
+            desc?: boolean;
+        };
+        ViewSortRequest: {
+            column: string;
+            desc?: boolean;
+        };
+        /** @description Documents a view's spec for the schema; `analysis.py` validates it. */
+        ViewSpec: {
+            statuses?: components["schemas"]["ViewTableStatusEnum"][];
+            derived?: components["schemas"]["ViewDerived"][];
+            filters?: components["schemas"]["ViewFilter"][];
+            group_by?: string[];
+            aggregates?: components["schemas"]["ViewAggregate"][];
+            select?: string[];
+            sort?: components["schemas"]["ViewSort"][];
+            limit?: number;
+        };
+        /** @description Documents a view's spec for the schema; `analysis.py` validates it. */
+        ViewSpecRequest: {
+            statuses?: components["schemas"]["ViewTableStatusEnum"][];
+            derived?: components["schemas"]["ViewDerivedRequest"][];
+            filters?: components["schemas"]["ViewFilterRequest"][];
+            group_by?: string[];
+            aggregates?: components["schemas"]["ViewAggregateRequest"][];
+            select?: string[];
+            sort?: components["schemas"]["ViewSortRequest"][];
+            limit?: number;
+        };
+        /**
+         * @description * `draft` - draft
+         *     * `submitted` - submitted
+         *     * `approved` - approved
+         * @enum {string}
+         */
+        ViewTableStatusEnum: "draft" | "submitted" | "approved";
         WorkCounts: {
             todo: number;
             overdue: number;
@@ -16704,6 +16419,159 @@ export interface operations {
             };
         };
     };
+    v1_master_tables_charts_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Exact match */
+                kind?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "category" | "created_at" | "id" | "is_active" | "kind" | "position" | "series" | "title" | "view_name" | "-category" | "-created_at" | "-id" | "-is_active" | "-kind" | "-position" | "-series" | "-title" | "-view_name";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                view?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTableChartList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableChartRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableChart"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table chart. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableChart"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table chart. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableChartRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableChart"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table chart. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTableChartRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableChart"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_data_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table chart. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewResult"];
+                };
+            };
+        };
+    };
     v1_master_tables_columns_list: {
         parameters: {
             query?: {
@@ -17278,6 +17146,180 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                definition?: string;
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "description" | "id" | "is_active" | "name" | "updated_at" | "-created_at" | "-description" | "-id" | "-is_active" | "-name" | "-updated_at";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTableViewList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableViewRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableViewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTableViewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_results_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewResult"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ViewPreviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewResult"];
                 };
             };
         };
@@ -22217,815 +22259,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Role"];
-                };
-            };
-        };
-    };
-    v1_surveys_questions_list: {
-        parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-                /** @description Sort by one of these fields; prefix with '-' for descending order. */
-                ordering?: "code" | "help_text" | "id" | "kind" | "max_length" | "max_value" | "min_value" | "position" | "required" | "text" | "-code" | "-help_text" | "-id" | "-kind" | "-max_length" | "-max_value" | "-min_value" | "-position" | "-required" | "-text";
-                /** @description Un término de búsqueda. */
-                search?: string;
-                /** @description Exact match */
-                section?: string;
-                /** @description Exact match */
-                version?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaginatedQuestionList"];
-                };
-            };
-        };
-    };
-    v1_surveys_questions_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Question"];
-                };
-            };
-        };
-    };
-    v1_surveys_questions_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este question. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Question"];
-                };
-            };
-        };
-    };
-    v1_surveys_questions_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este question. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Question"];
-                };
-            };
-        };
-    };
-    v1_surveys_questions_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este question. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    v1_surveys_questions_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este question. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedQuestionRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Question"];
-                };
-            };
-        };
-    };
-    v1_surveys_respond_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                token: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PublicSurvey"];
-                };
-            };
-        };
-    };
-    v1_surveys_respond_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                token: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PublicAnswersRequest"];
-            };
-        };
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    v1_surveys_sections_list: {
-        parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-                /** @description Sort by one of these fields; prefix with '-' for descending order. */
-                ordering?: "description" | "id" | "position" | "title" | "-description" | "-id" | "-position" | "-title";
-                /** @description Un término de búsqueda. */
-                search?: string;
-                /** @description Exact match */
-                version?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaginatedSectionList"];
-                };
-            };
-        };
-    };
-    v1_surveys_sections_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SectionRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Section"];
-                };
-            };
-        };
-    };
-    v1_surveys_sections_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este section. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Section"];
-                };
-            };
-        };
-    };
-    v1_surveys_sections_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este section. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SectionRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Section"];
-                };
-            };
-        };
-    };
-    v1_surveys_sections_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este section. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedSectionRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Section"];
-                };
-            };
-        };
-    };
-    v1_surveys_surveys_list: {
-        parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-                /** @description Sort by one of these fields; prefix with '-' for descending order. */
-                ordering?: "code" | "created_at" | "description" | "id" | "purpose" | "title" | "-code" | "-created_at" | "-description" | "-id" | "-purpose" | "-title";
-                /** @description Exact match */
-                process?: string;
-                /** @description Exact match */
-                responsible_unit?: string;
-                /** @description Un término de búsqueda. */
-                search?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaginatedSurveyList"];
-                };
-            };
-        };
-    };
-    v1_surveys_surveys_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SurveyRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Survey"];
-                };
-            };
-        };
-    };
-    v1_surveys_surveys_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Survey"];
-                };
-            };
-        };
-    };
-    v1_surveys_surveys_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SurveyRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Survey"];
-                };
-            };
-        };
-    };
-    v1_surveys_surveys_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedSurveyRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Survey"];
-                };
-            };
-        };
-    };
-    v1_surveys_surveys_new_version_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyVersion"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_list: {
-        parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-                /** @description Sort by one of these fields; prefix with '-' for descending order. */
-                ordering?: "anonymous" | "closed_at" | "closes_on" | "id" | "introduction" | "min_group_size" | "number" | "opens_on" | "privacy_notice" | "published_at" | "sampling_notes" | "status" | "survey_title" | "target_population" | "-anonymous" | "-closed_at" | "-closes_on" | "-id" | "-introduction" | "-min_group_size" | "-number" | "-opens_on" | "-privacy_notice" | "-published_at" | "-sampling_notes" | "-status" | "-survey_title" | "-target_population";
-                /** @description Un término de búsqueda. */
-                search?: string;
-                /** @description Exact match */
-                status?: string;
-                /** @description Exact match */
-                survey?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaginatedSurveyVersionList"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["SurveyVersionRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyVersion"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyVersion"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["SurveyVersionRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyVersion"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedSurveyVersionRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyVersion"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_close_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyVersion"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_compare_retrieve: {
-        parameters: {
-            query: {
-                other: number;
-            };
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyComparison"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_export_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "text/csv": string;
-                };
-            };
-        };
-    };
-    v1_surveys_versions_invite_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["InviteRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Created"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_problems_list: {
-        parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @example 123 */
-                        count: number;
-                        /**
-                         * Format: uri
-                         * @example http://api.example.org/accounts/?offset=400&limit=100
-                         */
-                        next?: string | null;
-                        /**
-                         * Format: uri
-                         * @example http://api.example.org/accounts/?offset=200&limit=100
-                         */
-                        previous?: string | null;
-                        results: string[];
-                    };
-                };
-            };
-        };
-    };
-    v1_surveys_versions_publish_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyVersion"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_results_retrieve: {
-        parameters: {
-            query?: {
-                group?: string;
-            };
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SurveyResults"];
-                };
-            };
-        };
-    };
-    v1_surveys_versions_send_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este survey version. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["SendRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Counts"];
                 };
             };
         };

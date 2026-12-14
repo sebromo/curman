@@ -19,7 +19,6 @@ from apps.identity.models import User
 from apps.indicators.tests.test_indicators import published_definition
 from apps.master_tables.tests.test_master_tables import _format
 from apps.organization.models import Committee, OrganizationalUnit, Person
-from apps.surveys.models import Survey
 from common.testing import link_account
 
 pytestmark = pytest.mark.django_db
@@ -160,9 +159,6 @@ def test_scenario_13_other_scope_sees_nothing(
     owner = make_user("owner", is_superuser=True)
     published_definition(faculty, owner)
     _format(faculty, owner)
-    Survey.objects.create(
-        code="sat", title="Satisfacción", responsible_unit=faculty, created_by=owner
-    )
     committee = Committee.objects.create(
         name="Comité", committee_type="self_evaluation", responsible_unit=faculty
     )
@@ -177,7 +173,6 @@ def test_scenario_13_other_scope_sees_nothing(
         for app, model in (
             ("indicators", "indicatordefinition"),
             ("master_tables", "mastertabledefinition"),
-            ("surveys", "survey"),
             ("governance", "meeting"),
             ("evidence", "evidenceitem"),
         )
@@ -187,7 +182,6 @@ def test_scenario_13_other_scope_sees_nothing(
     for path in (
         "/api/v1/indicators/definitions/",
         "/api/v1/master-tables/definitions/",
-        "/api/v1/surveys/surveys/",
         "/api/v1/governance/meetings/",
         "/api/v1/evidence/items/",
     ):

@@ -183,3 +183,75 @@ class MasterTableRow(models.Model):
     def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
         ensure_snapshot_draft(self.snapshot_id)
         return super().delete(*args, **kwargs)
+
+
+class TableView(models.Model):
+    """A saved way of processing a format's rows: filters, derived columns, grouping,
+    aggregates and sorting, run in PostgreSQL (see `analysis.py`). Charts, indicators and
+    reports read from views, so every number has one definition.
+
+    The view reads the tables of one format version across periods and units; each reader only
+    sees rows from tables in their own scope."""
+
+    definition = models.ForeignKey(
+        MasterTableDefinition, on_delete=models.PROTECT, related_name="views"
+    )
+    name = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    spec = models.JSONField(default=dict, blank=True)
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["definition", "name", "id"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class ChartKind(models.TextChoices):
+    BAR = "bar", _("Bars")
+    GROUPED_BAR = "grouped_bar", _("Grouped bars")
+    STACKED_BAR = "stacked_bar", _("Stacked bars")
+    LINE = "line", _("Line")
+    AREA = "area", _("Area")
+    DONUT = "donut", _("Donut")
+    PIE = "pie", _("Pie")
+    SCATTER = "scatter", _("Scatter")
+
+
+class TableChart(models.Model):
+    """A chart of a view's output: which column goes on the category axis, which numeric
+    columns are plotted and, optionally, which column splits the series. Drawn with Carbon
+    Charts in the browser; the numbers always come from the view."""
+
+    view = models.ForeignKey(TableView, on_delete=models.PROTECT, related_name="charts")
+    title = models.CharField(max_length=200)
+    kind = models.CharField(max_length=12, choices=ChartKind.choices, default=ChartKind.BAR)
+    category = models.CharField(
+        max_length=60, help_text=_("Output column on the category axis (or pie slices).")
+    )
+    values = models.JSONField(
+        default=list, help_text=_("Numeric output columns to plot; each is a series.")
+    )
+    series = models.CharField(
+        max_length=60,
+        blank=True,
+        help_text=_("Optional output column whose values split the data into series."),
+    )
+    position = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["view", "position", "id"]
+
+    def __str__(self) -> str:
+        return self.title

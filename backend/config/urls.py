@@ -24,5 +24,4 @@ urlpatterns = [
     path("api/v1/governance/", include("apps.governance.urls")),
     path("api/v1/master-tables/", include("apps.master_tables.urls")),
     path("api/v1/workspace/", include("apps.workspace.urls")),
-    path("api/v1/surveys/", include("apps.surveys.urls")),
 ]
