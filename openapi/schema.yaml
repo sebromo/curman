@@ -14504,998 +14504,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/Role'
           description: ''
-  /api/v1/surveys/questions/:
-    get:
-      operationId: v1_surveys_questions_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      - name: ordering
-        required: false
-        in: query
-        description: Sort by one of these fields; prefix with '-' for descending order.
-        schema:
-          type: string
-          enum:
-          - code
-          - help_text
-          - id
-          - kind
-          - max_length
-          - max_value
-          - min_value
-          - position
-          - required
-          - text
-          - -code
-          - -help_text
-          - -id
-          - -kind
-          - -max_length
-          - -max_value
-          - -min_value
-          - -position
-          - -required
-          - -text
-      - name: search
-        required: false
-        in: query
-        description: Un término de búsqueda.
-        schema:
-          type: string
-      - name: section
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      - name: version
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedQuestionList'
-          description: ''
-    post:
-      operationId: v1_surveys_questions_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/QuestionRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Question'
-          description: ''
-  /api/v1/surveys/questions/{id}/:
-    get:
-      operationId: v1_surveys_questions_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este question.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Question'
-          description: ''
-    put:
-      operationId: v1_surveys_questions_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este question.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/QuestionRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Question'
-          description: ''
-    patch:
-      operationId: v1_surveys_questions_partial_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este question.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedQuestionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Question'
-          description: ''
-    delete:
-      operationId: v1_surveys_questions_destroy
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este question.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '204':
-          description: No response body
-  /api/v1/surveys/respond/{token}/:
-    get:
-      operationId: v1_surveys_respond_retrieve
-      description: 'Public answering endpoint: the invitation token is the only credential.'
-      parameters:
-      - in: path
-        name: token
-        schema:
-          type: string
-        required: true
-      tags:
-      - v1
-      security:
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PublicSurvey'
-          description: ''
-    post:
-      operationId: v1_surveys_respond_create
-      description: 'Public answering endpoint: the invitation token is the only credential.'
-      parameters:
-      - in: path
-        name: token
-        schema:
-          type: string
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PublicAnswersRequest'
-        required: true
-      security:
-      - {}
-      responses:
-        '204':
-          description: No response body
-  /api/v1/surveys/sections/:
-    get:
-      operationId: v1_surveys_sections_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      - name: ordering
-        required: false
-        in: query
-        description: Sort by one of these fields; prefix with '-' for descending order.
-        schema:
-          type: string
-          enum:
-          - description
-          - id
-          - position
-          - title
-          - -description
-          - -id
-          - -position
-          - -title
-      - name: search
-        required: false
-        in: query
-        description: Un término de búsqueda.
-        schema:
-          type: string
-      - name: version
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedSectionList'
-          description: ''
-    post:
-      operationId: v1_surveys_sections_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SectionRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Section'
-          description: ''
-  /api/v1/surveys/sections/{id}/:
-    get:
-      operationId: v1_surveys_sections_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este section.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Section'
-          description: ''
-    put:
-      operationId: v1_surveys_sections_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este section.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SectionRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Section'
-          description: ''
-    patch:
-      operationId: v1_surveys_sections_partial_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este section.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedSectionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Section'
-          description: ''
-  /api/v1/surveys/surveys/:
-    get:
-      operationId: v1_surveys_surveys_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      - name: ordering
-        required: false
-        in: query
-        description: Sort by one of these fields; prefix with '-' for descending order.
-        schema:
-          type: string
-          enum:
-          - code
-          - created_at
-          - description
-          - id
-          - purpose
-          - title
-          - -code
-          - -created_at
-          - -description
-          - -id
-          - -purpose
-          - -title
-      - name: process
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      - name: responsible_unit
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      - name: search
-        required: false
-        in: query
-        description: Un término de búsqueda.
-        schema:
-          type: string
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedSurveyList'
-          description: ''
-    post:
-      operationId: v1_surveys_surveys_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SurveyRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Survey'
-          description: ''
-  /api/v1/surveys/surveys/{id}/:
-    get:
-      operationId: v1_surveys_surveys_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Survey'
-          description: ''
-    put:
-      operationId: v1_surveys_surveys_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SurveyRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Survey'
-          description: ''
-    patch:
-      operationId: v1_surveys_surveys_partial_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedSurveyRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Survey'
-          description: ''
-  /api/v1/surveys/surveys/{id}/new-version/:
-    post:
-      operationId: v1_surveys_surveys_new_version_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/:
-    get:
-      operationId: v1_surveys_versions_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      - name: ordering
-        required: false
-        in: query
-        description: Sort by one of these fields; prefix with '-' for descending order.
-        schema:
-          type: string
-          enum:
-          - anonymous
-          - closed_at
-          - closes_on
-          - id
-          - introduction
-          - min_group_size
-          - number
-          - opens_on
-          - privacy_notice
-          - published_at
-          - sampling_notes
-          - status
-          - survey_title
-          - target_population
-          - -anonymous
-          - -closed_at
-          - -closes_on
-          - -id
-          - -introduction
-          - -min_group_size
-          - -number
-          - -opens_on
-          - -privacy_notice
-          - -published_at
-          - -sampling_notes
-          - -status
-          - -survey_title
-          - -target_population
-      - name: search
-        required: false
-        in: query
-        description: Un término de búsqueda.
-        schema:
-          type: string
-      - name: status
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      - name: survey
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedSurveyVersionList'
-          description: ''
-    post:
-      operationId: v1_surveys_versions_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SurveyVersionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/{id}/:
-    get:
-      operationId: v1_surveys_versions_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-    put:
-      operationId: v1_surveys_versions_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SurveyVersionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-    patch:
-      operationId: v1_surveys_versions_partial_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedSurveyVersionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/{id}/close/:
-    post:
-      operationId: v1_surveys_versions_close_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/{id}/compare/:
-    get:
-      operationId: v1_surveys_versions_compare_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      - in: query
-        name: other
-        schema:
-          type: integer
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyComparison'
-          description: ''
-  /api/v1/surveys/versions/{id}/export/:
-    get:
-      operationId: v1_surveys_versions_export_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            text/csv:
-              schema:
-                type: string
-          description: ''
-  /api/v1/surveys/versions/{id}/invite/:
-    post:
-      operationId: v1_surveys_versions_invite_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/InviteRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Created'
-          description: ''
-  /api/v1/surveys/versions/{id}/problems/:
-    get:
-      operationId: v1_surveys_versions_problems_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                type: object
-                required:
-                - count
-                - results
-                properties:
-                  count:
-                    type: integer
-                    example: 123
-                  next:
-                    type: string
-                    nullable: true
-                    format: uri
-                    example: http://api.example.org/accounts/?offset=400&limit=100
-                  previous:
-                    type: string
-                    nullable: true
-                    format: uri
-                    example: http://api.example.org/accounts/?offset=200&limit=100
-                  results:
-                    type: array
-                    items:
-                      type: string
-          description: ''
-  /api/v1/surveys/versions/{id}/publish/:
-    post:
-      operationId: v1_surveys_versions_publish_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/{id}/results/:
-    get:
-      operationId: v1_surveys_versions_results_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: query
-        name: group
-        schema:
-          type: string
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyResults'
-          description: ''
-  /api/v1/surveys/versions/{id}/send/:
-    post:
-      operationId: v1_surveys_versions_send_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SendRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Counts'
-          description: ''
   /api/v1/users/:
     get:
       operationId: v1_users_list
@@ -15975,6 +14983,7 @@ components:
           readOnly: true
         code:
           type: string
+          title: Código
           maxLength: 20
         name:
           type: string
@@ -15982,18 +14991,21 @@ components:
           maxLength: 120
         kind:
           type: string
-          description: e.g. semestre, año, trimestre
+          title: Tipo
+          description: p. ej. semestre, año, trimestre
           maxLength: 40
         start_date:
           type: string
           format: date
+          title: Fecha de inicio
         end_date:
           type: string
           format: date
+          title: Fecha de fin
         is_current:
           type: boolean
           readOnly: true
-          title: Current
+          title: Actual
         is_active:
           type: boolean
       required:
@@ -16009,6 +15021,7 @@ components:
         code:
           type: string
           minLength: 1
+          title: Código
           maxLength: 20
         name:
           type: string
@@ -16017,14 +15030,17 @@ components:
           maxLength: 120
         kind:
           type: string
-          description: e.g. semestre, año, trimestre
+          title: Tipo
+          description: p. ej. semestre, año, trimestre
           maxLength: 40
         start_date:
           type: string
           format: date
+          title: Fecha de inicio
         end_date:
           type: string
           format: date
+          title: Fecha de fin
         is_active:
           type: boolean
       required:
@@ -16039,9 +15055,9 @@ components:
       - secondary_copy
       type: string
       description: |-
-        * `official_publisher` - Official publisher (issuing authority)
-        * `official_compilation` - Official legal compilation
-        * `secondary_copy` - Secondary copy (non-official)
+        * `official_publisher` - Publicación oficial (autoridad emisora)
+        * `official_compilation` - Compilación normativa oficial
+        * `secondary_copy` - Copia secundaria (no oficial)
     Account:
       type: object
       description: |-
@@ -16159,10 +15175,10 @@ components:
       - deactivated
       type: string
       description: |-
-        * `pending` - Pending
-        * `active` - Active
-        * `suspended` - Suspended
-        * `deactivated` - Deactivated
+        * `pending` - Pendiente
+        * `active` - Activo
+        * `suspended` - Suspendida
+        * `deactivated` - Desactivada
     Achievement:
       type: object
       properties:
@@ -16322,13 +15338,13 @@ components:
       - reassigned
       type: string
       description: |-
-        * `created` - Requested
-        * `submitted` - Response submitted
-        * `correction_requested` - Correction requested
-        * `accepted` - Accepted
-        * `rejected` - Rejected
-        * `cancelled` - Cancelled
-        * `reassigned` - Reassigned
+        * `created` - Solicitada
+        * `submitted` - Respuesta enviada
+        * `correction_requested` - Corrección solicitada
+        * `accepted` - Aceptada
+        * `rejected` - Rechazada
+        * `cancelled` - Cancelado
+        * `reassigned` - Reasignada
     ActionRequest:
       type: object
       properties:
@@ -16450,9 +15466,9 @@ components:
       - deliverable
       type: string
       description: |-
-        * `task` - Task
-        * `milestone` - Milestone
-        * `deliverable` - Deliverable
+        * `task` - Tarea
+        * `milestone` - Hito
+        * `deliverable` - Entregable
     ActivityStatusEnum:
       enum:
       - pending
@@ -16463,12 +15479,12 @@ components:
       - cancelled
       type: string
       description: |-
-        * `pending` - Pending
-        * `in_progress` - In progress
-        * `blocked` - Blocked
-        * `awaiting_review` - Awaiting review
-        * `done` - Done
-        * `cancelled` - Cancelled
+        * `pending` - Pendiente
+        * `in_progress` - En progreso
+        * `blocked` - Bloqueada
+        * `awaiting_review` - En espera de revisión
+        * `done` - Terminada
+        * `cancelled` - Cancelado
     ActivityStatusRequest:
       type: object
       properties:
@@ -16669,6 +15685,7 @@ components:
           readOnly: true
         code:
           type: string
+          title: Código
           maxLength: 80
           pattern: ^[-a-zA-Z0-9_]+$
         process_type:
@@ -16699,7 +15716,8 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Lower numbers win when several mandatory rules match.
+          description: Los números menores prevalecen cuando coinciden varias reglas
+            obligatorias.
         source_instrument:
           type: integer
         source_label:
@@ -16712,10 +15730,10 @@ components:
           allOf:
           - $ref: '#/components/schemas/BasisEnum'
           description: |-
-            Whether the rule restates the source text or interprets it.
+            Indica si la regla reproduce el texto de la fuente o lo interpreta.
 
-            * `text` - Direct reading of the source text
-            * `interpretation` - Institutional interpretation
+            * `text` - Lectura directa del texto de la fuente
+            * `interpretation` - Interpretación institucional
         notes:
           type: string
         notes_en:
@@ -16743,6 +15761,7 @@ components:
         code:
           type: string
           minLength: 1
+          title: Código
           maxLength: 80
           pattern: ^[-a-zA-Z0-9_]+$
         process_type:
@@ -16767,7 +15786,8 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Lower numbers win when several mandatory rules match.
+          description: Los números menores prevalecen cuando coinciden varias reglas
+            obligatorias.
         source_instrument:
           type: integer
         source_reference:
@@ -16777,10 +15797,10 @@ components:
           allOf:
           - $ref: '#/components/schemas/BasisEnum'
           description: |-
-            Whether the rule restates the source text or interprets it.
+            Indica si la regla reproduce el texto de la fuente o lo interpreta.
 
-            * `text` - Direct reading of the source text
-            * `interpretation` - Institutional interpretation
+            * `text` - Lectura directa del texto de la fuente
+            * `interpretation` - Interpretación institucional
         notes:
           type: string
         notes_en:
@@ -17055,10 +16075,10 @@ components:
       - withdrawn
       type: string
       description: |-
-        * `draft` - Draft
-        * `submitted` - Submitted
-        * `revision_requested` - Revision requested
-        * `withdrawn` - Withdrawn
+        * `draft` - Borrador
+        * `submitted` - Enviado
+        * `revision_requested` - Revisión solicitada
+        * `withdrawn` - Retirada
     AssessmentSummary:
       type: object
       properties:
@@ -17214,10 +16234,10 @@ components:
       - excused
       type: string
       description: |-
-        * `invited` - Invited
-        * `present` - Present
-        * `absent` - Absent
-        * `excused` - Excused
+        * `invited` - Invitado
+        * `present` - Presente
+        * `absent` - Ausente
+        * `excused` - Excusado
     AuditRecord:
       type: object
       properties:
@@ -17235,6 +16255,7 @@ components:
           maxLength: 150
         action:
           type: string
+          title: Acción
           maxLength: 80
         entity_type:
           type: string
@@ -17276,8 +16297,8 @@ components:
       - interpretation
       type: string
       description: |-
-        * `text` - Direct reading of the source text
-        * `interpretation` - Institutional interpretation
+        * `text` - Lectura directa del texto de la fuente
+        * `interpretation` - Interpretación institucional
     CloseDeliberationRequest:
       type: object
       properties:
@@ -17314,7 +16335,8 @@ components:
           type: boolean
         is_key:
           type: boolean
-          description: Key columns identify a row; their combination is unique.
+          description: Las columnas clave identifican una fila; su combinación es
+            única.
         choices: {}
         min_value:
           type: string
@@ -17358,7 +16380,8 @@ components:
           type: boolean
         is_key:
           type: boolean
-          description: Key columns identify a row; their combination is unique.
+          description: Las columnas clave identifican una fila; su combinación es
+            única.
         choices: {}
         min_value:
           type: string
@@ -17428,7 +16451,7 @@ components:
           type: integer
           readOnly: true
           nullable: true
-          description: The process activity created to follow up the commitment.
+          description: La actividad del proceso creada para hacer seguimiento al compromiso.
         is_overdue:
           type: boolean
           readOnly: true
@@ -17471,10 +16494,10 @@ components:
       - cancelled
       type: string
       description: |-
-        * `open` - Open
-        * `in_progress` - In progress
-        * `done` - Done
-        * `cancelled` - Cancelled
+        * `open` - Abierta
+        * `in_progress` - En progreso
+        * `done` - Terminada
+        * `cancelled` - Cancelado
     CommitmentStatusRequest:
       type: object
       properties:
@@ -17586,10 +16609,10 @@ components:
       - advisor
       type: string
       description: |-
-        * `member` - Member
-        * `chair` - Chair / coordinator
-        * `secretary` - Secretary
-        * `advisor` - Advisor
+        * `member` - Miembro
+        * `chair` - Presidencia / coordinación
+        * `secretary` - Secretaría
+        * `advisor` - Asesor
     CommitteeRequest:
       type: object
       properties:
@@ -17633,54 +16656,15 @@ components:
       - other
       type: string
       description: |-
-        * `academic` - Academic committee
-        * `curriculum` - Curriculum committee
-        * `self_evaluation` - Self-evaluation committee
-        * `accreditation` - Accreditation committee
-        * `quality` - Quality-assurance group
-        * `academic_support` - Academic support group
-        * `working_group` - Working group
-        * `special_commission` - Special commission
-        * `other` - Other
-    ComparedQuestion:
-      type: object
-      properties:
-        code:
-          type: string
-        comparable:
-          type: boolean
-        reason:
-          type: string
-        a:
-          allOf:
-          - $ref: '#/components/schemas/ResultQuestion'
-          nullable: true
-        b:
-          allOf:
-          - $ref: '#/components/schemas/ResultQuestion'
-          nullable: true
-      required:
-      - a
-      - b
-      - code
-      - comparable
-      - reason
-    ComparedVersion:
-      type: object
-      properties:
-        version:
-          type: integer
-        version_label:
-          type: string
-        responses:
-          type: integer
-        suppressed:
-          type: boolean
-      required:
-      - responses
-      - suppressed
-      - version
-      - version_label
+        * `academic` - Comité académico
+        * `curriculum` - Comité de currículo
+        * `self_evaluation` - Comité de autoevaluación
+        * `accreditation` - Comité de acreditación
+        * `quality` - Grupo de aseguramiento de la calidad
+        * `academic_support` - Grupo de apoyo académico
+        * `working_group` - Grupo de trabajo
+        * `special_commission` - Comisión especial
+        * `other` - Otro
     ComparisonRow:
       type: object
       properties:
@@ -17722,9 +16706,9 @@ components:
       - confidential
       type: string
       description: |-
-        * `internal` - Internal
-        * `restricted` - Restricted
-        * `confidential` - Confidential
+        * `internal` - Interna
+        * `restricted` - Restringida
+        * `confidential` - Confidencial
     ConsensusKindEnum:
       enum:
       - unanimous
@@ -17733,10 +16717,10 @@ components:
       - no_agreement
       type: string
       description: |-
-        * `unanimous` - Unanimous
-        * `consensus` - Consensus
-        * `majority` - Majority (with dissent recorded)
-        * `no_agreement` - No agreement (escalated)
+        * `unanimous` - Unanimidad
+        * `consensus` - Consenso
+        * `majority` - Mayoría (con disenso registrado)
+        * `no_agreement` - Sin acuerdo (escalado)
     Context:
       type: object
       properties:
@@ -17798,16 +16782,6 @@ components:
           type: integer
       required:
       - count
-    Counts:
-      type: object
-      properties:
-        sent:
-          type: integer
-        failed:
-          type: integer
-      required:
-      - failed
-      - sent
     Course:
       type: object
       properties:
@@ -17940,13 +16914,6 @@ components:
       - mappings
       - raas
       - raps
-    Created:
-      type: object
-      properties:
-        created:
-          type: integer
-      required:
-      - created
     CreatedId:
       type: object
       properties:
@@ -18033,25 +17000,25 @@ components:
       - superseded
       type: string
       description: |-
-        * `draft` - Draft
-        * `published` - Published
-        * `superseded` - Superseded
+        * `draft` - Borrador
+        * `published` - Publicado
+        * `superseded` - Sustituido
     DataValidationDecisionEnum:
       enum:
       - validated
       - rejected
       type: string
       description: |-
-        * `validated` - Validated
-        * `rejected` - Rejected (needs correction)
+        * `validated` - Validado
+        * `rejected` - Rechazado (requiere corrección)
     DateBasisEnum:
       enum:
       - filing_date
       - process_start_date
       type: string
       description: |-
-        * `filing_date` - Filing date
-        * `process_start_date` - Process start date
+        * `filing_date` - Fecha de radicación
+        * `process_start_date` - Fecha de inicio del proceso
     Decision:
       type: object
       properties:
@@ -18187,7 +17154,8 @@ components:
           type: string
         source_reference:
           type: string
-          description: Regulatory or institutional source of the format (pending validation).
+          description: Fuente normativa o institucional del formato (pendiente de
+            validación).
         data_sources:
           type: string
         responsible_unit:
@@ -18240,7 +17208,8 @@ components:
           type: string
         source_reference:
           type: string
-          description: Regulatory or institutional source of the format (pending validation).
+          description: Fuente normativa o institucional del formato (pendiente de
+            validación).
         data_sources:
           type: string
         responsible_unit:
@@ -18353,11 +17322,11 @@ components:
       - dissent
       type: string
       description: |-
-        * `observation` - Observation
-        * `objection` - Objection / disagreement
-        * `evidence_request` - Request for additional evidence
-        * `proposal` - Proposed resolution
-        * `dissent` - Dissenting opinion
+        * `observation` - Observación
+        * `objection` - Objeción / desacuerdo
+        * `evidence_request` - Solicitud de evidencia adicional
+        * `proposal` - Propuesta de decisión
+        * `dissent` - Opinión disidente
     DeliberationEntryRequest:
       type: object
       properties:
@@ -18429,11 +17398,11 @@ components:
       - rejected
       type: string
       description: |-
-        * `not_applicable` - No deliverable
-        * `pending` - Pending
-        * `submitted` - Submitted
-        * `accepted` - Accepted
-        * `rejected` - Rejected
+        * `not_applicable` - Sin entregable
+        * `pending` - Pendiente
+        * `submitted` - Enviado
+        * `accepted` - Aceptada
+        * `rejected` - Rechazada
     Deliverables:
       type: object
       properties:
@@ -18457,10 +17426,10 @@ components:
       - manual
       type: string
       description: |-
-        * `sent` - Sent
-        * `failed` - Delivery failed
-        * `not_configured` - E-mail delivery not configured
-        * `manual` - Delivered by the operator
+        * `sent` - Enviado
+        * `failed` - El envío falló
+        * `not_configured` - Correo electrónico no configurado
+        * `manual` - Entregado por el operador
     DocumentTypeEnum:
       enum:
       - law
@@ -18472,13 +17441,13 @@ components:
       - other
       type: string
       description: |-
-        * `law` - Law
-        * `decree` - Decree
-        * `resolution` - Resolution
-        * `agreement` - Agreement
+        * `law` - Ley
+        * `decree` - Decreto
+        * `resolution` - Resolución
+        * `agreement` - Acuerdo
         * `circular` - Circular
-        * `guideline` - Guideline
-        * `other` - Other
+        * `guideline` - Lineamiento
+        * `other` - Otro
     DocumentVerificationRequest:
       type: object
       properties:
@@ -18494,9 +17463,9 @@ components:
       - other
       type: string
       description: |-
-        * `cna` - CNA - High-quality accreditation
-        * `men` - MEN - Qualified registration
-        * `other` - Other
+        * `cna` - CNA - Acreditación de alta calidad
+        * `men` - MEN - Registro calificado
+        * `other` - Otro
     DraftRequest:
       type: object
       properties:
@@ -18512,8 +17481,8 @@ components:
       - optional
       type: string
       description: |-
-        * `mandatory` - Mandatory
-        * `optional` - Optional (institution may choose)
+        * `mandatory` - Obligatoria
+        * `optional` - Opcional (la institución puede elegir)
     EffectivenessEvaluation:
       type: object
       properties:
@@ -18600,8 +17569,8 @@ components:
       - approved
       type: string
       description: |-
-        * `draft` - Draft
-        * `approved` - Approved
+        * `draft` - Borrador
+        * `approved` - Aprobado
     EffectivenessJudgmentEnum:
       enum:
       - not_evaluated
@@ -18611,11 +17580,11 @@ components:
       - inconclusive
       type: string
       description: |-
-        * `not_evaluated` - Not evaluated
-        * `effective` - Effective
-        * `partially_effective` - Partially effective
-        * `not_effective` - Not effective
-        * `inconclusive` - Inconclusive
+        * `not_evaluated` - Sin evaluar
+        * `effective` - Eficaz
+        * `partially_effective` - Parcialmente eficaz
+        * `not_effective` - No eficaz
+        * `inconclusive` - No concluyente
     EffectivenessSummary:
       type: object
       properties:
@@ -18644,10 +17613,10 @@ components:
       - failed
       type: string
       description: |-
-        * `not_requested` - Not requested
-        * `pending` - Pending
-        * `sent` - Sent
-        * `failed` - Failed
+        * `not_requested` - No solicitado
+        * `pending` - Pendiente
+        * `sent` - Enviado
+        * `failed` - Fallido
     Evaluation:
       type: object
       properties:
@@ -18812,8 +17781,8 @@ components:
       - published
       type: string
       description: |-
-        * `draft` - Draft
-        * `published` - Published
+        * `draft` - Borrador
+        * `published` - Publicado
     EvaluationRequest:
       type: object
       properties:
@@ -19012,8 +17981,8 @@ components:
           maxLength: 300
         reuse_justification:
           type: string
-          description: Why evidence outside its validity period, or already used elsewhere,
-            still applies.
+          description: Por qué la evidencia fuera de su vigencia, o ya usada en otro
+            lugar, sigue siendo pertinente.
         linked_by:
           type: integer
           readOnly: true
@@ -19048,8 +18017,8 @@ components:
           maxLength: 300
         reuse_justification:
           type: string
-          description: Why evidence outside its validity period, or already used elsewhere,
-            still applies.
+          description: Por qué la evidencia fuera de su vigencia, o ya usada en otro
+            lugar, sigue siendo pertinente.
       required:
       - target_id
       - target_type
@@ -19223,12 +18192,12 @@ components:
       - cancelled
       type: string
       description: |-
-        * `open` - Requested
-        * `submitted` - Submitted for review
-        * `correction_requested` - Correction requested
-        * `accepted` - Accepted
-        * `rejected` - Rejected
-        * `cancelled` - Cancelled
+        * `open` - Solicitada
+        * `submitted` - Enviado a revisión
+        * `correction_requested` - Corrección solicitada
+        * `accepted` - Aceptada
+        * `rejected` - Rechazada
+        * `cancelled` - Cancelado
     EvidenceReview:
       type: object
       properties:
@@ -19261,9 +18230,9 @@ components:
       - rejected
       type: string
       description: |-
-        * `unverified` - Unverified
-        * `verified` - Verified
-        * `rejected` - Rejected
+        * `unverified` - Sin verificar
+        * `verified` - Verificada
+        * `rejected` - Rechazada
     EvidenceVersion:
       type: object
       properties:
@@ -19415,6 +18384,7 @@ components:
           readOnly: true
         provider:
           type: string
+          title: Proveedor
           maxLength: 40
         status:
           $ref: '#/components/schemas/ExternalIdentityStatusEnum'
@@ -19440,8 +18410,8 @@ components:
       - revoked
       type: string
       description: |-
-        * `active` - Active
-        * `revoked` - Revoked
+        * `active` - Activo
+        * `revoked` - Revocada
     Finding:
       type: object
       properties:
@@ -19492,10 +18462,10 @@ components:
       - observation
       type: string
       description: |-
-        * `strength` - Strength
-        * `weakness` - Weakness / improvement opportunity
-        * `recommendation` - External recommendation
-        * `observation` - Observation
+        * `strength` - Fortaleza
+        * `weakness` - Debilidad / oportunidad de mejora
+        * `recommendation` - Recomendación externa
+        * `observation` - Observación
     FindingRequest:
       type: object
       properties:
@@ -19523,10 +18493,10 @@ components:
       - replace
       type: string
       description: |-
-        * `continue` - Continue
-        * `modify` - Modify
+        * `continue` - Continuar
+        * `modify` - Modificar
         * `close` - Cerrar
-        * `replace` - Replace with a new action
+        * `replace` - Reemplazar por una nueva acción
     FormatEnum:
       enum:
       - csv
@@ -19580,7 +18550,7 @@ components:
           readOnly: true
         source_reference:
           type: string
-          description: Article, annex, page or section of the source.
+          description: Artículo, anexo, página o sección de la fuente.
           maxLength: 200
         verification_status:
           allOf:
@@ -19629,7 +18599,7 @@ components:
           nullable: true
         source_reference:
           type: string
-          description: Article, annex, page or section of the source.
+          description: Artículo, anexo, página o sección de la fuente.
           maxLength: 200
       required:
       - code
@@ -19656,7 +18626,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Depth in the hierarchy; 0 is the top level.
+          description: Profundidad en la jerarquía; 0 es el nivel superior.
       required:
       - code
       - id
@@ -19681,7 +18651,7 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Depth in the hierarchy; 0 is the top level.
+          description: Profundidad en la jerarquía; 0 es el nivel superior.
       required:
       - code
       - level
@@ -19734,15 +18704,17 @@ components:
           readOnly: true
         label:
           type: string
-          title: Version label
+          title: Etiqueta de la versión
           maxLength: 60
         description:
           type: string
+          title: Descripción
         description_en:
           type: string
-          title: English translation of the description
+          title: Traducción al inglés de la descripción
         transitional_provisions:
           type: string
+          title: Disposiciones transitorias
         instruments:
           type: array
           items:
@@ -19755,14 +18727,17 @@ components:
           allOf:
           - $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
           readOnly: true
+          title: Estado de verificación
         effective_from:
           type: string
           format: date
           nullable: true
+          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
+          title: Vigente hasta
         supersedes:
           type: integer
           nullable: true
@@ -19809,15 +18784,17 @@ components:
         label:
           type: string
           minLength: 1
-          title: Version label
+          title: Etiqueta de la versión
           maxLength: 60
         description:
           type: string
+          title: Descripción
         description_en:
           type: string
-          title: English translation of the description
+          title: Traducción al inglés de la descripción
         transitional_provisions:
           type: string
+          title: Disposiciones transitorias
         instruments:
           type: array
           items:
@@ -19826,10 +18803,12 @@ components:
           type: string
           format: date
           nullable: true
+          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
+          title: Vigente hasta
         supersedes:
           type: integer
           nullable: true
@@ -19844,10 +18823,10 @@ components:
       - superseded
       type: string
       description: |-
-        * `draft` - Draft
-        * `in_review` - In review
-        * `published` - Published
-        * `superseded` - Superseded
+        * `draft` - Borrador
+        * `in_review` - En revisión
+        * `published` - Publicado
+        * `superseded` - Sustituido
     HealthStatus:
       type: object
       properties:
@@ -20019,8 +18998,8 @@ components:
       - unchanged
       type: string
       description: |-
-        * `applied` - Applied
-        * `unchanged` - No changes (already imported)
+        * `applied` - Aplicada
+        * `unchanged` - Sin cambios (ya importado)
     ImportLineError:
       type: object
       properties:
@@ -20126,11 +19105,11 @@ components:
       - cancelled
       type: string
       description: |-
-        * `pending` - Pending
-        * `in_progress` - In progress
-        * `completed` - Completed, awaiting verification
-        * `verified` - Verified
-        * `cancelled` - Cancelled
+        * `pending` - Pendiente
+        * `in_progress` - En progreso
+        * `completed` - Completada, pendiente de verificación
+        * `verified` - Verificada
+        * `cancelled` - Cancelado
     ImprovementPlanRequestRequest:
       type: object
       properties:
@@ -20162,10 +19141,10 @@ components:
       - cancelled
       type: string
       description: |-
-        * `draft` - Draft
-        * `active` - Active
-        * `closed` - Closed
-        * `cancelled` - Cancelled
+        * `draft` - Borrador
+        * `active` - Activo
+        * `closed` - Cerrado
+        * `cancelled` - Cancelado
     IndicatorDefinition:
       type: object
       properties:
@@ -20234,13 +19213,13 @@ components:
           type: string
         disaggregation:
           type: string
-          description: Dimensions the data can be broken down by.
+          description: Dimensiones por las que se pueden desagregar los datos.
           maxLength: 300
         framework_nodes:
           type: array
           items:
             type: integer
-          description: Factors, characteristics or aspects the indicator informs.
+          description: Factores, características o aspectos que el indicador informa.
         responsible_person:
           type: integer
           nullable: true
@@ -20383,13 +19362,13 @@ components:
           type: string
         disaggregation:
           type: string
-          description: Dimensions the data can be broken down by.
+          description: Dimensiones por las que se pueden desagregar los datos.
           maxLength: 300
         framework_nodes:
           type: array
           items:
             type: integer
-          description: Factors, characteristics or aspects the indicator informs.
+          description: Factores, características o aspectos que el indicador informa.
         responsible_person:
           type: integer
           nullable: true
@@ -20422,9 +19401,9 @@ components:
       - retired
       type: string
       description: |-
-        * `draft` - Draft
-        * `published` - Published
-        * `retired` - Retired
+        * `draft` - Borrador
+        * `published` - Publicado
+        * `retired` - Retirado
     IndicatorDirectionEnum:
       enum:
       - higher
@@ -20433,10 +19412,10 @@ components:
       - none
       type: string
       description: |-
-        * `higher` - Higher is better
-        * `lower` - Lower is better
-        * `range` - Within a target range
-        * `none` - Not applicable
+        * `higher` - Mayor es mejor
+        * `lower` - Menor es mejor
+        * `range` - Dentro de un rango meta
+        * `none` - No aplica
     IndicatorFrequencyEnum:
       enum:
       - monthly
@@ -20447,12 +19426,12 @@ components:
       - other
       type: string
       description: |-
-        * `monthly` - Monthly
-        * `quarterly` - Quarterly
-        * `semester` - Semester
-        * `annual` - Annual
-        * `event_based` - Event-based
-        * `other` - Other
+        * `monthly` - Mensual
+        * `quarterly` - Trimestral
+        * `semester` - Semestral
+        * `annual` - Anual
+        * `event_based` - Por evento
+        * `other` - Otro
     IndicatorImportStatusEnum:
       enum:
       - preview
@@ -20460,9 +19439,9 @@ components:
       - discarded
       type: string
       description: |-
-        * `preview` - Preview
-        * `applied` - Applied
-        * `discarded` - Discarded
+        * `preview` - Vista previa
+        * `applied` - Aplicada
+        * `discarded` - Descartada
     IndicatorMeasurementTypeEnum:
       enum:
       - count
@@ -20474,13 +19453,13 @@ components:
       - qualitative
       type: string
       description: |-
-        * `count` - Count
-        * `percentage` - Percentage
-        * `rate` - Rate
-        * `average` - Average
-        * `ratio` - Ratio
-        * `currency` - Currency
-        * `qualitative` - Qualitative
+        * `count` - Conteo
+        * `percentage` - Porcentaje
+        * `rate` - Tasa
+        * `average` - Promedio
+        * `ratio` - Razón
+        * `currency` - Moneda
+        * `qualitative` - Cualitativo
     IndicatorObservation:
       type: object
       properties:
@@ -20695,23 +19674,28 @@ components:
           maxLength: 300
         short_name:
           type: string
+          title: Nombre corto
           maxLength: 60
         legal_character:
           type: string
-          title: Institutional character
-          description: As stated in the official record, e.g. 'Institución Universitaria'.
+          title: Carácter institucional
+          description: Tal como figura en el registro oficial, p. ej. 'Institución
+            Universitaria'.
           maxLength: 120
         snies_code:
           type: string
+          title: Código SNIES
           maxLength: 20
         tax_id:
           type: string
-          title: Tax identification (NIT)
+          title: Identificación tributaria (NIT)
           maxLength: 30
         city:
           type: string
+          title: Ciudad
           maxLength: 120
         website:
+          title: Sitio web
           oneOf:
           - type: string
             format: uri
@@ -20720,9 +19704,11 @@ components:
             maxLength: 0
         primary_color:
           type: string
+          title: Color primario
           maxLength: 7
         secondary_color:
           type: string
+          title: Color secundario
           maxLength: 7
         has_logo:
           type: boolean
@@ -20745,23 +19731,28 @@ components:
           maxLength: 300
         short_name:
           type: string
+          title: Nombre corto
           maxLength: 60
         legal_character:
           type: string
-          title: Institutional character
-          description: As stated in the official record, e.g. 'Institución Universitaria'.
+          title: Carácter institucional
+          description: Tal como figura en el registro oficial, p. ej. 'Institución
+            Universitaria'.
           maxLength: 120
         snies_code:
           type: string
+          title: Código SNIES
           maxLength: 20
         tax_id:
           type: string
-          title: Tax identification (NIT)
+          title: Identificación tributaria (NIT)
           maxLength: 30
         city:
           type: string
+          title: Ciudad
           maxLength: 120
         website:
+          title: Sitio web
           oneOf:
           - type: string
             format: uri
@@ -20771,10 +19762,12 @@ components:
         primary_color:
           type: string
           minLength: 1
+          title: Color primario
           maxLength: 7
         secondary_color:
           type: string
           minLength: 1
+          title: Color secundario
           maxLength: 7
       required:
       - name
@@ -20803,24 +19796,28 @@ components:
           allOf:
           - $ref: '#/components/schemas/AccessKindEnum'
           readOnly: true
-          title: Obtained from
+          title: Obtenida de
         is_official_copy:
           type: boolean
           readOnly: true
         publisher:
           type: string
           readOnly: true
+          title: Editor
         source_url:
           type: string
           format: uri
           readOnly: true
+          title: URL de origen
         accessed_on:
           type: string
           format: date
           readOnly: true
+          title: Consultada el
         notes:
           type: string
           readOnly: true
+          title: Notas
         uploaded_by:
           type: integer
           readOnly: true
@@ -20987,23 +19984,6 @@ components:
       required:
       - access_kind
       - url
-    InviteRequest:
-      type: object
-      properties:
-        persons:
-          type: array
-          items:
-            type: integer
-        emails:
-          type: array
-          items:
-            type: string
-            format: email
-            minLength: 1
-        group:
-          type: string
-          default: ''
-          maxLength: 100
     JudgmentStatusEnum:
       enum:
       - draft
@@ -21012,10 +19992,10 @@ components:
       - superseded
       type: string
       description: |-
-        * `draft` - Draft
-        * `in_review` - In review
-        * `approved` - Approved
-        * `superseded` - Superseded by a correction
+        * `draft` - Borrador
+        * `in_review` - En revisión
+        * `approved` - Aprobado
+        * `superseded` - Reemplazado por una corrección
     LanguageRequest:
       type: object
       properties:
@@ -21031,10 +20011,10 @@ components:
       - repealed
       type: string
       description: |-
-        * `unverified` - Unverified
-        * `in_force` - In force
-        * `superseded` - Superseded
-        * `repealed` - Repealed
+        * `unverified` - Sin verificar
+        * `in_force` - Vigente
+        * `superseded` - Sustituido
+        * `repealed` - Derogado
     Level:
       type: object
       properties:
@@ -21083,12 +20063,12 @@ components:
       - doctorate
       type: string
       description: |-
-        * `technical` - Technical
-        * `technological` - Technological
-        * `undergraduate` - Undergraduate
-        * `specialization` - Specialization
-        * `masters` - Master's
-        * `doctorate` - Doctorate
+        * `technical` - Técnico profesional
+        * `technological` - Tecnológico
+        * `undergraduate` - Universitario (pregrado)
+        * `specialization` - Especialización
+        * `masters` - Maestría
+        * `doctorate` - Doctorado
     LevelRequest:
       type: object
       properties:
@@ -21194,9 +20174,9 @@ components:
         * `text` - Texto
         * `integer` - Entero
         * `decimal` - Decimal
-        * `date` - Date
-        * `boolean` - Yes/No
-        * `choice` - Choice
+        * `date` - Fecha
+        * `boolean` - Sí/No
+        * `choice` - Lista de opciones
     MasterTableReviewRequest:
       type: object
       properties:
@@ -21214,9 +20194,9 @@ components:
       - approved
       type: string
       description: |-
-        * `draft` - Draft
-        * `submitted` - Submitted for review
-        * `approved` - Approved
+        * `draft` - Borrador
+        * `submitted` - Enviado a revisión
+        * `approved` - Aprobado
     Measurement:
       type: object
       properties:
@@ -21374,9 +20354,9 @@ components:
       - recommendation
       type: string
       description: |-
-        * `decision` - Decision
-        * `agreement` - Agreement
-        * `recommendation` - Recommendation
+        * `decision` - Decisión
+        * `agreement` - Acuerdo
+        * `recommendation` - Recomendación
     MeetingRequest:
       type: object
       properties:
@@ -21410,9 +20390,9 @@ components:
       - cancelled
       type: string
       description: |-
-        * `scheduled` - Scheduled
-        * `held` - Held
-        * `cancelled` - Cancelled
+        * `scheduled` - Programada
+        * `held` - Realizada
+        * `cancelled` - Cancelado
     MeetingStatusRequest:
       type: object
       properties:
@@ -21445,9 +20425,9 @@ components:
       - approved
       type: string
       description: |-
-        * `none` - Not started
-        * `draft` - Draft
-        * `approved` - Approved
+        * `none` - Sin iniciar
+        * `draft` - Borrador
+        * `approved` - Aprobado
     MissingPolicyEnum:
       enum:
       - ignore
@@ -21455,9 +20435,9 @@ components:
       - error
       type: string
       description: |-
-        * `ignore` - Ignore missing scores and redistribute weights
-        * `zero` - Treat missing scores as the scale minimum
-        * `error` - Reject calculation when scores are missing
+        * `ignore` - Ignorar puntajes faltantes y redistribuir los pesos
+        * `zero` - Tratar los puntajes faltantes como el mínimo de la escala
+        * `error` - Rechazar el cálculo si faltan puntajes
     ModalityEnum:
       enum:
       - on_site
@@ -21466,10 +20446,10 @@ components:
       - distance
       type: string
       description: |-
-        * `on_site` - On-site
+        * `on_site` - Presencial
         * `virtual` - Virtual
-        * `blended` - Blended
-        * `distance` - Distance
+        * `blended` - Híbrida
+        * `distance` - A distancia
     Module:
       type: object
       properties:
@@ -21515,9 +20495,9 @@ components:
       - correction
       type: string
       description: |-
-        * `activation` - Activation
-        * `approval` - Approval
-        * `correction` - Authorized correction
+        * `activation` - Activación
+        * `approval` - Aprobación
+        * `correction` - Corrección autorizada
     NewVersionRequest:
       type: object
       properties:
@@ -21551,7 +20531,7 @@ components:
         link:
           type: string
           readOnly: true
-          description: Application path.
+          description: Ruta en la aplicación.
         entity_type:
           type: string
           readOnly: true
@@ -21594,20 +20574,18 @@ components:
       - meeting
       - improvement
       - process
-      - survey
       type: string
       description: |-
-        * `assignment` - Assignment
-        * `deadline` - Upcoming deadline
-        * `overdue` - Overdue work
-        * `evidence_request` - Evidence request
-        * `review_request` - Review request
-        * `approval_request` - Approval request
-        * `deliberation` - Deliberation invitation
-        * `meeting` - Meeting
-        * `improvement` - Improvement follow-up
-        * `process` - Process transition
-        * `survey` - Survey
+        * `assignment` - Asignación
+        * `deadline` - Vencimiento próximo
+        * `overdue` - Trabajo vencido
+        * `evidence_request` - Solicitud de evidencia
+        * `review_request` - Solicitud de revisión
+        * `approval_request` - Solicitud de aprobación
+        * `deliberation` - Invitación a deliberación
+        * `meeting` - Reunión
+        * `improvement` - Seguimiento de mejoramiento
+        * `process` - Cambio de etapa del proceso
     OIDCProvider:
       type: object
       properties:
@@ -21745,10 +20723,10 @@ components:
       - qualitative
       type: string
       description: |-
-        * `increase` - Increase
-        * `decrease` - Decrease
-        * `maintain` - Maintain
-        * `qualitative` - Qualitative change
+        * `increase` - Aumentar
+        * `decrease` - Disminuir
+        * `maintain` - Mantener
+        * `qualitative` - Cambio cualitativo
     ObjectiveRequest:
       type: object
       properties:
@@ -21876,56 +20854,8 @@ components:
       - closed
       type: string
       description: |-
-        * `open` - Open
-        * `closed` - Closed
-    Option:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        value:
-          type: string
-          maxLength: 60
-        label:
-          type: string
-          maxLength: 300
-        numeric_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
-          nullable: true
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-      required:
-      - id
-      - label
-      - value
-    OptionRequest:
-      type: object
-      properties:
-        value:
-          type: string
-          minLength: 1
-          maxLength: 60
-        label:
-          type: string
-          minLength: 1
-          maxLength: 300
-        numeric_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
-          nullable: true
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-      required:
-      - label
-      - value
+        * `open` - Abierta
+        * `closed` - Cerrado
     OrganizationalUnit:
       type: object
       properties:
@@ -22013,13 +20943,13 @@ components:
       - other
       type: string
       description: |-
-        * `self_evaluation` - Self-evaluation
-        * `accreditation` - High-quality accreditation
-        * `qualified_registration` - Qualified registration
-        * `curricular` - Curricular surveillance
-        * `learning_outcomes` - RAP/RAA evaluation
-        * `indicator` - Institutional indicator
-        * `other` - Other
+        * `self_evaluation` - Autoevaluación
+        * `accreditation` - Acreditación de alta calidad
+        * `qualified_registration` - Registro calificado
+        * `curricular` - Vigilancia curricular
+        * `learning_outcomes` - Evaluación de RAP/RAA
+        * `indicator` - Indicador institucional
+        * `other` - Otro
     Outcome:
       type: object
       properties:
@@ -22047,8 +20977,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Expected achievement on the same scale as assessment results;
-            set by the program.
+          description: Logro esperado en la misma escala de los resultados de valoración;
+            lo define el programa.
       required:
       - code
       - curriculum_version
@@ -22061,8 +20991,8 @@ components:
       - raa
       type: string
       description: |-
-        * `rap` - Program learning outcome (RAP)
-        * `raa` - Course learning outcome (RAA)
+        * `rap` - Resultado de aprendizaje del programa (RAP)
+        * `raa` - Resultado de aprendizaje de la asignatura (RAA)
     OutcomeRequest:
       type: object
       properties:
@@ -22089,8 +21019,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Expected achievement on the same scale as assessment results;
-            set by the program.
+          description: Logro esperado en la misma escala de los resultados de valoración;
+            lo define el programa.
       required:
       - code
       - curriculum_version
@@ -23407,29 +22337,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/QualityProcessRelation'
-    PaginatedQuestionList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Question'
     PaginatedRegulatoryFrameworkList:
       type: object
       required:
@@ -23683,29 +22590,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Score'
-    PaginatedSectionList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Section'
     PaginatedSnapshotList:
       type: object
       required:
@@ -23729,52 +22613,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Snapshot'
-    PaginatedSurveyList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Survey'
-    PaginatedSurveyVersionList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/SurveyVersion'
     PaginatedTableChartList:
       type: object
       required:
@@ -24000,12 +22838,12 @@ components:
       - external_peer
       type: string
       description: |-
-        * `coordinator` - Coordinator
-        * `member` - Committee member
-        * `evaluator` - Evaluator
-        * `reviewer` - Reviewer
-        * `informant` - Informant (students, graduates, employers…)
-        * `external_peer` - External peer
+        * `coordinator` - Coordinación
+        * `member` - Integrante del comité
+        * `evaluator` - Evaluador
+        * `reviewer` - Revisor
+        * `informant` - Informante (estudiantes, egresados, empleadores…)
+        * `external_peer` - Par externo
     PasswordChangeRequest:
       type: object
       properties:
@@ -24093,6 +22931,7 @@ components:
         code:
           type: string
           minLength: 1
+          title: Código
           maxLength: 20
         name:
           type: string
@@ -24101,14 +22940,17 @@ components:
           maxLength: 120
         kind:
           type: string
-          description: e.g. semestre, año, trimestre
+          title: Tipo
+          description: p. ej. semestre, año, trimestre
           maxLength: 40
         start_date:
           type: string
           format: date
+          title: Fecha de inicio
         end_date:
           type: string
           format: date
+          title: Fecha de fin
         is_active:
           type: boolean
     PatchedActionRequest:
@@ -24160,6 +23002,7 @@ components:
         code:
           type: string
           minLength: 1
+          title: Código
           maxLength: 80
           pattern: ^[-a-zA-Z0-9_]+$
         process_type:
@@ -24184,7 +23027,8 @@ components:
           type: integer
           maximum: 32767
           minimum: 0
-          description: Lower numbers win when several mandatory rules match.
+          description: Los números menores prevalecen cuando coinciden varias reglas
+            obligatorias.
         source_instrument:
           type: integer
         source_reference:
@@ -24194,10 +23038,10 @@ components:
           allOf:
           - $ref: '#/components/schemas/BasisEnum'
           description: |-
-            Whether the rule restates the source text or interprets it.
+            Indica si la regla reproduce el texto de la fuente o lo interpreta.
 
-            * `text` - Direct reading of the source text
-            * `interpretation` - Institutional interpretation
+            * `text` - Lectura directa del texto de la fuente
+            * `interpretation` - Interpretación institucional
         notes:
           type: string
         notes_en:
@@ -24274,7 +23118,8 @@ components:
           type: boolean
         is_key:
           type: boolean
-          description: Key columns identify a row; their combination is unique.
+          description: Las columnas clave identifican una fila; su combinación es
+            única.
         choices: {}
         min_value:
           type: string
@@ -24417,7 +23262,8 @@ components:
           type: string
         source_reference:
           type: string
-          description: Regulatory or institutional source of the format (pending validation).
+          description: Fuente normativa o institucional del formato (pendiente de
+            validación).
         data_sources:
           type: string
         responsible_unit:
@@ -24605,7 +23451,7 @@ components:
           nullable: true
         source_reference:
           type: string
-          description: Article, annex, page or section of the source.
+          description: Artículo, anexo, página o sección de la fuente.
           maxLength: 200
     PatchedFrameworkVersionRequest:
       type: object
@@ -24615,15 +23461,17 @@ components:
         label:
           type: string
           minLength: 1
-          title: Version label
+          title: Etiqueta de la versión
           maxLength: 60
         description:
           type: string
+          title: Descripción
         description_en:
           type: string
-          title: English translation of the description
+          title: Traducción al inglés de la descripción
         transitional_provisions:
           type: string
+          title: Disposiciones transitorias
         instruments:
           type: array
           items:
@@ -24632,10 +23480,12 @@ components:
           type: string
           format: date
           nullable: true
+          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
+          title: Vigente hasta
         supersedes:
           type: integer
           nullable: true
@@ -24706,13 +23556,13 @@ components:
           type: string
         disaggregation:
           type: string
-          description: Dimensions the data can be broken down by.
+          description: Dimensiones por las que se pueden desagregar los datos.
           maxLength: 300
         framework_nodes:
           type: array
           items:
             type: integer
-          description: Factors, characteristics or aspects the indicator informs.
+          description: Factores, características o aspectos que el indicador informa.
         responsible_person:
           type: integer
           nullable: true
@@ -24909,8 +23759,8 @@ components:
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
           nullable: true
-          description: Expected achievement on the same scale as assessment results;
-            set by the program.
+          description: Logro esperado en la misma escala de los resultados de valoración;
+            lo define el programa.
     PatchedParticipantRequest:
       type: object
       properties:
@@ -25084,10 +23934,13 @@ components:
         code:
           type: string
           minLength: 1
+          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          $ref: '#/components/schemas/DomainEnum'
+          allOf:
+          - $ref: '#/components/schemas/DomainEnum'
+          title: Dominio
         name:
           type: string
           minLength: 1
@@ -25095,10 +23948,11 @@ components:
           maxLength: 300
         name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 300
         description:
           type: string
+          title: Descripción
         is_active:
           type: boolean
     PatchedProgramRequest:
@@ -25129,15 +23983,18 @@ components:
       type: object
       properties:
         kind:
-          $ref: '#/components/schemas/QualityProcessKindEnum'
+          allOf:
+          - $ref: '#/components/schemas/QualityProcessKindEnum'
+          title: Tipo
         process_type:
           type: integer
           nullable: true
-          description: The external procedure (required for accreditation and registration).
+          description: El trámite externo (obligatorio para acreditación y registro
+            calificado).
         subject_kind:
           allOf:
           - $ref: '#/components/schemas/QualitySubjectKindEnum'
-          title: Subject
+          title: Sujeto
         program:
           type: integer
           nullable: true
@@ -25153,12 +24010,14 @@ components:
           maxLength: 300
         description:
           type: string
+          title: Descripción
         reference_date:
           type: string
           format: date
           nullable: true
-          description: Planned or actual filing date; decides the applicable framework
-            version.
+          title: Fecha de referencia
+          description: Fecha prevista o real de radicación; determina la versión aplicable
+            del marco.
         planned_start:
           type: string
           format: date
@@ -25181,15 +24040,15 @@ components:
           type: string
           format: date
           nullable: true
-          description: Data cutoff date for the evaluation.
+          description: Fecha de corte de la información para la evaluación.
         judgment_depth:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          description: 'Depth of the requirement tree (0 = top level) at which an
-            approved formal judgment is required before review. Empty: judgments are
-            optional. An institutional decision.'
+          description: 'Nivel del árbol de requisitos (0 = nivel superior) en el que
+            se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios
+            son opcionales. Es una decisión institucional.'
         previous_processes:
           type: array
           items:
@@ -25200,65 +24059,19 @@ components:
           allOf:
           - $ref: '#/components/schemas/PreviousProcessRelationEnum'
           writeOnly: true
-    PatchedQuestionRequest:
-      type: object
-      properties:
-        version:
-          type: integer
-        section:
-          type: integer
-          nullable: true
-        code:
-          type: string
-          minLength: 1
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        text:
-          type: string
-          minLength: 1
-        help_text:
-          type: string
-        kind:
-          $ref: '#/components/schemas/QuestionKindEnum'
-        required:
-          type: boolean
-        min_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_length:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-          nullable: true
-        show_if_question:
-          type: integer
-          nullable: true
-        show_if_values: {}
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/OptionRequest'
     PatchedRegulatoryFrameworkRequest:
       type: object
       properties:
         code:
           type: string
           minLength: 1
+          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          $ref: '#/components/schemas/DomainEnum'
+          allOf:
+          - $ref: '#/components/schemas/DomainEnum'
+          title: Dominio
         name:
           type: string
           minLength: 1
@@ -25266,66 +24079,78 @@ components:
           maxLength: 300
         name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 300
         description:
           type: string
+          title: Descripción
         description_en:
           type: string
-          title: English translation of the description
+          title: Traducción al inglés de la descripción
     PatchedRegulatoryInstrumentRequest:
       type: object
       properties:
         issuing_authority:
           type: string
           minLength: 1
+          title: Autoridad emisora
           maxLength: 120
         document_type:
-          $ref: '#/components/schemas/DocumentTypeEnum'
+          allOf:
+          - $ref: '#/components/schemas/DocumentTypeEnum'
+          title: Tipo de documento
         number:
           type: string
           default: ''
+          title: Número
           maxLength: 40
         year:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
+          title: Año
         official_name:
           type: string
           minLength: 1
+          title: Nombre oficial
           maxLength: 500
         official_name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 500
         summary:
           type: string
+          title: Resumen
         summary_en:
           type: string
-          title: English translation of the summary
+          title: Traducción al inglés del resumen
         issue_date:
           type: string
           format: date
           nullable: true
+          title: Fecha de expedición
         publication_date:
           type: string
           format: date
           nullable: true
+          title: Fecha de publicación
         gazette_reference:
           type: string
-          title: Official gazette reference
+          title: Referencia del Diario Oficial
           maxLength: 200
         effective_from:
           type: string
           format: date
           nullable: true
+          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
+          title: Vigente hasta
         source_url:
-          title: Official source URL
+          title: URL de la fuente oficial
           oneOf:
           - type: string
             format: uri
@@ -25333,12 +24158,17 @@ components:
           - type: string
             maxLength: 0
         source_kind:
-          $ref: '#/components/schemas/SourceKindEnum'
+          allOf:
+          - $ref: '#/components/schemas/SourceKindEnum'
+          title: Tipo de fuente
         legal_status:
-          $ref: '#/components/schemas/LegalStatusEnum'
+          allOf:
+          - $ref: '#/components/schemas/LegalStatusEnum'
+          title: Estado jurídico
         provenance_notes:
           type: string
-          description: What was checked, discrepancies between sources and open questions.
+          title: Notas de procedencia
+          description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
     PatchedRequirementRequest:
       type: object
       properties:
@@ -25447,21 +24277,6 @@ components:
           maxLength: 200
         description:
           type: string
-    PatchedSectionRequest:
-      type: object
-      properties:
-        version:
-          type: integer
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
-        description:
-          type: string
     PatchedSnapshotRequest:
       type: object
       properties:
@@ -25478,63 +24293,6 @@ components:
           nullable: true
         notes:
           type: string
-    PatchedSurveyRequest:
-      type: object
-      properties:
-        code:
-          type: string
-          minLength: 1
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
-        description:
-          type: string
-        purpose:
-          type: string
-        responsible_unit:
-          type: integer
-        process:
-          type: integer
-          nullable: true
-    PatchedSurveyVersionRequest:
-      type: object
-      properties:
-        anonymous:
-          type: boolean
-        target_population:
-          type: string
-        sampling_notes:
-          type: string
-        introduction:
-          type: string
-        privacy_notice:
-          type: string
-          description: Purpose and legal basis shown to respondents (data-protection
-            notice).
-        opens_on:
-          type: string
-          format: date
-          nullable: true
-        closes_on:
-          type: string
-          format: date
-          nullable: true
-        min_group_size:
-          type: integer
-          maximum: 32767
-          minimum: 0
-          description: Groups with fewer responses are not reported.
-        requirements:
-          type: array
-          items:
-            type: integer
-        indicators:
-          type: array
-          items:
-            type: integer
     PatchedTableChartRequest:
       type: object
       properties:
@@ -25549,7 +24307,8 @@ components:
         category:
           type: string
           minLength: 1
-          description: Output column on the category axis (or pie slices).
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
           maxLength: 60
         values:
           type: array
@@ -25560,7 +24319,8 @@ components:
           minItems: 1
         series:
           type: string
-          description: Optional output column whose values split the data into series.
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
           maxLength: 60
         position:
           type: integer
@@ -25725,13 +24485,13 @@ components:
       - other
       type: string
       description: |-
-        * `teacher` - Teacher
-        * `academic_director` - Academic director
-        * `program_coordinator` - Program coordinator
-        * `department_director` - Department director
-        * `administrative` - Administrative staff
-        * `academic_support` - Academic support staff
-        * `other` - Other
+        * `teacher` - Docente
+        * `academic_director` - Dirección académica
+        * `program_coordinator` - Coordinación de programa
+        * `department_director` - Dirección de departamento
+        * `administrative` - Personal administrativo
+        * `academic_support` - Personal de apoyo académico
+        * `other` - Otro
     PersonWithAccount:
       type: object
       description: |-
@@ -26016,9 +24776,9 @@ components:
       - reference
       type: string
       description: |-
-        * `continuity` - Continues a previous process
-        * `renewal` - Prepares a renewal
-        * `reference` - Uses as reference
+        * `continuity` - Continúa un proceso anterior
+        * `renewal` - Prepara una renovación
+        * `reference` - Usa como referencia
     PriorityEnum:
       enum:
       - low
@@ -26026,9 +24786,9 @@ components:
       - high
       type: string
       description: |-
-        * `low` - Low
-        * `medium` - Medium
-        * `high` - High
+        * `low` - Baja
+        * `medium` - Media
+        * `high` - Alta
     Problem:
       type: object
       properties:
@@ -26116,7 +24876,7 @@ components:
         source_reference:
           type: string
           readOnly: true
-          description: Where the activity comes from (e.g. a meeting commitment).
+          description: Origen de la actividad (p. ej., un compromiso de reunión).
         is_overdue:
           type: boolean
           readOnly: true
@@ -26265,20 +25025,24 @@ components:
           readOnly: true
         code:
           type: string
+          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          $ref: '#/components/schemas/DomainEnum'
+          allOf:
+          - $ref: '#/components/schemas/DomainEnum'
+          title: Dominio
         name:
           type: string
           title: Nombre
           maxLength: 300
         name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 300
         description:
           type: string
+          title: Descripción
         is_active:
           type: boolean
       required:
@@ -26292,10 +25056,13 @@ components:
         code:
           type: string
           minLength: 1
+          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          $ref: '#/components/schemas/DomainEnum'
+          allOf:
+          - $ref: '#/components/schemas/DomainEnum'
+          title: Dominio
         name:
           type: string
           minLength: 1
@@ -26303,10 +25070,11 @@ components:
           maxLength: 300
         name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 300
         description:
           type: string
+          title: Descripción
         is_active:
           type: boolean
       required:
@@ -26417,87 +25185,6 @@ components:
           default: ''
       required:
       - progress
-    PublicAnswersRequest:
-      type: object
-      description: |-
-        Answers keyed by question code: a choice value, a list of values, a number, a date or
-        text, depending on the question.
-      properties:
-        answers:
-          type: object
-          additionalProperties: {}
-      required:
-      - answers
-    PublicQuestion:
-      type: object
-      properties:
-        code:
-          type: string
-        text:
-          type: string
-        hint:
-          type: string
-        kind:
-          type: string
-        is_required:
-          type: boolean
-        section:
-          type: string
-          nullable: true
-        min_value:
-          type: string
-          nullable: true
-        max_value:
-          type: string
-          nullable: true
-        max_length:
-          type: integer
-          nullable: true
-        show_if_question:
-          type: string
-          nullable: true
-        show_if_values:
-          type: array
-          items:
-            type: string
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/Option'
-      required:
-      - code
-      - hint
-      - is_required
-      - kind
-      - max_length
-      - max_value
-      - min_value
-      - options
-      - section
-      - show_if_question
-      - show_if_values
-      - text
-    PublicSurvey:
-      type: object
-      properties:
-        title:
-          type: string
-        introduction:
-          type: string
-        privacy_notice:
-          type: string
-        anonymous:
-          type: boolean
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/PublicQuestion'
-      required:
-      - anonymous
-      - introduction
-      - privacy_notice
-      - questions
-      - title
     Quality:
       type: object
       properties:
@@ -26523,10 +25210,10 @@ components:
       - other
       type: string
       description: |-
-        * `granted` - Granted
-        * `renewed` - Renewed
-        * `denied` - Denied
-        * `other` - Other (see notes)
+        * `granted` - Otorgado
+        * `renewed` - Renovado
+        * `denied` - Negado
+        * `other` - Otro (ver notas)
     QualityProcess:
       type: object
       properties:
@@ -26534,11 +25221,14 @@ components:
           type: integer
           readOnly: true
         kind:
-          $ref: '#/components/schemas/QualityProcessKindEnum'
+          allOf:
+          - $ref: '#/components/schemas/QualityProcessKindEnum'
+          title: Tipo
         process_type:
           type: integer
           nullable: true
-          description: The external procedure (required for accreditation and registration).
+          description: El trámite externo (obligatorio para acreditación y registro
+            calificado).
         process_type_code:
           type: string
           readOnly: true
@@ -26546,7 +25236,7 @@ components:
         subject_kind:
           allOf:
           - $ref: '#/components/schemas/QualitySubjectKindEnum'
-          title: Subject
+          title: Sujeto
         program:
           type: integer
           nullable: true
@@ -26572,12 +25262,14 @@ components:
           maxLength: 300
         description:
           type: string
+          title: Descripción
         reference_date:
           type: string
           format: date
           nullable: true
-          description: Planned or actual filing date; decides the applicable framework
-            version.
+          title: Fecha de referencia
+          description: Fecha prevista o real de radicación; determina la versión aplicable
+            del marco.
         planned_start:
           type: string
           format: date
@@ -26600,15 +25292,15 @@ components:
           type: string
           format: date
           nullable: true
-          description: Data cutoff date for the evaluation.
+          description: Fecha de corte de la información para la evaluación.
         judgment_depth:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          description: 'Depth of the requirement tree (0 = top level) at which an
-            approved formal judgment is required before review. Empty: judgments are
-            optional. An institutional decision.'
+          description: 'Nivel del árbol de requisitos (0 = nivel superior) en el que
+            se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios
+            son opcionales. Es una decisión institucional.'
         framework_version:
           type: integer
           readOnly: true
@@ -26624,7 +25316,7 @@ components:
         pin_provisional:
           type: boolean
           readOnly: true
-          description: The pinned version is not published or the answer was provisional.
+          description: La versión fijada no está publicada o la respuesta fue provisional.
         pin_reason:
           type: string
           readOnly: true
@@ -26652,7 +25344,7 @@ components:
         external_reference:
           type: string
           readOnly: true
-          title: External filing reference
+          title: Número de radicado
         decision:
           allOf:
           - $ref: '#/components/schemas/ExternalDecision'
@@ -26691,9 +25383,9 @@ components:
       - qualified_registration
       type: string
       description: |-
-        * `self_evaluation` - Self-evaluation
-        * `accreditation` - High-quality accreditation (CNA)
-        * `qualified_registration` - Qualified registration (MEN)
+        * `self_evaluation` - Autoevaluación
+        * `accreditation` - Acreditación en alta calidad (CNA)
+        * `qualified_registration` - Registro calificado (MEN)
     QualityProcessRelation:
       type: object
       properties:
@@ -26737,15 +25429,18 @@ components:
       type: object
       properties:
         kind:
-          $ref: '#/components/schemas/QualityProcessKindEnum'
+          allOf:
+          - $ref: '#/components/schemas/QualityProcessKindEnum'
+          title: Tipo
         process_type:
           type: integer
           nullable: true
-          description: The external procedure (required for accreditation and registration).
+          description: El trámite externo (obligatorio para acreditación y registro
+            calificado).
         subject_kind:
           allOf:
           - $ref: '#/components/schemas/QualitySubjectKindEnum'
-          title: Subject
+          title: Sujeto
         program:
           type: integer
           nullable: true
@@ -26761,12 +25456,14 @@ components:
           maxLength: 300
         description:
           type: string
+          title: Descripción
         reference_date:
           type: string
           format: date
           nullable: true
-          description: Planned or actual filing date; decides the applicable framework
-            version.
+          title: Fecha de referencia
+          description: Fecha prevista o real de radicación; determina la versión aplicable
+            del marco.
         planned_start:
           type: string
           format: date
@@ -26789,15 +25486,15 @@ components:
           type: string
           format: date
           nullable: true
-          description: Data cutoff date for the evaluation.
+          description: Fecha de corte de la información para la evaluación.
         judgment_depth:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
-          description: 'Depth of the requirement tree (0 = top level) at which an
-            approved formal judgment is required before review. Empty: judgments are
-            optional. An institutional decision.'
+          description: 'Nivel del árbol de requisitos (0 = nivel superior) en el que
+            se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios
+            son opcionales. Es una decisión institucional.'
         previous_processes:
           type: array
           items:
@@ -26828,152 +25525,26 @@ components:
       - cancelled
       type: string
       description: |-
-        * `draft` - Draft
-        * `planning` - Planning
-        * `active` - Active
-        * `evidence_collection` - Evidence collection
-        * `evaluation` - Evaluation
-        * `consolidation` - Consolidation
-        * `review` - Review
-        * `approved` - Approved
-        * `submitted` - Submitted (external procedure)
-        * `closed` - Closed
-        * `archived` - Archived
-        * `cancelled` - Cancelled
+        * `draft` - Borrador
+        * `planning` - Planeación
+        * `active` - Activo
+        * `evidence_collection` - Recolección de evidencias
+        * `evaluation` - Evaluación
+        * `consolidation` - Consolidación
+        * `review` - Revisión
+        * `approved` - Aprobado
+        * `submitted` - Radicado (trámite externo)
+        * `closed` - Cerrado
+        * `archived` - Archivado
+        * `cancelled` - Cancelado
     QualitySubjectKindEnum:
       enum:
       - program
       - institution
       type: string
       description: |-
-        * `program` - Academic program
-        * `institution` - Institution
-    Question:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        version:
-          type: integer
-        section:
-          type: integer
-          nullable: true
-        code:
-          type: string
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        text:
-          type: string
-        help_text:
-          type: string
-        kind:
-          $ref: '#/components/schemas/QuestionKindEnum'
-        required:
-          type: boolean
-        min_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_length:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-          nullable: true
-        show_if_question:
-          type: integer
-          nullable: true
-        show_if_values: {}
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/Option'
-      required:
-      - code
-      - id
-      - kind
-      - text
-      - version
-    QuestionKindEnum:
-      enum:
-      - single_choice
-      - multiple_choice
-      - scale
-      - number
-      - text
-      - date
-      type: string
-      description: |-
-        * `single_choice` - Single choice
-        * `multiple_choice` - Multiple choice
-        * `scale` - Rating scale
-        * `number` - Number
-        * `text` - Open text
-        * `date` - Date
-    QuestionRequest:
-      type: object
-      properties:
-        version:
-          type: integer
-        section:
-          type: integer
-          nullable: true
-        code:
-          type: string
-          minLength: 1
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        text:
-          type: string
-          minLength: 1
-        help_text:
-          type: string
-        kind:
-          $ref: '#/components/schemas/QuestionKindEnum'
-        required:
-          type: boolean
-        min_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_length:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-          nullable: true
-        show_if_question:
-          type: integer
-          nullable: true
-        show_if_values: {}
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/OptionRequest'
-      required:
-      - code
-      - kind
-      - text
-      - version
+        * `program` - Programa académico
+        * `institution` - Institución
     Readiness:
       type: object
       properties:
@@ -27097,23 +25668,27 @@ components:
           readOnly: true
         code:
           type: string
+          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          $ref: '#/components/schemas/DomainEnum'
+          allOf:
+          - $ref: '#/components/schemas/DomainEnum'
+          title: Dominio
         name:
           type: string
           title: Nombre
           maxLength: 300
         name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 300
         description:
           type: string
+          title: Descripción
         description_en:
           type: string
-          title: English translation of the description
+          title: Traducción al inglés de la descripción
         node_types:
           type: array
           items:
@@ -27131,10 +25706,13 @@ components:
         code:
           type: string
           minLength: 1
+          title: Código
           maxLength: 60
           pattern: ^[-a-zA-Z0-9_]+$
         domain:
-          $ref: '#/components/schemas/DomainEnum'
+          allOf:
+          - $ref: '#/components/schemas/DomainEnum'
+          title: Dominio
         name:
           type: string
           minLength: 1
@@ -27142,13 +25720,14 @@ components:
           maxLength: 300
         name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 300
         description:
           type: string
+          title: Descripción
         description_en:
           type: string
-          title: English translation of the description
+          title: Traducción al inglés de la descripción
       required:
       - code
       - domain
@@ -27164,52 +25743,63 @@ components:
           readOnly: true
         issuing_authority:
           type: string
+          title: Autoridad emisora
           maxLength: 120
         document_type:
-          $ref: '#/components/schemas/DocumentTypeEnum'
+          allOf:
+          - $ref: '#/components/schemas/DocumentTypeEnum'
+          title: Tipo de documento
         number:
           type: string
           default: ''
+          title: Número
           maxLength: 40
         year:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
+          title: Año
         official_name:
           type: string
+          title: Nombre oficial
           maxLength: 500
         official_name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 500
         summary:
           type: string
+          title: Resumen
         summary_en:
           type: string
-          title: English translation of the summary
+          title: Traducción al inglés del resumen
         issue_date:
           type: string
           format: date
           nullable: true
+          title: Fecha de expedición
         publication_date:
           type: string
           format: date
           nullable: true
+          title: Fecha de publicación
         gazette_reference:
           type: string
-          title: Official gazette reference
+          title: Referencia del Diario Oficial
           maxLength: 200
         effective_from:
           type: string
           format: date
           nullable: true
+          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
+          title: Vigente hasta
         source_url:
-          title: Official source URL
+          title: URL de la fuente oficial
           oneOf:
           - type: string
             format: uri
@@ -27217,16 +25807,22 @@ components:
           - type: string
             maxLength: 0
         source_kind:
-          $ref: '#/components/schemas/SourceKindEnum'
+          allOf:
+          - $ref: '#/components/schemas/SourceKindEnum'
+          title: Tipo de fuente
         legal_status:
-          $ref: '#/components/schemas/LegalStatusEnum'
+          allOf:
+          - $ref: '#/components/schemas/LegalStatusEnum'
+          title: Estado jurídico
         verification_status:
           allOf:
           - $ref: '#/components/schemas/RegulatoryVerificationStatusEnum'
           readOnly: true
+          title: Estado de verificación
         provenance_notes:
           type: string
-          description: What was checked, discrepancies between sources and open questions.
+          title: Notas de procedencia
+          description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
         sources:
           type: array
           items:
@@ -27264,53 +25860,64 @@ components:
         issuing_authority:
           type: string
           minLength: 1
+          title: Autoridad emisora
           maxLength: 120
         document_type:
-          $ref: '#/components/schemas/DocumentTypeEnum'
+          allOf:
+          - $ref: '#/components/schemas/DocumentTypeEnum'
+          title: Tipo de documento
         number:
           type: string
           default: ''
+          title: Número
           maxLength: 40
         year:
           type: integer
           maximum: 32767
           minimum: 0
           nullable: true
+          title: Año
         official_name:
           type: string
           minLength: 1
+          title: Nombre oficial
           maxLength: 500
         official_name_en:
           type: string
-          title: English translation of the name
+          title: Traducción al inglés del nombre
           maxLength: 500
         summary:
           type: string
+          title: Resumen
         summary_en:
           type: string
-          title: English translation of the summary
+          title: Traducción al inglés del resumen
         issue_date:
           type: string
           format: date
           nullable: true
+          title: Fecha de expedición
         publication_date:
           type: string
           format: date
           nullable: true
+          title: Fecha de publicación
         gazette_reference:
           type: string
-          title: Official gazette reference
+          title: Referencia del Diario Oficial
           maxLength: 200
         effective_from:
           type: string
           format: date
           nullable: true
+          title: Vigente desde
         effective_until:
           type: string
           format: date
           nullable: true
+          title: Vigente hasta
         source_url:
-          title: Official source URL
+          title: URL de la fuente oficial
           oneOf:
           - type: string
             format: uri
@@ -27318,12 +25925,17 @@ components:
           - type: string
             maxLength: 0
         source_kind:
-          $ref: '#/components/schemas/SourceKindEnum'
+          allOf:
+          - $ref: '#/components/schemas/SourceKindEnum'
+          title: Tipo de fuente
         legal_status:
-          $ref: '#/components/schemas/LegalStatusEnum'
+          allOf:
+          - $ref: '#/components/schemas/LegalStatusEnum'
+          title: Estado jurídico
         provenance_notes:
           type: string
-          description: What was checked, discrepancies between sources and open questions.
+          title: Notas de procedencia
+          description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
       required:
       - document_type
       - issuing_authority
@@ -27335,9 +25947,9 @@ components:
       - any
       type: string
       description: |-
-        * `program` - Academic program
-        * `institution` - Institution
-        * `any` - Any
+        * `program` - Programa académico
+        * `institution` - Institución
+        * `any` - Cualquiera
     RegulatoryVerificationStatusEnum:
       enum:
       - pending_validation
@@ -27345,9 +25957,9 @@ components:
       - officially_verified
       type: string
       description: |-
-        * `pending_validation` - Pending validation
-        * `institutionally_validated` - Institutionally validated
-        * `officially_verified` - Officially verified
+        * `pending_validation` - Pendiente de validación
+        * `institutionally_validated` - Validado institucionalmente
+        * `officially_verified` - Verificado oficialmente
     RelationTypeEnum:
       enum:
       - amends
@@ -27359,13 +25971,13 @@ components:
       - references
       type: string
       description: |-
-        * `amends` - Amends
-        * `repeals` - Repeals
-        * `replaces` - Replaces
-        * `supersedes` - Supersedes
-        * `implements` - Implements
-        * `develops` - Develops
-        * `references` - References
+        * `amends` - Modifica
+        * `repeals` - Deroga
+        * `replaces` - Reemplaza
+        * `supersedes` - Sustituye
+        * `implements` - Implementa
+        * `develops` - Desarrolla
+        * `references` - Referencia
     RequestCancelRequest:
       type: object
       properties:
@@ -27474,10 +26086,10 @@ components:
       - not_applicable
       type: string
       description: |-
-        * `not_started` - Not started
-        * `in_progress` - In progress
-        * `ready` - Ready
-        * `not_applicable` - Not applicable
+        * `not_started` - Sin iniciar
+        * `in_progress` - En progreso
+        * `ready` - Listo
+        * `not_applicable` - No aplica
     ResolutionRecord:
       type: object
       properties:
@@ -27532,13 +26144,13 @@ components:
         subject_reference:
           type: string
           readOnly: true
-          description: What the question was about, e.g. a program.
+          description: Sobre qué se hizo la consulta, p. ej. un programa.
         purpose:
           type: string
           readOnly: true
         snapshot:
           readOnly: true
-          description: Full engine answer at the time it was recorded.
+          description: Respuesta completa del motor en el momento del registro.
         recorded_by_username:
           type: string
           readOnly: true
@@ -27670,65 +26282,6 @@ components:
       - max_value
       - min_value
       - model
-    ResultGroup:
-      type: object
-      properties:
-        group:
-          type: string
-        responses:
-          type: integer
-          nullable: true
-        suppressed:
-          type: boolean
-      required:
-      - group
-      - responses
-      - suppressed
-    ResultOption:
-      type: object
-      properties:
-        value:
-          type: string
-        option_label:
-          type: string
-        count:
-          type: integer
-      required:
-      - count
-      - option_label
-      - value
-    ResultQuestion:
-      type: object
-      properties:
-        code:
-          type: string
-        text:
-          type: string
-        kind:
-          type: string
-        answered:
-          type: integer
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/ResultOption'
-        mean:
-          type: string
-        median:
-          type: string
-        min:
-          type: string
-        max:
-          type: string
-        texts:
-          type: array
-          items:
-            type: string
-      required:
-      - answered
-      - code
-      - kind
-      - text
     Review:
       type: object
       properties:
@@ -28016,8 +26569,8 @@ components:
       - unit
       type: string
       description: |-
-        * `institution` - Whole institution
-        * `unit` - Organizational unit and its descendants
+        * `institution` - Toda la institución
+        * `unit` - Unidad organizacional y sus dependientes
     Score:
       type: object
       properties:
@@ -28067,51 +26620,6 @@ components:
           default: ''
       required:
       - criterion
-    Section:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        version:
-          type: integer
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        title:
-          type: string
-          maxLength: 300
-        description:
-          type: string
-      required:
-      - id
-      - title
-      - version
-    SectionRequest:
-      type: object
-      properties:
-        version:
-          type: integer
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
-        description:
-          type: string
-      required:
-      - title
-      - version
-    SendRequest:
-      type: object
-      properties:
-        reminder:
-          type: boolean
-          default: false
     Session:
       type: object
       properties:
@@ -28257,9 +26765,9 @@ components:
       - external_decision
       type: string
       description: |-
-        * `self_evaluation` - Self-evaluation
-        * `peer_visit` - Peer visit
-        * `external_decision` - External decision
+        * `self_evaluation` - Autoevaluación
+        * `peer_visit` - Visita de pares
+        * `external_decision` - Decisión externa
     SourceKindEnum:
       enum:
       - official_instrument
@@ -28267,9 +26775,9 @@ components:
       - institutional_interpretation
       type: string
       description: |-
-        * `official_instrument` - Official regulatory instrument
-        * `official_guidance` - Official interpretation or guidance
-        * `institutional_interpretation` - Institutional interpretation
+        * `official_instrument` - Instrumento normativo oficial
+        * `official_guidance` - Interpretación u orientación oficial
+        * `institutional_interpretation` - Interpretación institucional
     StatusChange:
       type: object
       properties:
@@ -28302,269 +26810,6 @@ components:
           type: string
           default: ''
           maxLength: 500
-    Survey:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        code:
-          type: string
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        title:
-          type: string
-          maxLength: 300
-        description:
-          type: string
-        purpose:
-          type: string
-        responsible_unit:
-          type: integer
-        unit_label:
-          type: string
-          readOnly: true
-        process:
-          type: integer
-          nullable: true
-        latest_version:
-          type: integer
-          nullable: true
-          readOnly: true
-        latest_status:
-          type: string
-          nullable: true
-          readOnly: true
-        created_at:
-          type: string
-          format: date-time
-          readOnly: true
-      required:
-      - code
-      - created_at
-      - id
-      - latest_status
-      - latest_version
-      - responsible_unit
-      - title
-      - unit_label
-    SurveyComparison:
-      type: object
-      properties:
-        a:
-          $ref: '#/components/schemas/ComparedVersion'
-        b:
-          $ref: '#/components/schemas/ComparedVersion'
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/ComparedQuestion'
-      required:
-      - a
-      - b
-      - questions
-    SurveyRequest:
-      type: object
-      properties:
-        code:
-          type: string
-          minLength: 1
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
-        description:
-          type: string
-        purpose:
-          type: string
-        responsible_unit:
-          type: integer
-        process:
-          type: integer
-          nullable: true
-      required:
-      - code
-      - responsible_unit
-      - title
-    SurveyResults:
-      type: object
-      properties:
-        version:
-          type: integer
-        anonymous:
-          type: boolean
-        group:
-          type: string
-        responses:
-          type: integer
-        invited:
-          type: integer
-        response_rate:
-          type: number
-          format: double
-          nullable: true
-        min_group_size:
-          type: integer
-        groups:
-          type: array
-          items:
-            $ref: '#/components/schemas/ResultGroup'
-        suppressed:
-          type: boolean
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/ResultQuestion'
-      required:
-      - anonymous
-      - group
-      - groups
-      - invited
-      - min_group_size
-      - questions
-      - response_rate
-      - responses
-      - suppressed
-      - version
-    SurveyVersion:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        survey:
-          type: integer
-          readOnly: true
-        survey_title:
-          type: string
-          readOnly: true
-        number:
-          type: integer
-          readOnly: true
-          default: 1
-        status:
-          allOf:
-          - $ref: '#/components/schemas/SurveyVersionStatusEnum'
-          readOnly: true
-        anonymous:
-          type: boolean
-        target_population:
-          type: string
-        sampling_notes:
-          type: string
-        introduction:
-          type: string
-        privacy_notice:
-          type: string
-          description: Purpose and legal basis shown to respondents (data-protection
-            notice).
-        opens_on:
-          type: string
-          format: date
-          nullable: true
-        closes_on:
-          type: string
-          format: date
-          nullable: true
-        min_group_size:
-          type: integer
-          maximum: 32767
-          minimum: 0
-          description: Groups with fewer responses are not reported.
-        requirements:
-          type: array
-          items:
-            type: integer
-        indicators:
-          type: array
-          items:
-            type: integer
-        published_at:
-          type: string
-          format: date-time
-          readOnly: true
-          nullable: true
-        closed_at:
-          type: string
-          format: date-time
-          readOnly: true
-          nullable: true
-        response_count:
-          type: integer
-          readOnly: true
-        invitation_count:
-          type: integer
-          readOnly: true
-        sections:
-          type: array
-          items:
-            $ref: '#/components/schemas/Section'
-          readOnly: true
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/Question'
-          readOnly: true
-      required:
-      - closed_at
-      - id
-      - invitation_count
-      - number
-      - published_at
-      - questions
-      - response_count
-      - sections
-      - status
-      - survey
-      - survey_title
-    SurveyVersionRequest:
-      type: object
-      properties:
-        anonymous:
-          type: boolean
-        target_population:
-          type: string
-        sampling_notes:
-          type: string
-        introduction:
-          type: string
-        privacy_notice:
-          type: string
-          description: Purpose and legal basis shown to respondents (data-protection
-            notice).
-        opens_on:
-          type: string
-          format: date
-          nullable: true
-        closes_on:
-          type: string
-          format: date
-          nullable: true
-        min_group_size:
-          type: integer
-          maximum: 32767
-          minimum: 0
-          description: Groups with fewer responses are not reported.
-        requirements:
-          type: array
-          items:
-            type: integer
-        indicators:
-          type: array
-          items:
-            type: integer
-    SurveyVersionStatusEnum:
-      enum:
-      - draft
-      - published
-      - closed
-      type: string
-      description: |-
-        * `draft` - Draft
-        * `published` - Published (collecting)
-        * `closed` - Closed
     TableChart:
       type: object
       properties:
@@ -28583,7 +26828,8 @@ components:
           $ref: '#/components/schemas/TableChartKindEnum'
         category:
           type: string
-          description: Output column on the category axis (or pie slices).
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
           maxLength: 60
         values:
           type: array
@@ -28593,7 +26839,8 @@ components:
           minItems: 1
         series:
           type: string
-          description: Optional output column whose values split the data into series.
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
           maxLength: 60
         position:
           type: integer
@@ -28625,14 +26872,14 @@ components:
       - scatter
       type: string
       description: |-
-        * `bar` - Bars
-        * `grouped_bar` - Grouped bars
-        * `stacked_bar` - Stacked bars
-        * `line` - Line
-        * `area` - Area
-        * `donut` - Donut
-        * `pie` - Pie
-        * `scatter` - Scatter
+        * `bar` - Barras
+        * `grouped_bar` - Barras agrupadas
+        * `stacked_bar` - Barras apiladas
+        * `line` - Línea
+        * `area` - Área
+        * `donut` - Dona
+        * `pie` - Torta
+        * `scatter` - Dispersión
     TableChartRequest:
       type: object
       properties:
@@ -28647,7 +26894,8 @@ components:
         category:
           type: string
           minLength: 1
-          description: Output column on the category axis (or pie slices).
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
           maxLength: 60
         values:
           type: array
@@ -28658,7 +26906,8 @@ components:
           minItems: 1
         series:
           type: string
-          description: Optional output column whose values split the data into series.
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
           maxLength: 60
         position:
           type: integer
@@ -29196,6 +27445,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/PreferredLanguageEnum'
           readOnly: true
+          title: Idioma preferido
       required:
       - email
       - first_name

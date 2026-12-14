@@ -8,7 +8,7 @@ its own institutional profile, branding, unit types and organizational hierarchy
 > organization/personnel, role-based scoped authorization, evidence, evaluation engine,
 > curriculum, learning outcomes and improvement plans (backend + generic frontend screens).
 > **Not** implemented: regulatory content, accreditation/registration/self-evaluation processes,
-> surveys, indicators, integrations, reporting. See [`docs/MODULES.md`](docs/MODULES.md) and the
+> indicators, integrations, reporting. See [`docs/MODULES.md`](docs/MODULES.md) and the
 > known limitations in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Stack

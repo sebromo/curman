@@ -35,7 +35,6 @@ INSTALLED_APPS = [
     "apps.indicators",
     "apps.notifications",
     "apps.governance",
-    "apps.surveys",
     "apps.master_tables",
     "apps.workspace",
 ]
@@ -254,9 +253,6 @@ SPECTACULAR_SETTINGS = {
         "IndicatorDirectionEnum": "apps.indicators.models.Direction",
         "IndicatorImportStatusEnum": "apps.indicators.models.ImportStatus",
         "DataValidationDecisionEnum": "apps.indicators.models.ValidationDecision",
-        "InvitationStatusEnum": "apps.surveys.models.InvitationStatus",
-        "QuestionKindEnum": "apps.surveys.models.QuestionKind",
-        "SurveyVersionStatusEnum": "apps.surveys.models.VersionStatus",
         "MasterTableColumnTypeEnum": "apps.master_tables.models.ColumnType",
         "MasterTableSnapshotStatusEnum": "apps.master_tables.models.SnapshotStatus",
     },

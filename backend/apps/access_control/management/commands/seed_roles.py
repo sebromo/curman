@@ -8,7 +8,7 @@ from apps.access_control.serializers import APP_LABELS
 
 ALL = "view add change delete"
 # Never granted through a prefix or "*": they must be named explicitly (privacy, legal weight).
-SENSITIVE = {"view_identified_responses"}
+SENSITIVE: frozenset[str] = frozenset()
 # code: (Spanish name, English name, {app: actions} or "*" for all apps, extra codename prefixes)
 ROLES: dict[str, tuple[str, str, dict[str, str]]] = {
     "institutional_admin": (
@@ -27,7 +27,6 @@ ROLES: dict[str, tuple[str, str, dict[str, str]]] = {
             "indicators": "*",
             "governance": "*",
             "master_tables": "*",
-            "surveys": "view add change delete publish export",
             "curriculum": "view add change",
             "learning_outcomes": "view add change",
             "organization": "view",
@@ -56,7 +55,6 @@ ROLES: dict[str, tuple[str, str, dict[str, str]]] = {
             "indicators": "view add change",
             "governance": "view add change",
             "master_tables": "view add change",
-            "surveys": "view add change",
             "curriculum": "view add change",
             "learning_outcomes": "view add change",
             "organization": "view",

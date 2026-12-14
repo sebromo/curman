@@ -17,7 +17,6 @@ class NotificationKind(models.TextChoices):
     MEETING = "meeting", _("Meeting")
     IMPROVEMENT = "improvement", _("Improvement follow-up")
     PROCESS = "process", _("Process transition")
-    SURVEY = "survey", _("Survey")
 
 
 class DeliveryStatus(models.TextChoices):

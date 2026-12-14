@@ -208,8 +208,8 @@ periodically on a non-production host.
 
 Branch coverage (statements and branches) is measured on every `scripts/check.sh` run and in
 `quality.yml`. `scripts/coverage-gate.py` compares each **critical module** (access control,
-audit, evidence, improvement plans, indicators, quality processes, regulatory framework,
-surveys) with its floor in `backend/coverage-baseline.json` and fails if one falls below it.
+audit, evidence, improvement plans, indicators, quality processes, regulatory framework)
+with its floor in `backend/coverage-baseline.json` and fails if one falls below it.
 Other modules are measured but never block.
 
 The initial floors were measured on 2026-12-13 (rounded down to 0.1 %). After adding tests, raise

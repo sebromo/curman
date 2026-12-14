@@ -30,8 +30,6 @@ import enGovernance from "@/locales/en/governance.json";
 import esGovernance from "@/locales/es/governance.json";
 import enEvidenceRequests from "@/locales/en/evidenceRequests.json";
 import esEvidenceRequests from "@/locales/es/evidenceRequests.json";
-import enSurveys from "@/locales/en/surveys.json";
-import esSurveys from "@/locales/es/surveys.json";
 import enMasterTables from "@/locales/en/masterTables.json";
 import esMasterTables from "@/locales/es/masterTables.json";
 import enQualityWork from "@/locales/en/qualityWork.json";
@@ -68,7 +66,6 @@ export const resources = {
     notifications: esNotifications,
     governance: esGovernance,
     evidenceRequests: esEvidenceRequests,
-    surveys: esSurveys,
     masterTables: esMasterTables,
     qualityWork: esQualityWork,
   },
@@ -90,7 +87,6 @@ export const resources = {
     notifications: enNotifications,
     governance: enGovernance,
     evidenceRequests: enEvidenceRequests,
-    surveys: enSurveys,
     masterTables: enMasterTables,
     qualityWork: enQualityWork,
   },

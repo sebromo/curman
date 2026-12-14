@@ -65,7 +65,7 @@ Statuses:
 | 7.1 | Personal work dashboard | Done | `workspace`; `MyWorkPage` |
 | 8–9 | Committees, meetings, minutes, decisions, commitments; activities | Done | `governance` tests; process activities |
 | 10.1–10.3 | Improvement plans with three independent dimensions and effectiveness evaluation | Done | `test_effectiveness.py` |
-| 11 | Surveys with integrity and privacy | Partial | Done, except that turning results into process findings is manual. The privacy-notice text needs legal validation |
+| 11 | Surveys with integrity and privacy | Out of scope | The survey engine was removed (2026-12-14). Surveys run in outside tools; results will be entered in the module their subject belongs to |
 | 12.1–12.4 | Indicators: definitions, data, trends, imports, relationships | Partial | Done, except that threshold alerts are not raised. Data from institutional systems comes in by file import, never by integration |
 | 13 | Learning outcomes and curriculum | Done | `curriculum`, `learning_outcomes` tests |
 | 14 | Master tables | Done | `master_tables`; ADR 0002; no official formats bundled (by design) |
@@ -92,7 +92,7 @@ Statuses:
 
 | Gate | Result | Reason |
 | --- | --- | --- |
-| A Functional completeness | **Not passed** | Retention/archival (§19.4) not implemented; survey→finding and threshold alerts partial |
+| A Functional completeness | **Not passed** | Retention/archival (§19.4) not implemented; threshold alerts partial |
 | B Academic and regulatory correctness | **Not passed** | Mechanisms correct and tested. Regulatory content is pending institutional and legal validation, and recent CNA guidelines are not loaded |
 | C Data integrity | Passed | DB constraints, `PROTECT`, append-only records with tests; improvement effectiveness separate from execution |
 | D Security and privacy | **Not passed (pending)** | No open critical or high finding is known. Python dependency audit passed (2026-12-13). Still pending: independent security review, legal validation of data-protection notices; no MFA or antivirus by design |
@@ -105,7 +105,7 @@ Statuses:
 
 ## Next steps to production
 
-1. Institutional and legal validation of the regulatory dataset and the survey privacy notices.
+1. Institutional and legal validation of the regulatory dataset.
    Load the validated CNA guidelines.
 2. Review the first CI results on GitHub and fix any failure. Commission an independent security
    review.
