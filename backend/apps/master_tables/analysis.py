@@ -39,6 +39,7 @@ from django.db.models import (
     DecimalField,
     Expression,
     F,
+    Func,
     Max,
     Min,
     Q,
@@ -72,6 +73,7 @@ MAX_FILTERS = 20
 
 NUMBER, TEXT, DATE, BOOLEAN = "number", "text", "date", "boolean"
 _NUMERIC_TEXT = r"^\s*-?[0-9]+(\.[0-9]+)?\s*$"
+_INTEGER_TEXT = r"^\s*-?[0-9]+\s*$"
 _DATE_TEXT = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 _DECIMAL = DecimalField(max_digits=38, decimal_places=10)
 
@@ -146,20 +148,38 @@ class _Query:
             kind = _TYPES[ColumnType(column.data_type)]
             raw_alias, alias = f"r{index}", f"c{index}"
             self.annotations[raw_alias] = KeyTextTransform(column.code, "values")
-            self.annotations[alias] = self._typed(raw_alias, kind)
+            integer = column.data_type == ColumnType.INTEGER
+            self.annotations[alias] = self._typed(raw_alias, kind, integer=integer)
             self.columns[column.code] = (alias, kind, column.label)
 
     @staticmethod
-    def _typed(raw: str, kind: str) -> Expression | F:
+    def _typed(raw: str, kind: str, *, integer: bool = False) -> Expression | F:
+        """The raw text as its column's type, or empty when it is not a valid value (draft
+        tables keep values as entered, problems included)."""
         if kind == NUMBER:
+            # An integer column counts only whole numbers, like entry validation does.
+            pattern = _INTEGER_TEXT if integer else _NUMERIC_TEXT
             return Case(
-                When(**{f"{raw}__regex": _NUMERIC_TEXT}, then=Cast(F(raw), _DECIMAL)),
+                When(**{f"{raw}__regex": pattern}, then=Cast(F(raw), _DECIMAL)),
                 default=None,
                 output_field=_DECIMAL,
             )
         if kind == DATE:
             return Case(
-                When(**{f"{raw}__regex": _DATE_TEXT}, then=Cast(F(raw), DateField())),
+                # The pattern alone lets 2026-02-30 through; PostgreSQL checks the calendar
+                # without raising, so an impossible date is empty instead of a query error.
+                When(
+                    Q(**{f"{raw}__regex": _DATE_TEXT})
+                    & Q(
+                        Func(
+                            F(raw),
+                            Value("date"),
+                            function="pg_input_is_valid",
+                            output_field=BooleanField(),
+                        )
+                    ),
+                    then=Cast(F(raw), DateField()),
+                ),
                 default=None,
                 output_field=DateField(),
             )

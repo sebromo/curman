@@ -161,8 +161,7 @@ def push(*, feed_id: int, actor: User) -> dict[str, int]:
             seen[key] = index
     if duplicates:
         raise ValidationError(
-            [_("Group the view by period and unit so each has one row.")]
-            + duplicates[:MAX_ERRORS]
+            [_("Group the view by period and unit so each has one row."), *duplicates[:MAX_ERRORS]]
         )
     counts = {"created": 0, "revised": 0, "unchanged": 0}
     errors: list[str] = []
