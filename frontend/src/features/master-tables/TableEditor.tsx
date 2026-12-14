@@ -19,6 +19,8 @@ import type { components } from "@/shared/api/schema";
 import { useApiData } from "@/shared/api/useApiData";
 import { useFormatters } from "@/shared/i18n/format";
 
+import ImportPanel from "./ImportPanel";
+
 type Snapshot = components["schemas"]["Snapshot"];
 type Definition = components["schemas"]["Definition"];
 type RowsOut = components["schemas"]["RowsOut"];
@@ -54,6 +56,7 @@ export default function TableEditor({
   const [savedQuality, setQuality] = useState<Quality | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [imported, setImported] = useState<number | null>(null);
   const editable = snapshot.status === "draft" && can("master_tables.change_mastertablesnapshot");
 
   if (definition.error || stored.error)
@@ -71,6 +74,7 @@ export default function TableEditor({
   async function save() {
     setError(null);
     setSaved(false);
+    setImported(null);
     try {
       const body = rows.map((r) =>
         Object.fromEntries(Object.entries(r).filter(([, v]) => v !== "")),
@@ -173,6 +177,7 @@ export default function TableEditor({
         ))}
       {error && <Notice kind="error">{error}</Notice>}
       {saved && <Notice kind="success">{t("editor.saved")}</Notice>}
+      {imported !== null && <Notice kind="success">{t("import.done", { count: imported })}</Notice>}
       <div className="cm-row-actions">
         {editable && (
           <>
@@ -191,6 +196,20 @@ export default function TableEditor({
           {t("actions.exportCsv")}
         </Button>
       </div>
+      {editable && (
+        <ImportPanel
+          snapshotId={snapshot.id}
+          columns={columns}
+          onImported={(result) => {
+            setRows(null);
+            setQuality(result);
+            setSaved(false);
+            setImported(result.rows);
+            stored.reload();
+            onChanged();
+          }}
+        />
+      )}
     </Section>
   );
 }

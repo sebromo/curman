@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:35+0000\n"
+"POT-Creation-Date: 2026-12-14 16:55+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1178,7 +1178,7 @@ msgstr "%(field)s no es un número."
 msgid "Observations require a current published definition."
 msgstr "Las observaciones requieren una definición publicada vigente."
 
-#: apps/indicators/analytics.py:168
+#: apps/indicators/analytics.py:168 apps/master_tables/imports.py:139
 msgid "The file is too large."
 msgstr "El archivo es demasiado grande."
 
@@ -1516,12 +1516,67 @@ msgstr "La versión de destino ya tiene resultados."
 msgid "This parameter is required."
 msgstr "Este parámetro es obligatorio."
 
+#: apps/master_tables/imports.py:43
+#, python-format
+msgid "The file has more than %(max)s rows."
+msgstr "El archivo tiene más de %(max)s filas."
+
+#: apps/master_tables/imports.py:65
+#, python-format
+msgid "Column %(n)s"
+msgstr "Columna %(n)s"
+
+#: apps/master_tables/imports.py:81
+msgid "The file must be UTF-8 or Windows-1252 text."
+msgstr "El archivo debe ser texto UTF-8 o Windows-1252."
+
+#: apps/master_tables/imports.py:95 apps/master_tables/imports.py:152
+msgid "The file is empty."
+msgstr "El archivo está vacío."
+
+#: apps/master_tables/imports.py:110
+msgid "The file is not valid JSON."
+msgstr "El archivo no es JSON válido."
+
+#: apps/master_tables/imports.py:115
+msgid ""
+"Use a JSON list of objects, or an object with a \"rows\" list of objects."
+msgstr ""
+"Use una lista JSON de objetos, o un objeto con una lista \"rows\" de objetos."
+
+#: apps/master_tables/imports.py:129
+msgid "JSON values must be text, numbers, booleans or null."
+msgstr "Los valores JSON deben ser texto, números, booleanos o null."
+
+#: apps/master_tables/imports.py:142
+msgid "The file is not a valid XLSX workbook."
+msgstr "El archivo no es un libro XLSX válido."
+
+#: apps/master_tables/imports.py:170
+#, python-format
+msgid "The file is larger than %(max)s MB."
+msgstr "El archivo supera los %(max)s MB."
+
+#: apps/master_tables/imports.py:174
+msgid "Use a CSV, TXT, JSON or XLSX file."
+msgstr "Use un archivo CSV, TXT, JSON o XLSX."
+
+#: apps/master_tables/imports.py:203 apps/master_tables/services.py:149
+#, python-format
+msgid "Unknown columns: %(cols)s."
+msgstr "Columnas desconocidas: %(cols)s."
+
+#: apps/master_tables/imports.py:210
+#, python-format
+msgid "The file has no column %(name)s."
+msgstr "El archivo no tiene la columna %(name)s."
+
 #: apps/master_tables/models.py:29
 msgid "Regulatory or institutional source of the format (pending validation)."
 msgstr ""
 "Fuente normativa o institucional del formato (pendiente de validación)."
 
-#: apps/master_tables/models.py:62 apps/master_tables/views.py:169
+#: apps/master_tables/models.py:62 apps/master_tables/views.py:197
 msgid "A published format cannot change; create a new version."
 msgstr "Un formato publicado no puede cambiar; cree una nueva versión."
 
@@ -1553,105 +1608,114 @@ msgstr "Lista de opciones"
 msgid "Key columns identify a row; their combination is unique."
 msgstr "Las columnas clave identifican una fila; su combinación es única."
 
-#: apps/master_tables/models.py:167 apps/master_tables/services.py:185
-#: apps/master_tables/views.py:247
+#: apps/master_tables/models.py:167 apps/master_tables/services.py:186
+#: apps/master_tables/services.py:285 apps/master_tables/views.py:277
 msgid "Only draft tables can change."
 msgstr "Solo los cuadros en borrador pueden cambiar."
 
-#: apps/master_tables/services.py:39
+#: apps/master_tables/services.py:40
 msgid "Only draft formats can be published."
 msgstr "Solo se pueden publicar formatos en borrador."
 
-#: apps/master_tables/services.py:42
+#: apps/master_tables/services.py:43
 msgid "Define at least one column."
 msgstr "Defina al menos una columna."
 
-#: apps/master_tables/services.py:45
+#: apps/master_tables/services.py:46
 #, python-format
 msgid "%(col)s needs its list of choices."
 msgstr "%(col)s necesita su lista de opciones."
 
-#: apps/master_tables/services.py:63
+#: apps/master_tables/services.py:64
 msgid "A draft version already exists."
 msgstr "Ya existe una versión en borrador."
 
-#: apps/master_tables/services.py:95
+#: apps/master_tables/services.py:96
 msgid "Required."
 msgstr "Obligatorio."
 
-#: apps/master_tables/services.py:107
+#: apps/master_tables/services.py:108
 msgid "Not a valid date (YYYY-MM-DD)."
 msgstr "No es una fecha válida (AAAA-MM-DD)."
 
-#: apps/master_tables/services.py:114
+#: apps/master_tables/services.py:115
 msgid "Use yes or no."
 msgstr "Use sí o no."
 
-#: apps/master_tables/services.py:117
+#: apps/master_tables/services.py:118
 msgid "Not one of the allowed values."
 msgstr "No es uno de los valores permitidos."
 
-#: apps/master_tables/services.py:122
+#: apps/master_tables/services.py:123
 msgid "Not a valid number."
 msgstr "No es un número válido."
 
-#: apps/master_tables/services.py:124
+#: apps/master_tables/services.py:125
 msgid "Below the minimum allowed."
 msgstr "Por debajo del mínimo permitido."
 
-#: apps/master_tables/services.py:126
+#: apps/master_tables/services.py:127
 msgid "Above the maximum allowed."
 msgstr "Por encima del máximo permitido."
 
-#: apps/master_tables/services.py:148
-#, python-format
-msgid "Unknown columns: %(cols)s."
-msgstr "Columnas desconocidas: %(cols)s."
-
-#: apps/master_tables/services.py:152
+#: apps/master_tables/services.py:153
 #, python-format
 msgid "Duplicates row %(row)s."
 msgstr "Duplica la fila %(row)s."
 
-#: apps/master_tables/services.py:166
+#: apps/master_tables/services.py:167
 msgid "Use a published format."
 msgstr "Use un formato publicado."
 
-#: apps/master_tables/services.py:168
+#: apps/master_tables/services.py:169
 msgid "The unit is outside the format's scope."
 msgstr "La unidad está fuera del alcance del formato."
 
-#: apps/master_tables/services.py:231
+#: apps/master_tables/services.py:232
 msgid "Only drafts can be submitted."
 msgstr "Solo se pueden enviar borradores."
 
-#: apps/master_tables/services.py:234
+#: apps/master_tables/services.py:235
 msgid "The table has no rows."
 msgstr "El cuadro no tiene filas."
 
-#: apps/master_tables/services.py:237
+#: apps/master_tables/services.py:238
 #, python-format
 msgid "%(count)s rows have problems; fix them first."
 msgstr "%(count)s filas tienen problemas; corríjalas primero."
 
-#: apps/master_tables/services.py:253
+#: apps/master_tables/services.py:254
 msgid "Only submitted tables can be reviewed."
 msgstr "Solo se pueden revisar cuadros enviados."
 
-#: apps/master_tables/services.py:255
+#: apps/master_tables/services.py:256
 msgid "The table cannot be approved by whoever submitted it."
 msgstr "El cuadro no puede ser aprobado por quien lo envió."
 
-#: apps/master_tables/services.py:257
+#: apps/master_tables/services.py:258
 #: apps/quality_processes/judgment_services.py:622
 msgid "Explain what must change."
 msgstr "Explique qué debe cambiar."
 
-#: apps/master_tables/views.py:58
+#: apps/master_tables/services.py:333
+msgid "Map at least one column of the file."
+msgstr "Asocie al menos una columna del archivo."
+
+#: apps/master_tables/services.py:338
+#, python-format
+msgid "The table would have more than %(max)s rows."
+msgstr "La tabla tendría más de %(max)s filas."
+
+#: apps/master_tables/views.py:59
 msgid "Expected a list of texts."
 msgstr "Se esperaba una lista de textos."
 
-#: apps/master_tables/views.py:245
+#: apps/master_tables/views.py:154
+msgid "Use an object of column codes to file headers."
+msgstr ""
+"Use un objeto que asocie códigos de columna con encabezados del archivo."
+
+#: apps/master_tables/views.py:275
 msgid "Only the notes can be edited."
 msgstr "Solo se pueden editar las notas."
 

@@ -94,5 +94,30 @@
   "errors": {
     "load": "The table could not be loaded.",
     "save": "The table could not be saved."
+  },
+  "import": {
+    "title": "Import from a file",
+    "help": "Fill this table from a CSV, TXT, JSON or XLSX file you prepared. Nothing is saved until you confirm.",
+    "file": "File",
+    "formats": "CSV or TXT (comma, semicolon, tab or | separated), JSON (a list of objects) or XLSX (first sheet). The first row holds the headers. Up to 5 MB and 20,000 rows.",
+    "choose": "Choose file",
+    "remove": "Remove file",
+    "summary_one": "{{count}} row read from the {{format}} file.",
+    "summary_other": "{{count}} rows read from the {{format}} file.",
+    "problemSummary_one": "{{count}} row has problems.",
+    "problemSummary_other": "{{count}} rows have problems.",
+    "mapping": "Which file column fills each table column",
+    "notImported": "— Not imported —",
+    "ignored": "File columns not imported: {{headers}}",
+    "sample": "First rows as they will be saved",
+    "mode": "Existing rows",
+    "replace": "Replace them",
+    "append": "Keep them and add the file's rows",
+    "problemsKept": "Rows with problems are saved as they are so you can fix them here; the table cannot be submitted until they are fixed.",
+    "apply_one": "Import {{count}} row",
+    "apply_other": "Import {{count}} rows",
+    "done_one": "{{count}} row in the table after the import.",
+    "done_other": "{{count}} rows in the table after the import.",
+    "failed": "The file could not be imported."
   }
 }
