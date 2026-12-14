@@ -407,9 +407,9 @@ class EvidenceRequestViewSet(ScopedViewSet):
     def get_queryset(self) -> Any:
         mine = request_services.addressed_to(self.actor)
         if self.request.query_params.get("mine") == "true":
-            return self.apply_filters(mine.select_related(*self._related()))
+            return mine.select_related(*self._related())
         scoped = super().get_queryset()
-        return (scoped | self.apply_filters(mine)).distinct()
+        return (scoped | mine).distinct()
 
     @staticmethod
     def _related() -> tuple[str, ...]:

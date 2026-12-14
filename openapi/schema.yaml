@@ -44,6 +44,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -56,6 +62,43 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - end_date
+          - id
+          - is_active
+          - scope_type
+          - start_date
+          - -created_at
+          - -end_date
+          - -id
+          - -is_active
+          - -scope_type
+          - -start_date
+      - name: role
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: user
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -138,6 +181,30 @@ paths:
     get:
       operationId: v1_audit_records_list
       parameters:
+      - name: action
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: actor
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: entity_id
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: entity_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -150,6 +217,37 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - action
+          - actor_username
+          - context
+          - entity_id
+          - entity_label
+          - entity_type
+          - id
+          - request_id
+          - timestamp
+          - -action
+          - -actor_username
+          - -context
+          - -entity_id
+          - -entity_label
+          - -entity_type
+          - -id
+          - -request_id
+          - -timestamp
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -502,6 +600,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: component
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -514,6 +618,47 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - component
+          - credits
+          - hours
+          - id
+          - name
+          - name_en
+          - term
+          - -code
+          - -component
+          - -credits
+          - -hours
+          - -id
+          - -name
+          - -name_en
+          - -term
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: term
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -630,18 +775,71 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: level
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: modality
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - description
+          - id
+          - is_active
+          - level
+          - modality
+          - name
+          - name_en
+          - -code
+          - -description
+          - -id
+          - -is_active
+          - -level
+          - -modality
+          - -name
+          - -name_en
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -770,6 +968,47 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - closed_on
+          - decision
+          - findings
+          - id
+          - opened_on
+          - recommendations
+          - status
+          - title
+          - -closed_on
+          - -decision
+          - -findings
+          - -id
+          - -opened_on
+          - -recommendations
+          - -status
+          - -title
+      - name: program
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -898,6 +1137,43 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - description
+          - effective_from
+          - id
+          - label
+          - published_at
+          - status
+          - -description
+          - -effective_from
+          - -id
+          - -label
+          - -published_at
+          - -status
+      - name: program
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -1088,6 +1364,24 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: evaluation
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: evaluator
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -1100,6 +1394,31 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - assigned_at
+          - criterion_code
+          - ended_at
+          - evaluator_username
+          - id
+          - is_active
+          - -assigned_at
+          - -criterion_code
+          - -ended_at
+          - -evaluator_username
+          - -id
+          - -is_active
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -1189,12 +1508,43 @@ paths:
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: model
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - id
+          - label
+          - label_en
+          - max_value
+          - min_value
+          - -code
+          - -id
+          - -label
+          - -label_en
+          - -max_value
+          - -min_value
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -1313,12 +1663,49 @@ paths:
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: model
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - id
+          - name
+          - name_en
+          - position
+          - weight
+          - -code
+          - -id
+          - -name
+          - -name_en
+          - -position
+          - -weight
+      - name: parent
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -1441,12 +1828,55 @@ paths:
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: model
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - closed_at
+          - created_at
+          - id
+          - name
+          - period
+          - status
+          - -closed_at
+          - -created_at
+          - -id
+          - -name
+          - -period
+          - -status
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: subject_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -1617,12 +2047,41 @@ paths:
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: model
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - description
+          - id
+          - label
+          - label_en
+          - value
+          - -description
+          - -id
+          - -label
+          - -label_en
+          - -value
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -1739,6 +2198,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: code
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -1751,6 +2216,51 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - decimals
+          - description
+          - id
+          - missing_policy
+          - name
+          - name_en
+          - published_at
+          - scale_max
+          - scale_min
+          - status
+          - version
+          - weight_tolerance
+          - -code
+          - -decimals
+          - -description
+          - -id
+          - -missing_policy
+          - -name
+          - -name_en
+          - -published_at
+          - -scale_max
+          - -scale_min
+          - -status
+          - -version
+          - -weight_tolerance
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -1911,6 +2421,18 @@ paths:
     get:
       operationId: v1_evaluation_results_list
       parameters:
+      - name: evaluation
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_final
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -1923,6 +2445,31 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - calculated_at
+          - id
+          - is_final
+          - reason
+          - sequence
+          - total
+          - -calculated_at
+          - -id
+          - -is_final
+          - -reason
+          - -sequence
+          - -total
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -1959,6 +2506,12 @@ paths:
     get:
       operationId: v1_evaluation_scores_list
       parameters:
+      - name: evaluation
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -1971,6 +2524,29 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - applicable
+          - id
+          - narrative
+          - updated_at
+          - value
+          - -applicable
+          - -id
+          - -narrative
+          - -updated_at
+          - -value
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -2009,6 +2585,12 @@ paths:
       description: Categories are institution-wide configuration; deactivate instead
         of deleting.
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -2021,6 +2603,31 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - description
+          - id
+          - is_active
+          - name
+          - name_en
+          - -code
+          - -description
+          - -id
+          - -is_active
+          - -name
+          - -name_en
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -2137,6 +2744,24 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: category
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: confidentiality
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -2149,6 +2774,49 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - category_label
+          - confidentiality
+          - created_at
+          - description
+          - document_type
+          - id
+          - is_active
+          - name
+          - period
+          - source
+          - valid_from
+          - valid_until
+          - -category_label
+          - -confidentiality
+          - -created_at
+          - -description
+          - -document_type
+          - -id
+          - -is_active
+          - -name
+          - -period
+          - -source
+          - -valid_from
+          - -valid_until
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -2341,6 +3009,61 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - id
+          - linked_at
+          - purpose
+          - reuse_justification
+          - target_id
+          - target_ref
+          - -id
+          - -linked_at
+          - -purpose
+          - -reuse_justification
+          - -target_id
+          - -target_ref
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: target_id
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: target_type__app_label
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: target_type__model
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: version__item
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -2415,6 +3138,71 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - closed_at
+          - created_at
+          - description
+          - due_date
+          - id
+          - justification
+          - priority
+          - response_version_number
+          - status
+          - target_id
+          - title
+          - -closed_at
+          - -created_at
+          - -description
+          - -due_date
+          - -id
+          - -justification
+          - -priority
+          - -response_version_number
+          - -status
+          - -target_id
+          - -title
+      - name: priority
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: requested_from
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: target_id
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -2659,6 +3447,12 @@ paths:
     get:
       operationId: v1_evidence_versions_list
       parameters:
+      - name: item
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -2671,6 +3465,49 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - content_type
+          - id
+          - item_name
+          - notes
+          - number
+          - original_filename
+          - review_notes
+          - sha256
+          - size
+          - uploaded_at
+          - verification_status
+          - verified_at
+          - -content_type
+          - -id
+          - -item_name
+          - -notes
+          - -number
+          - -original_filename
+          - -review_notes
+          - -sha256
+          - -size
+          - -uploaded_at
+          - -verification_status
+          - -verified_at
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: verification_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -2792,18 +3629,75 @@ paths:
         Coordinators see the commitments of their scope; responsible people see theirs
         (`?mine=true` lists only those).
       parameters:
+      - name: due_date__gte
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: due_date__lte
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: meeting
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - completed_at
+          - completion_notes
+          - description
+          - due_date
+          - id
+          - meeting_title
+          - status
+          - -completed_at
+          - -completion_notes
+          - -description
+          - -due_date
+          - -id
+          - -meeting_title
+          - -status
+      - name: responsible
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -2899,18 +3793,77 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: committee
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: minutes_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - cancellation_reason
+          - created_at
+          - id
+          - location
+          - minutes
+          - minutes_approved_at
+          - minutes_status
+          - scheduled_end
+          - scheduled_start
+          - status
+          - title
+          - -cancellation_reason
+          - -created_at
+          - -id
+          - -location
+          - -minutes
+          - -minutes_approved_at
+          - -minutes_status
+          - -scheduled_end
+          - -scheduled_start
+          - -status
+          - -title
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -3238,6 +4191,71 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - budget
+          - deadline
+          - deliverable_notes
+          - deliverable_status
+          - description
+          - expected_deliverable
+          - id
+          - observations
+          - priority
+          - progress
+          - resources
+          - start_date
+          - status
+          - verified_at
+          - -budget
+          - -deadline
+          - -deliverable_notes
+          - -deliverable_status
+          - -description
+          - -expected_deliverable
+          - -id
+          - -observations
+          - -priority
+          - -progress
+          - -resources
+          - -start_date
+          - -status
+          - -verified_at
+      - name: plan
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: priority
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: responsible_person
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -3520,18 +4538,79 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: judgment
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: objective
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: objective__plan
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - analysis
+          - approved_at
+          - created_at
+          - decision
+          - evaluated_on
+          - evaluator_username
+          - id
+          - judgment
+          - methodology
+          - status
+          - sustainability
+          - unintended_consequences
+          - -analysis
+          - -approved_at
+          - -created_at
+          - -decision
+          - -evaluated_on
+          - -evaluator_username
+          - -id
+          - -judgment
+          - -methodology
+          - -status
+          - -sustainability
+          - -unintended_consequences
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -3614,6 +4693,12 @@ paths:
     get:
       operationId: v1_improvement_plans_history_list
       parameters:
+      - name: action
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -3626,6 +4711,27 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - id
+          - note
+          - progress
+          - recorded_at
+          - -id
+          - -note
+          - -progress
+          - -recorded_at
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -3670,12 +4776,51 @@ paths:
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: objective
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: objective__plan
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - id
+          - measured_on
+          - notes
+          - qualitative_result
+          - recorded_at
+          - recorded_by_username
+          - value
+          - -id
+          - -measured_on
+          - -notes
+          - -qualitative_result
+          - -recorded_at
+          - -recorded_by_username
+          - -value
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -3737,6 +4882,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: effectiveness
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -3749,6 +4900,55 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - baseline_date
+          - baseline_description
+          - baseline_value
+          - created_at
+          - description
+          - direction
+          - effectiveness
+          - expected_outcome
+          - follow_up_frequency
+          - id
+          - position
+          - source_finding
+          - target_date
+          - target_value
+          - unit_of_measure
+          - -baseline_date
+          - -baseline_description
+          - -baseline_value
+          - -created_at
+          - -description
+          - -direction
+          - -effectiveness
+          - -expected_outcome
+          - -follow_up_frequency
+          - -id
+          - -position
+          - -source_finding
+          - -target_date
+          - -target_value
+          - -unit_of_measure
+      - name: plan
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -3877,6 +5077,61 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - description
+          - end_date
+          - expected_outcomes
+          - id
+          - objectives
+          - origin
+          - origin_reference
+          - start_date
+          - status
+          - title
+          - verification_required
+          - -created_at
+          - -description
+          - -end_date
+          - -expected_outcomes
+          - -id
+          - -objectives
+          - -origin
+          - -origin_reference
+          - -start_date
+          - -status
+          - -title
+          - -verification_required
+      - name: origin
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -4061,18 +5316,123 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: frequency
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_current
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: measurement_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - baseline_period
+          - baseline_value
+          - calculation_rules
+          - change_reason
+          - code
+          - created_at
+          - created_by_label
+          - definition
+          - denominator_definition
+          - dimension
+          - direction
+          - disaggregation
+          - effective_from
+          - effective_until
+          - frequency
+          - id
+          - is_current
+          - measurement_type
+          - name
+          - numerator_definition
+          - population
+          - published_at
+          - published_by_label
+          - purpose
+          - source
+          - status
+          - target
+          - threshold_critical
+          - threshold_warning
+          - unit
+          - version
+          - -baseline_period
+          - -baseline_value
+          - -calculation_rules
+          - -change_reason
+          - -code
+          - -created_at
+          - -created_by_label
+          - -definition
+          - -denominator_definition
+          - -dimension
+          - -direction
+          - -disaggregation
+          - -effective_from
+          - -effective_until
+          - -frequency
+          - -id
+          - -is_current
+          - -measurement_type
+          - -name
+          - -numerator_definition
+          - -population
+          - -published_at
+          - -published_by_label
+          - -purpose
+          - -source
+          - -status
+          - -target
+          - -threshold_critical
+          - -threshold_warning
+          - -unit
+          - -version
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -4262,6 +5622,12 @@ paths:
       operationId: v1_indicators_imports_list
       description: Upload (preview), then apply or discard. History stays listed.
       parameters:
+      - name: definition
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -4274,6 +5640,41 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - applied_at
+          - created_at
+          - definition_code
+          - filename
+          - id
+          - sha256
+          - status
+          - uploaded_by_username
+          - -applied_at
+          - -created_at
+          - -definition_code
+          - -filename
+          - -id
+          - -sha256
+          - -status
+          - -uploaded_by_username
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -4378,6 +5779,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: definition
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -4390,6 +5797,41 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - definition_code
+          - definition_name
+          - id
+          - period
+          - -created_at
+          - -definition_code
+          - -definition_name
+          - -id
+          - -period
+      - name: period
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -4544,6 +5986,12 @@ paths:
       description: Outcome ↔ regulatory node alignments; editable only while the curriculum
         is a draft.
       parameters:
+      - name: framework_node
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -4556,6 +6004,41 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - id
+          - node_code
+          - node_name
+          - outcome_code
+          - rationale
+          - -id
+          - -node_code
+          - -node_name
+          - -outcome_code
+          - -rationale
+      - name: outcome
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: outcome__curriculum_version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -4684,6 +6167,53 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - assessed_at
+          - id
+          - method
+          - observations
+          - period
+          - result
+          - students_achieved
+          - students_assessed
+          - -assessed_at
+          - -id
+          - -method
+          - -observations
+          - -period
+          - -result
+          - -students_achieved
+          - -students_assessed
+      - name: outcome
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: outcome__curriculum_version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: period
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -4800,6 +6330,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -4812,6 +6348,31 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - id
+          - is_active
+          - name
+          - name_en
+          - value
+          - -code
+          - -id
+          - -is_active
+          - -name
+          - -name_en
+          - -value
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -4940,6 +6501,39 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - id
+          - -id
+      - name: raa
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: raa__curriculum_version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: rap
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -5056,6 +6650,30 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: course
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: curriculum_version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -5068,6 +6686,33 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - description
+          - description_en
+          - id
+          - is_active
+          - kind
+          - target
+          - -code
+          - -description
+          - -description_en
+          - -id
+          - -is_active
+          - -kind
+          - -target
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -5272,6 +6917,12 @@ paths:
     get:
       operationId: v1_master_tables_columns_list
       parameters:
+      - name: definition
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -5284,6 +6935,39 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - data_type
+          - help_text
+          - id
+          - is_key
+          - label
+          - max_value
+          - min_value
+          - position
+          - required
+          - -code
+          - -data_type
+          - -help_text
+          - -id
+          - -is_key
+          - -label
+          - -max_value
+          - -min_value
+          - -position
+          - -required
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -5382,6 +7066,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: code
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -5394,6 +7084,51 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - created_at
+          - data_sources
+          - id
+          - name
+          - published_at
+          - purpose
+          - source_reference
+          - status
+          - version
+          - -code
+          - -created_at
+          - -data_sources
+          - -id
+          - -name
+          - -published_at
+          - -purpose
+          - -source_reference
+          - -status
+          - -version
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -5528,6 +7263,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: definition
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -5540,6 +7281,59 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - approved_at
+          - approved_by_username
+          - created_at
+          - id
+          - notes
+          - period
+          - review_notes
+          - status
+          - -approved_at
+          - -approved_by_username
+          - -created_at
+          - -id
+          - -notes
+          - -period
+          - -review_notes
+          - -status
+      - name: period
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -5983,6 +7777,39 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - end_date
+          - id
+          - position
+          - start_date
+          - -end_date
+          - -id
+          - -position
+          - -start_date
+      - name: person
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -6099,6 +7926,18 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: committee_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -6111,6 +7950,41 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - committee_type
+          - description
+          - end_date
+          - id
+          - is_active
+          - name
+          - name_en
+          - start_date
+          - -committee_type
+          - -description
+          - -end_date
+          - -id
+          - -is_active
+          - -name
+          - -name_en
+          - -start_date
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -6313,6 +8187,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: committee
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -6325,6 +8205,41 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - end_date
+          - id
+          - responsibilities
+          - role
+          - start_date
+          - -end_date
+          - -id
+          - -responsibilities
+          - -role
+          - -start_date
+      - name: person
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: role
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -6441,6 +8356,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -6453,6 +8374,39 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - email
+          - first_name
+          - id
+          - institutional_code
+          - is_active
+          - last_name
+          - person_type
+          - -email
+          - -first_name
+          - -id
+          - -institutional_code
+          - -is_active
+          - -last_name
+          - -person_type
+      - name: person_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -6569,6 +8523,18 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_current
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -6581,6 +8547,35 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - end_date
+          - id
+          - is_active
+          - is_current
+          - kind
+          - name
+          - start_date
+          - -code
+          - -end_date
+          - -id
+          - -is_active
+          - -is_current
+          - -kind
+          - -name
+          - -start_date
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -6730,6 +8725,33 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - effective_date
+          - id
+          - reason
+          - -created_at
+          - -effective_date
+          - -id
+          - -reason
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -6788,6 +8810,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -6800,6 +8828,29 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - id
+          - is_active
+          - name
+          - name_en
+          - -code
+          - -id
+          - -is_active
+          - -name
+          - -name_en
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -6916,6 +8967,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -6928,6 +8985,49 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - description
+          - effective_from
+          - effective_until
+          - id
+          - is_active
+          - name
+          - name_en
+          - path
+          - -code
+          - -description
+          - -effective_from
+          - -effective_until
+          - -id
+          - -is_active
+          - -name
+          - -name_en
+          - -path
+      - name: parent
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -7143,6 +9243,37 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - ended_at
+          - id
+          - linked_at
+          - -ended_at
+          - -id
+          - -linked_at
+      - name: person
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: user
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -7185,6 +9316,12 @@ paths:
         People and their accounts, managed in one place. The services authorize every step
         (account operations need institution-wide user administration) and audit it.
       parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -7197,6 +9334,43 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - email
+          - first_name
+          - id
+          - institutional_code
+          - is_active
+          - last_name
+          - person_type
+          - updated_at
+          - -created_at
+          - -email
+          - -first_name
+          - -id
+          - -institutional_code
+          - -is_active
+          - -last_name
+          - -person_type
+          - -updated_at
+      - name: person_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -7444,6 +9618,24 @@ paths:
         Managers see the activities of their scope; responsible people and collaborators see
         theirs (`?mine=true` lists only those). Dates filter with `due_date__gte`/`due_date__lte`.
       parameters:
+      - name: due_date__gte
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: due_date__lte
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -7456,6 +9648,83 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - blocked_reason
+          - completed_at
+          - completion_notes
+          - created_at
+          - description
+          - due_date
+          - id
+          - kind
+          - priority
+          - process_name
+          - progress
+          - requirement_code
+          - requires_deliverable
+          - source_reference
+          - start_date
+          - status
+          - title
+          - -blocked_reason
+          - -completed_at
+          - -completion_notes
+          - -created_at
+          - -description
+          - -due_date
+          - -id
+          - -kind
+          - -priority
+          - -process_name
+          - -progress
+          - -requirement_code
+          - -requires_deliverable
+          - -source_reference
+          - -start_date
+          - -status
+          - -title
+      - name: parent
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: requirement
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: responsible
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -7671,6 +9940,18 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: assessor
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -7683,6 +9964,45 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - assigned_at
+          - due_date
+          - ended_at
+          - id
+          - instructions
+          - is_active
+          - requirement_code
+          - -assigned_at
+          - -due_date
+          - -ended_at
+          - -id
+          - -instructions
+          - -is_active
+          - -requirement_code
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: requirement
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -7780,6 +10100,69 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - argument
+          - created_at
+          - evidence_gaps
+          - id
+          - improvement_proposals
+          - level_label
+          - requirement_code
+          - requirement_name
+          - review_notes
+          - revision
+          - status
+          - strengths
+          - submitted_at
+          - updated_at
+          - value
+          - weaknesses
+          - -argument
+          - -created_at
+          - -evidence_gaps
+          - -id
+          - -improvement_proposals
+          - -level_label
+          - -requirement_code
+          - -requirement_name
+          - -review_notes
+          - -revision
+          - -status
+          - -strengths
+          - -submitted_at
+          - -updated_at
+          - -value
+          - -weaknesses
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: requirement
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -8041,6 +10424,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: committee
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -8053,6 +10442,55 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - closed_at
+          - conclusion
+          - consensus
+          - dissent_summary
+          - id
+          - opened_at
+          - requirement_code
+          - requirement_name
+          - status
+          - -closed_at
+          - -conclusion
+          - -consensus
+          - -dissent_summary
+          - -id
+          - -opened_at
+          - -requirement_code
+          - -requirement_name
+          - -status
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: requirement
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -8172,6 +10610,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -8184,6 +10628,49 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - description
+          - id
+          - kind
+          - requirement_code
+          - source
+          - -created_at
+          - -description
+          - -id
+          - -kind
+          - -requirement_code
+          - -source
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: requirement
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: source
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -8312,6 +10799,71 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - approved_at
+          - approved_by_username
+          - correction_reason
+          - created_at
+          - decided_on
+          - findings
+          - id
+          - justification
+          - level_label
+          - opportunities
+          - requirement_code
+          - requirement_name
+          - scale_description
+          - status
+          - strengths
+          - value
+          - version
+          - -approved_at
+          - -approved_by_username
+          - -correction_reason
+          - -created_at
+          - -decided_on
+          - -findings
+          - -id
+          - -justification
+          - -level_label
+          - -opportunities
+          - -requirement_code
+          - -requirement_name
+          - -scale_description
+          - -status
+          - -strengths
+          - -value
+          - -version
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: requirement
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -8542,6 +11094,47 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - end_date
+          - id
+          - responsibilities
+          - role
+          - start_date
+          - -end_date
+          - -id
+          - -responsibilities
+          - -role
+          - -start_date
+      - name: person
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: role
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -8658,6 +11251,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -8670,6 +11269,89 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - cutoff_date
+          - description
+          - external_reference
+          - id
+          - judgment_depth
+          - kind
+          - name
+          - objectives
+          - observation_end
+          - observation_start
+          - pin_provisional
+          - pin_reason
+          - planned_end
+          - planned_start
+          - process_type_code
+          - reference_date
+          - status
+          - subject_kind
+          - submitted_on
+          - -created_at
+          - -cutoff_date
+          - -description
+          - -external_reference
+          - -id
+          - -judgment_depth
+          - -kind
+          - -name
+          - -objectives
+          - -observation_end
+          - -observation_start
+          - -pin_provisional
+          - -pin_reason
+          - -planned_end
+          - -planned_start
+          - -process_type_code
+          - -reference_date
+          - -status
+          - -subject_kind
+          - -submitted_on
+      - name: process_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: program
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: subject_kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -9206,6 +11888,12 @@ paths:
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
       parameters:
+      - name: depth
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -9218,6 +11906,53 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - depth
+          - id
+          - name
+          - not_applicable_reason
+          - notes
+          - position
+          - status
+          - -code
+          - -depth
+          - -id
+          - -name
+          - -not_applicable_reason
+          - -notes
+          - -position
+          - -status
+      - name: parent
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -9312,6 +12047,18 @@ paths:
       description: Source documents are added through the instrument and never edited
         or deleted.
       parameters:
+      - name: access_kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: instrument
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -9324,6 +12071,45 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - access_kind
+          - accessed_on
+          - content_type
+          - id
+          - notes
+          - original_filename
+          - publisher
+          - sha256
+          - size
+          - source_url
+          - uploaded_at
+          - verification_notes
+          - verified_at
+          - -access_kind
+          - -accessed_on
+          - -content_type
+          - -id
+          - -notes
+          - -original_filename
+          - -publisher
+          - -sha256
+          - -size
+          - -source_url
+          - -uploaded_at
+          - -verification_notes
+          - -verified_at
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -9417,6 +12203,12 @@ paths:
       description: Create/update through ``editorial.save_content`` (permission, re-validation,
         audit).
       parameters:
+      - name: domain
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -9429,6 +12221,33 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - description
+          - description_en
+          - domain
+          - id
+          - name
+          - name_en
+          - -code
+          - -description
+          - -description_en
+          - -domain
+          - -id
+          - -name
+          - -name_en
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -9543,6 +12362,12 @@ paths:
     get:
       operationId: v1_regulatory_imports_list
       parameters:
+      - name: dataset_code
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -9555,6 +12380,41 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - dataset_code
+          - dataset_version
+          - file_name
+          - id
+          - imported_at
+          - imported_by_username
+          - sha256
+          - status
+          - -dataset_code
+          - -dataset_version
+          - -file_name
+          - -id
+          - -imported_at
+          - -imported_by_username
+          - -sha256
+          - -status
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -9593,6 +12453,18 @@ paths:
       description: Create/update through ``editorial.save_content`` (permission, re-validation,
         audit).
       parameters:
+      - name: document_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: legal_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -9605,6 +12477,75 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - document_type
+          - effective_from
+          - effective_until
+          - gazette_reference
+          - id
+          - issue_date
+          - issuing_authority
+          - legal_status
+          - number
+          - official_name
+          - official_name_en
+          - provenance_notes
+          - publication_date
+          - source_kind
+          - source_url
+          - summary
+          - summary_en
+          - verification_status
+          - year
+          - -document_type
+          - -effective_from
+          - -effective_until
+          - -gazette_reference
+          - -id
+          - -issue_date
+          - -issuing_authority
+          - -legal_status
+          - -number
+          - -official_name
+          - -official_name_en
+          - -provenance_notes
+          - -publication_date
+          - -source_kind
+          - -source_url
+          - -summary
+          - -summary_en
+          - -verification_status
+          - -year
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: source_kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: verification_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: year
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -9785,12 +12726,69 @@ paths:
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: node_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - description
+          - description_en
+          - id
+          - name
+          - name_en
+          - node_type_code
+          - position
+          - source_reference
+          - verification_status
+          - -code
+          - -description
+          - -description_en
+          - -id
+          - -name
+          - -name_en
+          - -node_type_code
+          - -position
+          - -source_reference
+          - -verification_status
+      - name: parent
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: verification_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -9936,6 +12934,18 @@ paths:
       description: Create/update through ``editorial.save_content`` (permission, re-validation,
         audit).
       parameters:
+      - name: domain
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -9948,6 +12958,33 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - description
+          - domain
+          - id
+          - is_active
+          - name
+          - name_en
+          - -code
+          - -description
+          - -domain
+          - -id
+          - -is_active
+          - -name
+          - -name_en
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -10076,6 +13113,73 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - as_of
+          - date_basis
+          - id
+          - include_unvalidated
+          - interpretive
+          - min_verification
+          - outcome
+          - process_type_code
+          - provisional
+          - purpose
+          - recorded_at
+          - recorded_by_username
+          - reference_date
+          - subject_kind
+          - subject_reference
+          - -as_of
+          - -date_basis
+          - -id
+          - -include_unvalidated
+          - -interpretive
+          - -min_verification
+          - -outcome
+          - -process_type_code
+          - -provisional
+          - -purpose
+          - -recorded_at
+          - -recorded_by_username
+          - -reference_date
+          - -subject_kind
+          - -subject_reference
+      - name: outcome
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: process_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: subject_kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -10138,6 +13242,18 @@ paths:
       description: Create/update through ``editorial.save_content`` (permission, re-validation,
         audit).
       parameters:
+      - name: framework_version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -10150,6 +13266,67 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - applies_from
+          - applies_until
+          - basis
+          - code
+          - date_basis
+          - effect
+          - id
+          - is_active
+          - notes
+          - notes_en
+          - priority
+          - process_type_code
+          - source_reference
+          - subject_kind
+          - verification_status
+          - -applies_from
+          - -applies_until
+          - -basis
+          - -code
+          - -date_basis
+          - -effect
+          - -id
+          - -is_active
+          - -notes
+          - -notes_en
+          - -priority
+          - -process_type_code
+          - -source_reference
+          - -subject_kind
+          - -verification_status
+      - name: process_type
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: subject_kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: verification_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -10371,18 +13548,73 @@ paths:
     get:
       operationId: v1_regulatory_verification_events_list
       parameters:
+      - name: instrument
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
         description: Número de resultados a devolver por página.
         schema:
           type: integer
+      - name: node
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: offset
         required: false
         in: query
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - actor_username
+          - from_status
+          - id
+          - notes
+          - occurred_at
+          - to_status
+          - -actor_username
+          - -from_status
+          - -id
+          - -notes
+          - -occurred_at
+          - -to_status
+      - name: rule
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: to_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -10421,6 +13653,12 @@ paths:
       description: Create/update through ``editorial.save_content`` (permission, re-validation,
         audit).
       parameters:
+      - name: framework
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -10433,6 +13671,55 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - description
+          - description_en
+          - effective_from
+          - effective_until
+          - framework_code
+          - framework_name
+          - id
+          - label
+          - published_at
+          - status
+          - transitional_provisions
+          - verification_status
+          - -description
+          - -description_en
+          - -effective_from
+          - -effective_until
+          - -framework_code
+          - -framework_name
+          - -id
+          - -label
+          - -published_at
+          - -status
+          - -transitional_provisions
+          - -verification_status
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: verification_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -10700,6 +13987,31 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - description
+          - id
+          - is_system
+          - name
+          - name_en
+          - -code
+          - -description
+          - -id
+          - -is_system
+          - -name
+          - -name_en
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -10828,6 +14140,51 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - help_text
+          - id
+          - kind
+          - max_length
+          - max_value
+          - min_value
+          - position
+          - required
+          - text
+          - -code
+          - -help_text
+          - -id
+          - -kind
+          - -max_length
+          - -max_value
+          - -min_value
+          - -position
+          - -required
+          - -text
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: section
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -11017,6 +14374,33 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - description
+          - id
+          - position
+          - title
+          - -description
+          - -id
+          - -position
+          - -title
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: version
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -11145,6 +14529,43 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - code
+          - created_at
+          - description
+          - id
+          - purpose
+          - title
+          - -code
+          - -created_at
+          - -description
+          - -id
+          - -purpose
+          - -title
+      - name: process
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -11296,6 +14717,59 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - anonymous
+          - closed_at
+          - closes_on
+          - id
+          - introduction
+          - min_group_size
+          - number
+          - opens_on
+          - privacy_notice
+          - published_at
+          - sampling_notes
+          - status
+          - survey_title
+          - target_population
+          - -anonymous
+          - -closed_at
+          - -closes_on
+          - -id
+          - -introduction
+          - -min_group_size
+          - -number
+          - -opens_on
+          - -privacy_notice
+          - -published_at
+          - -sampling_notes
+          - -status
+          - -survey_title
+          - -target_population
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: survey
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -11648,6 +15122,18 @@ paths:
         external identities. No creation (accounts are opened from their person) and no editing of
         personal data (it belongs to the person).
       parameters:
+      - name: account_status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_superuser
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       - name: limit
         required: false
         in: query
@@ -11660,6 +15146,31 @@ paths:
         description: El índice inicial a partir del cual devolver los resultados.
         schema:
           type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - date_joined
+          - id
+          - is_superuser
+          - last_login
+          - status
+          - username
+          - -date_joined
+          - -id
+          - -is_superuser
+          - -last_login
+          - -status
+          - -username
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
       tags:
       - v1
       security:
