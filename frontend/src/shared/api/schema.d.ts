@@ -6438,6 +6438,8 @@ export interface components {
             /** @description Fuente normativa o institucional del formato (pendiente de validación). */
             source_reference?: string;
             data_sources?: string;
+            /** @description Si está activa, una segunda persona aprueba cada tabla. Si no, enviar una tabla completa la da por terminada. */
+            requires_approval?: boolean;
             responsible_unit: number;
             readonly responsible_unit_label: string;
             readonly status: components["schemas"]["IndicatorDefinitionStatusEnum"];
@@ -6454,6 +6456,8 @@ export interface components {
             /** @description Fuente normativa o institucional del formato (pendiente de validación). */
             source_reference?: string;
             data_sources?: string;
+            /** @description Si está activa, una segunda persona aprueba cada tabla. Si no, enviar una tabla completa la da por terminada. */
+            requires_approval?: boolean;
             responsible_unit: number;
         };
         Deliberation: {
@@ -9405,6 +9409,8 @@ export interface components {
             /** @description Fuente normativa o institucional del formato (pendiente de validación). */
             source_reference?: string;
             data_sources?: string;
+            /** @description Si está activa, una segunda persona aprueba cada tabla. Si no, enviar una tabla completa la da por terminada. */
+            requires_approval?: boolean;
             responsible_unit?: number;
         };
         PatchedEvaluationModelRequest: {
@@ -10934,6 +10940,7 @@ export interface components {
             readonly id: number;
             definition: number;
             readonly definition_label: string;
+            readonly requires_approval: boolean;
             period: string;
             unit: number;
             readonly unit_label: string;
@@ -17082,7 +17089,7 @@ export interface operations {
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
                 /** @description Sort by one of these fields; prefix with '-' for descending order. */
-                ordering?: "code" | "created_at" | "data_sources" | "id" | "name" | "published_at" | "purpose" | "source_reference" | "status" | "version" | "-code" | "-created_at" | "-data_sources" | "-id" | "-name" | "-published_at" | "-purpose" | "-source_reference" | "-status" | "-version";
+                ordering?: "code" | "created_at" | "data_sources" | "id" | "name" | "published_at" | "purpose" | "requires_approval" | "source_reference" | "status" | "version" | "-code" | "-created_at" | "-data_sources" | "-id" | "-name" | "-published_at" | "-purpose" | "-requires_approval" | "-source_reference" | "-status" | "-version";
                 /** @description Exact match */
                 responsible_unit?: string;
                 /** @description Un término de búsqueda. */
@@ -17683,7 +17690,7 @@ export interface operations {
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
                 /** @description Sort by one of these fields; prefix with '-' for descending order. */
-                ordering?: "approved_at" | "approved_by_username" | "created_at" | "id" | "notes" | "period" | "review_notes" | "status" | "-approved_at" | "-approved_by_username" | "-created_at" | "-id" | "-notes" | "-period" | "-review_notes" | "-status";
+                ordering?: "approved_at" | "approved_by_username" | "created_at" | "id" | "notes" | "period" | "requires_approval" | "review_notes" | "status" | "-approved_at" | "-approved_by_username" | "-created_at" | "-id" | "-notes" | "-period" | "-requires_approval" | "-review_notes" | "-status";
                 /** @description Exact match */
                 period?: string;
                 /** @description Exact match */

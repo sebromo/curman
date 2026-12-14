@@ -107,6 +107,13 @@ export default function MasterTablesPage() {
             helperText: t("help.sourceReference"),
           },
           { name: "data_sources", label: t("fields.dataSources"), type: "textarea" },
+          {
+            name: "requires_approval",
+            label: t("fields.requiresApproval"),
+            type: "checkbox",
+            checkedByDefault: true,
+            helperText: t("help.requiresApproval"),
+          },
           relations.unit({ name: "responsible_unit", label: t("fields.unit"), required: true }),
         ]}
         rowActions={[
@@ -228,8 +235,19 @@ export default function MasterTablesPage() {
           {
             label: t("actions.submit"),
             visible: (row) =>
-              row.status === "draft" && can("master_tables.change_mastertablesnapshot"),
+              row.status === "draft" &&
+              row.requires_approval !== false &&
+              can("master_tables.change_mastertablesnapshot"),
             confirm: () => t("confirm.submit"),
+            run: (row) => post(`${BASE}tables/${display(row.id)}/submit/`),
+          },
+          {
+            label: t("actions.finalize"),
+            visible: (row) =>
+              row.status === "draft" &&
+              row.requires_approval === false &&
+              can("master_tables.change_mastertablesnapshot"),
+            confirm: () => t("confirm.finalize"),
             run: (row) => post(`${BASE}tables/${display(row.id)}/submit/`),
           },
           {

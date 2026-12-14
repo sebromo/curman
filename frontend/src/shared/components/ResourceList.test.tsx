@@ -10,6 +10,7 @@ import { contextFor, mockApi, moduleInfo, sessionFor } from "@/test/mockApi";
 import { ApiError } from "@/shared/api/client";
 
 import ResourceList from "./ResourceList";
+import type { FieldDef } from "./ResourceList";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -24,6 +25,7 @@ function setup(
   routes: Parameters<typeof mockApi>[0],
   permissions: string[] = ["x.add_y"],
   onChanged?: () => void,
+  fields: FieldDef[] = [{ name: "name", label: "Nombre", type: "text", required: true }],
 ) {
   const fetchMock = mockApi({
     "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
@@ -42,7 +44,7 @@ function setup(
               { key: "name", label: "Nombre" },
               { key: "is_active", label: "Activo" },
             ]}
-            fields={[{ name: "name", label: "Nombre", type: "text", required: true }]}
+            fields={fields}
             onChanged={onChanged}
           />
         </AccessProvider>
@@ -124,6 +126,32 @@ describe("ResourceList", () => {
     });
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
     expect(post?.[1]?.body).toBe('{"name":"Nueva"}');
+  });
+
+  it("ticks a checkbox by default when creating, and sends it unticked when cleared", async () => {
+    document.cookie = "csrftoken=tok";
+    const fetchMock = setup(
+      {
+        "GET /api/v1/things/?limit=10&offset=0": () => page([]),
+        "POST /api/v1/things/": () => ({ status: 201, body: { id: 5 } }),
+      },
+      undefined,
+      undefined,
+      [
+        { name: "name", label: "Nombre", type: "text", required: true },
+        { name: "reviewed", label: "Revisado", type: "checkbox", checkedByDefault: true },
+      ],
+    );
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Crear" }));
+    expect(screen.getByRole("checkbox", { name: "Revisado" })).toBeChecked();
+    await user.type(screen.getByLabelText(/^Nombre/), "Nueva");
+    await user.click(screen.getByText("Revisado"));
+    await user.click(screen.getByRole("button", { name: "Guardar" }));
+    await waitFor(() => {
+      const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
+      expect(post?.[1]?.body).toBe('{"name":"Nueva","reviewed":false}');
+    });
   });
 
   it("tells the parent only when a record was created", async () => {

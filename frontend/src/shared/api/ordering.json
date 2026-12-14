@@ -330,6 +330,7 @@
     "name",
     "published_at",
     "purpose",
+    "requires_approval",
     "source_reference",
     "status",
     "version"
@@ -364,6 +365,7 @@
     "id",
     "notes",
     "period",
+    "requires_approval",
     "review_notes",
     "status"
   ],

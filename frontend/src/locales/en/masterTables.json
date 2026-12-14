@@ -33,12 +33,14 @@
     "approvedBy": "Approved by",
     "notes": "Notes",
     "reviewNotes": "Review notes",
-    "updated": "Updated"
+    "updated": "Updated",
+    "requiresApproval": "Requires approval"
   },
   "help": {
     "sourceReference": "Regulation, guide or institutional decision the format comes from (pending validation).",
     "columns": "Columns can only be edited while the format is a draft.",
-    "choices": "One value per line."
+    "choices": "One value per line.",
+    "requiresApproval": "When ticked, a second person approves each table. Untick it when whoever fills the table can finalize it."
   },
   "actions": {
     "columns": "Columns",
@@ -51,14 +53,16 @@
     "approve": "Approve",
     "return": "Return",
     "exportXlsx": "Export XLSX",
-    "exportCsv": "Export CSV"
+    "exportCsv": "Export CSV",
+    "finalize": "Finalize"
   },
   "confirm": {
     "publish": "Once published the format cannot change; the previous version will be retired.",
     "newVersion": "A draft copying its columns will be created.",
     "deleteColumn": "Delete this column from the draft?",
     "submit": "The table will be locked while under review.",
-    "approve": "An approved table is frozen as the record for the period."
+    "approve": "An approved table is frozen as the record for the period.",
+    "finalize": "Finalize this table? It will be frozen and read by views; no second person reviews it."
   },
   "editor": {
     "title": "{{name}} · {{period}}",

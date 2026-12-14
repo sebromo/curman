@@ -83,6 +83,7 @@ class DefinitionSerializer(serializers.ModelSerializer[MasterTableDefinition]):
             "purpose",
             "source_reference",
             "data_sources",
+            "requires_approval",
             "responsible_unit",
             "responsible_unit_label",
             "status",
@@ -95,6 +96,9 @@ class DefinitionSerializer(serializers.ModelSerializer[MasterTableDefinition]):
 
 class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
     definition_label = serializers.CharField(source="definition.__str__", read_only=True)
+    requires_approval = serializers.BooleanField(
+        source="definition.requires_approval", read_only=True
+    )
     unit_label = serializers.CharField(source="unit.__str__", read_only=True)
     approved_by_username = serializers.CharField(
         source="approved_by.username", read_only=True, default=None, allow_null=True
@@ -107,6 +111,7 @@ class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
             "id",
             "definition",
             "definition_label",
+            "requires_approval",
             "period",
             "unit",
             "unit_label",

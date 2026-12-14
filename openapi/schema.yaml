@@ -7258,6 +7258,7 @@ paths:
           - name
           - published_at
           - purpose
+          - requires_approval
           - source_reference
           - status
           - version
@@ -7268,6 +7269,7 @@ paths:
           - -name
           - -published_at
           - -purpose
+          - -requires_approval
           - -source_reference
           - -status
           - -version
@@ -8048,6 +8050,7 @@ paths:
           - id
           - notes
           - period
+          - requires_approval
           - review_notes
           - status
           - -approved_at
@@ -8056,6 +8059,7 @@ paths:
           - -id
           - -notes
           - -period
+          - -requires_approval
           - -review_notes
           - -status
       - name: period
@@ -17801,6 +17805,10 @@ components:
             validación).
         data_sources:
           type: string
+        requires_approval:
+          type: boolean
+          description: Si está activa, una segunda persona aprueba cada tabla. Si
+            no, enviar una tabla completa la da por terminada.
         responsible_unit:
           type: integer
         responsible_unit_label:
@@ -17855,6 +17863,10 @@ components:
             validación).
         data_sources:
           type: string
+        requires_approval:
+          type: boolean
+          description: Si está activa, una segunda persona aprueba cada tabla. Si
+            no, enviar una tabla completa la da por terminada.
         responsible_unit:
           type: integer
       required:
@@ -24004,6 +24016,10 @@ components:
             validación).
         data_sources:
           type: string
+        requires_approval:
+          type: boolean
+          description: Si está activa, una segunda persona aprueba cada tabla. Si
+            no, enviar una tabla completa la da por terminada.
         responsible_unit:
           type: integer
     PatchedEvaluationModelRequest:
@@ -27625,6 +27641,9 @@ components:
         definition_label:
           type: string
           readOnly: true
+        requires_approval:
+          type: boolean
+          readOnly: true
         period:
           type: string
           maxLength: 40
@@ -27669,6 +27688,7 @@ components:
       - definition_label
       - id
       - period
+      - requires_approval
       - review_notes
       - row_count
       - status

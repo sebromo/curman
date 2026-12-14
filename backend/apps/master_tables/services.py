@@ -70,6 +70,7 @@ def new_version(*, definition_id: int, actor: User) -> MasterTableDefinition:
         purpose=source.purpose,
         source_reference=source.source_reference,
         data_sources=source.data_sources,
+        requires_approval=source.requires_approval,
         responsible_unit=source.responsible_unit,
         created_by=actor,
     )
@@ -224,8 +225,11 @@ def quality(snapshot: MasterTableSnapshot) -> dict[str, Any]:
 
 @transaction.atomic
 def submit(*, snapshot_id: int, actor: User) -> MasterTableSnapshot:
+    """Sends a complete table for review or, if its format needs no approval, finalizes it."""
     snapshot = (
-        MasterTableSnapshot.objects.select_for_update().select_related("unit").get(pk=snapshot_id)
+        MasterTableSnapshot.objects.select_for_update()
+        .select_related("unit", "definition")
+        .get(pk=snapshot_id)
     )
     require(actor, PERM_FILL, snapshot.unit)
     if snapshot.status != SnapshotStatus.DRAFT:
@@ -237,10 +241,18 @@ def submit(*, snapshot_id: int, actor: User) -> MasterTableSnapshot:
         raise ValidationError(
             _("%(count)s rows have problems; fix them first.") % {"count": len(report["problems"])}
         )
-    snapshot.status = SnapshotStatus.SUBMITTED
     snapshot.submitted_by = actor
+    if snapshot.definition.requires_approval:
+        snapshot.status = SnapshotStatus.SUBMITTED
+        action = "master_tables.submit"
+    else:
+        # The format needs no second person: a complete table is final once submitted.
+        snapshot.status = SnapshotStatus.APPROVED
+        snapshot.approved_by = actor
+        snapshot.approved_at = timezone.now()
+        action = "master_tables.finalize"
     snapshot.save()
-    audit.record(actor=actor, action="master_tables.submit", entity=snapshot)
+    audit.record(actor=actor, action=action, entity=snapshot)
     return snapshot
 
 

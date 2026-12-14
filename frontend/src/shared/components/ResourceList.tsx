@@ -85,6 +85,8 @@ export interface FieldDef {
   prerequisite?: RelationPrerequisite;
   /** Shown only while the checkbox field with this name is ticked. */
   showWhen?: string;
+  /** Checkbox fields: ticked when creating a record. */
+  checkedByDefault?: boolean;
 }
 
 /** Creation of a related record from a relation field, through its normal API endpoint. */
@@ -333,7 +335,10 @@ function FieldInput({
           labelText={field.label}
           invalid={Boolean(error)}
           invalidText={error}
-          defaultChecked={initial === true}
+          helperText={field.helperText}
+          defaultChecked={
+            initial === undefined ? field.checkedByDefault === true : initial === true
+          }
           onChange={(_event, { checked }) => onToggle?.(checked)}
         />
       );
@@ -521,7 +526,12 @@ function FormLevel({
   const formRef = useRef<HTMLFormElement>(null);
   const [ticked, setTicked] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(
-      fields.filter((f) => f.type === "checkbox").map((f) => [f.name, initial?.[f.name] === true]),
+      fields
+        .filter((f) => f.type === "checkbox")
+        .map((f) => [
+          f.name,
+          initial === undefined ? f.checkedByDefault === true : initial[f.name] === true,
+        ]),
     ),
   );
   const shown = fields.filter((f) => f.showWhen === undefined || ticked[f.showWhen] === true);

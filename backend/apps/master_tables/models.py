@@ -29,6 +29,13 @@ class MasterTableDefinition(models.Model):
         help_text=_("Regulatory or institutional source of the format (pending validation)."),
     )
     data_sources = models.TextField(blank=True)
+    requires_approval = models.BooleanField(
+        default=True,
+        help_text=_(
+            "When on, a second person approves each table. When off, submitting a complete "
+            "table finalizes it."
+        ),
+    )
     responsible_unit = models.ForeignKey(
         "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="+"
     )

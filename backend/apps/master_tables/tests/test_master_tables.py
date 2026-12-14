@@ -125,6 +125,42 @@ def test_fill_check_submit_approve(
         snapshot.rows.first().delete()  # type: ignore[union-attr]
 
 
+def test_format_without_approval_finalizes_on_submit(
+    editor: User, faculty: OrganizationalUnit, client_for: Callable[[User | None], APIClient]
+) -> None:
+    draft = MasterTableDefinition.objects.create(
+        code="aulas", name="Aulas", responsible_unit=faculty, created_by=editor
+    )
+    client = client_for(editor)
+    res = client.patch(
+        f"/api/v1/master-tables/definitions/{draft.pk}/",
+        {"requires_approval": False},
+        format="json",
+    )
+    assert res.status_code == 200 and res.json()["requires_approval"] is False
+    MasterTableColumn.objects.create(definition=draft, code="aula", label="Aula", data_type="text")
+    definition = services.publish_definition(definition_id=draft.pk, actor=editor)
+    # A published format keeps its workflow; a new version carries it over.
+    res = client.patch(
+        f"/api/v1/master-tables/definitions/{definition.pk}/",
+        {"requires_approval": True},
+        format="json",
+    )
+    assert res.status_code == 400
+    assert not services.new_version(definition_id=definition.pk, actor=editor).requires_approval
+
+    snapshot = services.create_snapshot(
+        data={"definition": definition, "period": "2026-1", "unit": faculty}, actor=editor
+    )
+    services.replace_rows(snapshot_id=snapshot.pk, rows=[{"aula": "A-101"}], actor=editor)
+    final = services.submit(snapshot_id=snapshot.pk, actor=editor)
+    assert final.status == SnapshotStatus.APPROVED
+    assert final.submitted_by == editor and final.approved_by == editor
+    assert final.approved_at is not None
+    with pytest.raises(ValidationError):
+        services.replace_rows(snapshot_id=snapshot.pk, rows=[], actor=editor)
+
+
 def test_api_scope_and_exports(
     editor: User,
     faculty: OrganizationalUnit,

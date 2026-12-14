@@ -33,12 +33,14 @@
     "approvedBy": "Aprobado por",
     "notes": "Notas",
     "reviewNotes": "Observaciones",
-    "updated": "Actualizada"
+    "updated": "Actualizada",
+    "requiresApproval": "Requiere aprobación"
   },
   "help": {
     "sourceReference": "Norma, guía o decisión institucional de la que proviene el formato (queda pendiente de validación).",
     "columns": "Las columnas solo se editan mientras el formato está en borrador.",
-    "choices": "Un valor por línea."
+    "choices": "Un valor por línea.",
+    "requiresApproval": "Si está marcada, una segunda persona aprueba cada tabla. Desmárquela cuando quien diligencia la tabla pueda darla por terminada."
   },
   "actions": {
     "columns": "Columnas",
@@ -51,14 +53,16 @@
     "approve": "Aprobar",
     "return": "Devolver",
     "exportXlsx": "Exportar XLSX",
-    "exportCsv": "Exportar CSV"
+    "exportCsv": "Exportar CSV",
+    "finalize": "Finalizar"
   },
   "confirm": {
     "publish": "Publicado, el formato no podrá cambiar; la versión anterior quedará retirada.",
     "newVersion": "Se creará un borrador copiando sus columnas.",
     "deleteColumn": "¿Eliminar esta columna del borrador?",
     "submit": "El cuadro quedará bloqueado mientras se revisa.",
-    "approve": "El cuadro aprobado queda congelado como registro del periodo."
+    "approve": "El cuadro aprobado queda congelado como registro del periodo.",
+    "finalize": "¿Finalizar esta tabla? Quedará congelada y la leerán las vistas; ninguna otra persona la revisa."
   },
   "editor": {
     "title": "{{name}} · {{period}}",
