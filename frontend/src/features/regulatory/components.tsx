@@ -1,3 +1,4 @@
+import { Button, Select, SelectItem, Tag, TextArea } from "@carbon/react";
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -90,32 +91,30 @@ export function DecisionForm({
       <h2 id="decision-title">{title}</h2>
       <form className="inline-form" onSubmit={(event) => void handle(event)}>
         {withStatus && (
-          <div className="field">
-            <label htmlFor="decision-status">{t("decision.status")}</label>
-            <select id="decision-status" name="to_status" required defaultValue="">
-              <option value="" />
-              {statuses.map((status) => (
-                <option key={status} value={status}>
-                  {t(`enums.verification.${status}`)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <Select
+            id="decision-status"
+            labelText={t("decision.status")}
+            name="to_status"
+            required
+            defaultValue=""
+          >
+            <SelectItem value="" text="" />
+            {statuses.map((status) => (
+              <SelectItem key={status} value={status} text={t(`enums.verification.${status}`)} />
+            ))}
+          </Select>
         )}
-        <div className="field">
-          <label htmlFor="decision-notes">{t("decision.notes")}</label>
-          <textarea id="decision-notes" name="notes" required />
-        </div>
+        <TextArea id="decision-notes" labelText={t("decision.notes")} name="notes" required />
         {error && (
           <p className="error" role="alert">
             {error}
           </p>
         )}
         <div className="form-actions">
-          <button type="submit">{submitLabel}</button>
-          <button type="button" onClick={onClose}>
+          <Button type="submit">{submitLabel}</Button>
+          <Button kind="secondary" type="button" onClick={onClose}>
             {tc("table.cancel")}
-          </button>
+          </Button>
         </div>
       </form>
     </section>
@@ -144,9 +143,9 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
     <section className="card" aria-labelledby="instrument-detail-title">
       <div className="card-header">
         <h2 id="instrument-detail-title">{data?.citation ?? t("detail.title")}</h2>
-        <button type="button" onClick={onClose}>
+        <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("detail.close")}
-        </button>
+        </Button>
       </div>
       {!data && !error && <p role="status">{tc("status.loading")}</p>}
       {error && (
@@ -209,7 +208,9 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
                 <a href={source.url} target="_blank" rel="noreferrer noopener">
                   {source.publisher || source.url}
                 </a>{" "}
-                <span className="badge">{t(`enums.accessKind.${source.access_kind}`)}</span>
+                <Tag size="sm" type="gray">
+                  {t(`enums.accessKind.${source.access_kind}`)}
+                </Tag>
                 {source.accessed_on && (
                   <span className="muted">
                     {" "}
@@ -275,9 +276,9 @@ export function VersionStructure({
     <section className="card" aria-labelledby="structure-title">
       <div className="card-header">
         <h2 id="structure-title">{t("structure.title", { version: title })}</h2>
-        <button type="button" onClick={onClose}>
+        <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("detail.close")}
-        </button>
+        </Button>
       </div>
       {!data && !error && <p role="status">{tc("status.loading")}</p>}
       {error && (
@@ -294,9 +295,9 @@ export function VersionStructure({
               <span className="muted">{node.source_reference}</span>{" "}
               <VerificationBadge status={node.verification_status} />{" "}
               {editable && (
-                <button type="button" onClick={() => onValidate(node)}>
+                <Button kind="tertiary" size="sm" type="button" onClick={() => onValidate(node)}>
                   {t("actions.validate")}
-                </button>
+                </Button>
               )}
             </li>
           ))}

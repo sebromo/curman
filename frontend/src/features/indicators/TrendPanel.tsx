@@ -1,4 +1,13 @@
-import { Button, TextArea } from "@carbon/react";
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TextArea,
+} from "@carbon/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -81,29 +90,29 @@ export default function TrendPanel({
             <TrendChart points={numeric} references={references} unit={data.unit} />
           )}
           <div className="cm-table-scroll">
-            <table className="cm-simple-table">
+            <Table size="sm">
               <caption>{t("trend.tableCaption")}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t("columns.period")}</th>
-                  <th scope="col">{t("columns.value")}</th>
-                  <th scope="col">{t("trend.version")}</th>
-                  <th scope="col">{t("trend.quality")}</th>
-                  <th scope="col">{t("columns.source")}</th>
+              <TableHead>
+                <TableRow>
+                  <TableHeader scope="col">{t("columns.period")}</TableHeader>
+                  <TableHeader scope="col">{t("columns.value")}</TableHeader>
+                  <TableHeader scope="col">{t("trend.version")}</TableHeader>
+                  <TableHeader scope="col">{t("trend.quality")}</TableHeader>
+                  <TableHeader scope="col">{t("columns.source")}</TableHeader>
                   {can("indicators.validate_indicatorobservation") && (
-                    <th scope="col">{t("trend.actions")}</th>
+                    <TableHeader scope="col">{t("trend.actions")}</TableHeader>
                   )}
-                </tr>
-              </thead>
-              <tbody>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {data.points.map((p) => (
-                  <tr key={p.observation}>
-                    <th scope="row">{p.period}</th>
-                    <td>
+                  <TableRow key={p.observation}>
+                    <TableHeader scope="row">{p.period}</TableHeader>
+                    <TableCell>
                       {p.value !== null ? format.number(Number(p.value)) : p.qualitative_value}
-                    </td>
-                    <td>{p.definition_version}</td>
-                    <td>
+                    </TableCell>
+                    <TableCell>{p.definition_version}</TableCell>
+                    <TableCell>
                       <StatusTag
                         status={
                           p.validation === "validated"
@@ -114,10 +123,10 @@ export default function TrendPanel({
                         }
                         label={t(`validation.${p.validation}`)}
                       />
-                    </td>
-                    <td>{p.data_source}</td>
+                    </TableCell>
+                    <TableCell>{p.data_source}</TableCell>
                     {can("indicators.validate_indicatorobservation") && (
-                      <td>
+                      <TableCell>
                         <Button
                           kind="ghost"
                           size="sm"
@@ -132,12 +141,12 @@ export default function TrendPanel({
                         >
                           {t("actions.rejectData")}
                         </Button>
-                      </td>
+                      </TableCell>
                     )}
-                  </tr>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
           {actionError && <Notice kind="error">{actionError}</Notice>}
           {rejecting !== null && (

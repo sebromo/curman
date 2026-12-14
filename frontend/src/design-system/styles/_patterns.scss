@@ -249,11 +249,6 @@
 .field {
   display: grid;
   gap: $spacing-03;
-
-  > label {
-    @include type-style("label-01");
-    color: $text-secondary;
-  }
 }
 
 .form-actions,
@@ -263,135 +258,19 @@
   gap: $spacing-03;
 }
 
-.check-option {
-  display: flex;
-  align-items: flex-start;
-  gap: $spacing-03;
-  overflow-wrap: anywhere;
-}
-
-// Native controls not yet replaced by Carbon components share Carbon's field look. `:where`
-// keeps specificity at zero so Carbon component classes always win.
-:where(.cm-content)
-  :where(
-    input:not([type="checkbox"], [type="radio"], [type="file"], [class*="cds--"]),
-    select:not([class*="cds--"]),
-    textarea:not([class*="cds--"])
-  ) {
-  @include type-style("body-compact-01");
-  min-height: 2.5rem;
-  padding: 0 $spacing-05;
-  border: none;
-  border-bottom: 1px solid $border-strong-01;
+// Carbon has no colour picker; the institution panel keeps the native one.
+:where(.cm-content) :where(input[type="color"]) {
+  inline-size: 3rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 1px solid $border-strong-01;
   background: $field-01;
-  color: $text-primary;
-  font-family: inherit;
-
-  &:focus {
-    outline: 2px solid $focus;
-    outline-offset: -2px;
-  }
-
-  &:disabled {
-    border-bottom-color: transparent;
-    color: $text-disabled;
-    cursor: not-allowed;
-  }
 }
 
-:where(.cm-content) :where(textarea:not([class*="cds--"])) {
-  min-height: 5rem;
-  padding: $spacing-03 $spacing-05;
-}
-
-:where(.cm-content)
-  :where(input[type="checkbox"]:not([class*="cds--"]), input[type="radio"]:not([class*="cds--"])) {
-  width: 1rem;
-  height: 1rem;
-  accent-color: $interactive;
-}
-
-:where(.cm-content) :where(button:not([class*="cds--"])) {
-  @include type-style("body-compact-01");
-  min-height: 2.5rem;
-  padding: 0 $spacing-05;
-  border: 1px solid $button-tertiary;
-  background: transparent;
-  color: $button-tertiary;
-  cursor: pointer;
-  font-family: inherit;
-
-  &:hover {
-    background: $button-tertiary-hover;
-    color: $text-on-color;
-  }
-
-  &:focus {
-    outline: 2px solid $focus;
-    outline-offset: 1px;
-  }
-
-  &:disabled {
-    border-color: $button-disabled;
-    background: transparent;
-    color: $text-disabled;
-    cursor: not-allowed;
-  }
-
-  &[type="submit"] {
-    border-color: transparent;
-    background: $button-primary;
-    color: $text-on-color;
-
-    &:hover {
-      background: $button-primary-hover;
-    }
-  }
-
-  &.link {
-    min-height: auto;
-    padding: 0;
-    border: none;
-    color: $link-primary;
-    text-decoration: underline;
-
-    &:hover {
-      background: none;
-      color: $link-primary-hover;
-    }
-  }
-}
-
-// ---------------------------------------------------------------- native tables (reports)
+// ---------------------------------------------------------------- wide tables
 .table-wrap {
   max-width: 100%;
   overflow-x: auto;
-}
-
-:where(.cm-content) :where(table:not([class*="cds--"])) {
-  @include type-style("body-compact-01");
-  width: 100%;
-  border-collapse: collapse;
-
-  caption {
-    @include type-style("heading-compact-01");
-    padding: $spacing-03 0;
-    text-align: start;
-  }
-
-  th {
-    @include type-style("heading-compact-01");
-    padding: $spacing-04 $spacing-05;
-    background: $layer-accent-01;
-    text-align: start;
-    vertical-align: top;
-  }
-
-  td {
-    padding: $spacing-04 $spacing-05;
-    border-bottom: 1px solid $border-subtle-01;
-    vertical-align: top;
-  }
 }
 
 // ---------------------------------------------------------------- trees, steps, lists
@@ -444,55 +323,9 @@
   display: grid;
 }
 
-// Legacy pills — kept for screens not yet using StatusTag.
-.badge {
-  @include type-style("label-01");
-  display: inline-block;
-  padding: 0 $spacing-03;
-  border: 1px solid $border-strong-01;
-  border-radius: 1rem;
-  white-space: nowrap;
-}
-
-.badge-pending_validation {
-  border-color: $support-warning;
-}
-
-.badge-institutionally_validated,
-.badge-officially_verified {
-  border-color: $support-success;
-  color: $text-primary;
-}
-
 .logo-preview {
   max-height: 4rem;
   width: auto;
-}
-
-// Tabs built with role="tablist" (kept for screens not yet on Carbon Tabs).
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  border-bottom: 1px solid $border-subtle-01;
-
-  button[role="tab"] {
-    min-height: 3rem;
-    border: none;
-    border-bottom: 2px solid transparent;
-    background: none;
-    color: $text-secondary;
-
-    &:hover {
-      background: $layer-hover-01;
-      color: $text-primary;
-    }
-
-    &[aria-selected="true"] {
-      border-bottom-color: $border-interactive;
-      color: $text-primary;
-      font-weight: 600;
-    }
-  }
 }
 
 // ---------------------------------------------------------------- table toolbars inside sections
@@ -635,32 +468,8 @@
   overflow-x: auto;
 }
 
-.cm-simple-table {
-  inline-size: 100%;
-  border-collapse: collapse;
-  @include type-style("body-compact-01");
-
-  caption {
-    @include type-style("heading-compact-01");
-    padding-block: $spacing-03;
-    text-align: start;
-  }
-
-  th,
-  td {
-    padding: $spacing-03 $spacing-04;
-    border-block-end: 1px solid $border-subtle-01;
-    text-align: start;
-    vertical-align: top;
-  }
-
-  thead th {
-    background: $layer-accent-01;
-  }
-
-  tr.cm-row-error {
-    background: var(--cds-notification-background-error, #fff1f1);
-  }
+.cm-row-error td {
+  background: var(--cds-notification-background-error, #fff1f1);
 }
 
 // Indicator trend: thin line, 8px markers, recessive grid; text uses text tokens only.

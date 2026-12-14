@@ -1,3 +1,4 @@
+import { Button, TextInput } from "@carbon/react";
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -106,21 +107,22 @@ export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }
       {!profile && <p className="muted">{t("institution.notConfigured")}</p>}
       <form className="inline-form" onSubmit={(event) => void save(event)}>
         {TEXT_FIELDS.map((name) => (
-          <div className="field" key={name}>
-            <label htmlFor={`inst-${name}`}>{t(`institution.fields.${name}`)}</label>
-            <input
-              id={`inst-${name}`}
-              name={name}
-              type="text"
-              inputMode={name === "website" ? "url" : undefined}
-              required={name === "name"}
-              defaultValue={profile?.[name] ?? ""}
-            />
-          </div>
+          <TextInput
+            key={name}
+            id={`inst-${name}`}
+            labelText={t(`institution.fields.${name}`)}
+            name={name}
+            type="text"
+            inputMode={name === "website" ? "url" : undefined}
+            required={name === "name"}
+            defaultValue={profile?.[name] ?? ""}
+          />
         ))}
         {COLOR_FIELDS.map((name) => (
           <div className="field" key={name}>
-            <label htmlFor={`inst-${name}`}>{t(`institution.fields.${name}`)}</label>
+            <label className="cds--label" htmlFor={`inst-${name}`}>
+              {t(`institution.fields.${name}`)}
+            </label>
             <input
               id={`inst-${name}`}
               name={name}
@@ -130,7 +132,7 @@ export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }
           </div>
         ))}
         <div className="form-actions">
-          <button type="submit">{t("institution.save")}</button>
+          <Button type="submit">{t("institution.save")}</Button>
         </div>
       </form>
       {profile && (
@@ -142,12 +144,16 @@ export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }
               alt={t("institution.logoAlt")}
             />
           )}
-          <div className="field">
-            <label htmlFor="inst-logo">{t("institution.logo")}</label>
-            <input id="inst-logo" name="file" type="file" accept="image/png,image/jpeg" required />
-          </div>
+          <TextInput
+            id="inst-logo"
+            labelText={t("institution.logo")}
+            name="file"
+            type="file"
+            accept="image/png,image/jpeg"
+            required
+          />
           <div className="form-actions">
-            <button type="submit">{t("institution.uploadLogo")}</button>
+            <Button type="submit">{t("institution.uploadLogo")}</Button>
           </div>
         </form>
       )}

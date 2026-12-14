@@ -1,3 +1,12 @@
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@carbon/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -65,38 +74,38 @@ export function ModulesPanel() {
           {error}
         </p>
       )}
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{t("columns.module")}</th>
-            <th scope="col">{t("columns.requires")}</th>
-            <th scope="col">{t("columns.state")}</th>
-            <th scope="col">{t("columns.actions")}</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table size="sm">
+        <TableHead>
+          <TableRow>
+            <TableHeader scope="col">{t("columns.module")}</TableHeader>
+            <TableHeader scope="col">{t("columns.requires")}</TableHeader>
+            <TableHeader scope="col">{t("columns.state")}</TableHeader>
+            <TableHeader scope="col">{t("columns.actions")}</TableHeader>
+          </TableRow>
+        </TableHead>
+        <TableBody>
           {modules.map((m) => (
-            <tr key={m.code}>
-              <td>{i18n.language.startsWith("en") ? m.name_en : m.name}</td>
-              <td>{m.requires.join(", ")}</td>
-              <td>
+            <TableRow key={m.code}>
+              <TableCell>{i18n.language.startsWith("en") ? m.name_en : m.name}</TableCell>
+              <TableCell>{m.requires.join(", ")}</TableCell>
+              <TableCell>
                 {m.foundational
                   ? t("state.foundational")
                   : m.enabled
                     ? t("state.enabled")
                     : t("state.disabled")}
-              </td>
-              <td>
+              </TableCell>
+              <TableCell>
                 {canChange && !m.foundational && (
-                  <button type="button" onClick={() => void toggle(m)}>
+                  <Button kind="tertiary" size="sm" type="button" onClick={() => void toggle(m)}>
                     {m.enabled ? t("actions.disable") : t("actions.enable")}
-                  </button>
+                  </Button>
                 )}
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { Button, Select, SelectItem } from "@carbon/react";
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -64,27 +65,25 @@ export default function LearningOutcomesPage() {
       <PageHeader title={t("title")} description={t("intro")} />
       <section className="card">
         <div className="field">
-          <label htmlFor="outcome-version">{t("fields.curriculumVersion")}</label>
           {versions === null && !error ? (
             <p className="muted">{t("loading")}</p>
           ) : versions && versions.length === 0 ? (
             <p className="muted">{t("emptyVersions")}</p>
           ) : (
-            <select
+            <Select
               id="outcome-version"
+              labelText={t("fields.curriculumVersion")}
               value={selected ?? ""}
               onChange={(e) => {
                 setMessage(null);
                 setSelected(e.target.value ? Number(e.target.value) : null);
               }}
             >
-              <option value="">{t("selectVersion")}</option>
+              <SelectItem value="" text={t("selectVersion")} />
               {(versions ?? []).map((v) => (
-                <option key={v.id} value={v.id}>
-                  {label(v)}
-                </option>
+                <SelectItem key={v.id} value={v.id} text={label(v)} />
               ))}
-            </select>
+            </Select>
           )}
         </div>
         {version && version.status !== "draft" && <p className="warning">{t("readOnly")}</p>}
@@ -96,21 +95,16 @@ export default function LearningOutcomesPage() {
         {message && <p role="status">{message}</p>}
         {version && version.status === "draft" && can("learning_outcomes.add_learningoutcome") && (
           <form className="inline-form compact" onSubmit={(e) => void copy(e)}>
-            <div className="field">
-              <label htmlFor="copy-from">{t("copy.from")}</label>
-              <select id="copy-from" name="from_version" required>
-                <option value="">{t("selectVersion")}</option>
-                {(versions ?? [])
-                  .filter((v) => v.id !== version.id && v.program === version.program)
-                  .map((v) => (
-                    <option key={v.id} value={v.id}>
-                      {label(v)}
-                    </option>
-                  ))}
-              </select>
-            </div>
+            <Select id="copy-from" labelText={t("copy.from")} name="from_version" required>
+              <SelectItem value="" text={t("selectVersion")} />
+              {(versions ?? [])
+                .filter((v) => v.id !== version.id && v.program === version.program)
+                .map((v) => (
+                  <SelectItem key={v.id} value={v.id} text={label(v)} />
+                ))}
+            </Select>
             <div className="form-actions">
-              <button type="submit">{t("copy.submit")}</button>
+              <Button type="submit">{t("copy.submit")}</Button>
             </div>
           </form>
         )}

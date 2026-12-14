@@ -1,3 +1,12 @@
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@carbon/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -38,9 +47,9 @@ export default function UsagesPanel({ itemId, label, onClose }: Props) {
     <section className="card" aria-labelledby="evidence-usages-title">
       <div className="card-header">
         <h2 id="evidence-usages-title">{t("usages.title", { label })}</h2>
-        <button type="button" onClick={onClose}>
+        <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("review.close")}
-        </button>
+        </Button>
       </div>
       {failed && (
         <p className="error" role="alert">
@@ -50,26 +59,26 @@ export default function UsagesPanel({ itemId, label, onClose }: Props) {
       {usages === null && !failed && <p>{t("review.loading")}</p>}
       {usages !== null && usages.length === 0 && <p>{t("usages.empty")}</p>}
       {usages !== null && usages.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>{t("usages.target")}</th>
-              <th>{t("columns.version")}</th>
-              <th>{t("usages.purpose")}</th>
-              <th>{t("usages.linkedAt")}</th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table size="sm">
+          <TableHead>
+            <TableRow>
+              <TableHeader>{t("usages.target")}</TableHeader>
+              <TableHeader>{t("columns.version")}</TableHeader>
+              <TableHeader>{t("usages.purpose")}</TableHeader>
+              <TableHeader>{t("usages.linkedAt")}</TableHeader>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {usages.map((usage) => (
-              <tr key={usage.link_id}>
-                <td>{usage.target_label}</td>
-                <td>{usage.version}</td>
-                <td>{usage.purpose}</td>
-                <td>{format.dateTime(usage.linked_at)}</td>
-              </tr>
+              <TableRow key={usage.link_id}>
+                <TableCell>{usage.target_label}</TableCell>
+                <TableCell>{usage.version}</TableCell>
+                <TableCell>{usage.purpose}</TableCell>
+                <TableCell>{format.dateTime(usage.linked_at)}</TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       )}
     </section>
   );

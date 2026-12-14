@@ -1,4 +1,19 @@
-import { Button, Select, SelectItem, Tab, TabList, TabPanel, TabPanels, Tabs } from "@carbon/react";
+import {
+  Button,
+  Select,
+  SelectItem,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+} from "@carbon/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -464,33 +479,33 @@ function ComparisonView({ current, other }: { current: number; other: number }) 
         </Notice>
       ))}
       <div className="cm-table-scroll">
-        <table className="cm-simple-table">
+        <Table size="sm">
           <caption>
             {t("reports.compareCaption", { a: data.current.name, b: data.previous.name })}
           </caption>
-          <thead>
-            <tr>
-              <th scope="col">{t("fields.requirement")}</th>
-              <th scope="col">{t("reports.previous")}</th>
-              <th scope="col">{t("reports.current")}</th>
-              <th scope="col">{t("reports.delta")}</th>
-            </tr>
-          </thead>
-          <tbody>
+          <TableHead>
+            <TableRow>
+              <TableHeader scope="col">{t("fields.requirement")}</TableHeader>
+              <TableHeader scope="col">{t("reports.previous")}</TableHeader>
+              <TableHeader scope="col">{t("reports.current")}</TableHeader>
+              <TableHeader scope="col">{t("reports.delta")}</TableHeader>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {data.requirements.map((r) => (
-              <tr key={r.code}>
-                <th scope="row">
+              <TableRow key={r.code}>
+                <TableHeader scope="row">
                   {r.code} {r.name}
                   {!r.in_previous && ` (${t("reports.new")})`}
                   {r.name_changed && ` (${t("reports.renamed")})`}
-                </th>
-                <td>{r.previous_value ?? (r.previous_level || "—")}</td>
-                <td>{r.current_value ?? (r.current_level || "—")}</td>
-                <td>{r.delta ?? "—"}</td>
-              </tr>
+                </TableHeader>
+                <TableCell>{r.previous_value ?? (r.previous_level || "—")}</TableCell>
+                <TableCell>{r.current_value ?? (r.current_level || "—")}</TableCell>
+                <TableCell>{r.delta ?? "—"}</TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
       {data.only_in_previous.length > 0 && (
         <p className="cm-help">
