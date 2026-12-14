@@ -8,7 +8,8 @@ this file only repeats the points that matter most and must never contradict `AG
   infrastructure.
 - The core is the data pipeline: user-defined tables (master tables), file import, views,
   then Carbon Charts, indicators and reports. Never build integrations with SIS, LMS, survey
-  platforms or other systems; users bring data in through the UI. The surveys module is frozen.
+  platforms or other systems; users bring data in through the UI. There is no survey engine;
+  survey results go into the module their subject belongs to.
 - Keep the stack lean: Carbon components and Carbon Charts only on the frontend, Django/DRF
   built-ins on the backend. No React Flow, other chart libraries or pandas.
 - Respect module boundaries: use another module's services/selectors, not its models' internals.

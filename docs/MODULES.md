@@ -23,7 +23,6 @@ dependencies and the foundational flag). "Foundational" modules cannot be disabl
 | `notifications` | foundational | In-app notifications, per-user preferences per notification type, optional e-mail delivery by the `send_notification_emails` command | identity |
 | `governance` | functional | Meetings of committees: agenda, attendance, quorum, minutes (approved minutes immutable), decisions, commitments with follow-up | organization, quality_processes, notifications |
 | `workspace` | functional | Personal "my work" dashboard aggregating assignments, reviews, overdue items and notifications from other modules' selectors; `send_reminders` command | quality_processes, evidence, governance, improvement_plans, notifications |
-| `surveys` | functional (**frozen**: maintained, not extended; survey results from any tool come in through dataset import) | Versioned surveys (published versions immutable), question types and conditional display, single-use invitation links, anonymous or identified responses with mandatory data-protection notice, minimum group size for results, CSV export protected against formula injection, comparison between versions; identified answers need the separate `view_identified_responses` permission that no seeded role holds | organization, quality_processes, indicators, notifications |
 | `master_tables` | functional | Configurable, versioned tabular formats (columns frozen once published), per-period/unit tables with validation, completeness, submit/approve workflow (submitter cannot approve), XLSX/CSV export. No official formats are bundled. See [adr/0002-master-tables.md](adr/0002-master-tables.md) | organization, quality_processes |
 | `common` (not a module) | support | Liveness/readiness endpoints, request-id middleware, exception handler, immutability helper, CSV/XLSX/PDF export helpers with spreadsheet-formula neutralisation | — |
 
@@ -47,6 +46,10 @@ dashboards and reports built from views. Until each step lands it is planned, no
 
 Integrations with SIS, LMS, survey platforms or any other institutional system. People bring that
 data in through the UI (file import or manual entry). See `AGENTS.md`.
+
+A survey engine (designing, sending and collecting questionnaires). The `surveys` module was
+removed on 2026-12-14; its migration `module_registry.0002_remove_surveys_module` drops its tables.
+Survey results will be entered in the module their subject belongs to (research, alumni...).
 
 ## Rules for adding a module
 

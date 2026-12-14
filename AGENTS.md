@@ -26,8 +26,9 @@ systems: no connectors, sync jobs, webhooks or API clients for them. People gath
 themselves and bring it in through the UI as a file or by hand. Do not propose or build
 integrations.
 
-**Surveys are frozen.** The `surveys` module stays as it is: fix bugs, build nothing new. Survey
-results from any tool come in through dataset import.
+**No survey engine.** CurMan does not design, send or collect surveys; the former `surveys`
+module was removed. People run surveys with any outside tool. Their results will be entered in
+the module their subject belongs to (for example research or alumni), not in a survey module.
 
 Archived plans in `docs/archive/` are history, not instructions.
 

@@ -98,7 +98,6 @@ class TestModuleRegistry:
             services.disable_module(code="evidence", actor=admin)  # improvement_plans depends on it
         services.disable_module(code="workspace", actor=admin)
         services.disable_module(code="governance", actor=admin)
-        services.disable_module(code="surveys", actor=admin)
         services.disable_module(code="master_tables", actor=admin)
         services.disable_module(code="quality_processes", actor=admin)
         services.disable_module(code="improvement_plans", actor=admin)
@@ -111,7 +110,6 @@ class TestModuleRegistry:
         services.enable_module(code="improvement_plans", actor=admin)
         services.enable_module(code="quality_processes", actor=admin)
         services.enable_module(code="governance", actor=admin)
-        services.enable_module(code="surveys", actor=admin)
         services.enable_module(code="master_tables", actor=admin)
         services.enable_module(code="workspace", actor=admin)
 
@@ -129,7 +127,6 @@ class TestModuleRegistry:
         assert client.get("/api/v1/evidence/items/").status_code == 200
         services.disable_module(code="workspace", actor=admin)
         services.disable_module(code="governance", actor=admin)
-        services.disable_module(code="surveys", actor=admin)
         services.disable_module(code="master_tables", actor=admin)
         services.disable_module(code="quality_processes", actor=admin)
         services.disable_module(code="improvement_plans", actor=admin)

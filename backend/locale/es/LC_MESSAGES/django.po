@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 23:40+0000\n"
+"POT-Creation-Date: 2026-12-14 16:35+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -145,7 +145,8 @@ msgid ""
 "The account has no password or institutional identity yet. Send the "
 "activation link, or set a password first."
 msgstr ""
-"La cuenta aún no tiene contraseña ni identidad institucional. Envíe el enlace de activación o asigne primero una contraseña."
+"La cuenta aún no tiene contraseña ni identidad institucional. Envíe el "
+"enlace de activación o asigne primero una contraseña."
 
 #: apps/access_control/accounts.py:466
 msgid "Reactivate the account first."
@@ -171,8 +172,7 @@ msgstr "Activación de la cuenta"
 msgid "E-mail verification"
 msgstr "Verificación del correo electrónico"
 
-#: apps/access_control/models.py:93 apps/notifications/models.py:26
-#: apps/surveys/models.py:207
+#: apps/access_control/models.py:93 apps/notifications/models.py:25
 msgid "Sent"
 msgstr "Enviado"
 
@@ -309,7 +309,6 @@ msgstr "A distancia"
 #: apps/master_tables/models.py:17 apps/master_tables/models.py:110
 #: apps/quality_processes/models.py:28 apps/quality_processes/models.py:530
 #: apps/quality_processes/models.py:711 apps/regulatory_framework/models.py:62
-#: apps/surveys/models.py:47
 msgid "Draft"
 msgstr "Borrador"
 
@@ -339,7 +338,7 @@ msgstr "Abierta"
 
 #: apps/curriculum/models.py:153 apps/evaluation_engine/models.py:205
 #: apps/improvement_plans/models.py:22 apps/quality_processes/models.py:37
-#: apps/quality_processes/models.py:619 apps/surveys/models.py:49
+#: apps/quality_processes/models.py:619
 msgid "Closed"
 msgstr "Cerrado"
 
@@ -882,7 +881,7 @@ msgid "Preferences"
 msgstr "Preferencias"
 
 #: apps/identity/models.py:17 apps/improvement_plans/models.py:27
-#: apps/improvement_plans/models.py:247 apps/notifications/models.py:25
+#: apps/improvement_plans/models.py:247 apps/notifications/models.py:24
 #: apps/quality_processes/models.py:814
 msgid "Pending"
 msgstr "Pendiente"
@@ -908,7 +907,7 @@ msgstr "idioma preferido"
 msgid "account status"
 msgstr "estado de la cuenta"
 
-#: apps/identity/models.py:95 apps/surveys/models.py:209
+#: apps/identity/models.py:95
 msgid "Revoked"
 msgstr "Revocada"
 
@@ -1538,7 +1537,7 @@ msgstr "Entero"
 msgid "Decimal"
 msgstr "Decimal"
 
-#: apps/master_tables/models.py:69 apps/surveys/models.py:137
+#: apps/master_tables/models.py:69
 msgid "Date"
 msgstr "Fecha"
 
@@ -1572,7 +1571,7 @@ msgstr "Defina al menos una columna."
 msgid "%(col)s needs its list of choices."
 msgstr "%(col)s necesita su lista de opciones."
 
-#: apps/master_tables/services.py:63 apps/surveys/services.py:82
+#: apps/master_tables/services.py:63
 msgid "A draft version already exists."
 msgstr "Ya existe una versión en borrador."
 
@@ -1714,19 +1713,15 @@ msgstr "Seguimiento de mejoramiento"
 msgid "Process transition"
 msgstr "Cambio de etapa del proceso"
 
-#: apps/notifications/models.py:20
-msgid "Survey"
-msgstr "Encuesta"
-
-#: apps/notifications/models.py:24
+#: apps/notifications/models.py:23
 msgid "Not requested"
 msgstr "No solicitado"
 
-#: apps/notifications/models.py:27
+#: apps/notifications/models.py:26
 msgid "Failed"
 msgstr "Fallido"
 
-#: apps/notifications/models.py:37
+#: apps/notifications/models.py:36
 msgid "Application path."
 msgstr "Ruta en la aplicación."
 
@@ -1933,7 +1928,8 @@ msgid ""
 "This person has recorded history (positions, committees or responsibilities) "
 "and cannot be deleted. Deactivate them instead."
 msgstr ""
-"Esta persona tiene historial registrado (cargos, comités o responsabilidades) y no puede eliminarse. Desactívela."
+"Esta persona tiene historial registrado (cargos, comités o "
+"responsabilidades) y no puede eliminarse. Desactívela."
 
 #: apps/organization/services.py:319
 msgid "Configure the institution profile first."
@@ -2519,7 +2515,7 @@ msgstr "Código"
 msgid "Name"
 msgstr "Nombre"
 
-#: apps/quality_processes/reports.py:58 apps/quality_processes/reports.py:119
+#: apps/quality_processes/reports.py:58
 msgid "Status"
 msgstr "Estado"
 
@@ -2543,7 +2539,7 @@ msgstr "Justificación"
 msgid "Findings"
 msgstr "Hallazgos"
 
-#: apps/quality_processes/reports.py:79 apps/quality_processes/reports.py:119
+#: apps/quality_processes/reports.py:79
 msgid "Kind"
 msgstr "Tipo"
 
@@ -2586,22 +2582,6 @@ msgstr "Objetivos"
 #: apps/quality_processes/reports.py:92
 msgid "Objectives evaluated"
 msgstr "Objetivos evaluados"
-
-#: apps/quality_processes/reports.py:120
-msgid "Unit"
-msgstr "Unidad"
-
-#: apps/quality_processes/reports.py:120
-msgid "Subject"
-msgstr "Objeto"
-
-#: apps/quality_processes/reports.py:121
-msgid "Framework version"
-msgstr "Versión del marco"
-
-#: apps/quality_processes/reports.py:122
-msgid "provisional"
-msgstr "provisional"
 
 #: apps/quality_processes/reports.py:123
 #, python-format
@@ -3271,165 +3251,6 @@ msgid ""
 msgstr ""
 "El archivo almacenado ya no coincide con su suma de verificación registrada; "
 "no puede verificarse."
-
-#: apps/surveys/models.py:48
-msgid "Published (collecting)"
-msgstr "Publicada (recolectando)"
-
-#: apps/surveys/models.py:64
-msgid "Purpose and legal basis shown to respondents (data-protection notice)."
-msgstr ""
-"Finalidad y base legal mostradas a quienes responden (aviso de protección de "
-"datos)."
-
-#: apps/surveys/models.py:69
-msgid "Groups with fewer responses are not reported."
-msgstr "Los grupos con menos respuestas no se reportan."
-
-#: apps/surveys/models.py:110
-msgid "A published survey cannot change; create a new version."
-msgstr "Una encuesta publicada no puede cambiar; cree una nueva versión."
-
-#: apps/surveys/models.py:132
-msgid "Single choice"
-msgstr "Selección única"
-
-#: apps/surveys/models.py:133
-msgid "Multiple choice"
-msgstr "Selección múltiple"
-
-#: apps/surveys/models.py:134
-msgid "Rating scale"
-msgstr "Escala de valoración"
-
-#: apps/surveys/models.py:135
-msgid "Number"
-msgstr "Número"
-
-#: apps/surveys/models.py:136
-msgid "Open text"
-msgstr "Texto abierto"
-
-#: apps/surveys/models.py:206
-msgid "Not sent"
-msgstr "No enviada"
-
-#: apps/surveys/models.py:208
-msgid "Answered"
-msgstr "Respondida"
-
-#: apps/surveys/models.py:221
-msgid "Population group used for comparisons."
-msgstr "Grupo poblacional usado para comparar."
-
-#: apps/surveys/models.py:262
-msgid "Responses cannot be modified."
-msgstr "Las respuestas no se pueden modificar."
-
-#: apps/surveys/models.py:266
-msgid "Responses cannot be deleted."
-msgstr "Las respuestas no se pueden eliminar."
-
-#: apps/surveys/services.py:137
-msgid "Add at least one question."
-msgstr "Agregue al menos una pregunta."
-
-#: apps/surveys/services.py:139
-msgid "Write the data-protection notice shown to respondents."
-msgstr "Escriba el aviso de protección de datos que verán quienes respondan."
-
-#: apps/surveys/services.py:144
-#, python-format
-msgid "%(code)s needs at least two options."
-msgstr "%(code)s necesita al menos dos opciones."
-
-#: apps/surveys/services.py:149
-#, python-format
-msgid ""
-"%(code)s: a rating scale needs at least two options with numeric values."
-msgstr ""
-"%(code)s: una escala de valoración necesita al menos dos opciones con "
-"valores numéricos."
-
-#: apps/surveys/services.py:156
-#, python-format
-msgid "%(code)s depends on a question that is not a choice question."
-msgstr "%(code)s depende de una pregunta que no es de selección."
-
-#: apps/surveys/services.py:161
-#, python-format
-msgid "%(code)s must come after the question it depends on."
-msgstr "%(code)s debe ir después de la pregunta de la que depende."
-
-#: apps/surveys/services.py:167
-#, python-format
-msgid "%(code)s: the condition uses values that are not options."
-msgstr "%(code)s: la condición usa valores que no son opciones."
-
-#: apps/surveys/services.py:182
-msgid "Only drafts can be published."
-msgstr "Solo se pueden publicar borradores."
-
-#: apps/surveys/services.py:203
-msgid "Only published surveys can be closed."
-msgstr "Solo se pueden cerrar encuestas publicadas."
-
-#: apps/surveys/services.py:226
-msgid "The survey is closed."
-msgstr "La encuesta está cerrada."
-
-#: apps/surveys/services.py:262
-msgid "Publish the survey before sending invitations."
-msgstr "Publique la encuesta antes de enviar invitaciones."
-
-#: apps/surveys/services.py:279
-#, python-format
-msgid "Survey: %(title)s"
-msgstr "Encuesta: %(title)s"
-
-#: apps/surveys/services.py:315 apps/surveys/services.py:375
-msgid "The link is not valid or was already used."
-msgstr "El enlace no es válido o ya fue usado."
-
-#: apps/surveys/services.py:322
-msgid "The survey is not open."
-msgstr "La encuesta no está abierta."
-
-#: apps/surveys/services.py:341
-msgid "Choose one of the options."
-msgstr "Elija una de las opciones."
-
-#: apps/surveys/services.py:343
-msgid "Choose only one option."
-msgstr "Elija solo una opción."
-
-#: apps/surveys/services.py:349
-msgid "Enter a number."
-msgstr "Ingrese un número."
-
-#: apps/surveys/services.py:353
-msgid "The number is out of range."
-msgstr "El número está fuera del rango."
-
-#: apps/surveys/services.py:358
-msgid "Enter a valid date."
-msgstr "Ingrese una fecha válida."
-
-#: apps/surveys/services.py:362
-msgid "The answer is too long."
-msgstr "La respuesta es demasiado larga."
-
-#: apps/surveys/services.py:388
-msgid "This question is required."
-msgstr "Esta pregunta es obligatoria."
-
-#: apps/surveys/views.py:367
-msgid "Choose the version to compare with."
-msgstr "Elija la versión con la que desea comparar."
-
-#: apps/surveys/views.py:496
-msgid "Answer the survey."
-msgstr "Responda la encuesta."
 
 #: apps/workspace/reminders.py:41
 #, python-format

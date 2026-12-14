@@ -2,6 +2,14 @@
 
 ## Unreleased (working tree after `80afe45`)
 
+### Removed
+- **Surveys**: the survey engine (versioned questionnaires, invitation links, public answer page,
+  results) is gone. CurMan does not run surveys; their results will be entered in the module their
+  subject belongs to. Migration `module_registry.0002_remove_surveys_module` drops the survey
+  tables, their permissions and role grants, survey notifications, and evidence links to survey
+  records; evidence requests and meeting decisions that pointed at a survey keep their text but
+  lose that target. Back up the database before applying it.
+
 ### New modules
 - **Notifications** (foundational): in-app notifications, per-type preferences, optional e-mail
   delivery (`send_notification_emails`).

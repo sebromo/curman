@@ -8,7 +8,6 @@
     "backend/apps/improvement_plans": 86.7,
     "backend/apps/indicators": 83.6,
     "backend/apps/quality_processes": 82.1,
-    "backend/apps/regulatory_framework": 92.6,
-    "backend/apps/surveys": 80.7
+    "backend/apps/regulatory_framework": 92.6
   }
 }
