@@ -147,7 +147,9 @@ included in each `location` (an `add_header` inside a location would otherwise d
 server-level ones). The single-page application additionally gets a Content Security Policy
 (`docker/nginx/spa-csp.conf`): only same-origin scripts, styles, fonts, images (plus `data:`) and
 API calls; no inline scripts; no framing. The Django admin is not routed or proxied in
-production; it exists only in development. HSTS is set by Django in production (one year, subdomains
+production; it exists only in development. Django's own responses (the API and file downloads) carry a
+policy that allows nothing (`default-src 'none'`, `frame-ancestors 'none'`), set with Django 6's
+built-in `SECURE_CSP`. HSTS is set by Django in production (one year, subdomains
 included). `manage.py check --deploy` passes without errors (a test enforces it); its remaining
 warning, `SECURE_HSTS_PRELOAD`, is left off on purpose: browser preload lists are hard to leave and
 the decision belongs to the institution that owns the domain.

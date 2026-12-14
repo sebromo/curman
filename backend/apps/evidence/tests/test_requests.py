@@ -163,6 +163,7 @@ def test_rejected_version_cannot_be_linked(ctx: dict[str, Any], admin: User) -> 
         )
 
 
+@pytest.mark.spanish_catalog
 def test_addressee_and_requester_are_notified(ctx: dict[str, Any]) -> None:
     """Titles are rendered in each recipient's language (Spanish by default)."""
     from apps.notifications.models import Notification

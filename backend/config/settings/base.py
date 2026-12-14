@@ -47,6 +47,8 @@ AUTHENTICATION_BACKENDS = [
 MIDDLEWARE = [
     "common.request_context.RequestIdMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    # Sends SECURE_CSP when set (production): Django itself serves only JSON and downloads.
+    "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",

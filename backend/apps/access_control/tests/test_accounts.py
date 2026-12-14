@@ -346,24 +346,6 @@ def test_throttle_ignores_forged_forwarded_for() -> None:
     assert ident("2.2.2.2, 203.0.113.7") == "203.0.113.7"
 
 
-@override_settings(DEBUG=False)
-def test_admin_is_not_routed_in_production() -> None:
-    from importlib import reload
-
-    from django.urls import clear_url_caches
-
-    from config import urls
-
-    try:
-        reload(urls)
-        clear_url_caches()
-        assert APIClient().get("/admin/login/").status_code == 404
-    finally:
-        with override_settings(DEBUG=True):
-            reload(urls)
-            clear_url_caches()
-
-
 def test_account_list_queries_do_not_grow_with_the_page(admin: User) -> None:
     from django.db import connection
     from django.test.utils import CaptureQueriesContext

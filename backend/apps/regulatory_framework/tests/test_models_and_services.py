@@ -234,6 +234,7 @@ class TestVersionGovernance:
             FrameworkVersion.objects.filter(pk=draft_version.pk).update(supersedes=draft_version)
 
 
+@pytest.mark.spanish_catalog
 def test_citation_uses_the_translated_instrument_type(instrument: RegulatoryInstrument) -> None:
     from django.utils import translation
 

@@ -58,6 +58,7 @@ pythonpath = ["backend"]
 testpaths = ["backend"]
 python_files = ["test_*.py"]
 addopts = "--strict-markers"
+markers = ["spanish_catalog: needs the compiled Spanish message catalog (GNU gettext)"]
 
 [tool.coverage.run]
 source = ["backend"]

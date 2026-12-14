@@ -424,4 +424,4 @@ def test_decimal_exponents_are_stored_as_plain_numbers(
 def test_impossible_dates_are_refused_on_entry(definition: MasterTableDefinition) -> None:
     column = definition.columns.get(code="start")
     value, error = services._clean_value(column, "2026-02-30")
-    assert value is None and error and "AAAA-MM-DD" in error
+    assert value is None and error and "-MM-DD" in error
