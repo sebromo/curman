@@ -41,4 +41,5 @@ project rules forbid, and nobody has validated which official formats apply.
 - Ordinary format changes are data changes (a new version), never code changes, and historic
   tables keep the columns they were filled with.
 - Cross-table SQL analytics over row values need JSON queries; acceptable for the current scope.
-- Imports from SIS/LMS into master tables remain future work.
+- Data from SIS/LMS or other systems enters master tables only through user file import, never
+  through an integration (decision of 2026-12-14).
