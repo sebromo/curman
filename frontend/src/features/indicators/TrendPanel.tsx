@@ -102,6 +102,7 @@ export default function TrendPanel({
                   <TableHeader scope="col">{t("columns.value")}</TableHeader>
                   <TableHeader scope="col">{t("trend.version")}</TableHeader>
                   <TableHeader scope="col">{t("trend.quality")}</TableHeader>
+                  <TableHeader scope="col">{t("trend.alert")}</TableHeader>
                   <TableHeader scope="col">{t("columns.source")}</TableHeader>
                   {can("indicators.validate_indicatorobservation") && (
                     <TableHeader scope="col">{t("trend.actions")}</TableHeader>
@@ -127,6 +128,21 @@ export default function TrendPanel({
                         }
                         label={t(`validation.${p.validation}`)}
                       />
+                    </TableCell>
+                    <TableCell>
+                      {p.alert_level && (
+                        <StatusTag
+                          status={p.alert_level}
+                          tone={
+                            p.alert_level === "critical"
+                              ? "danger"
+                              : p.alert_level === "warning"
+                                ? "warning"
+                                : "success"
+                          }
+                          label={t(`alert.${p.alert_level}`)}
+                        />
+                      )}
                     </TableCell>
                     <TableCell>{p.data_source}</TableCell>
                     {can("indicators.validate_indicatorobservation") && (

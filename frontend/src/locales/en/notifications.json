@@ -32,6 +32,7 @@
     "deliberation": "Deliberation invitation",
     "meeting": "Meeting",
     "improvement": "Improvement follow-up",
-    "process": "Process transition"
+    "process": "Process transition",
+    "indicator_alert": "Indicator alert"
   }
 }

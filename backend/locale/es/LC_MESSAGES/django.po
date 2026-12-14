@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 21:52+0000\n"
+"POT-Creation-Date: 2026-12-14 22:49+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -172,7 +172,7 @@ msgstr "Activación de la cuenta"
 msgid "E-mail verification"
 msgstr "Verificación del correo electrónico"
 
-#: apps/access_control/models.py:93 apps/notifications/models.py:25
+#: apps/access_control/models.py:93 apps/notifications/models.py:26
 msgid "Sent"
 msgstr "Enviado"
 
@@ -539,13 +539,13 @@ msgstr ""
 "siendo pertinente."
 
 #: apps/evidence/models.py:172 apps/evidence/models.py:291
-#: apps/indicators/models.py:259 apps/quality_processes/models.py:246
+#: apps/indicators/models.py:268 apps/quality_processes/models.py:246
 #: apps/quality_processes/models.py:610 apps/regulatory_framework/models.py:746
 msgid "History records cannot be modified."
 msgstr "Los registros históricos no pueden modificarse."
 
 #: apps/evidence/models.py:176 apps/evidence/models.py:295
-#: apps/indicators/models.py:263 apps/quality_processes/models.py:250
+#: apps/indicators/models.py:272 apps/quality_processes/models.py:250
 #: apps/quality_processes/models.py:614 apps/regulatory_framework/models.py:750
 msgid "History records cannot be deleted."
 msgstr "Los registros históricos no pueden eliminarse."
@@ -881,7 +881,7 @@ msgid "Preferences"
 msgstr "Preferencias"
 
 #: apps/identity/models.py:17 apps/improvement_plans/models.py:27
-#: apps/improvement_plans/models.py:247 apps/notifications/models.py:24
+#: apps/improvement_plans/models.py:247 apps/notifications/models.py:25
 #: apps/quality_processes/models.py:814
 msgid "Pending"
 msgstr "Pendiente"
@@ -1153,97 +1153,114 @@ msgstr "No se pueden agregar acciones a un plan cerrado o cancelado."
 msgid "The objective belongs to another plan."
 msgstr "El objetivo pertenece a otro plan."
 
-#: apps/indicators/analytics.py:124
+#: apps/indicators/alerts.py:81
+#, python-format
+msgid "Critical indicator value: %(code)s %(period)s"
+msgstr "Valor crítico de indicador: %(code)s %(period)s"
+
+#: apps/indicators/alerts.py:83
+#, python-format
+msgid "Indicator value needs attention: %(code)s %(period)s"
+msgstr "Valor de indicador que requiere atención: %(code)s %(period)s"
+
+#: apps/indicators/alerts.py:85
+#, python-format
+msgid ""
+"%(name)s (%(unit)s) is %(value)s in %(period)s. Target: %(target)s; warning "
+"threshold: %(warning)s; critical threshold: %(critical)s."
+msgstr "%(name)s (%(unit)s) es %(value)s en %(period)s. Meta: %(target)s; umbral de advertencia: %(warning)s; umbral crítico: %(critical)s."
+
+#: apps/indicators/analytics.py:126
 msgid "Choose validated or rejected."
 msgstr "Elija validado o rechazado."
 
-#: apps/indicators/analytics.py:126
+#: apps/indicators/analytics.py:128
 msgid "Explain what must be corrected."
 msgstr "Explique qué debe corregirse."
 
-#: apps/indicators/analytics.py:129
+#: apps/indicators/analytics.py:131
 msgid "The observation has no data."
 msgstr "La observación no tiene datos."
 
-#: apps/indicators/analytics.py:131
+#: apps/indicators/analytics.py:133
 msgid "Data cannot be validated by the person who recorded it."
 msgstr "Los datos no pueden ser validados por quien los registró."
 
-#: apps/indicators/analytics.py:151
+#: apps/indicators/analytics.py:158
 #, python-format
 msgid "%(field)s is not a number."
 msgstr "%(field)s no es un número."
 
-#: apps/indicators/analytics.py:166 apps/indicators/services.py:321
+#: apps/indicators/analytics.py:173 apps/indicators/services.py:321
 msgid "Observations require a current published definition."
 msgstr "Las observaciones requieren una definición publicada vigente."
 
-#: apps/indicators/analytics.py:168 apps/master_tables/imports.py:139
+#: apps/indicators/analytics.py:175 apps/master_tables/imports.py:139
 msgid "The file is too large."
 msgstr "El archivo es demasiado grande."
 
-#: apps/indicators/analytics.py:172
+#: apps/indicators/analytics.py:179
 msgid "The file must be UTF-8 text."
 msgstr "El archivo debe ser texto UTF-8."
 
-#: apps/indicators/analytics.py:180
+#: apps/indicators/analytics.py:187
 #, python-format
 msgid "Missing columns: %(columns)s."
 msgstr "Faltan columnas: %(columns)s."
 
-#: apps/indicators/analytics.py:193
+#: apps/indicators/analytics.py:200
 msgid "The file has too many rows."
 msgstr "El archivo tiene demasiadas filas."
 
-#: apps/indicators/analytics.py:198 apps/master_tables/feeds.py:173
+#: apps/indicators/analytics.py:205 apps/master_tables/feeds.py:173
 msgid "The period is empty."
 msgstr "El periodo está vacío."
 
-#: apps/indicators/analytics.py:201
+#: apps/indicators/analytics.py:208
 msgid "Unknown unit or outside the indicator scope."
 msgstr "Unidad desconocida o fuera del alcance del indicador."
 
-#: apps/indicators/analytics.py:203
+#: apps/indicators/analytics.py:210
 msgid "You cannot record data for this unit."
 msgstr "No puede registrar datos para esta unidad."
 
-#: apps/indicators/analytics.py:213
+#: apps/indicators/analytics.py:220
 msgid "The source is empty."
 msgstr "La fuente está vacía."
 
-#: apps/indicators/analytics.py:221
+#: apps/indicators/analytics.py:228
 msgid "Duplicate period and unit in the file."
 msgstr "Periodo y unidad duplicados en el archivo."
 
-#: apps/indicators/analytics.py:231
+#: apps/indicators/analytics.py:238
 msgid "An observation already exists for this period and unit."
 msgstr "Ya existe una observación para este periodo y unidad."
 
-#: apps/indicators/analytics.py:233
+#: apps/indicators/analytics.py:240
 msgid "The existing observation belongs to another definition version."
 msgstr "La observación existente pertenece a otra versión de la definición."
 
-#: apps/indicators/analytics.py:235
+#: apps/indicators/analytics.py:242
 msgid "There is no observation to revise for this period and unit."
 msgstr "No hay observación para revisar en este periodo y unidad."
 
-#: apps/indicators/analytics.py:274
+#: apps/indicators/analytics.py:281
 msgid "Only the person who uploaded the file can apply it."
 msgstr "Solo quien cargó el archivo puede aplicarlo."
 
-#: apps/indicators/analytics.py:276 apps/indicators/analytics.py:326
+#: apps/indicators/analytics.py:283 apps/indicators/analytics.py:333
 msgid "The import was already applied or discarded."
 msgstr "La importación ya se aplicó o se descartó."
 
-#: apps/indicators/analytics.py:278
+#: apps/indicators/analytics.py:285
 msgid "Fix the errors in the file and upload it again."
 msgstr "Corrija los errores del archivo y cárguelo de nuevo."
 
-#: apps/indicators/analytics.py:280
+#: apps/indicators/analytics.py:287
 msgid "The file has no rows."
 msgstr "El archivo no tiene filas."
 
-#: apps/indicators/analytics.py:324
+#: apps/indicators/analytics.py:331
 msgid "Only the person who uploaded the file can discard it."
 msgstr "Solo quien cargó el archivo puede descartarlo."
 
@@ -1361,31 +1378,43 @@ msgstr "Validado"
 msgid "Rejected (needs correction)"
 msgstr "Rechazado (requiere corrección)"
 
-#: apps/indicators/models.py:267
+#: apps/indicators/models.py:242
+msgid "Within thresholds"
+msgstr "Dentro de umbrales"
+
+#: apps/indicators/models.py:243
+msgid "Warning"
+msgstr "Advertencia"
+
+#: apps/indicators/models.py:244
+msgid "Critical"
+msgstr "Crítico"
+
+#: apps/indicators/models.py:276
 msgid "Preview"
 msgstr "Vista previa"
 
-#: apps/indicators/models.py:268 apps/regulatory_framework/models.py:768
+#: apps/indicators/models.py:277 apps/regulatory_framework/models.py:768
 msgid "Applied"
 msgstr "Aplicada"
 
-#: apps/indicators/models.py:269
+#: apps/indicators/models.py:278
 msgid "Discarded"
 msgstr "Descartada"
 
-#: apps/indicators/serializers.py:197 apps/indicators/services.py:323
+#: apps/indicators/serializers.py:208 apps/indicators/services.py:323
 msgid "Enter the period this observation represents."
 msgstr "Ingrese el periodo que representa esta observación."
 
-#: apps/indicators/serializers.py:202 apps/indicators/services.py:280
+#: apps/indicators/serializers.py:213 apps/indicators/services.py:280
 msgid "Describe the source of this observation."
 msgstr "Describa la fuente de esta observación."
 
-#: apps/indicators/serializers.py:215
+#: apps/indicators/serializers.py:226
 msgid "Describe the source for this revision."
 msgstr "Describa la fuente de esta revisión."
 
-#: apps/indicators/serializers.py:224 apps/indicators/services.py:122
+#: apps/indicators/serializers.py:235 apps/indicators/services.py:122
 msgid "Explain why a new version is needed."
 msgstr "Explique por qué se necesita una nueva versión."
 
@@ -1889,7 +1918,10 @@ msgstr "Incluya cada bloque del informe una sola vez."
 msgid ""
 "The report reads tables of units you cannot see (%(units)s), so the issued "
 "copy would be partial. Someone who can read all of them must issue it."
-msgstr "El informe lee tablas de unidades que usted no puede ver (%(units)s), así que la copia emitida sería parcial. Debe emitirla alguien que pueda leerlas todas."
+msgstr ""
+"El informe lee tablas de unidades que usted no puede ver (%(units)s), así "
+"que la copia emitida sería parcial. Debe emitirla alguien que pueda leerlas "
+"todas."
 
 #: apps/master_tables/reports.py:194
 msgid "The report has no blocks to issue."
@@ -1898,7 +1930,9 @@ msgstr "El informe no tiene bloques para emitir."
 #: apps/master_tables/reports.py:198
 #, python-format
 msgid "Some blocks cannot be shown (%(blocks)s); fix them before issuing."
-msgstr "Algunos bloques no se pueden mostrar (%(blocks)s); corríjalos antes de emitir."
+msgstr ""
+"Algunos bloques no se pueden mostrar (%(blocks)s); corríjalos antes de "
+"emitir."
 
 #: apps/master_tables/services.py:40
 msgid "Only draft formats can be published."
@@ -2131,15 +2165,19 @@ msgstr "Seguimiento de mejoramiento"
 msgid "Process transition"
 msgstr "Cambio de etapa del proceso"
 
-#: apps/notifications/models.py:23
+#: apps/notifications/models.py:20
+msgid "Indicator alert"
+msgstr "Alerta de indicador"
+
+#: apps/notifications/models.py:24
 msgid "Not requested"
 msgstr "No solicitado"
 
-#: apps/notifications/models.py:26
+#: apps/notifications/models.py:27
 msgid "Failed"
 msgstr "Fallido"
 
-#: apps/notifications/models.py:36
+#: apps/notifications/models.py:37
 msgid "Application path."
 msgstr "Ruta en la aplicación."
 

@@ -238,6 +238,12 @@ class ValidationDecision(models.TextChoices):
     REJECTED = "rejected", _("Rejected (needs correction)")
 
 
+class AlertLevel(models.TextChoices):
+    NONE = "none", _("Within thresholds")
+    WARNING = "warning", _("Warning")
+    CRITICAL = "critical", _("Critical")
+
+
 class ObservationValidation(models.Model):
     """Append-only data-quality decisions on an observation revision. The latest decision on
     the latest revision is the observation's data-quality status."""
@@ -249,6 +255,9 @@ class ObservationValidation(models.Model):
     notes = models.TextField(blank=True)
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
     occurred_at = models.DateTimeField(auto_now_add=True)
+    # Threshold check made when the value was validated (see alerts.py); blank on rejections
+    # and on validations recorded before alerts existed.
+    alert_level = models.CharField(max_length=10, choices=AlertLevel.choices, blank=True)
 
     class Meta:
         ordering = ["revision", "-occurred_at", "-id"]

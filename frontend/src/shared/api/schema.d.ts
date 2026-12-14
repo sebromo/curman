@@ -7480,6 +7480,11 @@ export interface components {
             readonly created_at: string;
             readonly latest_revision: unknown;
             readonly data_quality: string;
+            /**
+             * @description warning or critical when the validated value crossed a threshold; none when it did
+             *     not; blank while not validated.
+             */
+            readonly alert_level: string;
         };
         IndicatorObservationRevision: {
             readonly id: number;
@@ -7963,9 +7968,10 @@ export interface components {
          *     * `meeting` - Reunión
          *     * `improvement` - Seguimiento de mejoramiento
          *     * `process` - Cambio de etapa del proceso
+         *     * `indicator_alert` - Indicator alert
          * @enum {string}
          */
-        NotificationKindEnum: "assignment" | "deadline" | "overdue" | "evidence_request" | "review_request" | "approval_request" | "deliberation" | "meeting" | "improvement" | "process";
+        NotificationKindEnum: "assignment" | "deadline" | "overdue" | "evidence_request" | "review_request" | "approval_request" | "deliberation" | "meeting" | "improvement" | "process" | "indicator_alert";
         OIDCProvider: {
             code: string;
             name: string;
@@ -11356,6 +11362,7 @@ export interface components {
             denominator: string | null;
             revisions: number;
             validation: string;
+            alert_level: string;
             definition_version: number;
             data_source: string;
         };

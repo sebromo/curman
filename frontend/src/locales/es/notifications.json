@@ -32,6 +32,7 @@
     "deliberation": "Invitación a deliberación",
     "meeting": "Reunión",
     "improvement": "Seguimiento de mejoramiento",
-    "process": "Cambio de etapa del proceso"
+    "process": "Cambio de etapa del proceso",
+    "indicator_alert": "Alerta de indicador"
   }
 }

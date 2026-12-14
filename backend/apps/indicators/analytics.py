@@ -16,8 +16,9 @@ from apps.audit import services as audit
 from apps.identity.models import User
 from apps.organization.models import OrganizationalUnit
 
-from . import services
+from . import alerts, services
 from .models import (
+    AlertLevel,
     DefinitionStatus,
     ImportStatus,
     IndicatorDefinition,
@@ -43,9 +44,8 @@ COLUMNS = (
 )
 
 
-def _status(revision: IndicatorObservationRevision) -> str:
-    latest = revision.validations.order_by("-occurred_at", "-id").first()
-    return latest.decision if latest else "pending"
+def _latest_validation(revision: IndicatorObservationRevision) -> ObservationValidation | None:
+    return max(revision.validations.all(), key=lambda v: (v.occurred_at, v.pk), default=None)
 
 
 def trend(
@@ -70,6 +70,7 @@ def trend(
         latest = revisions[-1] if revisions else None
         if latest is None:
             continue
+        check = _latest_validation(latest)
         points.append(
             {
                 "observation": obs.pk,
@@ -79,7 +80,8 @@ def trend(
                 "numerator": None if latest.numerator is None else str(latest.numerator),
                 "denominator": None if latest.denominator is None else str(latest.denominator),
                 "revisions": len(revisions),
-                "validation": _status(latest),
+                "validation": check.decision if check else "pending",
+                "alert_level": check.alert_level if check else "",
                 "definition_version": obs.definition.version,
                 "data_source": latest.source,
             }
@@ -116,7 +118,7 @@ def trend(
 def validate_observation(
     *, observation_id: int, decision: str, actor: User, notes: str = ""
 ) -> ObservationValidation:
-    observation = IndicatorObservation.objects.select_related("responsible_unit").get(
+    observation = IndicatorObservation.objects.select_related("responsible_unit", "definition").get(
         pk=observation_id
     )
     require(actor, PERM_VALIDATE, observation.responsible_unit)
@@ -129,15 +131,20 @@ def validate_observation(
         raise ValidationError(_("The observation has no data."))
     if latest.created_by_id == actor.pk and not actor.is_superuser:
         raise ValidationError(_("Data cannot be validated by the person who recorded it."))
+    level = ""
+    if decision == ValidationDecision.VALIDATED:
+        level = alerts.level_for(observation.definition, latest.value)
     row = ObservationValidation.objects.create(
-        revision=latest, decision=decision, notes=notes.strip(), actor=actor
+        revision=latest, decision=decision, notes=notes.strip(), actor=actor, alert_level=level
     )
     audit.record(
         actor=actor,
         action="indicator.validate",
         entity=observation,
-        changes={"revision": latest.revision, "decision": decision},
+        changes={"revision": latest.revision, "decision": decision, "alert_level": level},
     )
+    if level in (AlertLevel.WARNING, AlertLevel.CRITICAL) and latest.value is not None:
+        alerts.notify(observation, latest.value, level, actor)
     return row
 
 

@@ -20363,7 +20363,14 @@ components:
         data_quality:
           type: string
           readOnly: true
+        alert_level:
+          type: string
+          description: |-
+            warning or critical when the validated value crossed a threshold; none when it did
+            not; blank while not validated.
+          readOnly: true
       required:
+      - alert_level
       - created_at
       - created_by
       - data_quality
@@ -21574,6 +21581,7 @@ components:
       - meeting
       - improvement
       - process
+      - indicator_alert
       type: string
       description: |-
         * `assignment` - Asignación
@@ -21586,6 +21594,7 @@ components:
         * `meeting` - Reunión
         * `improvement` - Seguimiento de mejoramiento
         * `process` - Cambio de etapa del proceso
+        * `indicator_alert` - Indicator alert
     OIDCProvider:
       type: object
       properties:
@@ -28668,11 +28677,14 @@ components:
           type: integer
         validation:
           type: string
+        alert_level:
+          type: string
         definition_version:
           type: integer
         data_source:
           type: string
       required:
+      - alert_level
       - data_source
       - definition_version
       - denominator
