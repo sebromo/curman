@@ -25,7 +25,13 @@
     "startDate": "Inicio",
     "state": "Estado",
     "position": "Cargo",
-    "role": "Rol"
+    "role": "Rol",
+    "email": "Correo electrónico",
+    "institutionalCode": "Código institucional",
+    "account": "Cuenta",
+    "username": "Usuario",
+    "positions": "Cargos",
+    "personStatus": "Estado de la persona"
   },
   "fields": {
     "unitType": "Tipo de unidad",
@@ -157,6 +163,56 @@
       "committees": {
         "title": "Comités",
         "purpose": "Comités y grupos de trabajo, con sus integrantes."
+      }
+    }
+  },
+  "people": {
+    "createAccount": "¿Crear una cuenta para esta persona?",
+    "language": "Idioma de la cuenta",
+    "languages": {
+      "es": "Español",
+      "en": "Inglés"
+    },
+    "reason": "Motivo",
+    "unlinkedTitle": "Cuentas sin persona registrada",
+    "firstPosition": {
+      "unit": "Unidad del cargo",
+      "position": "Cargo",
+      "startDate": "Inicio del cargo"
+    },
+    "personStatus": {
+      "active": "Activa",
+      "inactive": "Inactiva"
+    },
+    "actions": {
+      "createAccount": "Crear cuenta",
+      "deactivate": "Desactivar persona",
+      "activate": "Reactivar persona",
+      "delete": "Eliminar",
+      "register": "Registrar como persona"
+    },
+    "confirm": {
+      "createAccount": "Se creará una cuenta con el usuario {{email}}. Quedará pendiente hasta que la persona la active con el enlace que recibirá.",
+      "deactivate": "¿Desactivar a «{{name}}»? Deja de estar vinculada y no podrá ingresar a la plataforma. El estado de su cuenta no cambia y puede reactivarse en cualquier momento.",
+      "activate": "¿Reactivar a «{{name}}»? Si su cuenta está suspendida o desactivada, seguirá así hasta que se reactive la cuenta.",
+      "delete": "¿Eliminar a «{{name}}»? Solo es posible si se registró por error: sin cuenta y sin historial (cargos, comités, responsabilidades). En otro caso, desactívela."
+    },
+    "details": {
+      "close": "Cerrar",
+      "verified": "Verificado",
+      "unverified": "Sin verificar",
+      "account": "Cuenta",
+      "lastLogin": "Último ingreso",
+      "activation": "Activación",
+      "expires": "vence el {{date}}",
+      "identities": "Identidades institucionales",
+      "revoked": "revocada",
+      "roles": "Roles",
+      "delivery": {
+        "sent": "Enlace enviado por correo",
+        "failed": "El envío falló",
+        "not_configured": "Sin correo configurado",
+        "manual": "Enlace generado por el operador"
       }
     }
   }

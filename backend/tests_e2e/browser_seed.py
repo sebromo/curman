@@ -34,7 +34,6 @@ from apps.organization.models import (  # noqa: E402
     OrganizationalUnit,
     Person,
     UnitType,
-    UserPersonLink,
 )
 from apps.quality_processes.models import (  # noqa: E402
     Participant,
@@ -55,14 +54,25 @@ PASSWORD = os.environ.get("E2E_PASSWORD", "E2e-only-password-1")
 
 
 def user(username: str, first: str, last: str, *, superuser: bool = False) -> User:
-    return User.objects.create_user(
+    account = User.objects.create_user(
         username,
         password=PASSWORD,
         first_name=first,
         last_name=last,
+        email=f"{username}@example.org",
         is_superuser=superuser,
         is_staff=superuser,
     )
+    if not superuser:
+        # Every ordinary account belongs to a person (ADR 0003).
+        Person.objects.create(
+            person_type="teacher",
+            first_name=first,
+            last_name=last,
+            email=f"{username}@example.org",
+            user=account,
+        )
+    return account
 
 
 def assign(account: User, role_code: str, unit: OrganizationalUnit | None) -> None:
@@ -75,11 +85,7 @@ def assign(account: User, role_code: str, unit: OrganizationalUnit | None) -> No
 
 
 def person_for(account: User, admin: User) -> Person:
-    person = Person.objects.create(
-        person_type="teacher", first_name=account.first_name, last_name=account.last_name
-    )
-    UserPersonLink.objects.create(user=account, person=person, linked_by=admin)
-    return person
+    return Person.objects.get(user=account)
 
 
 @transaction.atomic

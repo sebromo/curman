@@ -6,7 +6,7 @@
     "modules": "Módulos",
     "roles": "Roles",
     "audit": "Auditoría",
-    "users": "Usuarios"
+    "users": "Cuentas de usuario"
   },
   "columns": {
     "module": "Módulo",
@@ -21,10 +21,9 @@
     "action": "Operación",
     "entity": "Registro",
     "username": "Usuario",
-    "email": "Correo",
-    "firstName": "Nombres",
-    "lastName": "Apellidos",
-    "initialPassword": "Contraseña inicial (opcional)"
+    "person": "Persona",
+    "identities": "Identidades institucionales",
+    "lastLogin": "Último ingreso"
   },
   "state": {
     "foundational": "Fundamental",
@@ -33,8 +32,20 @@
   },
   "actions": {
     "enable": "Activar",
-    "disable": "Desactivar",
-    "activate": "Reactivar",
-    "deactivate": "Desactivar cuenta"
+    "disable": "Desactivar"
+  },
+  "accounts": {
+    "operator": "Operador (superusuario sin persona)",
+    "noPerson": "Sin persona registrada",
+    "provider": "Proveedor de identidad",
+    "subject": "Identificador del sujeto (sub)",
+    "identity": "Identidad",
+    "actions": {
+      "linkIdentity": "Registrar identidad institucional",
+      "revokeIdentity": "Revocar identidad"
+    },
+    "confirm": {
+      "revokeIdentity": "La persona ya no podrá ingresar con esta identidad institucional. El registro se conserva."
+    }
   }
 }

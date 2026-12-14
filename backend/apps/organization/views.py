@@ -159,26 +159,14 @@ class CommitteeMembershipViewSet(ScopedViewSet):
     filter_fields = ("committee", "person", "role")
 
 
-class UserPersonLinkViewSet(ScopedViewSet):
+class UserPersonLinkViewSet(ScopedReadOnlyViewSet):
+    """History of account links from before ADR 0003 (read-only). The account of a person is
+    `Person.user`, managed through `/api/v1/people/`."""
+
     module_code = MODULE
     queryset = UserPersonLink.objects.all()
     serializer_class = UserPersonLinkSerializer
     filter_fields = ("user", "person")
-    http_method_names = ["get", "post", "head", "options"]
-    action_permissions = {"unlink": "organization.change_userpersonlink"}
-
-    def perform_create(self, serializer: Any) -> None:
-        d = serializer.validated_data
-        serializer.instance = services.link_user_to_person(
-            user_id=d["user"].pk, person_id=d["person"].pk, actor=self.actor
-        )
-
-    @extend_schema(request=None, responses=UserPersonLinkSerializer)
-    @action(detail=True, methods=["post"])
-    def unlink(self, request: Request, pk: str | None = None) -> Response:
-        link = self.get_object()
-        done = services.unlink_user_from_person(link_id=link.pk, actor=self.actor)
-        return Response(self.get_serializer(done).data)
 
 
 class InstitutionProfileView(APIView):

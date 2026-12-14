@@ -182,6 +182,44 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuditRecord'
           description: ''
+  /api/v1/auth/email/verify/:
+    post:
+      operationId: v1_auth_email_verify_create
+      description: Confirms a changed e-mail address with the link sent to it.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/invitation/accept/:
+    post:
+      operationId: v1_auth_invitation_accept_create
+      description: |-
+        The owner of a pending account activates it by choosing a password, with the single-use
+        link e-mailed to them (the token travels in the request body, never in a URL).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenPasswordRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
   /api/v1/auth/language/:
     put:
       operationId: v1_auth_language_update
@@ -235,6 +273,131 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/auth/oidc/{code}/activate/:
+    post:
+      operationId: v1_auth_oidc_activate_create
+      description: |-
+        The recipient of an activation link activates the account by signing in with a provider
+        instead of choosing a password. The token is checked now and kept only as a hash.
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OIDCRedirect'
+          description: ''
+  /api/v1/auth/oidc/{code}/callback/:
+    get:
+      operationId: v1_auth_oidc_callback_retrieve
+      description: |-
+        Where the provider sends the browser back. Validates everything, then signs the user in
+        with an ordinary CurMan session (new session key) or completes the binding.
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: code
+        schema:
+          type: string
+      - in: query
+        name: error
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '302':
+          description: No response body
+  /api/v1/auth/oidc/{code}/link/:
+    post:
+      operationId: v1_auth_oidc_link_create
+      description: The signed-in owner of an account starts binding an identity at
+        the provider to it.
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OIDCRedirect'
+          description: ''
+  /api/v1/auth/oidc/{code}/login/:
+    get:
+      operationId: v1_auth_oidc_login_retrieve
+      description: 'Starts signing in with a provider: redirects the browser to it.'
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: next
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '302':
+          description: No response body
+  /api/v1/auth/oidc/providers/:
+    get:
+      operationId: v1_auth_oidc_providers_list
+      description: 'Public: the identity providers offered on the sign-in page (no
+        configuration details).'
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OIDCProvider'
+          description: ''
   /api/v1/auth/options/:
     get:
       operationId: v1_auth_options_retrieve
@@ -6964,8 +7127,9 @@ paths:
   /api/v1/organization/user-links/:
     get:
       operationId: v1_organization_user_links_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
+      description: |-
+        History of account links from before ADR 0003 (read-only). The account of a person is
+        `Person.user`, managed through `/api/v1/people/`.
       parameters:
       - name: limit
         required: false
@@ -6990,17 +7154,72 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedUserPersonLinkList'
           description: ''
+  /api/v1/organization/user-links/{id}/:
+    get:
+      operationId: v1_organization_user_links_retrieve
+      description: |-
+        History of account links from before ADR 0003 (read-only). The account of a person is
+        `Person.user`, managed through `/api/v1/people/`.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este user person link.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPersonLink'
+          description: ''
+  /api/v1/people/:
+    get:
+      operationId: v1_people_list
+      description: |-
+        People and their accounts, managed in one place. The services authorize every step
+        (account operations need institution-wide user administration) and audit it.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPersonWithAccountList'
+          description: ''
     post:
-      operationId: v1_organization_user_links_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
+      operationId: v1_people_create
+      description: |-
+        People and their accounts, managed in one place. The services authorize every step
+        (account operations need institution-wide user administration) and audit it.
       tags:
       - v1
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserPersonLinkRequest'
+              $ref: '#/components/schemas/PersonWithAccountRequest'
         required: true
       security:
       - cookieAuth: []
@@ -7009,19 +7228,20 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserPersonLink'
+                $ref: '#/components/schemas/PersonWithAccount'
           description: ''
-  /api/v1/organization/user-links/{id}/:
+  /api/v1/people/{id}/:
     get:
-      operationId: v1_organization_user_links_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
+      operationId: v1_people_retrieve
+      description: |-
+        People and their accounts, managed in one place. The services authorize every step
+        (account operations need institution-wide user administration) and audit it.
       parameters:
       - in: path
         name: id
         schema:
           type: integer
-        description: Un valor de entero único que identifique este user person link.
+        description: Un valor de entero único que identifique este person.
         required: true
       tags:
       - v1
@@ -7032,22 +7252,28 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserPersonLink'
+                $ref: '#/components/schemas/PersonWithAccount'
           description: ''
-  /api/v1/organization/user-links/{id}/unlink/:
-    post:
-      operationId: v1_organization_user_links_unlink_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
+    put:
+      operationId: v1_people_update
+      description: |-
+        People and their accounts, managed in one place. The services authorize every step
+        (account operations need institution-wide user administration) and audit it.
       parameters:
       - in: path
         name: id
         schema:
           type: integer
-        description: Un valor de entero único que identifique este user person link.
+        description: Un valor de entero único que identifique este person.
         required: true
       tags:
       - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonWithAccountRequest'
+        required: true
       security:
       - cookieAuth: []
       responses:
@@ -7055,7 +7281,161 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserPersonLink'
+                $ref: '#/components/schemas/PersonWithAccount'
+          description: ''
+    patch:
+      operationId: v1_people_partial_update
+      description: |-
+        People and their accounts, managed in one place. The services authorize every step
+        (account operations need institution-wide user administration) and audit it.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este person.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPersonWithAccountRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonWithAccount'
+          description: ''
+    delete:
+      operationId: v1_people_destroy
+      description: |-
+        People and their accounts, managed in one place. The services authorize every step
+        (account operations need institution-wide user administration) and audit it.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este person.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/people/{id}/account/:
+    post:
+      operationId: v1_people_account_create
+      description: |-
+        People and their accounts, managed in one place. The services authorize every step
+        (account operations need institution-wide user administration) and audit it.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este person.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenAccountRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonWithAccount'
+          description: ''
+  /api/v1/people/{id}/activate/:
+    post:
+      operationId: v1_people_activate_create
+      description: Reactivates the person. Their account keeps its own status (a suspension
+        stays).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este person.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonStatusRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonWithAccount'
+          description: ''
+  /api/v1/people/{id}/deactivate/:
+    post:
+      operationId: v1_people_deactivate_create
+      description: 'Deactivates the person (reason required): they can no longer sign
+        in.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este person.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonStatusRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonWithAccount'
+          description: ''
+  /api/v1/people/from-account/:
+    post:
+      operationId: v1_people_from_account_create
+      description: Registers as a person an account that has none (e.g. the operator's
+        superuser).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterAccountHolderRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonWithAccount'
           description: ''
   /api/v1/quality/activities/:
     get:
@@ -11263,8 +11643,10 @@ paths:
   /api/v1/users/:
     get:
       operationId: v1_users_list
-      description: 'User administration: create, edit, activate/deactivate, set password.
-        No deletion.'
+      description: |-
+        Account administration over the canonical accounts: status, activation assistance and
+        external identities. No creation (accounts are opened from their person) and no editing of
+        personal data (it belongs to the person).
       parameters:
       - name: limit
         required: false
@@ -11289,32 +11671,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedAccountList'
           description: ''
-    post:
-      operationId: v1_users_create
-      description: 'User administration: create, edit, activate/deactivate, set password.
-        No deletion.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AccountRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Account'
-          description: ''
   /api/v1/users/{id}/:
     get:
       operationId: v1_users_retrieve
-      description: 'User administration: create, edit, activate/deactivate, set password.
-        No deletion.'
+      description: |-
+        Account administration over the canonical accounts: status, activation assistance and
+        external identities. No creation (accounts are opened from their person) and no editing of
+        personal data (it belongs to the person).
       parameters:
       - in: path
         name: id
@@ -11324,61 +11687,6 @@ paths:
         required: true
       tags:
       - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Account'
-          description: ''
-    put:
-      operationId: v1_users_update
-      description: 'User administration: create, edit, activate/deactivate, set password.
-        No deletion.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este usuario.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AccountRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Account'
-          description: ''
-    patch:
-      operationId: v1_users_partial_update
-      description: 'User administration: create, edit, activate/deactivate, set password.
-        No deletion.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este usuario.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedAccountRequest'
       security:
       - cookieAuth: []
       responses:
@@ -11391,8 +11699,8 @@ paths:
   /api/v1/users/{id}/activate/:
     post:
       operationId: v1_users_activate_create
-      description: 'User administration: create, edit, activate/deactivate, set password.
-        No deletion.'
+      description: Administrative activation of a pending account that already has
+        a credential.
       parameters:
       - in: path
         name: id
@@ -11402,6 +11710,11 @@ paths:
         required: true
       tags:
       - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusChangeRequest'
       security:
       - cookieAuth: []
       responses:
@@ -11414,8 +11727,99 @@ paths:
   /api/v1/users/{id}/deactivate/:
     post:
       operationId: v1_users_deactivate_create
-      description: 'User administration: create, edit, activate/deactivate, set password.
-        No deletion.'
+      description: |-
+        Account administration over the canonical accounts: status, activation assistance and
+        external identities. No creation (accounts are opened from their person) and no editing of
+        personal data (it belongs to the person).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este usuario.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusChangeRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+  /api/v1/users/{id}/identities/:
+    post:
+      operationId: v1_users_identities_create
+      description: Registers the subject identifier the provider assigned to this
+        person.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este usuario.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentityLinkRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+  /api/v1/users/{id}/reactivate/:
+    post:
+      operationId: v1_users_reactivate_create
+      description: |-
+        Account administration over the canonical accounts: status, activation assistance and
+        external identities. No creation (accounts are opened from their person) and no editing of
+        personal data (it belongs to the person).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este usuario.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusChangeRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+  /api/v1/users/{id}/resend-activation/:
+    post:
+      operationId: v1_users_resend_activation_create
+      description: |-
+        Account administration over the canonical accounts: status, activation assistance and
+        external identities. No creation (accounts are opened from their person) and no editing of
+        personal data (it belongs to the person).
       parameters:
       - in: path
         name: id
@@ -11434,11 +11838,44 @@ paths:
               schema:
                 $ref: '#/components/schemas/Account'
           description: ''
+  /api/v1/users/{id}/revoke-identity/:
+    post:
+      operationId: v1_users_revoke_identity_create
+      description: |-
+        Account administration over the canonical accounts: status, activation assistance and
+        external identities. No creation (accounts are opened from their person) and no editing of
+        personal data (it belongs to the person).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este usuario.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentityRevokeRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
   /api/v1/users/{id}/set-password/:
     post:
       operationId: v1_users_set_password_create
-      description: 'User administration: create, edit, activate/deactivate, set password.
-        No deletion.'
+      description: |-
+        Account administration over the canonical accounts: status, activation assistance and
+        external identities. No creation (accounts are opened from their person) and no editing of
+        personal data (it belongs to the person).
       parameters:
       - in: path
         name: id
@@ -11459,6 +11896,36 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/users/{id}/suspend/:
+    post:
+      operationId: v1_users_suspend_create
+      description: |-
+        Account administration over the canonical accounts: status, activation assistance and
+        external identities. No creation (accounts are opened from their person) and no editing of
+        personal data (it belongs to the person).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este usuario.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusChangeRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
   /api/v1/workspace/my-work/:
     get:
       operationId: v1_workspace_my_work_retrieve
@@ -11692,43 +12159,24 @@ components:
         * `secondary_copy` - Copia secundaria (no oficial)
     Account:
       type: object
-      description: User administration. Superuser/staff flags are operator-only and
-        never writable here.
+      description: |-
+        Account administration (read-only). Names and e-mail come from the person the account
+        belongs to, the authoritative record; they are edited there. Superuser/staff flags are
+        operator-only.
       properties:
         id:
           type: integer
           readOnly: true
         username:
           type: string
+          readOnly: true
           title: Nombre de usuario
           description: 'Requerido. 150 carácteres como máximo. Únicamente letras,
             dígitos y @/./+/-/_ '
-        first_name:
-          type: string
-          title: Nombre
-          maxLength: 150
-        last_name:
-          type: string
-          title: Apellidos
-          maxLength: 150
-        email:
-          title: Dirección de correo electrónico
-          oneOf:
-          - type: string
-            format: email
-            maxLength: 254
-          - type: string
-            maxLength: 0
-        preferred_language:
+        status:
           allOf:
-          - $ref: '#/components/schemas/PreferredLanguageEnum'
-          title: Idioma preferido
-        is_active:
-          type: boolean
+          - $ref: '#/components/schemas/AccountStatusEnum'
           readOnly: true
-          title: Activo
-          description: Indica si el usuario debe ser tratado como activo. Desmarque
-            esta opción en lugar de borrar la cuenta.
         is_superuser:
           type: boolean
           readOnly: true
@@ -11749,50 +12197,87 @@ components:
           format: date-time
           readOnly: true
           title: Fecha de alta
+        person:
+          allOf:
+          - $ref: '#/components/schemas/AccountPerson'
+          nullable: true
+          readOnly: true
+        identities:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExternalIdentity'
+          readOnly: true
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountRole'
+          readOnly: true
+        activation:
+          allOf:
+          - $ref: '#/components/schemas/ActivationSummary'
+          nullable: true
+          readOnly: true
       required:
+      - activation
       - date_joined
       - has_usable_password
       - id
-      - is_active
+      - identities
       - is_superuser
       - last_login
+      - person
+      - roles
+      - status
       - username
-    AccountRequest:
+    AccountPerson:
       type: object
-      description: User administration. Superuser/staff flags are operator-only and
-        never writable here.
       properties:
-        username:
+        id:
+          type: integer
+        full_name:
           type: string
-          minLength: 1
-          title: Nombre de usuario
-          description: 'Requerido. 150 carácteres como máximo. Únicamente letras,
-            dígitos y @/./+/-/_ '
-        first_name:
-          type: string
-          title: Nombre
-          maxLength: 150
-        last_name:
-          type: string
-          title: Apellidos
-          maxLength: 150
         email:
-          title: Dirección de correo electrónico
-          oneOf:
-          - type: string
-            format: email
-            maxLength: 254
-          - type: string
-            maxLength: 0
-        preferred_language:
-          allOf:
-          - $ref: '#/components/schemas/PreferredLanguageEnum'
-          title: Idioma preferido
-        password:
           type: string
-          writeOnly: true
+          format: email
+        email_verified:
+          type: boolean
+        is_active:
+          type: boolean
       required:
-      - username
+      - email
+      - email_verified
+      - full_name
+      - id
+      - is_active
+    AccountRole:
+      type: object
+      properties:
+        id:
+          type: integer
+        role:
+          type: string
+        scope_type:
+          type: string
+        scope_unit:
+          type: string
+          nullable: true
+      required:
+      - id
+      - role
+      - scope_type
+      - scope_unit
+    AccountStatusEnum:
+      enum:
+      - pending
+      - active
+      - suspended
+      - deactivated
+      type: string
+      description: |-
+        * `pending` - Pendiente
+        * `active` - Activo
+        * `suspended` - Suspendida
+        * `deactivated` - Desactivada
     Achievement:
       type: object
       properties:
@@ -12029,6 +12514,30 @@ components:
         observations:
           type: string
           default: ''
+    ActivationSummary:
+      type: object
+      description: |-
+        The latest activation link: when it was issued, whether it was delivered, until when it
+        is valid. Never the token.
+      properties:
+        delivery_status:
+          $ref: '#/components/schemas/DeliveryStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        used:
+          type: boolean
+        usable:
+          type: boolean
+      required:
+      - created_at
+      - delivery_status
+      - expires_at
+      - usable
+      - used
     ActivityComment:
       type: object
       properties:
@@ -14064,6 +14573,18 @@ components:
       - accepted
       - by_status
       - expected
+    DeliveryStatusEnum:
+      enum:
+      - sent
+      - failed
+      - not_configured
+      - manual
+      type: string
+      description: |-
+        * `sent` - Enviado
+        * `failed` - El envío falló
+        * `not_configured` - Correo electrónico no configurado
+        * `manual` - Entregado por el operador
     DocumentTypeEnum:
       enum:
       - law
@@ -15008,6 +15529,44 @@ components:
       required:
       - outcome
       - resolution_date
+    ExternalIdentity:
+      type: object
+      description: A bound external identity. The provider's subject identifier is
+        not exposed.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        provider:
+          type: string
+          title: Proveedor
+          maxLength: 40
+        status:
+          $ref: '#/components/schemas/ExternalIdentityStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+        revoked_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - provider
+    ExternalIdentityStatusEnum:
+      enum:
+      - active
+      - revoked
+      type: string
+      description: |-
+        * `active` - Activo
+        * `revoked` - Revocada
     Finding:
       type: object
       properties:
@@ -15444,6 +16003,27 @@ components:
       - progress
       - recorded_at
       - recorded_by
+    IdentityLinkRequest:
+      type: object
+      properties:
+        provider:
+          type: string
+          minLength: 1
+          maxLength: 40
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - provider
+      - subject
+    IdentityRevokeRequest:
+      type: object
+      properties:
+        identity:
+          type: integer
+      required:
+      - identity
     Import:
       type: object
       properties:
@@ -17168,6 +17748,31 @@ components:
         * `improvement` - Seguimiento de mejoramiento
         * `process` - Cambio de etapa del proceso
         * `survey` - Encuesta
+    OIDCProvider:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        domains:
+          type: array
+          items:
+            type: string
+          description: E-mail domains this provider serves (configuration, used to
+            suggest it).
+      required:
+      - code
+      - domains
+      - name
+    OIDCRedirect:
+      type: object
+      properties:
+        redirect_url:
+          type: string
+          format: uri
+      required:
+      - redirect_url
     Objective:
       type: object
       properties:
@@ -17400,6 +18005,11 @@ components:
           minLength: 1
       required:
       - source
+    OpenAccountRequest:
+      type: object
+      properties:
+        preferred_language:
+          $ref: '#/components/schemas/PreferredLanguageEnum'
     OpenClosedStatusEnum:
       enum:
       - open
@@ -18845,6 +19455,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Person'
+    PaginatedPersonWithAccountList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PersonWithAccount'
     PaginatedPlanList:
       type: object
       required:
@@ -19760,40 +20393,6 @@ components:
           title: Fecha de fin
         is_active:
           type: boolean
-    PatchedAccountRequest:
-      type: object
-      description: User administration. Superuser/staff flags are operator-only and
-        never writable here.
-      properties:
-        username:
-          type: string
-          minLength: 1
-          title: Nombre de usuario
-          description: 'Requerido. 150 carácteres como máximo. Únicamente letras,
-            dígitos y @/./+/-/_ '
-        first_name:
-          type: string
-          title: Nombre
-          maxLength: 150
-        last_name:
-          type: string
-          title: Apellidos
-          maxLength: 150
-        email:
-          title: Dirección de correo electrónico
-          oneOf:
-          - type: string
-            format: email
-            maxLength: 254
-          - type: string
-            maxLength: 0
-        preferred_language:
-          allOf:
-          - $ref: '#/components/schemas/PreferredLanguageEnum'
-          title: Idioma preferido
-        password:
-          type: string
-          writeOnly: true
     PatchedActionRequest:
       type: object
       properties:
@@ -20646,6 +21245,53 @@ components:
             maxLength: 0
         is_active:
           type: boolean
+    PatchedPersonWithAccountRequest:
+      type: object
+      description: |-
+        A person with their current positions and, for readers allowed to see accounts, their
+        account. On creation `create_account` also opens the account (username = e-mail, pending
+        until activated) and e-mails the activation link; the optional `appointment_*` fields record
+        a first position.
+      properties:
+        person_type:
+          $ref: '#/components/schemas/PersonTypeEnum'
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        institutional_code:
+          type: string
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        create_account:
+          type: boolean
+          writeOnly: true
+          default: false
+        preferred_language:
+          allOf:
+          - $ref: '#/components/schemas/PreferredLanguageEnum'
+          writeOnly: true
+        appointment_unit:
+          type: integer
+          writeOnly: true
+          nullable: true
+        appointment_position:
+          type: string
+          writeOnly: true
+          maxLength: 200
+        appointment_start_date:
+          type: string
+          format: date
+          writeOnly: true
+          nullable: true
     PatchedPlanRequest:
       type: object
       properties:
@@ -21278,6 +21924,28 @@ components:
       - id
       - last_name
       - person_type
+    PersonAccountSummary:
+      type: object
+      description: The account a person has (details are in account administration).
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        status:
+          $ref: '#/components/schemas/AccountStatusEnum'
+        is_superuser:
+          type: boolean
+        activation:
+          allOf:
+          - $ref: '#/components/schemas/ActivationSummary'
+          nullable: true
+      required:
+      - activation
+      - id
+      - is_superuser
+      - status
+      - username
     PersonRequest:
       type: object
       properties:
@@ -21307,6 +21975,13 @@ components:
       - first_name
       - last_name
       - person_type
+    PersonStatusRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          default: ''
+          maxLength: 500
     PersonTypeEnum:
       enum:
       - teacher
@@ -21325,6 +22000,124 @@ components:
         * `administrative` - Personal administrativo
         * `academic_support` - Personal de apoyo académico
         * `other` - Otro
+    PersonWithAccount:
+      type: object
+      description: |-
+        A person with their current positions and, for readers allowed to see accounts, their
+        account. On creation `create_account` also opens the account (username = e-mail, pending
+        until activated) and e-mails the activation link; the optional `appointment_*` fields record
+        a first position.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        person_type:
+          $ref: '#/components/schemas/PersonTypeEnum'
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        institutional_code:
+          type: string
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        email_verified:
+          type: boolean
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        positions:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        account:
+          allOf:
+          - $ref: '#/components/schemas/PersonAccountSummary'
+          nullable: true
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - account
+      - created_at
+      - email
+      - email_verified
+      - first_name
+      - full_name
+      - id
+      - is_active
+      - last_name
+      - person_type
+      - positions
+      - updated_at
+    PersonWithAccountRequest:
+      type: object
+      description: |-
+        A person with their current positions and, for readers allowed to see accounts, their
+        account. On creation `create_account` also opens the account (username = e-mail, pending
+        until activated) and e-mails the activation link; the optional `appointment_*` fields record
+        a first position.
+      properties:
+        person_type:
+          $ref: '#/components/schemas/PersonTypeEnum'
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        institutional_code:
+          type: string
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        create_account:
+          type: boolean
+          writeOnly: true
+          default: false
+        preferred_language:
+          allOf:
+          - $ref: '#/components/schemas/PreferredLanguageEnum'
+          writeOnly: true
+        appointment_unit:
+          type: integer
+          writeOnly: true
+          nullable: true
+        appointment_position:
+          type: string
+          writeOnly: true
+          maxLength: 200
+        appointment_start_date:
+          type: string
+          format: date
+          writeOnly: true
+          nullable: true
+      required:
+      - email
+      - first_name
+      - last_name
+      - person_type
     PinVersionRequest:
       type: object
       properties:
@@ -22565,6 +23358,23 @@ components:
       required:
       - process_type
       - reference_date
+    RegisterAccountHolderRequest:
+      type: object
+      properties:
+        user:
+          type: integer
+        person_type:
+          $ref: '#/components/schemas/PersonTypeEnum'
+        email:
+          oneOf:
+          - type: string
+            format: email
+            default: ''
+          - type: string
+            maxLength: 0
+      required:
+      - person_type
+      - user
     RegulatoryFramework:
       type: object
       properties:
@@ -23812,6 +24622,13 @@ components:
       - id
       - occurred_at
       - to_status
+    StatusChangeRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          default: ''
+          maxLength: 500
     Survey:
       type: object
       properties:
@@ -24075,6 +24892,28 @@ components:
         * `draft` - Borrador
         * `published` - Publicada (recolectando)
         * `closed` - Cerrado
+    TokenPasswordRequest:
+      type: object
+      properties:
+        token:
+          type: string
+          minLength: 1
+          maxLength: 200
+        new_password:
+          type: string
+          minLength: 1
+      required:
+      - new_password
+      - token
+    TokenRequest:
+      type: object
+      properties:
+        token:
+          type: string
+          minLength: 1
+          maxLength: 200
+      required:
+      - token
     TraceAlignment:
       type: object
       properties:
@@ -24490,16 +25329,6 @@ components:
       - id
       - linked_at
       - linked_by
-      - person
-      - user
-    UserPersonLinkRequest:
-      type: object
-      properties:
-        user:
-          type: integer
-        person:
-          type: integer
-      required:
       - person
       - user
     ValidateRequest:

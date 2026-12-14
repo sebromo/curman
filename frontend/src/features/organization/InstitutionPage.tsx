@@ -13,7 +13,6 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import {
   COMMITTEE_TYPES,
   MEMBERSHIP_ROLES,
-  PERSON_TYPES,
   useInstitutionRelations,
 } from "@/shared/institution/relations";
 import {
@@ -27,6 +26,7 @@ import {
 import type { SetupArea } from "@/shared/institution/setup";
 
 import { InstitutionProfileForm, PeriodsPanel } from "./InstitutionPanel";
+import PeoplePanel from "./PeoplePanel";
 import UnitTypesPanel from "./UnitTypesPanel";
 
 /** Translation key of each area's name and purpose (`hub.areas.<area>.*`). */
@@ -262,26 +262,7 @@ function PeopleSection({ onChanged }: { onChanged: () => void }) {
   const relations = useInstitutionRelations();
   return (
     <>
-      <ResourceList
-        title={t("sections.people")}
-        endpoint="/api/v1/organization/people/"
-        createPermission="organization.add_person"
-        onChanged={onChanged}
-        columns={[
-          { key: "last_name", label: t("columns.lastName") },
-          { key: "first_name", label: t("columns.firstName") },
-          {
-            key: "person_type",
-            label: t("columns.personType"),
-            render: (row) =>
-              PERSON_TYPES.includes(display(row.person_type))
-                ? t(`enums.personType.${display(row.person_type)}`)
-                : display(row.person_type),
-          },
-          { key: "is_active", label: t("columns.active") },
-        ]}
-        fields={relations.personFields()}
-      />
+      <PeoplePanel onChanged={onChanged} />
       {can("organization.view_appointment") && (
         <ResourceList
           title={t("sections.appointments")}

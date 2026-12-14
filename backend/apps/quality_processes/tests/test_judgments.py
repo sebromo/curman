@@ -19,7 +19,6 @@ from apps.organization.models import (
     CommitteeMembership,
     OrganizationalUnit,
     Person,
-    UserPersonLink,
 )
 from apps.quality_processes import judgment_services as js
 from apps.quality_processes import services
@@ -40,6 +39,7 @@ from apps.regulatory_framework.models import (
     FrameworkVersion,
     RegulatoryFramework,
 )
+from common.testing import link_account
 
 pytestmark = pytest.mark.django_db
 
@@ -121,7 +121,7 @@ def setup(
         user = make_user(name)
         grant(user, ASSESSOR, faculty)
         person = Person.objects.create(person_type="teacher", first_name=name, last_name="X")
-        UserPersonLink.objects.create(user=user, person=person, linked_by=coordinator)
+        link_account(person, user)
         Participant.objects.create(process=process, person=person, role="evaluator")
         CommitteeMembership.objects.create(
             committee=committee, person=person, start_date=datetime.date(2020, 1, 1)
@@ -185,13 +185,20 @@ def test_only_assigned_assessors_once_assignments_exist(setup: dict[str, Any]) -
         _assess(setup, "beto", "3")
 
 
-def test_unlinked_account_cannot_assess(
+def test_non_participant_cannot_assess(
     setup: dict[str, Any], make_user: Callable[..., User], grant: Callable[..., Any], faculty: Any
 ) -> None:
+    # Holding the assessor role is not enough: the person must take part in the process.
     stranger = make_user("stranger")
     grant(stranger, ASSESSOR, faculty)
-    with pytest.raises(ValidationError):
+    with pytest.raises((ValidationError, PermissionDenied)):
         js.save_assessment(requirement_id=setup["reqs"][0].pk, data={}, actor=stranger)
+
+
+def test_superuser_without_person_cannot_assess(setup: dict[str, Any], admin: User) -> None:
+    # Only a superuser may have no person; assessing still needs one.
+    with pytest.raises(ValidationError):
+        js.save_assessment(requirement_id=setup["reqs"][0].pk, data={}, actor=admin)
 
 
 def test_summary_informs_but_never_creates_a_judgment(setup: dict[str, Any]) -> None:
@@ -236,7 +243,7 @@ def test_deliberation_records_dissent_and_membership(
     outsider = make_user("outsider")
     grant(outsider, ASSESSOR, faculty)
     person = Person.objects.create(person_type="teacher", first_name="O", last_name="X")
-    UserPersonLink.objects.create(user=outsider, person=person, linked_by=setup["coord"])
+    link_account(person, outsider)
     with pytest.raises(PermissionDenied):
         js.add_entry(deliberation_id=d.pk, kind="observation", text="Hola", actor=outsider)
     js.close_deliberation(

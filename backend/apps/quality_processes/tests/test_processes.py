@@ -553,3 +553,10 @@ def test_api_refuses_out_of_scope_users(
         == 404
     )
     assert c.get("/api/v1/quality/processes/").json()["count"] == 0
+
+
+def test_superuser_without_person_has_no_activities_assigned(admin: User) -> None:
+    # Activities are assigned to people; only a superuser may have no person.
+    from apps.quality_processes import activity_services
+
+    assert not activity_services.assigned_to(admin).exists()

@@ -82,3 +82,63 @@ class RoleAssignment(models.Model):
                 name="access_assignment_valid_period",
             ),
         ]
+
+
+class ActivationPurpose(models.TextChoices):
+    ACTIVATION = "activation", _("Account activation")
+    EMAIL_VERIFICATION = "email_verification", _("E-mail verification")
+
+
+class DeliveryStatus(models.TextChoices):
+    SENT = "sent", _("Sent")
+    FAILED = "failed", _("Delivery failed")
+    NOT_CONFIGURED = "not_configured", _("E-mail delivery not configured")
+    MANUAL = "manual", _("Delivered by the operator")
+
+
+class AccountActivation(models.Model):
+    """A single-use, expiring link to activate an account or verify an e-mail address.
+
+    Only the SHA-256 hash of the random token is stored; the token itself exists only in the
+    message sent to the person. Issuing a new link revokes the earlier unused ones."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="activations"
+    )
+    purpose = models.CharField(max_length=20, choices=ActivationPurpose.choices)
+    token_hash = models.CharField(max_length=64, unique=True)
+    # The address the link was sent to (verification applies only to that address).
+    email = models.EmailField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    delivery_status = models.CharField(max_length=20, choices=DeliveryStatus.choices)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(purpose__in=ActivationPurpose.values),
+                name="ac_activation_purpose_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(delivery_status__in=DeliveryStatus.values),
+                name="ac_activation_delivery_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(expires_at__gt=models.F("created_at")),
+                name="ac_activation_expires_after_creation",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(used_at__isnull=True) | models.Q(revoked_at__isnull=True),
+                name="ac_activation_used_or_revoked",
+            ),
+        ]
+
+    @property
+    def is_usable(self) -> bool:
+        return self.used_at is None and self.revoked_at is None and self.expires_at > timezone.now()

@@ -3,6 +3,7 @@
 import datetime
 import hashlib
 
+from conftest import account_with_person
 from django.core.files.base import ContentFile
 from django.utils import timezone
 
@@ -17,8 +18,8 @@ from common.uploads import private_storage
 
 
 def _user(username: str) -> User:
-    user, _created = User.objects.get_or_create(username=username)
-    return user
+    user = User.objects.filter(username=username).first()
+    return user or account_with_person(username, password=None)
 
 
 def establish_source(

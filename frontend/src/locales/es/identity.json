@@ -1,14 +1,23 @@
 {
   "login": {
     "title": "Iniciar sesión",
-    "username": "Usuario",
+    "username": "Usuario o correo electrónico",
     "password": "Contraseña",
     "submit": "Ingresar",
     "submitting": "Ingresando…",
-    "forgot": "¿Olvidó su contraseña?"
+    "forgot": "¿Olvidó su contraseña?",
+    "kicker": "Acceso a CurMan",
+    "welcome": "Le damos la bienvenida",
+    "intro": "Ingrese con su cuenta para continuar con la gestión de la calidad académica de su institución.",
+    "networkError": "No fue posible conectar con el servidor. Revise su conexión e inténtelo de nuevo.",
+    "loadingMethods": "Cargando opciones de acceso…",
+    "methodsUnavailable": "No fue posible cargar las demás opciones de acceso. Puede ingresar con su usuario y contraseña.",
+    "retry": "Reintentar",
+    "or": "o",
+    "withProvider": "Ingresar con {{provider}}"
   },
   "validation": {
-    "usernameRequired": "Ingrese su nombre de usuario.",
+    "usernameRequired": "Ingrese su usuario o correo electrónico.",
     "passwordRequired": "Ingrese su contraseña.",
     "passwordMismatch": "Las contraseñas no coinciden."
   },
@@ -42,5 +51,42 @@
   },
   "account": {
     "title": "Mi cuenta"
+  },
+  "invitation": {
+    "title": "Active su cuenta",
+    "submit": "Crear contraseña",
+    "done": "Su cuenta está lista. Ya puede ingresar con su correo electrónico y la contraseña que eligió.",
+    "invalidLink": "El enlace de invitación no es válido. Solicite uno nuevo a la administración de la plataforma.",
+    "orProvider": "O active su cuenta con su cuenta institucional, sin crear una contraseña:",
+    "withProvider": "Activar con {{provider}}"
+  },
+  "verifyEmail": {
+    "title": "Confirmar correo electrónico",
+    "intro": "Confirme que esta dirección de correo es suya.",
+    "submit": "Confirmar correo",
+    "done": "Su correo electrónico quedó verificado.",
+    "invalidLink": "El enlace no es válido o ya venció.",
+    "continue": "Ir al inicio"
+  },
+  "oidc": {
+    "accountTitle": "Cuenta institucional",
+    "link": "Vincular mi cuenta de {{provider}}",
+    "linked": "Su cuenta de {{provider}} quedó vinculada. Ya puede ingresar con ella.",
+    "errors": {
+      "not_registered": "Esta cuenta institucional no está vinculada a ninguna cuenta de la plataforma. Pida a un administrador que la registre.",
+      "denied": "No es posible ingresar con esta cuenta institucional.",
+      "already_linked": "Esa cuenta institucional ya está vinculada a otra cuenta.",
+      "expired": "La solicitud venció o no es válida. Inténtelo de nuevo.",
+      "failed": "No fue posible completar el ingreso con la cuenta institucional.",
+      "unavailable": "El proveedor de identidad no está disponible en este momento."
+    }
+  },
+  "brand": {
+    "label": "Presentación de CurMan",
+    "descriptor": "Gestión de la calidad académica",
+    "eyebrow": "Autoevaluación · Acreditación · Mejora",
+    "headline": "La calidad académica de su institución, en un solo lugar.",
+    "copy": "Procesos de autoevaluación, evidencias, planes de mejoramiento e indicadores, con trazabilidad de cada decisión.",
+    "footer": "Plataforma de gestión de la calidad académica"
   }
 }

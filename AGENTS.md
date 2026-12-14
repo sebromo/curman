@@ -29,7 +29,9 @@ This is a distinct product: do not merge it with, or modify, any other project i
 - TypeScript stays on 6.0.x until `typescript-eslint` supports 7.
 
 Do not add Redis, Celery, message brokers, Kubernetes, Elasticsearch, microservices, separate
-databases per module, an external identity provider, a second ORM or a second backend framework.
+databases per module, a second ORM or a second backend framework. Institutional single sign-on is
+supported only as an OpenID Connect *client* configured by environment variables (ADR 0003); do
+not add an identity server, user federation or automatic account provisioning.
 Background work starts as Django management commands. Introduce more infrastructure only for a
 measured, concrete requirement, and record it as an ADR.
 
@@ -82,6 +84,10 @@ under `backend/apps/<module>/` and feature folders under `frontend/src/features/
 - Do not infer identity or permissions from email equality or display names; use explicit
   relationships. Keep organizational affiliation, committee membership and platform authorization
   as separate concepts.
+- Identity model (ADR 0003): `organization.Person` is the authoritative record of an individual;
+  every non-superuser `identity.User` belongs to exactly one person (`Person.user`) and is
+  created only through the person. External identities are keyed by `(issuer, subject)`, never
+  by e-mail.
 - No public administrator self-registration. The first administrator is created by the operator
   with `manage.py createsuperuser`.
 - Validate uploads, store files privately, serve them only through authorized endpoints.

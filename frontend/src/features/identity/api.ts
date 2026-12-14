@@ -42,3 +42,50 @@ export const confirmPasswordReset = (
     method: "POST",
     body: { uid, token, new_password: newPassword },
   });
+
+export const acceptInvitation = (token: string, newPassword: string): Promise<undefined> =>
+  apiRequest<undefined>("/api/v1/auth/invitation/accept/", {
+    method: "POST",
+    body: { token, new_password: newPassword },
+  });
+
+export const verifyEmail = (token: string): Promise<undefined> =>
+  apiRequest<undefined>("/api/v1/auth/email/verify/", { method: "POST", body: { token } });
+
+/** Reasons the backend gives (as `?oidc_error=`) when a provider sign-in or link fails. */
+export const OIDC_ERRORS = [
+  "not_registered",
+  "denied",
+  "already_linked",
+  "expired",
+  "failed",
+  "unavailable",
+];
+
+export type IdentityProvider = components["schemas"]["OIDCProvider"];
+type Redirect = components["schemas"]["OIDCRedirect"];
+
+export const getIdentityProviders = (): Promise<IdentityProvider[]> =>
+  apiRequest<IdentityProvider[]>("/api/v1/auth/oidc/providers/");
+
+/** Where the browser goes to sign in with a provider (a full-page navigation, not a fetch). */
+export const identityLoginUrl = (provider: string, next = "/"): string =>
+  `/api/v1/auth/oidc/${encodeURIComponent(provider)}/login/?${new URLSearchParams({ next }).toString()}`;
+
+/** Starts binding the signed-in account to its identity at the provider. */
+export const startIdentityLink = (provider: string): Promise<Redirect> =>
+  apiRequest<Redirect>(`/api/v1/auth/oidc/${encodeURIComponent(provider)}/link/`, {
+    method: "POST",
+  });
+
+/** Starts activating a pending account with the provider instead of a password. */
+export const startIdentityActivation = (provider: string, token: string): Promise<Redirect> =>
+  apiRequest<Redirect>(`/api/v1/auth/oidc/${encodeURIComponent(provider)}/activate/`, {
+    method: "POST",
+    body: { token },
+  });
+
+/** Values of an e-mailed link: kept in the URL fragment, which never reaches server logs. */
+export function linkParameters(hash: string): URLSearchParams {
+  return new URLSearchParams(hash.startsWith("#") ? hash.slice(1) : hash);
+}

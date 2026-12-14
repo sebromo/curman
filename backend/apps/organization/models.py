@@ -4,6 +4,7 @@ from typing import Any
 
 from django.conf import settings
 from django.db import models, transaction
+from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
 
@@ -105,14 +106,27 @@ class PersonType(models.TextChoices):
 
 
 class Person(Timestamped):
-    """Institutional person. Independent from login accounts (see UserPersonLink)."""
+    """The individual recognized by the institution: the authoritative record of their names,
+    primary e-mail and institutional status (ADR 0003). A person may have no account; an
+    account belongs to exactly one person, for good (`user`). Positions and memberships live in
+    their own models."""
 
     person_type = models.CharField(max_length=30, choices=PersonType.choices)
     first_name = models.CharField(max_length=150)
     last_name = models.CharField(max_length=150)
     institutional_code = models.CharField(max_length=40, blank=True)
+    # Primary contact e-mail, stored in lower case; also the login identifier of the account.
     email = models.EmailField(blank=True)
+    # When the person proved control of `email` (activation link or verification link).
+    email_verified_at = models.DateTimeField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="person",
+    )
 
     class Meta:
         ordering = ["last_name", "first_name"]
@@ -122,7 +136,24 @@ class Person(Timestamped):
                 fields=["institutional_code"],
                 condition=~models.Q(institutional_code=""),
                 name="org_person_unique_code",
-            )
+            ),
+            models.UniqueConstraint(
+                Lower("email"),
+                condition=~models.Q(email=""),
+                name="org_person_unique_email",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(email=Lower("email")),
+                name="org_person_email_lower_case",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(user__isnull=True) | ~models.Q(email=""),
+                name="org_person_account_needs_email",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(email_verified_at__isnull=True) | ~models.Q(email=""),
+                name="org_person_verified_email_present",
+            ),
         ]
 
     def __str__(self) -> str:
@@ -225,10 +256,8 @@ class CommitteeMembership(Timestamped):
 
 
 class UserPersonLink(models.Model):
-    """Explicit, auditable link between a login account and an institutional person.
-
-    Links are never inferred from email equality and keep their history (ended links stay).
-    """
+    """History of the links between accounts and people before ADR 0003. Read-only: the link
+    is now `Person.user` (one account per person, for good)."""
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="person_links"

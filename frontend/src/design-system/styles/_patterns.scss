@@ -977,3 +977,8 @@
 [hidden] {
   display: none !important;
 }
+
+.cm-facts__heading {
+  @include type-style("heading-02");
+  margin: $spacing-06 0 $spacing-04;
+}

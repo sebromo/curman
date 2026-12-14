@@ -1,6 +1,7 @@
 from typing import Any
 
 import pytest
+from conftest import account_with_person
 from django.test import Client
 from django.urls import reverse
 
@@ -13,7 +14,7 @@ PASSWORD = "A-strong-password-1"
 
 @pytest.fixture
 def user() -> User:
-    return User.objects.create_user("ana", password=PASSWORD, first_name="Ana")
+    return account_with_person("ana", password=PASSWORD, first_name="Ana")
 
 
 def csrf_client() -> tuple[Client, dict[str, str]]:

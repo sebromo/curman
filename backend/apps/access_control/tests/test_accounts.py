@@ -5,6 +5,7 @@ from collections.abc import Callable
 from typing import Any
 
 import pytest
+from conftest import account_with_person
 from django.core import mail
 from django.core.cache import cache
 from django.test import override_settings
@@ -12,7 +13,7 @@ from rest_framework.test import APIClient
 
 from apps.audit.models import AuditRecord
 from apps.identity.models import User
-from apps.organization.models import OrganizationalUnit
+from apps.organization.models import OrganizationalUnit, Person
 
 pytestmark = pytest.mark.django_db
 
@@ -33,7 +34,7 @@ def login(client: APIClient, username: str, password: str) -> Any:
 
 @pytest.fixture
 def ana() -> User:
-    return User.objects.create_user("ana", password=PASSWORD, email="ana@example.org")
+    return account_with_person("ana", password=PASSWORD, email="ana@example.org")
 
 
 # --- Login and lockout -------------------------------------------------------------------
@@ -80,7 +81,7 @@ def test_deactivation_ends_existing_session(ana: User) -> None:
     client = APIClient()
     login(client, "ana", PASSWORD)
     assert client.get("/api/v1/auth/session/").json()["authenticated"] is True
-    User.objects.filter(pk=ana.pk).update(is_active=False)
+    User.objects.filter(pk=ana.pk).update(is_active=False, account_status="deactivated")
     assert client.get("/api/v1/auth/session/").json()["authenticated"] is False
 
 
@@ -199,38 +200,32 @@ def client_for(user: User) -> APIClient:
     return c
 
 
-def test_admin_creates_user_without_password(user_admin: User) -> None:
-    r = client_for(user_admin).post(
-        "/api/v1/users/",
-        {"username": "luis", "first_name": "Luis", "email": "luis@example.org"},
-        format="json",
-    )
-    assert r.status_code == 201, r.json()
-    created = User.objects.get(username="luis")
-    assert not created.has_usable_password()
-    assert r.json()["has_usable_password"] is False
-    assert AuditRecord.objects.filter(action="create", entity_id=str(created.pk)).exists()
+def test_accounts_are_not_created_or_edited_here(user_admin: User, ana: User) -> None:
+    """Accounts are opened from their person and personal data is edited there (ADR 0003)."""
+    c = client_for(user_admin)
+    assert c.post("/api/v1/users/", {"username": "luis"}, format="json").status_code in (403, 405)
+    r = c.patch(f"/api/v1/users/{ana.pk}/", {"last_name": "Pérez"}, format="json")
+    assert r.status_code in (403, 405)
+    assert not User.objects.filter(username="luis").exists()
 
 
-def test_create_rejects_duplicate_username_case_insensitive(user_admin: User, ana: User) -> None:
-    r = client_for(user_admin).post("/api/v1/users/", {"username": "ANA"}, format="json")
-    assert r.status_code == 400
+def test_account_view_reads_personal_data_from_the_person(user_admin: User, ana: User) -> None:
+    Person.objects.filter(user=ana).update(first_name="Ana María", last_name="Pérez")
+    body = client_for(user_admin).get(f"/api/v1/users/{ana.pk}/").json()
+    assert body["person"]["full_name"] == "Pérez, Ana María"
+    assert body["status"] == "active" and body["is_superuser"] is False
+    assert "first_name" not in body and "password" not in body
 
 
-def test_cannot_grant_superuser_through_api(user_admin: User) -> None:
-    r = client_for(user_admin).post(
-        "/api/v1/users/", {"username": "eve", "is_superuser": True}, format="json"
-    )
-    assert r.status_code == 201
-    assert User.objects.get(username="eve").is_superuser is False
-
-
-def test_unit_scoped_admin_cannot_create_users(
-    make_user: Callable[..., User], grant: Callable[..., Any], faculty: OrganizationalUnit
+def test_unit_scoped_admin_cannot_change_accounts(
+    make_user: Callable[..., User],
+    grant: Callable[..., Any],
+    faculty: OrganizationalUnit,
+    ana: User,
 ) -> None:
     u = make_user("unit-user-admin")
     grant(u, USER_ADMIN, faculty)
-    r = client_for(u).post("/api/v1/users/", {"username": "x"}, format="json")
+    r = client_for(u).post(f"/api/v1/users/{ana.pk}/suspend/", {"reason": "x"}, format="json")
     assert r.status_code == 403
 
 
@@ -238,29 +233,56 @@ def test_user_without_permission_cannot_list(make_user: Callable[..., User]) -> 
     assert client_for(make_user("nobody")).get("/api/v1/users/").status_code == 403
 
 
-def test_deactivate_and_activate(user_admin: User, ana: User) -> None:
+def test_suspend_needs_a_reason_and_blocks_sign_in(user_admin: User, ana: User) -> None:
     c = client_for(user_admin)
-    assert c.post(f"/api/v1/users/{ana.pk}/deactivate/").json()["is_active"] is False
-    assert AuditRecord.objects.filter(action="deactivate").exists()
+    assert c.post(f"/api/v1/users/{ana.pk}/suspend/", {}, format="json").status_code == 400
+    r = c.post(f"/api/v1/users/{ana.pk}/suspend/", {"reason": "Licencia"}, format="json")
+    assert r.status_code == 200 and r.json()["status"] == "suspended"
+    record = AuditRecord.objects.get(action="account.suspend")
+    assert record.context == "Licencia"
+    assert record.changes == {"account_status": ["active", "suspended"]}
     assert login(APIClient(), "ana", PASSWORD).status_code == 400
-    assert c.post(f"/api/v1/users/{ana.pk}/activate/").json()["is_active"] is True
+    r = c.post(f"/api/v1/users/{ana.pk}/reactivate/", {}, format="json")
+    assert r.json()["status"] == "active"
+    assert login(APIClient(), "ana", PASSWORD).status_code == 200
 
 
-def test_cannot_deactivate_self(user_admin: User) -> None:
-    r = client_for(user_admin).post(f"/api/v1/users/{user_admin.pk}/deactivate/")
+def test_invalid_transitions_are_refused(user_admin: User, ana: User) -> None:
+    c = client_for(user_admin)
+    assert c.post(f"/api/v1/users/{ana.pk}/reactivate/", {}, format="json").status_code == 400
+    assert c.post(f"/api/v1/users/{ana.pk}/activate/", {}, format="json").status_code == 400
+    c.post(f"/api/v1/users/{ana.pk}/deactivate/", {"reason": "Retiro"}, format="json")
+    assert c.post(
+        f"/api/v1/users/{ana.pk}/suspend/", {"reason": "x"}, format="json"
+    ).status_code == (400)
+
+
+def test_cannot_change_own_status(user_admin: User) -> None:
+    r = client_for(user_admin).post(
+        f"/api/v1/users/{user_admin.pk}/suspend/", {"reason": "x"}, format="json"
+    )
     assert r.status_code == 400
 
 
 def test_non_superuser_cannot_touch_superuser(user_admin: User) -> None:
     root = User.objects.create_superuser("root", password=PASSWORD)
     c = client_for(user_admin)
-    assert c.post(f"/api/v1/users/{root.pk}/deactivate/").status_code == 403
+    for operation in ("suspend", "deactivate"):
+        r = c.post(f"/api/v1/users/{root.pk}/{operation}/", {"reason": "x"}, format="json")
+        assert r.status_code == 403
     assert (
         c.post(
             f"/api/v1/users/{root.pk}/set-password/", {"new_password": NEW_PASSWORD}, format="json"
         ).status_code
         == 403
     )
+    root.refresh_from_db()
+    assert root.account_status == "active" and root.is_superuser
+
+
+def test_superuser_without_person_signs_in() -> None:
+    User.objects.create_superuser("root", password=PASSWORD)
+    assert login(APIClient(), "root", PASSWORD).status_code == 200
 
 
 def test_admin_sets_password(user_admin: User, ana: User) -> None:
@@ -272,10 +294,35 @@ def test_admin_sets_password(user_admin: User, ana: User) -> None:
     assert AuditRecord.objects.filter(action="password_set_by_admin").exists()
 
 
-def test_update_user_fields(user_admin: User, ana: User) -> None:
-    r = client_for(user_admin).patch(
-        f"/api/v1/users/{ana.pk}/", {"last_name": "Pérez", "username": "renamed"}, format="json"
+def test_inactive_person_cannot_sign_in(ana: User) -> None:
+    Person.objects.filter(user=ana).update(is_active=False)
+    assert login(APIClient(), "ana", PASSWORD).status_code == 400
+
+
+def test_account_without_person_cannot_sign_in(ana: User) -> None:
+    Person.objects.filter(user=ana).update(user=None)
+    assert login(APIClient(), "ana", PASSWORD).status_code == 400
+    Person.objects.filter(email="ana@example.org").update(user=ana)  # restore for the end check
+
+
+def test_email_login_is_case_insensitive(admin: User) -> None:
+    pk = (
+        client_for(admin)
+        .post(
+            "/api/v1/people/",
+            {
+                "first_name": "Eva",
+                "last_name": "Ruiz",
+                "person_type": "teacher",
+                "email": "eva@example.org",
+                "create_account": True,
+            },
+            format="json",
+        )
+        .json()["account"]["id"]
     )
-    assert r.status_code == 200
-    ana.refresh_from_db()
-    assert ana.last_name == "Pérez" and ana.username == "ana"
+    client_for(admin).post(
+        f"/api/v1/users/{pk}/set-password/", {"new_password": PASSWORD}, format="json"
+    )
+    client_for(admin).post(f"/api/v1/users/{pk}/activate/", {}, format="json")
+    assert login(APIClient(), "  EVA@Example.org ", PASSWORD).status_code == 200

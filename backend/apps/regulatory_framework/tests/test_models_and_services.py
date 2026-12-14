@@ -2,6 +2,7 @@ import datetime
 from collections.abc import Callable
 
 import pytest
+from conftest import account_with_person
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.utils import timezone
@@ -130,7 +131,7 @@ class TestVersionGovernance:
         assert published.published_at is not None
 
     def test_users_without_permission_cannot_publish(self, draft_version: FrameworkVersion) -> None:
-        ordinary = User.objects.create_user("ordinary", password="A-strong-password-1")
+        ordinary = account_with_person("ordinary", password="A-strong-password-1")
         draft_version.status = VersionStatus.IN_REVIEW
         draft_version.save()
         with pytest.raises(PermissionDenied):

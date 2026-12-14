@@ -1,7 +1,8 @@
 from datetime import date
 
-from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import transaction
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
+from django.db.models import ProtectedError
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -10,11 +11,11 @@ from apps.identity.models import User
 
 from .models import (
     AcademicPeriod,
+    Appointment,
     InstitutionProfile,
     OrganizationalUnit,
     Person,
     UnitReorganization,
-    UserPersonLink,
 )
 
 
@@ -74,37 +75,189 @@ def deactivate_unit(*, unit_id: int, actor: User) -> OrganizationalUnit:
     return unit
 
 
+# --- People (callers authorize) --------------------------------------------------------------
+#
+# `Person` is the authoritative record of an individual (ADR 0003). The account side of these
+# operations (creating the account, keeping it in step) is in `access_control.people`, which
+# calls these functions.
+
+PERSON_FIELDS = ("person_type", "first_name", "last_name", "institutional_code", "email")
+
+
+def normalize_email(value: object) -> str:
+    """The one normalization of e-mail addresses: trimmed and in lower case."""
+    return str(value or "").strip().lower()
+
+
+def _apply_person_data(person: Person, data: dict[str, object]) -> bool:
+    """Sets the given fields; returns True if the e-mail changed (it is then unverified)."""
+    old_email = person.email
+    for field in PERSON_FIELDS:
+        if field in data:
+            value = data[field]
+            setattr(person, field, value.strip() if isinstance(value, str) else value)
+    person.email = normalize_email(person.email)
+    changed = person.email != old_email
+    if changed:
+        person.email_verified_at = None
+    if person.user_id is not None and not person.email:
+        raise ValidationError({"email": _("A person with an account needs an e-mail address.")})
+    if person.email and Person.objects.filter(email=person.email).exclude(pk=person.pk).exists():
+        raise ValidationError({"email": _("Another person already has this e-mail address.")})
+    person.full_clean(exclude=["user"])
+    return changed
+
+
+def _save_person(person: Person) -> None:
+    try:
+        with transaction.atomic():
+            person.save()
+    except IntegrityError:
+        # A concurrent request took the address between the check and the save.
+        raise ValidationError(
+            {"email": _("Another person already has this e-mail address.")}
+        ) from None
+
+
 @transaction.atomic
-def link_user_to_person(*, user_id: int, person_id: int, actor: User) -> UserPersonLink:
-    if not actor.has_perm("organization.add_userpersonlink"):
-        raise PermissionDenied
-    user = User.objects.select_for_update().get(pk=user_id)
+def create_person(*, data: dict[str, object], actor: User) -> Person:
+    person = Person()
+    _apply_person_data(person, data)
+    _save_person(person)
+    audit.record(actor=actor, action="create", entity=person, changes=audit.snapshot(person))
+    return person
+
+
+@transaction.atomic
+def update_person(*, person_id: int, data: dict[str, object], actor: User) -> Person:
+    """Updates the person. An e-mail change is recorded with both values and leaves the new
+    address unverified."""
     person = Person.objects.select_for_update().get(pk=person_id)
-    if UserPersonLink.objects.filter(user=user, ended_at__isnull=True).exists():
-        raise ValidationError(_("This account is already linked to a person."))
-    if UserPersonLink.objects.filter(person=person, ended_at__isnull=True).exists():
-        raise ValidationError(_("This person is already linked to an account."))
-    link = UserPersonLink.objects.create(user=user, person=person, linked_by=actor)
+    before = audit.snapshot(person)
+    email_changed = _apply_person_data(person, data)
+    _save_person(person)
     audit.record(
         actor=actor,
-        action="organization.link_user",
-        entity=link,
-        changes={"user": user.pk, "person": person.pk},
+        action="organization.change_email" if email_changed else "update",
+        entity=person,
+        changes=audit.diff(before, audit.snapshot(person)),
     )
-    return link
+    return person
 
 
 @transaction.atomic
-def unlink_user_from_person(*, link_id: int, actor: User) -> UserPersonLink:
-    if not actor.has_perm("organization.change_userpersonlink"):
-        raise PermissionDenied
-    link = UserPersonLink.objects.select_for_update().get(pk=link_id)
-    if link.ended_at is not None:
-        raise ValidationError(_("The link has already ended."))
-    link.ended_at = timezone.now()
-    link.save(update_fields=["ended_at"])
-    audit.record(actor=actor, action="organization.unlink_user", entity=link)
-    return link
+def set_person_active(*, person_id: int, active: bool, actor: User, reason: str = "") -> Person:
+    """Deactivation is temporary and reversible; the person and their history stay. An
+    inactive person cannot sign in, whatever their account's own status."""
+    person = Person.objects.select_for_update().get(pk=person_id)
+    if person.is_active == active:
+        raise ValidationError(
+            _("The person is already active.") if active else _("The person is already inactive.")
+        )
+    if not active and person.user_id is not None and person.user_id == actor.pk:
+        raise ValidationError(_("You cannot deactivate yourself."))
+    person.is_active = active
+    person.save(update_fields=["is_active", "updated_at"])
+    audit.record(
+        actor=actor,
+        action="organization.activate_person" if active else "organization.deactivate_person",
+        entity=person,
+        changes={"is_active": [not active, active]},
+        context=reason,
+    )
+    return person
+
+
+@transaction.atomic
+def delete_person(*, person_id: int, actor: User) -> None:
+    """Deletes a person registered by mistake. Refused when they have an account or anything
+    refers to them (positions, committees, responsibilities in any module): deactivate them."""
+    person = Person.objects.select_for_update().get(pk=person_id)
+    if person.user_id is not None:
+        raise ValidationError(
+            _("A person with an account cannot be deleted. Deactivate them instead.")
+        )
+    snapshot = audit.snapshot(person)
+    label = str(person)
+    try:
+        with transaction.atomic():
+            person.delete()
+    except ProtectedError:
+        raise ValidationError(
+            _(
+                "This person has recorded history (positions, committees or responsibilities) "
+                "and cannot be deleted. Deactivate them instead."
+            )
+        ) from None
+    audit.record(
+        actor=actor,
+        action="delete",
+        entity_type="organization.person",
+        entity_id=str(person_id),
+        entity_label=label,
+        changes=snapshot,
+    )
+
+
+@transaction.atomic
+def create_appointment(
+    *, person_id: int, unit_id: int, position: str, start_date: date, actor: User
+) -> Appointment:
+    """Records a position of a person in a unit (callers authorize over the unit)."""
+    appointment = Appointment(
+        person_id=person_id, unit_id=unit_id, position=position, start_date=start_date
+    )
+    appointment.full_clean()
+    appointment.save()
+    audit.record(
+        actor=actor, action="create", entity=appointment, changes=audit.snapshot(appointment)
+    )
+    return appointment
+
+
+@transaction.atomic
+def attach_account(*, person_id: int, user_id: int, actor: User) -> Person:
+    """Binds an account to a person, for good: the only way `Person.user` is set. Callers
+    authorize (account administration). The database also enforces one account per person and
+    one person per account."""
+    person = Person.objects.select_for_update().get(pk=person_id)
+    if person.user_id is not None:
+        raise ValidationError(_("This person already has an account."))
+    if Person.objects.filter(user_id=user_id).exists():
+        raise ValidationError(_("This account already belongs to a person."))
+    if not person.email:
+        raise ValidationError({"email": _("An e-mail address is needed to create an account.")})
+    person.user_id = user_id
+    try:
+        with transaction.atomic():
+            person.save(update_fields=["user", "updated_at"])
+    except IntegrityError:
+        raise ValidationError(_("This person already has an account.")) from None
+    audit.record(
+        actor=actor,
+        action="organization.attach_account",
+        entity=person,
+        changes={"user": [None, user_id]},
+    )
+    return person
+
+
+def person_account(person_id: int) -> int | None:
+    """Id of the person's account, if any."""
+    return Person.objects.filter(pk=person_id).values_list("user_id", flat=True).first()
+
+
+@transaction.atomic
+def mark_email_verified(*, person_id: int, email: str) -> bool:
+    """Records that the person proved control of `email`, if it is still their address."""
+    person = Person.objects.select_for_update().get(pk=person_id)
+    if person.email != normalize_email(email):
+        return False
+    if person.email_verified_at is None:
+        person.email_verified_at = timezone.now()
+        person.save(update_fields=["email_verified_at", "updated_at"])
+        audit.record(actor=None, action="organization.verify_email", entity=person)
+    return True
 
 
 # --- Institutional configuration (callers authorize: institution-wide permission) -----------
@@ -125,6 +278,14 @@ LOGO_MAX_BYTES = 512 * 1024
 _LOGO_SIGNATURES = {b"\x89PNG\r\n\x1a\n": "image/png", b"\xff\xd8\xff": "image/jpeg"}
 
 
+def normalize_website(value: str) -> str:
+    """Accepts a bare domain ("example.edu") by assuming HTTPS, as browsers do."""
+    value = value.strip()
+    if value and "://" not in value:
+        value = f"https://{value}"
+    return value
+
+
 def current_profile() -> InstitutionProfile | None:
     return InstitutionProfile.objects.first()
 
@@ -139,6 +300,7 @@ def save_institution_profile(*, data: dict[str, object], actor: User) -> Institu
     for field in PROFILE_FIELDS:
         if field in data:
             setattr(profile, field, data[field])
+    profile.website = normalize_website(profile.website)
     profile.full_clean()
     profile.save()
     audit.record(

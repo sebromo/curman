@@ -9,7 +9,7 @@ test.describe("signing in", () => {
   test("the form validates its fields and reports wrong credentials", async ({ page }) => {
     await page.goto("/login");
     await page.getByRole("button", { name: "Ingresar" }).click();
-    await expect(page.getByText("Ingrese su nombre de usuario.")).toBeVisible();
+    await expect(page.getByText("Ingrese su usuario o correo electrónico.")).toBeVisible();
     await expect(page.getByText("Ingrese su contraseña.")).toBeVisible();
 
     await page.getByLabel("Usuario").fill("e2e-coord");

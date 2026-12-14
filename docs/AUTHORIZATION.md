@@ -46,6 +46,21 @@ target unit when creating or moving a row → audit of create/update.
 - Duplicate active assignments (same user, role, scope) and assignments to inactive accounts are
   refused. Every assignment and revocation is audited.
 
+## People and accounts
+
+- People (`/api/v1/people/`) follow the ordinary `organization.*_person` permissions. Opening an
+  account needs `identity.add_user` institution-wide; changing a person who has an account (their
+  e-mail is the username) and every account operation (`/api/v1/users/{id}/…`: activate,
+  suspend, deactivate, reactivate, resend activation, set password, register or revoke an
+  institutional identity) need `identity.change_user` institution-wide. Seeing account details
+  needs `identity.view_user`. A first position recorded with a new person needs
+  `organization.add_appointment` over its unit.
+- Nobody changes their own account's or their own person's status. Only superusers act on a
+  superuser's account or on the person a superuser belongs to.
+- Authentication is not authorization: a successful password or OpenID Connect sign-in only
+  identifies an active account of an active person; what it may do still comes from its role
+  assignments.
+
 ## Default roles (`seed_roles`)
 
 | Code | Purpose |

@@ -55,6 +55,34 @@ def test_admin_configures_profile_and_it_is_audited(config_admin: User) -> None:
     assert AuditRecord.objects.filter(entity_type="organization.institutionprofile").exists()
 
 
+@pytest.mark.parametrize(
+    ("entered", "stored"),
+    [
+        ("www.example.edu.co", "https://www.example.edu.co"),
+        (" example.edu ", "https://example.edu"),
+        ("http://example.edu", "http://example.edu"),
+        ("", ""),
+    ],
+)
+def test_profile_website_assumes_https(config_admin: User, entered: str, stored: str) -> None:
+    r = client_for(config_admin).put(
+        "/api/v1/organization/institution/",
+        {"name": "X", "website": entered},
+        format="json",
+    )
+    assert r.status_code == 200, r.json()
+    assert r.json()["website"] == stored
+
+
+def test_profile_rejects_invalid_website(config_admin: User) -> None:
+    r = client_for(config_admin).put(
+        "/api/v1/organization/institution/",
+        {"name": "X", "website": "not a url"},
+        format="json",
+    )
+    assert r.status_code == 400
+
+
 def test_profile_rejects_invalid_color(config_admin: User) -> None:
     r = client_for(config_admin).put(
         "/api/v1/organization/institution/",

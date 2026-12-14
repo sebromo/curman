@@ -18,8 +18,9 @@ from apps.governance.models import Meeting
 from apps.identity.models import User
 from apps.indicators.tests.test_indicators import published_definition
 from apps.master_tables.tests.test_master_tables import _format
-from apps.organization.models import Committee, OrganizationalUnit, Person, UserPersonLink
+from apps.organization.models import Committee, OrganizationalUnit, Person
 from apps.surveys.models import Survey
+from common.testing import link_account
 
 pytestmark = pytest.mark.django_db
 PDF = b"%PDF-1.7\n" + b"x" * 100 + b"\n%%EOF\n"
@@ -81,7 +82,7 @@ def test_scenario_5_evidence_request_with_correction(
         faculty,
     )
     person = Person.objects.create(person_type="staff", first_name="Luis", last_name="R")
-    UserPersonLink.objects.create(user=contrib, person=person, linked_by=coord)
+    link_account(person, contrib)
     item = EvidenceItem.objects.create(name="Actas", responsible_unit=faculty, created_by=coord)
 
     c = browser_session("coord")

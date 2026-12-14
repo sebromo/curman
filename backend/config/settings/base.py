@@ -41,7 +41,7 @@ INSTALLED_APPS = [
 ]
 
 AUTHENTICATION_BACKENDS = [
-    "django.contrib.auth.backends.ModelBackend",
+    "apps.access_control.backends.AccountBackend",
     "apps.access_control.backends.RoleBackend",
 ]
 
@@ -214,6 +214,7 @@ SPECTACULAR_SETTINGS = {
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
     "COMPONENT_SPLIT_REQUEST": True,
     "ENUM_NAME_OVERRIDES": {
+        "AccountStatusEnum": "apps.identity.models.AccountStatus",
         "FrameworkVersionStatusEnum": "apps.regulatory_framework.models.VersionStatus",
         "EvaluationModelStatusEnum": "apps.evaluation_engine.models.ModelStatus",
         "OpenClosedStatusEnum": "apps.evaluation_engine.models.EvaluationStatus",
@@ -317,3 +318,45 @@ MAILERS = {
 EMAIL_HOST_CONFIGURED = bool(_EMAIL_HOST)
 PASSWORD_RESET_ENABLED = EMAIL_HOST_CONFIGURED
 PASSWORD_RESET_TIMEOUT = 60 * 60
+# Validity of the link sent to a new account to choose its password.
+ACCOUNT_INVITATION_TIMEOUT = env.int("CURMAN_ACCOUNT_INVITATION_SECONDS", default=7 * 24 * 60 * 60)
+
+
+# OpenID Connect sign-in (ADR 0003). CURMAN_OIDC_PROVIDERS lists provider codes; each is
+# configured by CURMAN_OIDC_<CODE>_* variables (see .env.example and docs/SECURITY.md). Secrets
+# stay in the environment: they are never stored in the database or sent to the browser.
+def _oidc_providers() -> dict[str, dict[str, object]]:
+    providers: dict[str, dict[str, object]] = {}
+    for raw in env("CURMAN_OIDC_PROVIDERS", default="").split(","):
+        code = raw.strip().lower()
+        if not code:
+            continue
+        prefix = f"CURMAN_OIDC_{code.upper().replace('-', '_')}_"
+        issuer = env(prefix + "ISSUER", default="").strip().rstrip("/")
+        client_id = env(prefix + "CLIENT_ID", default="").strip()
+        providers[code] = {
+            "name": env(prefix + "NAME", default=code),
+            "enabled": env.bool(prefix + "ENABLED", default=True),
+            "issuer": issuer,
+            "discovery_url": env(
+                prefix + "DISCOVERY_URL", default=f"{issuer}/.well-known/openid-configuration"
+            ),
+            "client_id": client_id,
+            "client_secret": env(prefix + "CLIENT_SECRET", default=""),
+            "token_auth_method": env(prefix + "TOKEN_AUTH_METHOD", default="client_secret_basic"),
+            "scopes": env(prefix + "SCOPES", default="openid email profile"),
+            "audience": env(prefix + "AUDIENCE", default="") or client_id,
+            "allowed_domains": [
+                d.strip().lower()
+                for d in env(prefix + "ALLOWED_DOMAINS", default="").split(",")
+                if d.strip()
+            ],
+            "allow_superuser": env.bool(prefix + "ALLOW_SUPERUSER", default=False),
+        }
+    return providers
+
+
+OIDC_PROVIDERS = _oidc_providers()
+# Seconds a started sign-in may take before its state expires; HTTP timeout towards providers.
+OIDC_STATE_SECONDS = 600
+OIDC_HTTP_TIMEOUT = 10

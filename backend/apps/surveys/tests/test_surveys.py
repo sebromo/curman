@@ -11,9 +11,10 @@ from rest_framework.test import APIClient
 
 from apps.identity.models import User
 from apps.notifications.models import Notification
-from apps.organization.models import OrganizationalUnit, Person, UserPersonLink
+from apps.organization.models import OrganizationalUnit, Person
 from apps.surveys import services
 from apps.surveys.models import Option, Question, Response, SurveyVersion
+from common.testing import link_account
 
 pytestmark = pytest.mark.django_db
 PERMS = [
@@ -61,7 +62,7 @@ def ctx(
     for i in range(6):
         user = make_user(f"student{i}")
         person = Person.objects.create(person_type="student", first_name=f"S{i}", last_name="X")
-        UserPersonLink.objects.create(user=user, person=person, linked_by=owner)
+        link_account(person, user)
         people.append((user, person))
     return {"owner": owner, "survey": survey, "version": version, "people": people, "q2": q2}
 

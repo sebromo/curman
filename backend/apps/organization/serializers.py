@@ -1,5 +1,6 @@
 from typing import Any
 
+from django.db import models
 from django.utils.translation import gettext as _
 from rest_framework import serializers
 
@@ -17,6 +18,7 @@ from .models import (
     UnitType,
     UserPersonLink,
 )
+from .services import normalize_website
 
 
 class UnitTypeSerializer(serializers.ModelSerializer[UnitType]):
@@ -177,7 +179,18 @@ class UserPersonLinkSerializer(serializers.ModelSerializer[UserPersonLink]):
         read_only_fields = ["linked_by", "linked_at", "ended_at"]
 
 
+class WebsiteField(serializers.URLField):
+    """URL field that assumes https:// when the scheme is omitted."""
+
+    def to_internal_value(self, data: Any) -> str:
+        return super().to_internal_value(normalize_website(str(data)))
+
+
 class InstitutionProfileSerializer(serializers.ModelSerializer[InstitutionProfile]):
+    serializer_field_mapping = {
+        **serializers.ModelSerializer.serializer_field_mapping,
+        models.URLField: WebsiteField,
+    }
     has_logo = serializers.SerializerMethodField()
 
     class Meta:

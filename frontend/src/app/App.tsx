@@ -6,6 +6,7 @@ import { AuthProvider } from "@/features/identity/AuthContext";
 
 import { AccessProvider } from "./AccessContext";
 import AppLayout from "./AppLayout";
+import AuthLayout from "./AuthLayout";
 import FeatureGuard from "./FeatureGuard";
 import { FEATURES } from "./features";
 
@@ -14,6 +15,7 @@ const HomePage = lazy(() => import("@/features/home/HomePage"));
 const LoginPage = lazy(() => import("@/features/identity/LoginPage"));
 const ForgotPasswordPage = lazy(() => import("@/features/identity/ForgotPasswordPage"));
 const ResetPasswordPage = lazy(() => import("@/features/identity/ResetPasswordPage"));
+const VerifyEmailPage = lazy(() => import("@/features/identity/VerifyEmailPage"));
 const AccountPage = lazy(() => import("@/features/identity/AccountPage"));
 const PublicSurveyPage = lazy(() => import("@/features/surveys/PublicSurveyPage"));
 
@@ -24,11 +26,15 @@ export default function App() {
       <AccessProvider>
         <Suspense fallback={<p role="status">{t("status.loading")}</p>}>
           <Routes>
-            <Route element={<AppLayout />}>
-              <Route index element={<HomePage />} />
+            <Route element={<AuthLayout />}>
               <Route path="login" element={<LoginPage />} />
               <Route path="forgot-password" element={<ForgotPasswordPage />} />
               <Route path="reset-password" element={<ResetPasswordPage />} />
+              <Route path="accept-invitation" element={<ResetPasswordPage invitation />} />
+              <Route path="verify-email" element={<VerifyEmailPage />} />
+            </Route>
+            <Route element={<AppLayout />}>
+              <Route index element={<HomePage />} />
               <Route path="account" element={<AccountPage />} />
               <Route path="survey/:token" element={<PublicSurveyPage />} />
               {FEATURES.map((feature) => (

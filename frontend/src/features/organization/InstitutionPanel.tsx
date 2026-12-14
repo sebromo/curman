@@ -111,7 +111,8 @@ export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }
             <input
               id={`inst-${name}`}
               name={name}
-              type={name === "website" ? "url" : "text"}
+              type="text"
+              inputMode={name === "website" ? "url" : undefined}
               required={name === "name"}
               defaultValue={profile?.[name] ?? ""}
             />

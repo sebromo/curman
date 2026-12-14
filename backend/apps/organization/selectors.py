@@ -1,19 +1,56 @@
 from dataclasses import dataclass
 from typing import Any
 
-from django.db.models import Count, Q
+from django.db.models import Count, Prefetch, Q, QuerySet
 from django.utils import timezone
+
+from apps.identity.models import User
 
 from .models import (
     AcademicPeriod,
+    Appointment,
     Committee,
     CommitteeMembership,
     InstitutionProfile,
     OrganizationalUnit,
     Person,
     UnitType,
-    UserPersonLink,
 )
+
+
+def people_with_accounts() -> QuerySet[Person]:
+    """People with their account and current positions loaded (see `current_positions`)."""
+    today = timezone.localdate()
+    return Person.objects.select_related("user").prefetch_related(
+        Prefetch(
+            "appointments",
+            queryset=Appointment.objects.filter(
+                Q(end_date__isnull=True) | Q(end_date__gte=today), start_date__lte=today
+            ).select_related("unit"),
+            to_attr="current_appointments",
+        )
+    )
+
+
+def current_positions(person: Person) -> list[str]:
+    """ "Position — unit" of the person's current appointments."""
+    appointments = getattr(person, "current_appointments", None)
+    if appointments is None:
+        today = timezone.localdate()
+        appointments = person.appointments.filter(
+            Q(end_date__isnull=True) | Q(end_date__gte=today), start_date__lte=today
+        ).select_related("unit")
+    return [f"{a.position} — {a.unit.name}" for a in appointments]
+
+
+def person_of(user: User) -> Person | None:
+    """The person an account belongs to (None only for superusers and legacy accounts)."""
+    return Person.objects.filter(user=user).first()
+
+
+def linked_user_ids() -> QuerySet[Person, Any]:
+    """Ids of accounts that belong to a person (for `pk__in` filters)."""
+    return Person.objects.filter(user__isnull=False).values("user_id")
 
 
 def unit_tree(units: Any = None) -> list[dict[str, Any]]:
@@ -43,23 +80,16 @@ def descendants(unit: OrganizationalUnit) -> Any:
 
 
 def person_for_user(user: Any) -> Any:
-    """The institutional person explicitly linked to a login account, or None."""
+    """The institutional person a login account belongs to (`Person.user`), or None."""
     if user is None or not getattr(user, "pk", None):
         return None
-    link = (
-        UserPersonLink.objects.select_related("person")
-        .filter(user_id=user.pk, ended_at__isnull=True)
-        .first()
-    )
-    return link.person if link else None
+    return Person.objects.filter(user_id=user.pk).first()
 
 
 def users_for_person(person_id: int) -> list[int]:
-    """Login accounts currently linked to a person (at most one)."""
+    """The login account of a person, as a list (empty or one id)."""
     return list(
-        UserPersonLink.objects.filter(person_id=person_id, ended_at__isnull=True).values_list(
-            "user_id", flat=True
-        )
+        Person.objects.filter(pk=person_id, user__isnull=False).values_list("user_id", flat=True)
     )
 
 

@@ -9,7 +9,7 @@ from django.db import IntegrityError, transaction
 from apps.access_control import services as access
 from apps.identity.models import User
 from apps.organization import services
-from apps.organization.models import OrganizationalUnit, Person, UserPersonLink
+from apps.organization.models import OrganizationalUnit, Person
 
 pytestmark = pytest.mark.django_db
 UNITS = "/api/v1/organization/units/"
@@ -74,36 +74,64 @@ class TestHierarchy:
         assert faculty.effective_until is not None
 
 
-class TestUserPersonLinks:
-    def test_link_is_explicit_unique_and_auditable(
+class TestPersonAccount:
+    """`Person.user` (ADR 0003): explicit, one account per person and person per account."""
+
+    def test_account_is_attached_explicitly_and_audited(
         self, admin: User, make_user: Callable[..., User], person: Person
     ) -> None:
-        # same e-mail does not link anything by itself
-        account = make_user("ana", email="ana@example.org")
-        assert not UserPersonLink.objects.exists()
-        link = services.link_user_to_person(user_id=account.pk, person_id=person.pk, actor=admin)
-        assert link.linked_by == admin
-        other = Person.objects.create(person_type="teacher", first_name="B", last_name="C")
-        with pytest.raises(ValidationError):
-            services.link_user_to_person(user_id=account.pk, person_id=other.pk, actor=admin)
-        services.unlink_user_from_person(link_id=link.pk, actor=admin)
-        services.link_user_to_person(user_id=account.pk, person_id=other.pk, actor=admin)
-        assert UserPersonLink.objects.count() == 2  # history is preserved
+        # The same e-mail does not link anything by itself.
+        account = make_user("ana@example.org")
+        Person.objects.filter(user=account).delete()  # drop the test fixture's own person
+        person.email = "ana@example.org"
+        person.save()
+        assert services.person_account(person.pk) is None
+        services.attach_account(person_id=person.pk, user_id=account.pk, actor=admin)
+        assert services.person_account(person.pk) == account.pk
+        other = Person.objects.create(
+            person_type="teacher", first_name="B", last_name="C", email="b@example.org"
+        )
+        with pytest.raises(ValidationError):  # the account already belongs to a person
+            services.attach_account(person_id=other.pk, user_id=account.pk, actor=admin)
+        with pytest.raises(ValidationError):  # the person already has an account
+            services.attach_account(person_id=person.pk, user_id=make_user("x").pk, actor=admin)
 
-    def test_linking_requires_permission(
+    def test_one_account_per_person_in_database(
         self, make_user: Callable[..., User], person: Person
     ) -> None:
-        actor = make_user("nobody")
-        account = make_user("ana")
-        with pytest.raises((PermissionDenied, ValidationError)):
-            services.link_user_to_person(user_id=account.pk, person_id=person.pk, actor=actor)
-
-    def test_only_one_active_link_per_person_in_database(
-        self, admin: User, make_user: Callable[..., User], person: Person
-    ) -> None:
-        UserPersonLink.objects.create(user=make_user("a"), person=person, linked_by=admin)
+        account = make_user("a")
+        Person.objects.filter(user=account).delete()
+        Person.objects.filter(pk=person.pk).update(user=account, email="a@example.org")
+        other = Person.objects.create(
+            person_type="teacher", first_name="B", last_name="C", email="b@example.org"
+        )
         with pytest.raises(IntegrityError), transaction.atomic():
-            UserPersonLink.objects.create(user=make_user("b"), person=person, linked_by=admin)
+            Person.objects.filter(pk=other.pk).update(user=account)
+
+    def test_people_need_distinct_lower_case_emails(self, person: Person) -> None:
+        Person.objects.filter(pk=person.pk).update(email="ana@example.org")
+        with pytest.raises(IntegrityError), transaction.atomic():
+            Person.objects.create(
+                person_type="teacher", first_name="B", last_name="C", email="Ana@example.org"
+            )
+        with pytest.raises(IntegrityError), transaction.atomic():
+            Person.objects.create(
+                person_type="teacher", first_name="B", last_name="C", email="ANA@example.org"
+            )
+
+    def test_service_reports_duplicate_email(self, admin: User, person: Person) -> None:
+        Person.objects.filter(pk=person.pk).update(email="ana@example.org")
+        with pytest.raises(ValidationError) as caught:
+            services.create_person(
+                data={
+                    "person_type": "teacher",
+                    "first_name": "B",
+                    "last_name": "C",
+                    "email": " ANA@Example.org ",
+                },
+                actor=admin,
+            )
+        assert "email" in caught.value.message_dict
 
 
 class TestScopedAccessApi:

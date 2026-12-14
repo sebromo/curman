@@ -1,9 +1,18 @@
 """Production settings. Insecure or missing configuration prevents startup."""
 
+import re
+
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F403
-from .base import DATABASES, MIDDLEWARE, PASSWORD_RESET_ENABLED, PUBLIC_ORIGIN, env
+from .base import (
+    DATABASES,
+    MIDDLEWARE,
+    OIDC_PROVIDERS,
+    PASSWORD_RESET_ENABLED,
+    PUBLIC_ORIGIN,
+    env,
+)
 
 DEBUG = False
 
@@ -54,6 +63,24 @@ def _validate_production_settings() -> None:
         and not PUBLIC_ORIGIN.startswith("https://")
     ):
         errors.append("CURMAN_PUBLIC_ORIGIN must be an https:// origin (password-reset links).")
+    for code, provider in OIDC_PROVIDERS.items():
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", code):
+            errors.append(f"OIDC provider code {code!r} must use lower-case letters, digits, '-'.")
+        if not provider["enabled"]:
+            continue
+        if not str(provider["issuer"]).startswith("https://"):
+            errors.append(f"CURMAN_OIDC_{code.upper()}_ISSUER must be an https:// URL.")
+        if not provider["client_id"]:
+            errors.append(f"CURMAN_OIDC_{code.upper()}_CLIENT_ID must be set.")
+        if provider["token_auth_method"] not in ("client_secret_basic", "client_secret_post"):
+            errors.append(
+                f"CURMAN_OIDC_{code.upper()}_TOKEN_AUTH_METHOD must be client_secret_basic or "
+                "client_secret_post."
+            )
+        if not provider["client_secret"]:
+            errors.append(f"CURMAN_OIDC_{code.upper()}_CLIENT_SECRET must be set.")
+        if not ALLOW_INSECURE_HTTP and not PUBLIC_ORIGIN.startswith("https://"):
+            errors.append("CURMAN_PUBLIC_ORIGIN must be an https:// origin (OIDC redirect URI).")
     if errors:
         raise ImproperlyConfigured("Invalid production configuration:\n- " + "\n- ".join(errors))
 

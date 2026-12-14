@@ -78,7 +78,8 @@
     "new": "New",
     "newRelated": "New record: {{name}}",
     "createdAndSelected": "{{name}}: record created and selected.",
-    "back": "Back"
+    "back": "Back",
+    "edit": "Edit"
   },
   "access": {
     "forbiddenTitle": "Access unavailable",
@@ -110,6 +111,40 @@
       "no_permission": "Needs someone allowed to configure it",
       "unavailable": "Its module is disabled",
       "locked": "Waits for an earlier section"
+    }
+  },
+  "account": {
+    "status": {
+      "none": "No account",
+      "pending": "Pending",
+      "active": "Active",
+      "suspended": "Suspended",
+      "deactivated": "Deactivated"
+    },
+    "delivery": {
+      "sent": "The activation link was sent to {{email}}. The account stays pending until the person activates it.",
+      "failed": "The e-mail to {{email}} could not be sent. The account is still pending: resend the link later or ask the operator to issue it on the server (manage.py issue_activation_link).",
+      "not_configured": "E-mail is not configured on this platform, so no link was sent. The operator must issue it on the server (manage.py issue_activation_link) and hand it to the person through a secure channel.",
+      "manual": "The operator issued the activation link on the server."
+    },
+    "reason": "Reason",
+    "newPassword": "New password",
+    "actions": {
+      "resendActivation": "Resend activation",
+      "activate": "Activate account",
+      "suspend": "Suspend account",
+      "reactivate": "Reactivate account",
+      "deactivate": "Deactivate account",
+      "setPassword": "Set password"
+    },
+    "confirm": {
+      "resend": "A new activation link will be sent; the previous one stops working.",
+      "resendManual": "A new link will be issued and the previous one stops working. Without e-mail, the operator must deliver it.",
+      "activate": "The account becomes active. This is only possible once it has a password or an institutional identity.",
+      "suspend": "The person cannot sign in while the account is suspended. The reason is recorded.",
+      "reactivate": "The account can be used again. If it still has no password or institutional identity, it stays pending.",
+      "deactivate": "The account is closed (not deleted: its history is kept). The reason is recorded.",
+      "setPassword": "Set a password only as assistance when there is no e-mail. Share it through a secure channel; the person should change it after signing in."
     }
   }
 }

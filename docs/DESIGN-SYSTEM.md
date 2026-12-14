@@ -135,7 +135,16 @@ users, roles and audit.
 - **Dashboard:** `PageHeader` + `Section` with a `cm-kpi-grid` of `KpiTile`s. The home page
   requests a figure only when its module is enabled and the user has the view permission; the
   API scopes every count to the user's organizational units.
-- **Sign-in and password pages:** a single `cm-auth-panel`.
+- **Sign-in and password pages** (`/login`, `/forgot-password`, `/reset-password`,
+  `/accept-invitation`, `/verify-email`): `AuthLayout`, after Carbon's split-screen login
+  pattern, outside the application shell. The authentication panel (first in the document, on the
+  right on wide screens; form 400 px wide) holds every action: credentials, recovery, institutional
+  providers and messages. The visual panel (`aside`) only presents the product over a dark
+  overlay on `design-system/assets/auth-background.webp` (CC0; see the README next to it), with
+  a plain dark fallback. The institution's logo appears above the form when configured, otherwise
+  the CurMan wordmark. Styles in `_auth.scss`, scoped to `.cm-login`: 50/50 above 820 px; a
+  compact banner above the form at 820 px and below, smaller at 600 px; no visual panel on
+  screens under 500 px high. Entrance fades only with `prefers-reduced-motion: no-preference`.
 
 ## Accessibility
 

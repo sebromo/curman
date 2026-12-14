@@ -79,7 +79,8 @@
     "new": "Nuevo",
     "newRelated": "Nuevo registro: {{name}}",
     "createdAndSelected": "{{name}}: registro creado y seleccionado.",
-    "back": "Volver"
+    "back": "Volver",
+    "edit": "Editar"
   },
   "access": {
     "forbiddenTitle": "Acceso no disponible",
@@ -111,6 +112,40 @@
       "no_permission": "Requiere a alguien con permiso para configurarlo",
       "unavailable": "Su módulo está desactivado",
       "locked": "Espera a una sección anterior"
+    }
+  },
+  "account": {
+    "status": {
+      "none": "Sin cuenta",
+      "pending": "Pendiente",
+      "active": "Activa",
+      "suspended": "Suspendida",
+      "deactivated": "Desactivada"
+    },
+    "delivery": {
+      "sent": "Se envió el enlace de activación a {{email}}. La cuenta quedará pendiente hasta que la persona la active.",
+      "failed": "No fue posible enviar el correo a {{email}}. La cuenta sigue pendiente: reenvíe el enlace más tarde o pida al operador que lo genere en el servidor (manage.py issue_activation_link).",
+      "not_configured": "La plataforma no tiene correo configurado, así que no se envió ningún enlace. El operador debe generarlo en el servidor (manage.py issue_activation_link) y entregarlo a la persona por un medio seguro.",
+      "manual": "El operador generó el enlace de activación en el servidor."
+    },
+    "reason": "Motivo",
+    "newPassword": "Nueva contraseña",
+    "actions": {
+      "resendActivation": "Reenviar activación",
+      "activate": "Activar cuenta",
+      "suspend": "Suspender cuenta",
+      "reactivate": "Reactivar cuenta",
+      "deactivate": "Desactivar cuenta",
+      "setPassword": "Asignar contraseña"
+    },
+    "confirm": {
+      "resend": "Se enviará un nuevo enlace de activación; el anterior dejará de servir.",
+      "resendManual": "Se generará un nuevo enlace y el anterior dejará de servir. Sin correo configurado, el operador debe entregarlo.",
+      "activate": "La cuenta quedará activa. Solo es posible si ya tiene una contraseña o una identidad institucional.",
+      "suspend": "La persona no podrá ingresar mientras la cuenta esté suspendida. Quedará registrado el motivo.",
+      "reactivate": "La cuenta podrá volver a usarse. Si aún no tiene contraseña ni identidad institucional, quedará pendiente.",
+      "deactivate": "La cuenta se cerrará (no se elimina: su historial se conserva). Quedará registrado el motivo.",
+      "setPassword": "Asigne una contraseña solo como apoyo cuando no hay correo. Comuníquela por un medio seguro; la persona debería cambiarla al ingresar."
     }
   }
 }

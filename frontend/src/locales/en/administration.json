@@ -6,7 +6,7 @@
     "modules": "Modules",
     "roles": "Roles",
     "audit": "Audit",
-    "users": "Users"
+    "users": "User accounts"
   },
   "columns": {
     "module": "Module",
@@ -21,10 +21,9 @@
     "action": "Operation",
     "entity": "Record",
     "username": "Username",
-    "email": "E-mail",
-    "firstName": "First name",
-    "lastName": "Last name",
-    "initialPassword": "Initial password (optional)"
+    "person": "Person",
+    "identities": "Institutional identities",
+    "lastLogin": "Last sign-in"
   },
   "state": {
     "foundational": "Foundational",
@@ -33,8 +32,20 @@
   },
   "actions": {
     "enable": "Enable",
-    "disable": "Disable",
-    "activate": "Reactivate",
-    "deactivate": "Deactivate account"
+    "disable": "Disable"
+  },
+  "accounts": {
+    "operator": "Operator (superuser without a person)",
+    "noPerson": "No registered person",
+    "provider": "Identity provider",
+    "subject": "Subject identifier (sub)",
+    "identity": "Identity",
+    "actions": {
+      "linkIdentity": "Register institutional identity",
+      "revokeIdentity": "Revoke identity"
+    },
+    "confirm": {
+      "revokeIdentity": "The person can no longer sign in with this institutional identity. The record is kept."
+    }
   }
 }

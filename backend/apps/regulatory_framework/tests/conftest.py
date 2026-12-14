@@ -2,6 +2,7 @@ import datetime
 from collections.abc import Callable
 
 import pytest
+from conftest import account_with_person
 
 from apps.identity.models import User
 from apps.regulatory_framework.models import (
@@ -64,7 +65,7 @@ def draft_version(framework: RegulatoryFramework) -> FrameworkVersion:
 
 @pytest.fixture
 def publisher(db: None, grant: Callable[..., object]) -> User:
-    user = User.objects.create_user("publisher", password="A-strong-password-1")
+    user = account_with_person("publisher", password="A-strong-password-1")
     grant(
         user,
         [

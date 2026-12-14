@@ -14,7 +14,8 @@ from apps.evidence import request_services as rs
 from apps.evidence import services
 from apps.evidence.models import EvidenceItem, EvidenceRequestEvent, RequestStatus
 from apps.identity.models import User
-from apps.organization.models import OrganizationalUnit, Person, UserPersonLink
+from apps.organization.models import OrganizationalUnit, Person
+from common.testing import link_account
 
 pytestmark = pytest.mark.django_db
 PDF = b"%PDF-1.7\n" + b"x" * 100 + b"\n%%EOF\n"
@@ -42,7 +43,7 @@ def ctx(
     contributor = make_user("contrib")
     grant(contributor, CONTRIBUTOR, faculty)
     person = Person.objects.create(person_type="staff", first_name="Luis", last_name="R")
-    UserPersonLink.objects.create(user=contributor, person=person, linked_by=coord)
+    link_account(person, contributor)
     item = EvidenceItem.objects.create(name="Actas", responsible_unit=faculty, created_by=coord)
     request = rs.create_request(
         data={
@@ -183,3 +184,8 @@ def test_addressee_and_requester_are_notified(ctx: dict[str, Any]) -> None:
     assert titles(ctx["contrib"])[-1] == "Corrección solicitada: Actas del comité 2025"
     link = Notification.objects.filter(recipient=ctx["contrib"]).latest("id").link
     assert link == f"/evidence-requests?request={ctx['req'].pk}"
+
+
+def test_superuser_without_person_has_no_requests_addressed(admin: User) -> None:
+    # Requests are addressed to people; only a superuser may have no person.
+    assert not rs.addressed_to(admin).exists()

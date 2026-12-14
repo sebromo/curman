@@ -19,10 +19,25 @@ def private_storage_root(settings: Any, tmp_path: Path) -> None:
     settings.PRIVATE_STORAGE_ROOT = tmp_path / "private"
 
 
+def account_with_person(username: str, password: str | None = PASSWORD, **kwargs: Any) -> User:
+    """A test account. Ordinary accounts belong to a person (ADR 0003; the database checks it
+    when each test ends), so one is created for them, active, with the account's names."""
+    user = User.objects.create_user(username, password=password, **kwargs)
+    if not user.is_superuser:
+        Person.objects.create(
+            person_type="other",
+            first_name=user.first_name or username,
+            last_name=user.last_name or username,
+            email=(user.email or f"{username}@people.test").lower(),
+            user=user,
+        )
+    return user
+
+
 @pytest.fixture
 def make_user(db: None) -> Callable[..., User]:
     def _make(username: str = "user", **kwargs: Any) -> User:
-        return User.objects.create_user(username, password=PASSWORD, **kwargs)
+        return account_with_person(username, **kwargs)
 
     return _make
 

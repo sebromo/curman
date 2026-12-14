@@ -23,11 +23,11 @@ from apps.organization.models import (
     CommitteeMembership,
     OrganizationalUnit,
     Person,
-    UserPersonLink,
 )
 from apps.quality_processes import activity_services as acts
 from apps.quality_processes.models import ProcessActivity, ProcessStatus, QualityProcess
 from apps.workspace.reminders import send_reminders
+from common.testing import link_account
 
 pytestmark = pytest.mark.django_db
 TODAY = datetime.date.today()
@@ -63,7 +63,7 @@ def env(
     worker = make_user("worker", email="worker@example.org")
     grant(worker, WORKER, faculty)
     person = Person.objects.create(person_type="teacher", first_name="Wen", last_name="W")
-    UserPersonLink.objects.create(user=worker, person=person, linked_by=manager)
+    link_account(person, worker)
     process = QualityProcess.objects.create(
         kind="self_evaluation",
         subject_kind="institution",

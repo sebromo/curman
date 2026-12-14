@@ -1,12 +1,22 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import { useAccess } from "@/app/AccessContext";
 import type { ModuleInfo } from "@/app/AccessContext";
 import { ApiError, apiRequest } from "@/shared/api/client";
+import type { components } from "@/shared/api/schema";
+import { useApiData } from "@/shared/api/useApiData";
 import ResourceList, { display } from "@/shared/components/ResourceList";
-import type { Row } from "@/shared/components/ResourceList";
+import type { Row, RowAction } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
+import {
+  AccountStatusTag,
+  DeliveryNotice,
+  accountActions,
+  isAccountStatus,
+} from "@/shared/identity/accounts";
+import type { DeliveryStatus } from "@/shared/identity/accounts";
 
 import { PageHeader } from "@/design-system";
 
@@ -91,60 +101,127 @@ export function ModulesPanel() {
   );
 }
 
-function UsersPanel() {
+type AuthOptions = components["schemas"]["AuthOptions"];
+type Provider = components["schemas"]["OIDCProvider"];
+
+const isRecord = (value: unknown): value is Row => typeof value === "object" && value !== null;
+const personOf = (row: Row): Row | null => (isRecord(row.person) ? row.person : null);
+const identitiesOf = (row: Row): Row[] =>
+  Array.isArray(row.identities) ? row.identities.filter(isRecord) : [];
+
+/**
+ * Accounts: access to the platform. Read-only over personal data, which belongs to the person
+ * (Institution › People); accounts are opened from there. Here an administrator follows and
+ * changes an account's status and its institutional identities.
+ */
+export function UsersPanel() {
   const { t } = useTranslation("administration");
   const { can } = useAccess();
-  const [refreshKey, setRefreshKey] = useState(0);
-  const canChange = can("identity.change_user");
-  const toggle = (row: Row, action: "activate" | "deactivate") =>
-    apiRequest(`/api/v1/users/${display(row.id)}/${action}/`, { method: "POST" }).then(() => {
-      setRefreshKey((k) => k + 1);
-    });
+  const format = useFormatters();
+  const [delivery, setDelivery] = useState<{ status: DeliveryStatus; email: string } | null>(null);
+  const options = useApiData<AuthOptions>("/api/v1/auth/options/", t("loadFailed"));
+  const providers = useApiData<Provider[]>("/api/v1/auth/oidc/providers/", t("loadFailed"));
+  const post = (row: Row, path: string, body: Row) =>
+    apiRequest(`/api/v1/users/${display(row.id)}/${path}/`, { method: "POST", body });
 
+  const actions: RowAction[] = [];
+  if (can("identity.change_user")) {
+    actions.push(
+      ...accountActions(
+        t,
+        (row) => display(row.id),
+        (row) => (isAccountStatus(row.status) ? row.status : null),
+        (row, status) => {
+          setDelivery(status ? { status, email: display(personOf(row)?.email) } : null);
+        },
+        options.data?.password_reset_enabled ?? false,
+      ),
+    );
+    const configured = providers.data ?? [];
+    if (configured.length > 0) {
+      actions.push({
+        label: t("accounts.actions.linkIdentity"),
+        run: () => Promise.resolve(),
+        form: {
+          fields: [
+            {
+              name: "provider",
+              label: t("accounts.provider"),
+              type: "select",
+              required: true,
+              options: configured.map((p) => ({ value: p.code, label: p.name })),
+            },
+            { name: "subject", label: t("accounts.subject"), type: "text", required: true },
+          ],
+          submit: (row, values) => post(row, "identities", values),
+        },
+      });
+    }
+    actions.push({
+      label: t("accounts.actions.revokeIdentity"),
+      visible: (row) => identitiesOf(row).some((i) => i.status === "active"),
+      danger: true,
+      confirm: () => t("accounts.confirm.revokeIdentity"),
+      input: (row) => ({
+        label: t("accounts.identity"),
+        type: "select",
+        required: true,
+        options: identitiesOf(row)
+          .filter((i) => i.status === "active")
+          .map((i) => ({ value: display(i.id), label: display(i.provider) })),
+      }),
+      run: (row, identity) => post(row, "revoke-identity", { identity: Number(identity) }),
+    });
+  }
   return (
-    <ResourceList
-      title={t("sections.users")}
-      endpoint="/api/v1/users/"
-      createPermission="identity.add_user"
-      refreshKey={refreshKey}
-      columns={[
-        { key: "username", label: t("columns.username") },
-        {
-          key: "first_name",
-          label: t("columns.name"),
-          render: (row) => `${display(row.first_name)} ${display(row.last_name)}`.trim(),
-        },
-        { key: "email", label: t("columns.email") },
-        {
-          key: "is_active",
-          label: t("columns.state"),
-          render: (row) => (row.is_active ? t("state.enabled") : t("state.disabled")),
-        },
-      ]}
-      fields={[
-        { name: "username", label: t("columns.username"), type: "text", required: true },
-        { name: "first_name", label: t("columns.firstName"), type: "text" },
-        { name: "last_name", label: t("columns.lastName"), type: "text" },
-        { name: "email", label: t("columns.email"), type: "email" },
-        { name: "password", label: t("columns.initialPassword"), type: "password" },
-      ]}
-      rowActions={
-        canChange
-          ? [
-              {
-                label: t("actions.deactivate"),
-                visible: (row) => row.is_active === true,
-                run: (row) => toggle(row, "deactivate"),
-              },
-              {
-                label: t("actions.activate"),
-                visible: (row) => row.is_active !== true,
-                run: (row) => toggle(row, "activate"),
-              },
-            ]
-          : undefined
-      }
-    />
+    <>
+      {delivery && <DeliveryNotice status={delivery.status} email={delivery.email} />}
+      <ResourceList
+        title={t("sections.users")}
+        endpoint="/api/v1/users/"
+        columns={[
+          { key: "username", label: t("columns.username") },
+          {
+            key: "person",
+            label: t("columns.person"),
+            render: (row) => {
+              const person = personOf(row);
+              if (!person) {
+                return row.is_superuser === true ? t("accounts.operator") : t("accounts.noPerson");
+              }
+              const search = new URLSearchParams({ search: display(person.email) });
+              return (
+                <Link to={`/institution/people?${search.toString()}`}>
+                  {display(person.full_name)}
+                </Link>
+              );
+            },
+          },
+          {
+            key: "status",
+            label: t("columns.state"),
+            render: (row) => (
+              <AccountStatusTag status={isAccountStatus(row.status) ? row.status : null} />
+            ),
+          },
+          {
+            key: "identities",
+            label: t("columns.identities"),
+            render: (row) =>
+              identitiesOf(row)
+                .filter((i) => i.status === "active")
+                .map((i) => display(i.provider))
+                .join(", ") || "—",
+          },
+          {
+            key: "last_login",
+            label: t("columns.lastLogin"),
+            render: (row) => (row.last_login ? format.dateTime(display(row.last_login)) : "—"),
+          },
+        ]}
+        rowActions={actions.length > 0 ? actions : undefined}
+      />
+    </>
   );
 }
 

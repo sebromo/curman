@@ -4,6 +4,7 @@ import time
 from typing import Any
 
 import pytest
+from conftest import account_with_person
 from django.conf import settings
 from django.core.cache import cache
 from django.test import override_settings
@@ -25,7 +26,7 @@ def _clear_cache() -> None:
 
 @pytest.fixture
 def ana() -> User:
-    return User.objects.create_user("ana", password=PASSWORD)
+    return account_with_person("ana", password=PASSWORD)
 
 
 class Clock:
@@ -126,7 +127,7 @@ def test_session_authenticated_elsewhere_starts_its_clock_when_first_seen(
 
 def test_deactivated_account_loses_its_session(ana: User) -> None:
     client = signed_in()
-    User.objects.filter(pk=ana.pk).update(is_active=False)
+    User.objects.filter(pk=ana.pk).update(is_active=False, account_status="deactivated")
     assert authenticated(client) is False
 
 

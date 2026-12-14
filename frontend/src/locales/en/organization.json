@@ -25,7 +25,13 @@
     "startDate": "Start",
     "state": "State",
     "position": "Position",
-    "role": "Role"
+    "role": "Role",
+    "email": "E-mail",
+    "institutionalCode": "Institutional code",
+    "account": "Account",
+    "username": "Username",
+    "positions": "Positions",
+    "personStatus": "Person status"
   },
   "fields": {
     "unitType": "Unit type",
@@ -157,6 +163,56 @@
       "committees": {
         "title": "Committees",
         "purpose": "Committees and working groups, with their members."
+      }
+    }
+  },
+  "people": {
+    "createAccount": "Create an account for this person?",
+    "language": "Account language",
+    "languages": {
+      "es": "Spanish",
+      "en": "English"
+    },
+    "reason": "Reason",
+    "unlinkedTitle": "Accounts without a registered person",
+    "firstPosition": {
+      "unit": "Position unit",
+      "position": "Position",
+      "startDate": "Position start"
+    },
+    "personStatus": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "createAccount": "Create account",
+      "deactivate": "Deactivate person",
+      "activate": "Reactivate person",
+      "delete": "Delete",
+      "register": "Register as a person"
+    },
+    "confirm": {
+      "createAccount": "An account will be created with the username {{email}}. It stays pending until the person activates it with the link they will receive.",
+      "deactivate": "Deactivate “{{name}}”? They are no longer affiliated and cannot sign in. Their account status does not change, and they can be reactivated at any time.",
+      "activate": "Reactivate “{{name}}”? If their account is suspended or deactivated, it stays so until the account is reactivated.",
+      "delete": "Delete “{{name}}”? Only possible when registered by mistake: no account and no history (positions, committees, responsibilities). Otherwise, deactivate them."
+    },
+    "details": {
+      "close": "Close",
+      "verified": "Verified",
+      "unverified": "Not verified",
+      "account": "Account",
+      "lastLogin": "Last sign-in",
+      "activation": "Activation",
+      "expires": "expires on {{date}}",
+      "identities": "Institutional identities",
+      "revoked": "revoked",
+      "roles": "Roles",
+      "delivery": {
+        "sent": "Link sent by e-mail",
+        "failed": "Delivery failed",
+        "not_configured": "E-mail not configured",
+        "manual": "Link issued by the operator"
       }
     }
   }

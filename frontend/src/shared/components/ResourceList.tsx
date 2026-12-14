@@ -71,6 +71,8 @@ export interface FieldDef {
   create?: RelatedCreate;
   /** Relation fields: where its records are configured, offered when none can be chosen. */
   prerequisite?: RelationPrerequisite;
+  /** Shown only while the checkbox field with this name is ticked. */
+  showWhen?: string;
 }
 
 /** Creation of a related record from a relation field, through its normal API endpoint. */
@@ -100,8 +102,8 @@ type RelationState = "loading" | "ready" | Exclude<PrerequisiteStatus, "complete
 export interface ActionInput {
   label: string;
   required?: boolean;
-  /** Free text (default), long text or a choice among options. */
-  type?: "text" | "textarea" | "select";
+  /** Free text (default), long text, a password or a choice among options. */
+  type?: "text" | "textarea" | "password" | "select";
   options?: FieldOption[];
   helperText?: string;
 }
@@ -110,8 +112,9 @@ export interface RowAction {
   label: string;
   /** `input` is the value typed in the confirmation dialog when the action declares one. */
   run: (row: Row, input: string) => Promise<unknown>;
-  /** Asks for a value (a reason, notes, a decision) in the confirmation dialog. */
-  input?: ActionInput;
+  /** Asks for a value (a reason, notes, a decision) in the confirmation dialog; a function
+   * builds it from the row (e.g. options among the row's own items). */
+  input?: ActionInput | ((row: Row) => ActionInput);
   visible?: (row: Row) => boolean;
   /**
    * Text of a confirmation dialog shown before running the action. Use it for irreversible or
@@ -120,11 +123,26 @@ export interface RowAction {
   confirm?: (row: Row) => string;
   /** Marks a destructive action (red confirmation button). */
   danger?: boolean;
+  /** Asks for several values in a form (like the creation one) instead of a confirmation;
+   * `submit` receives them in place of `run`. */
+  form?: { fields: FieldDef[]; submit: (row: Row, values: Row) => Promise<unknown> };
+}
+
+function inputOf({ action, row }: { action: RowAction; row: Row }): ActionInput | undefined {
+  return typeof action.input === "function" ? action.input(row) : action.input;
 }
 
 interface Page {
   count: number;
   results: Row[];
+}
+
+/** Row editing: a form like the creation one, filled with the row, saved with PATCH. */
+export interface EditConfig {
+  fields: FieldDef[];
+  /** Permission required to offer editing (the backend enforces it regardless). */
+  permission?: string;
+  visible?: (row: Row) => boolean;
 }
 
 interface Props {
@@ -136,6 +154,7 @@ interface Props {
   createPermission?: string;
   searchable?: boolean;
   rowActions?: RowAction[];
+  edit?: EditConfig;
   pageSize?: number;
   /** Increment to force a reload after changes made elsewhere. */
   refreshKey?: number;
@@ -146,6 +165,10 @@ interface Props {
   /** Called after this list creates a record or runs a row action, so a parent can refresh
    * data it derives from the same records. */
   onChanged?: () => void;
+  /** Receives the record the API returned after a creation. */
+  onCreated?: (created: unknown) => void;
+  /** Search text the list starts with (e.g. from a link to one record). */
+  initialSearch?: string;
 }
 
 export function display(value: unknown): string {
@@ -261,13 +284,20 @@ function FieldInput({
   error,
   idPrefix,
   relation,
+  initial,
+  onToggle,
 }: {
   field: FieldDef;
   error?: string;
   idPrefix: string;
   relation: RelationProps;
+  /** Current value when editing a record. */
+  initial?: unknown;
+  /** Checkbox fields: reports the ticked state (fields may depend on it). */
+  onToggle?: (checked: boolean) => void;
 }) {
   const id = `${idPrefix}-${field.name}`;
+  const value = initial === undefined || initial === null ? undefined : display(initial);
   const common = {
     id,
     name: field.name,
@@ -282,7 +312,7 @@ function FieldInput({
   };
   switch (field.type) {
     case "textarea":
-      return <TextArea {...common} rows={3} />;
+      return <TextArea {...common} rows={3} defaultValue={value} />;
     case "checkbox":
       return (
         <Checkbox
@@ -291,11 +321,13 @@ function FieldInput({
           labelText={field.label}
           invalid={Boolean(error)}
           invalidText={error}
+          defaultChecked={initial === true}
+          onChange={(_event, { checked }) => onToggle?.(checked)}
         />
       );
     case "select":
       return (
-        <Select {...common} defaultValue="">
+        <Select {...common} defaultValue={value ?? ""}>
           <SelectItem value="" text="" />
           {field.options?.map((o) => (
             <SelectItem key={o.value} value={o.value} text={o.label} />
@@ -303,9 +335,17 @@ function FieldInput({
         </Select>
       );
     case "relation":
-      return <RelationSelect id={id} field={field} error={error} {...relation} />;
+      return (
+        <RelationSelect
+          id={id}
+          field={field}
+          error={error}
+          {...relation}
+          preselect={relation.preselect ?? value}
+        />
+      );
     default:
-      return <TextInput {...common} type={field.type} />;
+      return <TextInput {...common} type={field.type} defaultValue={value} />;
   }
 }
 
@@ -352,6 +392,8 @@ function ActionInputField({
     <TextInput
       id={id}
       labelText={labelText}
+      type={input.type === "password" ? "password" : "text"}
+      autoComplete={input.type === "password" ? "new-password" : undefined}
       value={value}
       helperText={input.helperText}
       onChange={(event) => onChange(event.target.value)}
@@ -408,15 +450,21 @@ function RelationSelect({
   );
 }
 
-function buildPayload(form: FormData, fields: FieldDef[]): Row {
+/**
+ * Values of the visible fields. When editing, emptied fields are sent too (as "" or, for
+ * numbers and relations, null) so a value can be cleared; when creating they are left out.
+ */
+function buildPayload(form: FormData, fields: FieldDef[], editing = false): Row {
   const payload: Row = {};
   for (const field of fields) {
     const raw = form.get(field.name);
+    const numeric = field.type === "number" || field.type === "relation";
     if (field.type === "checkbox") {
       payload[field.name] = raw !== null;
     } else if (typeof raw === "string" && raw !== "") {
-      payload[field.name] =
-        field.type === "number" || field.type === "relation" ? Number(raw) : raw;
+      payload[field.name] = numeric ? Number(raw) : raw;
+    } else if (editing && typeof raw === "string" && field.type !== "password") {
+      payload[field.name] = numeric ? null : "";
     }
   }
   return payload;
@@ -434,6 +482,8 @@ interface FormLevelProps {
   onBusy: (busy: boolean) => void;
   onBlocked: (blocked: boolean) => void;
   onCreate: (field: FieldDef) => void;
+  /** Values of the record being edited (edit forms only). */
+  initial?: Row;
 }
 
 /**
@@ -452,10 +502,17 @@ function FormLevel({
   onBusy,
   onBlocked,
   onCreate,
+  initial,
 }: FormLevelProps) {
   const { t } = useTranslation();
   const { can, isModuleEnabled } = useAccess();
   const formRef = useRef<HTMLFormElement>(null);
+  const [ticked, setTicked] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(
+      fields.filter((f) => f.type === "checkbox").map((f) => [f.name, initial?.[f.name] === true]),
+    ),
+  );
+  const shown = fields.filter((f) => f.showWhen === undefined || ticked[f.showWhen] === true);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [states, setStates] = useState<Record<string, RelationState>>({});
@@ -488,7 +545,7 @@ function FormLevel({
     setFieldErrors({});
     const form = new FormData(event.currentTarget);
     const missing = Object.fromEntries(
-      fields
+      shown
         .filter(
           (f) => f.required && f.type !== "checkbox" && display(form.get(f.name)).trim() === "",
         )
@@ -501,7 +558,7 @@ function FormLevel({
       return;
     }
     try {
-      await submit(buildPayload(form, fields));
+      await submit(buildPayload(form, shown, initial !== undefined));
     } catch (caught) {
       if (caught instanceof ApiError) {
         const known = Object.fromEntries(
@@ -548,14 +605,20 @@ function FormLevel({
         onSubmit={(event) => void handleSubmit(event)}
         noValidate
       >
-        {fields.some((f) => f.required) && <p className="cm-muted">{t("table.requiredLegend")}</p>}
+        {shown.some((f) => f.required) && <p className="cm-muted">{t("table.requiredLegend")}</p>}
         {error && <Notice>{error}</Notice>}
-        {fields.map((field) => (
+        {shown.map((field) => (
           <FieldInput
             key={field.name}
             field={field}
             idPrefix={formId}
             error={fieldErrors[field.name]}
+            initial={initial?.[field.name]}
+            onToggle={
+              field.type === "checkbox"
+                ? (checked) => setTicked((current) => ({ ...current, [field.name]: checked }))
+                : undefined
+            }
             relation={{
               reloadKey: reloads[field.name] ?? 0,
               preselect: chosen[field.name],
@@ -584,13 +647,15 @@ interface CreateDialogProps {
   fields: FieldDef[];
   onSubmit: (payload: Row) => Promise<void>;
   onClose: () => void;
+  /** Editing: the record's current values. */
+  initial?: Row;
 }
 
 /**
  * Creation form in a modal; server validation messages appear next to their fields. A related
  * record can be created on top of the form (the form stays as it was) and comes back selected.
  */
-function CreateDialog({ title, fields, onSubmit, onClose }: CreateDialogProps) {
+function CreateDialog({ title, fields, onSubmit, onClose, initial }: CreateDialogProps) {
   const { t } = useTranslation();
   const baseId = useId();
   const nextId = useRef(1);
@@ -685,6 +750,7 @@ function CreateDialog({ title, fields, onSubmit, onClose }: CreateDialogProps) {
             onBusy={setBusy}
             onBlocked={setBlocked}
             onCreate={(field) => openCreate(level, field)}
+            initial={level.id === root.id ? initial : undefined}
           />
         ))}
       </ModalBody>
@@ -714,11 +780,14 @@ export default function ResourceList({
   createPermission,
   searchable = true,
   rowActions,
+  edit,
   pageSize: initialPageSize = 10,
   refreshKey = 0,
   fixedValues,
   description,
   onChanged,
+  onCreated,
+  initialSearch = "",
 }: Props) {
   const { t } = useTranslation();
   const { can } = useAccess();
@@ -726,7 +795,7 @@ export default function ResourceList({
   const headingId = useId();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(initialPageSize);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [reloads, setReloads] = useState(0);
   const [loaded, setLoaded] = useState<{
     key: string;
@@ -736,7 +805,9 @@ export default function ResourceList({
   } | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState<Row | null>(null);
   const [pending, setPending] = useState<{ action: RowAction; row: Row } | null>(null);
+  const [formAction, setFormAction] = useState<{ action: RowAction; row: Row } | null>(null);
   const [actionInput, setActionInput] = useState("");
   const [running, setRunning] = useState(false);
 
@@ -772,11 +843,27 @@ export default function ResourceList({
   const reload = useCallback(() => setReloads((n) => n + 1), []);
 
   async function create(payload: Row) {
-    await apiRequest(endpoint.split("?")[0] ?? endpoint, {
+    const created = await apiRequest(endpoint.split("?")[0] ?? endpoint, {
       method: "POST",
       body: { ...payload, ...fixedValues },
     });
     setShowForm(false);
+    onCreated?.(created);
+    reload();
+    onChanged?.();
+  }
+
+  async function save(row: Row, payload: Row) {
+    const base = endpoint.split("?")[0] ?? endpoint;
+    await apiRequest(`${base}${display(row.id)}/`, { method: "PATCH", body: payload });
+    setEditing(null);
+    reload();
+    onChanged?.();
+  }
+
+  async function submitForm(action: RowAction, row: Row, values: Row) {
+    await action.form?.submit(row, values);
+    setFormAction(null);
     reload();
     onChanged?.();
   }
@@ -796,8 +883,12 @@ export default function ResourceList({
     }
   }
 
+  const pendingInput = pending ? inputOf(pending) : undefined;
   const canCreate = fields !== undefined && (!createPermission || can(createPermission));
+  const canEdit = edit !== undefined && (!edit.permission || can(edit.permission));
+  const editable = (row: Row) => edit !== undefined && canEdit && (edit.visible?.(row) ?? true);
   const visibleActions = (row: Row) => rowActions?.filter((a) => a.visible?.(row) ?? true) ?? [];
+  const hasActions = rowActions !== undefined || canEdit;
   const pageSizes = [...new Set([initialPageSize, 10, 25, 50, 100])].sort((a, b) => a - b);
 
   return (
@@ -818,6 +909,25 @@ export default function ResourceList({
           fields={fields}
           onSubmit={create}
           onClose={() => setShowForm(false)}
+        />
+      )}
+
+      {canEdit && editing && (
+        <CreateDialog
+          title={`${t("table.edit")}: ${title}`}
+          fields={edit.fields}
+          initial={editing}
+          onSubmit={(payload) => save(editing, payload)}
+          onClose={() => setEditing(null)}
+        />
+      )}
+
+      {formAction?.action.form && (
+        <CreateDialog
+          title={formAction.action.label}
+          fields={formAction.action.form.fields}
+          onSubmit={(values) => submitForm(formAction.action, formAction.row, values)}
+          onClose={() => setFormAction(null)}
         />
       )}
 
@@ -849,7 +959,7 @@ export default function ResourceList({
                     {c.label}
                   </TableHeader>
                 ))}
-                {rowActions && <TableHeader scope="col">{t("table.actions")}</TableHeader>}
+                {hasActions && <TableHeader scope="col">{t("table.actions")}</TableHeader>}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -862,9 +972,19 @@ export default function ResourceList({
                         : formatCell(row[c.key], format, t("table.yes"), t("table.no"))}
                     </TableCell>
                   ))}
-                  {rowActions && (
+                  {hasActions && (
                     <TableCell>
                       <div className="cm-table-actions">
+                        {editable(row) && (
+                          <Button
+                            kind="ghost"
+                            size="sm"
+                            disabled={running}
+                            onClick={() => setEditing(row)}
+                          >
+                            {t("table.edit")}
+                          </Button>
+                        )}
                         {visibleActions(row).map((action) => (
                           <Button
                             key={action.label}
@@ -872,7 +992,8 @@ export default function ResourceList({
                             size="sm"
                             disabled={running}
                             onClick={() => {
-                              if (action.confirm || action.input) {
+                              if (action.form) setFormAction({ action, row });
+                              else if (action.confirm || action.input) {
                                 setActionInput("");
                                 setPending({ action, row });
                               } else void runAction(action, row);
@@ -919,18 +1040,14 @@ export default function ResourceList({
           danger={pending.action.danger}
           busy={running}
           onConfirm={() => {
-            if (pending.action.input?.required && actionInput.trim() === "") return;
+            if (inputOf(pending)?.required && actionInput.trim() === "") return;
             void runAction(pending.action, pending.row, actionInput);
           }}
           onCancel={() => setPending(null)}
         >
           {pending.action.confirm && <p>{pending.action.confirm(pending.row)}</p>}
-          {pending.action.input && (
-            <ActionInputField
-              input={pending.action.input}
-              value={actionInput}
-              onChange={setActionInput}
-            />
+          {pendingInput && (
+            <ActionInputField input={pendingInput} value={actionInput} onChange={setActionInput} />
           )}
         </ConfirmDialog>
       )}

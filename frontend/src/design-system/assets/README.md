@@ -1,0 +1,10 @@
+# Design-system assets
+
+| File                   | Use                                                                         | Source and licence                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auth-background.webp` | Background of the sign-in visual panel (`_auth.scss`, under a dark overlay) | "University of Miskolc Library Reading Room 2025 03" by Szalax, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:University_of_Miskolc_Library_Reading_Room_2025_03.jpg), dedicated to the public domain under **CC0 1.0** (no attribution required). Resized to 1600×900 and re-encoded as WebP (quality 58, metadata stripped). SHA-256 of the downloaded original: `a7f09e7e3b220437995282b4ee5e369ba3f11da97112e0101d59efa270723960`. |
+
+To use another photograph, replace `auth-background.webp` with an image of similar proportions
+(landscape, at least 1600 px wide, ideally under 200 KB) and rebuild; no component changes are
+needed. The overlay keeps white text readable on any photograph. If the file is missing or fails
+to load, the panel falls back to a plain dark background.

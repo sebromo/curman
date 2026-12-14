@@ -9,6 +9,7 @@ from django.views.decorators.csrf import csrf_protect
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
+from rest_framework.exceptions import NotFound
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -18,18 +19,24 @@ from apps.identity.middleware import mark_authenticated
 from apps.identity.models import User
 from apps.identity.serializers import SessionSerializer
 from apps.identity.views import session_payload
+from apps.organization import selectors as org_selectors
 
-from . import accounts
+from . import accounts, oidc
 from .account_serializers import (
     AccountSerializer,
     AuthOptionsSerializer,
+    IdentityLinkSerializer,
+    IdentityRevokeSerializer,
     LoginSerializer,
     PasswordChangeSerializer,
     PasswordResetConfirmSerializer,
     PasswordResetRequestSerializer,
     PasswordSetSerializer,
+    StatusChangeSerializer,
+    TokenPasswordSerializer,
+    TokenSerializer,
 )
-from .drf import ScopedViewSet, convert_errors
+from .drf import ScopedReadOnlyViewSet, convert_errors
 
 
 def _current(request: Request) -> User:
@@ -133,61 +140,158 @@ class PasswordResetConfirmView(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class AccountViewSet(ScopedViewSet):
-    """User administration: create, edit, activate/deactivate, set password. No deletion."""
+@method_decorator(csrf_protect, name="dispatch")
+class AcceptInvitationView(APIView):
+    """The owner of a pending account activates it by choosing a password, with the single-use
+    link e-mailed to them (the token travels in the request body, never in a URL)."""
+
+    permission_classes = [AllowAny]
+    throttle_scope = "password_reset"
+
+    @extend_schema(request=TokenPasswordSerializer, responses={204: None})
+    def post(self, request: Request) -> Response:
+        serializer = TokenPasswordSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        d = serializer.validated_data
+        try:
+            accounts.accept_invitation(d["token"], d["new_password"])
+        except DjangoValidationError as exc:
+            raise convert_errors(exc) from exc
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@method_decorator(csrf_protect, name="dispatch")
+class VerifyEmailView(APIView):
+    """Confirms a changed e-mail address with the link sent to it."""
+
+    permission_classes = [AllowAny]
+    throttle_scope = "password_reset"
+
+    @extend_schema(request=TokenSerializer, responses={204: None})
+    def post(self, request: Request) -> Response:
+        serializer = TokenSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            accounts.verify_email(serializer.validated_data["token"])
+        except DjangoValidationError as exc:
+            raise convert_errors(exc) from exc
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class AccountViewSet(ScopedReadOnlyViewSet):
+    """Account administration over the canonical accounts: status, activation assistance and
+    external identities. No creation (accounts are opened from their person) and no editing of
+    personal data (it belongs to the person)."""
 
     module_code = "access_control"
     queryset = User.objects.order_by("username")
     serializer_class = AccountSerializer
-    search_fields = ("username", "first_name", "last_name", "email")
-    filter_fields = ("is_active",)
+    search_fields = ("username", "person__first_name", "person__last_name", "person__email")
+    filter_fields = ("account_status", "is_superuser")
     action_permissions = {
         "activate": "identity.change_user",
+        "suspend": "identity.change_user",
         "deactivate": "identity.change_user",
+        "reactivate": "identity.change_user",
         "set_password": "identity.change_user",
+        "resend_activation": "identity.change_user",
+        "link_identity": "identity.change_user",
+        "revoke_identity": "identity.change_user",
     }
 
-    # The services authorize (institution scope) and audit.
-    def perform_create(self, serializer: Any) -> None:
+    def get_queryset(self) -> Any:
+        qs = super().get_queryset()
+        if self.action == "list" and self.request.query_params.get("without_person") == "true":
+            qs = qs.exclude(pk__in=org_selectors.linked_user_ids())
+        return qs
+
+    def _run(self, call: Any) -> Any:
         try:
-            serializer.save()
+            return call()
         except DjangoValidationError as exc:
             raise convert_errors(exc) from exc
 
-    def perform_update(self, serializer: Any) -> None:
-        try:
-            serializer.save()
-        except DjangoValidationError as exc:
-            raise convert_errors(exc) from exc
+    def _fresh(self, pk: int) -> Response:
+        return Response(AccountSerializer(User.objects.get(pk=pk)).data)
 
-    def _toggle(self, active: bool) -> Response:
-        try:
-            user = accounts.set_active(user=self.get_object(), active=active, actor=self.actor)
-        except DjangoValidationError as exc:
-            raise convert_errors(exc) from exc
-        return Response(AccountSerializer(user).data)
+    def _status(self, request: Request, operation: str) -> Response:
+        user = self.get_object()
+        data = StatusChangeSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        self._run(
+            lambda: accounts.change_status(
+                user=user, action=operation, actor=self.actor, reason=data.validated_data["reason"]
+            )
+        )
+        return self._fresh(user.pk)
 
-    @extend_schema(request=None, responses=AccountSerializer)
+    @extend_schema(request=StatusChangeSerializer, responses=AccountSerializer)
     @action(detail=True, methods=["post"])
     def activate(self, request: Request, pk: str | None = None) -> Response:
-        return self._toggle(True)
+        """Administrative activation of a pending account that already has a credential."""
+        return self._status(request, "activate")
 
-    @extend_schema(request=None, responses=AccountSerializer)
+    @extend_schema(request=StatusChangeSerializer, responses=AccountSerializer)
+    @action(detail=True, methods=["post"])
+    def suspend(self, request: Request, pk: str | None = None) -> Response:
+        return self._status(request, "suspend")
+
+    @extend_schema(request=StatusChangeSerializer, responses=AccountSerializer)
     @action(detail=True, methods=["post"])
     def deactivate(self, request: Request, pk: str | None = None) -> Response:
-        return self._toggle(False)
+        return self._status(request, "deactivate")
+
+    @extend_schema(request=StatusChangeSerializer, responses=AccountSerializer)
+    @action(detail=True, methods=["post"])
+    def reactivate(self, request: Request, pk: str | None = None) -> Response:
+        return self._status(request, "reactivate")
+
+    @extend_schema(request=None, responses=AccountSerializer)
+    @action(detail=True, methods=["post"], url_path="resend-activation")
+    def resend_activation(self, request: Request, pk: str | None = None) -> Response:
+        user = self.get_object()
+        self._run(lambda: accounts.resend_activation(user=user, actor=self.actor))
+        return self._fresh(user.pk)
 
     @extend_schema(request=PasswordSetSerializer, responses={204: None})
     @action(detail=True, methods=["post"], url_path="set-password")
     def set_password(self, request: Request, pk: str | None = None) -> Response:
         serializer = PasswordSetSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        try:
-            accounts.admin_set_password(
-                user=self.get_object(),
-                password=serializer.validated_data["new_password"],
+        user = self.get_object()
+        self._run(
+            lambda: accounts.admin_set_password(
+                user=user, password=serializer.validated_data["new_password"], actor=self.actor
+            )
+        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @extend_schema(request=IdentityLinkSerializer, responses=AccountSerializer)
+    @action(detail=True, methods=["post"], url_path="identities")
+    def link_identity(self, request: Request, pk: str | None = None) -> Response:
+        """Registers the subject identifier the provider assigned to this person."""
+        data = IdentityLinkSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        user = self.get_object()
+        self._run(
+            lambda: oidc.admin_link(
+                user=user,
+                provider_code=data.validated_data["provider"],
+                subject=data.validated_data["subject"],
                 actor=self.actor,
             )
-        except DjangoValidationError as exc:
-            raise convert_errors(exc) from exc
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        )
+        return self._fresh(user.pk)
+
+    @extend_schema(request=IdentityRevokeSerializer, responses=AccountSerializer)
+    @action(detail=True, methods=["post"], url_path="revoke-identity")
+    def revoke_identity(self, request: Request, pk: str | None = None) -> Response:
+        data = IdentityRevokeSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        user = self.get_object()
+        if not user.external_identities.filter(pk=data.validated_data["identity"]).exists():
+            raise NotFound
+        self._run(
+            lambda: oidc.revoke(identity_id=data.validated_data["identity"], actor=self.actor)
+        )
+        return self._fresh(user.pk)

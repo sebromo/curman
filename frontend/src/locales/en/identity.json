@@ -1,14 +1,23 @@
 {
   "login": {
     "title": "Sign in",
-    "username": "Username",
+    "username": "Username or e-mail",
     "password": "Password",
     "submit": "Sign in",
     "submitting": "Signing in…",
-    "forgot": "Forgot your password?"
+    "forgot": "Forgot your password?",
+    "kicker": "CurMan access",
+    "welcome": "Welcome",
+    "intro": "Sign in with your account to continue managing your institution's academic quality.",
+    "networkError": "The server could not be reached. Check your connection and try again.",
+    "loadingMethods": "Loading sign-in options…",
+    "methodsUnavailable": "The other sign-in options could not be loaded. You can sign in with your username and password.",
+    "retry": "Retry",
+    "or": "or",
+    "withProvider": "Sign in with {{provider}}"
   },
   "validation": {
-    "usernameRequired": "Enter your username.",
+    "usernameRequired": "Enter your username or e-mail.",
     "passwordRequired": "Enter your password.",
     "passwordMismatch": "The passwords do not match."
   },
@@ -42,5 +51,42 @@
   },
   "account": {
     "title": "My account"
+  },
+  "invitation": {
+    "title": "Activate your account",
+    "submit": "Create password",
+    "done": "Your account is ready. You can now sign in with your e-mail and the password you chose.",
+    "invalidLink": "The invitation link is not valid. Ask the platform administrators for a new one.",
+    "orProvider": "Or activate your account with your institutional account, without creating a password:",
+    "withProvider": "Activate with {{provider}}"
+  },
+  "verifyEmail": {
+    "title": "Confirm e-mail address",
+    "intro": "Confirm that this e-mail address is yours.",
+    "submit": "Confirm e-mail",
+    "done": "Your e-mail address is verified.",
+    "invalidLink": "The link is not valid or has expired.",
+    "continue": "Go to the start page"
+  },
+  "oidc": {
+    "accountTitle": "Institutional account",
+    "link": "Link my {{provider}} account",
+    "linked": "Your {{provider}} account is linked. You can now sign in with it.",
+    "errors": {
+      "not_registered": "This institutional account is not linked to any account on the platform. Ask an administrator to register it.",
+      "denied": "Signing in with this institutional account is not allowed.",
+      "already_linked": "That institutional account is already linked to another account.",
+      "expired": "The request expired or is not valid. Please try again.",
+      "failed": "Signing in with the institutional account could not be completed.",
+      "unavailable": "The identity provider is not available right now."
+    }
+  },
+  "brand": {
+    "label": "About CurMan",
+    "descriptor": "Academic quality management",
+    "eyebrow": "Self-evaluation · Accreditation · Improvement",
+    "headline": "Your institution's academic quality, in one place.",
+    "copy": "Self-evaluation processes, evidence, improvement plans and indicators, with every decision traceable.",
+    "footer": "Academic quality management platform"
   }
 }

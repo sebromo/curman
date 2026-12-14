@@ -152,7 +152,7 @@ describe("signing in", () => {
     const user = userEvent.setup();
     renderApp("/login");
 
-    await user.type(await screen.findByLabelText("Usuario"), "ana");
+    await user.type(await screen.findByLabelText("Usuario o correo electrónico"), "ana");
     await user.type(screen.getByLabelText("Contraseña"), "secret-password");
     await user.click(screen.getByRole("button", { name: "Ingresar" }));
 
@@ -172,7 +172,7 @@ describe("signing in", () => {
     const user = userEvent.setup();
     renderApp("/login");
 
-    await user.type(await screen.findByLabelText("Usuario"), "ana");
+    await user.type(await screen.findByLabelText("Usuario o correo electrónico"), "ana");
     await user.type(screen.getByLabelText("Contraseña"), "wrong");
     await user.click(screen.getByRole("button", { name: "Ingresar" }));
 
@@ -187,12 +187,12 @@ describe("signing in", () => {
     renderApp("/login");
 
     await user.click(await screen.findByRole("button", { name: "Ingresar" }));
-    expect(await screen.findByText("Ingrese su nombre de usuario.")).toBeVisible();
+    expect(await screen.findByText("Ingrese su usuario o correo electrónico.")).toBeVisible();
     expect(screen.getByText("Ingrese su contraseña.")).toBeVisible();
 
     await user.selectOptions(screen.getByLabelText("Idioma"), "en");
     await user.click(await screen.findByRole("button", { name: "Sign in" }));
-    expect(await screen.findByText("Enter your username.")).toBeVisible();
+    expect(await screen.findByText("Enter your username or e-mail.")).toBeVisible();
 
     await waitFor(() => {
       expect(fetchMock.mock.calls.some(([path]) => path === "/api/v1/auth/login/")).toBe(false);

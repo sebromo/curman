@@ -35,6 +35,40 @@ id=$(docker create curman-app:local) && \
 | `CURMAN_HTTP_PORT`, `CURMAN_PUBLIC_HOST`, `CURMAN_PUBLIC_ORIGIN` | Docker deployment |
 | `CURMAN_ALLOW_INSECURE_HTTP` | `true` only for local HTTP trials of the Docker stack |
 | `CURMAN_TIME_ZONE` | Django's configured time zone (default `UTC`) |
+| `CURMAN_EMAIL_*`, `CURMAN_ACCOUNT_INVITATION_SECONDS` | Optional outgoing e-mail (password reset, activation links) and link validity |
+| `CURMAN_OIDC_PROVIDERS`, `CURMAN_OIDC_<CODE>_*` | Optional institutional sign-in (OpenID Connect); see below |
+
+### Institutional sign-in (OpenID Connect)
+
+CurMan can let people sign in with the institution's identity provider (Keycloak, Microsoft Entra
+ID, Google Workspace or any OpenID Connect provider with discovery). It is a client only, and it
+never creates accounts: people and their accounts are still created in Institution › People.
+
+1. Register a confidential client at the provider with the authorization-code flow and PKCE, and
+   the redirect URI `<CURMAN_PUBLIC_ORIGIN>/api/v1/auth/oidc/<code>/callback/`.
+2. Set `CURMAN_OIDC_PROVIDERS=<code>` and, for that code, at least `CURMAN_OIDC_<CODE>_ISSUER`,
+   `_CLIENT_ID` and `_CLIENT_SECRET` (all variables are listed in `.env.example`). Production
+   refuses to start with an incomplete or non-`https` configuration.
+3. Check it: `python manage.py check_oidc_providers` (fetches discovery and keys; the client
+   secret is never printed).
+4. Bind identities: each person links their own from *My account*, activates a new account with
+   the provider, or an administrator registers the subject (`sub`) from Administration ›
+   User accounts. A sign-in with an identity that is not bound is refused, even if its e-mail
+   matches a person.
+
+### Identity maintenance commands
+
+| Command | Purpose |
+| --- | --- |
+| `reconcile_identities` | Reports accounts without a person and people sharing an e-mail; links one explicitly with `--link USER_ID PERSON_ID --actor SUPERUSER` (never automatic) |
+| `issue_activation_link <e-mail>` | Prints a new activation link for a pending account when e-mail is unavailable (hand it over through a secure channel; previous links stop working) |
+| `check_oidc_providers` | Verifies the configured providers' discovery documents and keys |
+
+Upgrading an existing installation: migration `organization 0004` adopts the active
+`UserPersonLink` records as `Person.user` and lower-cases person e-mails. It stops, naming the
+records, if two people share an e-mail or a linked person has no e-mail; correct them (Institution
+› People) and run `migrate` again. Accounts without a person can be listed and registered after
+the migration (Institution › People, or `reconcile_identities`).
 
 ## Local development
 

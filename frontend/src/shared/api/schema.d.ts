@@ -120,6 +120,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/email/verify/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Confirms a changed e-mail address with the link sent to it. */
+        post: operations["v1_auth_email_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/invitation/accept/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description The owner of a pending account activates it by choosing a password, with the single-use
+         *     link e-mailed to them (the token travels in the request body, never in a URL).
+         */
+        post: operations["v1_auth_invitation_accept_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/language/": {
         parameters: {
             query?: never;
@@ -163,6 +200,97 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["v1_auth_logout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/oidc/{code}/activate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description The recipient of an activation link activates the account by signing in with a provider
+         *     instead of choosing a password. The token is checked now and kept only as a hash.
+         */
+        post: operations["v1_auth_oidc_activate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/oidc/{code}/callback/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Where the provider sends the browser back. Validates everything, then signs the user in
+         *     with an ordinary CurMan session (new session key) or completes the binding.
+         */
+        get: operations["v1_auth_oidc_callback_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/oidc/{code}/link/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The signed-in owner of an account starts binding an identity at the provider to it. */
+        post: operations["v1_auth_oidc_link_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/oidc/{code}/login/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Starts signing in with a provider: redirects the browser to it. */
+        get: operations["v1_auth_oidc_login_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/oidc/providers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Public: the identity providers offered on the sign-in page (no configuration details). */
+        get: operations["v1_auth_oidc_providers_list"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3117,11 +3245,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        /**
+         * @description History of account links from before ADR 0003 (read-only). The account of a person is
+         *     `Person.user`, managed through `/api/v1/people/`.
+         */
         get: operations["v1_organization_user_links_list"];
         put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_organization_user_links_create"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3135,7 +3265,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        /**
+         * @description History of account links from before ADR 0003 (read-only). The account of a person is
+         *     `Person.user`, managed through `/api/v1/people/`.
+         */
         get: operations["v1_organization_user_links_retrieve"];
         put?: never;
         post?: never;
@@ -3145,7 +3278,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/organization/user-links/{id}/unlink/": {
+    "/api/v1/people/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description People and their accounts, managed in one place. The services authorize every step
+         *     (account operations need institution-wide user administration) and audit it.
+         */
+        get: operations["v1_people_list"];
+        put?: never;
+        /**
+         * @description People and their accounts, managed in one place. The services authorize every step
+         *     (account operations need institution-wide user administration) and audit it.
+         */
+        post: operations["v1_people_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description People and their accounts, managed in one place. The services authorize every step
+         *     (account operations need institution-wide user administration) and audit it.
+         */
+        get: operations["v1_people_retrieve"];
+        /**
+         * @description People and their accounts, managed in one place. The services authorize every step
+         *     (account operations need institution-wide user administration) and audit it.
+         */
+        put: operations["v1_people_update"];
+        post?: never;
+        /**
+         * @description People and their accounts, managed in one place. The services authorize every step
+         *     (account operations need institution-wide user administration) and audit it.
+         */
+        delete: operations["v1_people_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description People and their accounts, managed in one place. The services authorize every step
+         *     (account operations need institution-wide user administration) and audit it.
+         */
+        patch: operations["v1_people_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/people/{id}/account/": {
         parameters: {
             query?: never;
             header?: never;
@@ -3154,8 +3343,62 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
-        post: operations["v1_organization_user_links_unlink_create"];
+        /**
+         * @description People and their accounts, managed in one place. The services authorize every step
+         *     (account operations need institution-wide user administration) and audit it.
+         */
+        post: operations["v1_people_account_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/{id}/activate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Reactivates the person. Their account keeps its own status (a suspension stays). */
+        post: operations["v1_people_activate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/{id}/deactivate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Deactivates the person (reason required): they can no longer sign in. */
+        post: operations["v1_people_deactivate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/people/from-account/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Registers as a person an account that has none (e.g. the operator's superuser). */
+        post: operations["v1_people_from_account_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4977,11 +5220,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description User administration: create, edit, activate/deactivate, set password. No deletion. */
+        /**
+         * @description Account administration over the canonical accounts: status, activation assistance and
+         *     external identities. No creation (accounts are opened from their person) and no editing of
+         *     personal data (it belongs to the person).
+         */
         get: operations["v1_users_list"];
         put?: never;
-        /** @description User administration: create, edit, activate/deactivate, set password. No deletion. */
-        post: operations["v1_users_create"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4995,16 +5241,18 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description User administration: create, edit, activate/deactivate, set password. No deletion. */
+        /**
+         * @description Account administration over the canonical accounts: status, activation assistance and
+         *     external identities. No creation (accounts are opened from their person) and no editing of
+         *     personal data (it belongs to the person).
+         */
         get: operations["v1_users_retrieve"];
-        /** @description User administration: create, edit, activate/deactivate, set password. No deletion. */
-        put: operations["v1_users_update"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** @description User administration: create, edit, activate/deactivate, set password. No deletion. */
-        patch: operations["v1_users_partial_update"];
+        patch?: never;
         trace?: never;
     };
     "/api/v1/users/{id}/activate/": {
@@ -5016,7 +5264,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description User administration: create, edit, activate/deactivate, set password. No deletion. */
+        /** @description Administrative activation of a pending account that already has a credential. */
         post: operations["v1_users_activate_create"];
         delete?: never;
         options?: never;
@@ -5033,8 +5281,92 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description User administration: create, edit, activate/deactivate, set password. No deletion. */
+        /**
+         * @description Account administration over the canonical accounts: status, activation assistance and
+         *     external identities. No creation (accounts are opened from their person) and no editing of
+         *     personal data (it belongs to the person).
+         */
         post: operations["v1_users_deactivate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/identities/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Registers the subject identifier the provider assigned to this person. */
+        post: operations["v1_users_identities_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/reactivate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Account administration over the canonical accounts: status, activation assistance and
+         *     external identities. No creation (accounts are opened from their person) and no editing of
+         *     personal data (it belongs to the person).
+         */
+        post: operations["v1_users_reactivate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/resend-activation/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Account administration over the canonical accounts: status, activation assistance and
+         *     external identities. No creation (accounts are opened from their person) and no editing of
+         *     personal data (it belongs to the person).
+         */
+        post: operations["v1_users_resend_activation_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/revoke-identity/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Account administration over the canonical accounts: status, activation assistance and
+         *     external identities. No creation (accounts are opened from their person) and no editing of
+         *     personal data (it belongs to the person).
+         */
+        post: operations["v1_users_revoke_identity_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5050,8 +5382,33 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description User administration: create, edit, activate/deactivate, set password. No deletion. */
+        /**
+         * @description Account administration over the canonical accounts: status, activation assistance and
+         *     external identities. No creation (accounts are opened from their person) and no editing of
+         *     personal data (it belongs to the person).
+         */
         post: operations["v1_users_set_password_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{id}/suspend/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Account administration over the canonical accounts: status, activation assistance and
+         *     external identities. No creation (accounts are opened from their person) and no editing of
+         *     personal data (it belongs to the person).
+         */
+        post: operations["v1_users_suspend_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5182,27 +5539,19 @@ export interface components {
          * @enum {string}
          */
         AccessKindEnum: "official_publisher" | "official_compilation" | "secondary_copy";
-        /** @description User administration. Superuser/staff flags are operator-only and never writable here. */
+        /**
+         * @description Account administration (read-only). Names and e-mail come from the person the account
+         *     belongs to, the authoritative record; they are edited there. Superuser/staff flags are
+         *     operator-only.
+         */
         Account: {
             readonly id: number;
             /**
              * Nombre de usuario
              * @description Requerido. 150 carácteres como máximo. Únicamente letras, dígitos y @/./+/-/_
              */
-            username: string;
-            /** Nombre */
-            first_name?: string;
-            /** Apellidos */
-            last_name?: string;
-            /** Dirección de correo electrónico */
-            email?: string;
-            /** Idioma preferido */
-            preferred_language?: components["schemas"]["PreferredLanguageEnum"];
-            /**
-             * Activo
-             * @description Indica si el usuario debe ser tratado como activo. Desmarque esta opción en lugar de borrar la cuenta.
-             */
-            readonly is_active: boolean;
+            readonly username: string;
+            readonly status: components["schemas"]["AccountStatusEnum"];
             /**
              * Estado de superusuario
              * @description Indica que este usuario tiene todos los permisos sin asignárselos explícitamente.
@@ -5219,24 +5568,33 @@ export interface components {
              * Format: date-time
              */
             readonly date_joined: string;
+            readonly person: components["schemas"]["AccountPerson"] | null;
+            readonly identities: components["schemas"]["ExternalIdentity"][];
+            readonly roles: components["schemas"]["AccountRole"][];
+            readonly activation: components["schemas"]["ActivationSummary"] | null;
         };
-        /** @description User administration. Superuser/staff flags are operator-only and never writable here. */
-        AccountRequest: {
-            /**
-             * Nombre de usuario
-             * @description Requerido. 150 carácteres como máximo. Únicamente letras, dígitos y @/./+/-/_
-             */
-            username: string;
-            /** Nombre */
-            first_name?: string;
-            /** Apellidos */
-            last_name?: string;
-            /** Dirección de correo electrónico */
-            email?: string;
-            /** Idioma preferido */
-            preferred_language?: components["schemas"]["PreferredLanguageEnum"];
-            password?: string;
+        AccountPerson: {
+            id: number;
+            full_name: string;
+            /** Format: email */
+            email: string;
+            email_verified: boolean;
+            is_active: boolean;
         };
+        AccountRole: {
+            id: number;
+            role: string;
+            scope_type: string;
+            scope_unit: string | null;
+        };
+        /**
+         * @description * `pending` - Pendiente
+         *     * `active` - Activo
+         *     * `suspended` - Suspendida
+         *     * `deactivated` - Desactivada
+         * @enum {string}
+         */
+        AccountStatusEnum: "pending" | "active" | "suspended" | "deactivated";
         Achievement: {
             outcomes: components["schemas"]["AchievementRow"][];
             summary: components["schemas"]["AchievementSummary"];
@@ -5327,6 +5685,19 @@ export interface components {
         ActionVerifyRequest: {
             /** @default  */
             observations: string;
+        };
+        /**
+         * @description The latest activation link: when it was issued, whether it was delivered, until when it
+         *     is valid. Never the token.
+         */
+        ActivationSummary: {
+            delivery_status: components["schemas"]["DeliveryStatusEnum"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            used: boolean;
+            usable: boolean;
         };
         ActivityComment: {
             readonly id: number;
@@ -6110,6 +6481,14 @@ export interface components {
             accepted: number;
         };
         /**
+         * @description * `sent` - Enviado
+         *     * `failed` - El envío falló
+         *     * `not_configured` - Correo electrónico no configurado
+         *     * `manual` - Entregado por el operador
+         * @enum {string}
+         */
+        DeliveryStatusEnum: "sent" | "failed" | "not_configured" | "manual";
+        /**
          * @description * `law` - Ley
          *     * `decree` - Decreto
          *     * `resolution` - Resolución
@@ -6475,6 +6854,25 @@ export interface components {
             valid_until?: string | null;
             notes?: string;
         };
+        /** @description A bound external identity. The provider's subject identifier is not exposed. */
+        ExternalIdentity: {
+            readonly id: number;
+            /** Proveedor */
+            provider: string;
+            status?: components["schemas"]["ExternalIdentityStatusEnum"];
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            last_login_at?: string | null;
+            /** Format: date-time */
+            revoked_at?: string | null;
+        };
+        /**
+         * @description * `active` - Activo
+         *     * `revoked` - Revocada
+         * @enum {string}
+         */
+        ExternalIdentityStatusEnum: "active" | "revoked";
         Finding: {
             readonly id: number;
             process: number;
@@ -6647,6 +7045,13 @@ export interface components {
             recorded_by: number;
             /** Format: date-time */
             readonly recorded_at: string;
+        };
+        IdentityLinkRequest: {
+            provider: string;
+            subject: string;
+        };
+        IdentityRevokeRequest: {
+            identity: number;
         };
         Import: {
             readonly id: number;
@@ -7341,6 +7746,16 @@ export interface components {
          * @enum {string}
          */
         NotificationKindEnum: "assignment" | "deadline" | "overdue" | "evidence_request" | "review_request" | "approval_request" | "deliberation" | "meeting" | "improvement" | "process" | "survey";
+        OIDCProvider: {
+            code: string;
+            name: string;
+            /** @description E-mail domains this provider serves (configuration, used to suggest it). */
+            domains: string[];
+        };
+        OIDCRedirect: {
+            /** Format: uri */
+            redirect_url: string;
+        };
         Objective: {
             readonly id: number;
             plan: number;
@@ -7435,6 +7850,9 @@ export interface components {
             /** @default  */
             notes: string;
             source: string;
+        };
+        OpenAccountRequest: {
+            preferred_language?: components["schemas"]["PreferredLanguageEnum"];
         };
         /**
          * @description * `open` - Abierta
@@ -8325,6 +8743,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Person"][];
         };
+        PaginatedPersonWithAccountList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["PersonWithAccount"][];
+        };
         PaginatedPlanList: {
             /** @example 123 */
             count: number;
@@ -8889,23 +9322,6 @@ export interface components {
             end_date?: string;
             is_active?: boolean;
         };
-        /** @description User administration. Superuser/staff flags are operator-only and never writable here. */
-        PatchedAccountRequest: {
-            /**
-             * Nombre de usuario
-             * @description Requerido. 150 carácteres como máximo. Únicamente letras, dígitos y @/./+/-/_
-             */
-            username?: string;
-            /** Nombre */
-            first_name?: string;
-            /** Apellidos */
-            last_name?: string;
-            /** Dirección de correo electrónico */
-            email?: string;
-            /** Idioma preferido */
-            preferred_language?: components["schemas"]["PreferredLanguageEnum"];
-            password?: string;
-        };
         PatchedActionRequest: {
             plan?: number;
             description?: string;
@@ -9276,6 +9692,27 @@ export interface components {
             email?: string;
             is_active?: boolean;
         };
+        /**
+         * @description A person with their current positions and, for readers allowed to see accounts, their
+         *     account. On creation `create_account` also opens the account (username = e-mail, pending
+         *     until activated) and e-mails the activation link; the optional `appointment_*` fields record
+         *     a first position.
+         */
+        PatchedPersonWithAccountRequest: {
+            person_type?: components["schemas"]["PersonTypeEnum"];
+            first_name?: string;
+            last_name?: string;
+            institutional_code?: string;
+            /** Format: email */
+            email?: string;
+            /** @default false */
+            create_account: boolean;
+            preferred_language?: components["schemas"]["PreferredLanguageEnum"];
+            appointment_unit?: number | null;
+            appointment_position?: string;
+            /** Format: date */
+            appointment_start_date?: string | null;
+        };
         PatchedPlanRequest: {
             title?: string;
             description?: string;
@@ -9563,6 +10000,14 @@ export interface components {
             email?: string;
             is_active?: boolean;
         };
+        /** @description The account a person has (details are in account administration). */
+        PersonAccountSummary: {
+            id: number;
+            username: string;
+            status: components["schemas"]["AccountStatusEnum"];
+            is_superuser: boolean;
+            activation: components["schemas"]["ActivationSummary"] | null;
+        };
         PersonRequest: {
             person_type: components["schemas"]["PersonTypeEnum"];
             first_name: string;
@@ -9570,6 +10015,10 @@ export interface components {
             institutional_code?: string;
             email?: string;
             is_active?: boolean;
+        };
+        PersonStatusRequest: {
+            /** @default  */
+            reason: string;
         };
         /**
          * @description * `teacher` - Docente
@@ -9582,6 +10031,51 @@ export interface components {
          * @enum {string}
          */
         PersonTypeEnum: "teacher" | "academic_director" | "program_coordinator" | "department_director" | "administrative" | "academic_support" | "other";
+        /**
+         * @description A person with their current positions and, for readers allowed to see accounts, their
+         *     account. On creation `create_account` also opens the account (username = e-mail, pending
+         *     until activated) and e-mails the activation link; the optional `appointment_*` fields record
+         *     a first position.
+         */
+        PersonWithAccount: {
+            readonly id: number;
+            readonly full_name: string;
+            person_type: components["schemas"]["PersonTypeEnum"];
+            first_name: string;
+            last_name: string;
+            institutional_code?: string;
+            /** Format: email */
+            email: string;
+            readonly email_verified: boolean;
+            readonly is_active: boolean;
+            readonly positions: string[];
+            readonly account: components["schemas"]["PersonAccountSummary"] | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        /**
+         * @description A person with their current positions and, for readers allowed to see accounts, their
+         *     account. On creation `create_account` also opens the account (username = e-mail, pending
+         *     until activated) and e-mails the activation link; the optional `appointment_*` fields record
+         *     a first position.
+         */
+        PersonWithAccountRequest: {
+            person_type: components["schemas"]["PersonTypeEnum"];
+            first_name: string;
+            last_name: string;
+            institutional_code?: string;
+            /** Format: email */
+            email: string;
+            /** @default false */
+            create_account: boolean;
+            preferred_language?: components["schemas"]["PreferredLanguageEnum"];
+            appointment_unit?: number | null;
+            appointment_position?: string;
+            /** Format: date */
+            appointment_start_date?: string | null;
+        };
         PinVersionRequest: {
             version?: number | null;
             /** @default  */
@@ -10077,6 +10571,11 @@ export interface components {
             subject_reference: string;
             /** @default  */
             purpose: string;
+        };
+        RegisterAccountHolderRequest: {
+            user: number;
+            person_type: components["schemas"]["PersonTypeEnum"];
+            email?: string;
         };
         RegulatoryFramework: {
             readonly id: number;
@@ -10602,6 +11101,10 @@ export interface components {
             /** Format: date-time */
             readonly occurred_at: string;
         };
+        StatusChangeRequest: {
+            /** @default  */
+            reason: string;
+        };
         Survey: {
             readonly id: number;
             code: string;
@@ -10695,6 +11198,13 @@ export interface components {
          * @enum {string}
          */
         SurveyVersionStatusEnum: "draft" | "published" | "closed";
+        TokenPasswordRequest: {
+            token: string;
+            new_password: string;
+        };
+        TokenRequest: {
+            token: string;
+        };
         TraceAlignment: {
             node: string;
             name: string;
@@ -10844,10 +11354,6 @@ export interface components {
             readonly linked_at: string;
             /** Format: date-time */
             readonly ended_at: string | null;
-        };
-        UserPersonLinkRequest: {
-            user: number;
-            person: number;
         };
         ValidateRequest: {
             decision: components["schemas"]["DataValidationDecisionEnum"];
@@ -11125,6 +11631,50 @@ export interface operations {
             };
         };
     };
+    v1_auth_email_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TokenRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_auth_invitation_accept_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TokenPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     v1_auth_language_update: {
         parameters: {
             query?: never;
@@ -11186,6 +11736,117 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    v1_auth_oidc_activate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TokenRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OIDCRedirect"];
+                };
+            };
+        };
+    };
+    v1_auth_oidc_callback_retrieve: {
+        parameters: {
+            query?: {
+                code?: string;
+                error?: string;
+                state?: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            302: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_auth_oidc_link_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OIDCRedirect"];
+                };
+            };
+        };
+    };
+    v1_auth_oidc_login_retrieve: {
+        parameters: {
+            query?: {
+                next?: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            302: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_auth_oidc_providers_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OIDCProvider"][];
+                };
             };
         };
     };
@@ -17586,29 +18247,6 @@ export interface operations {
             };
         };
     };
-    v1_organization_user_links_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UserPersonLinkRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserPersonLink"];
-                };
-            };
-        };
-    };
     v1_organization_user_links_retrieve: {
         parameters: {
             query?: never;
@@ -17631,12 +18269,59 @@ export interface operations {
             };
         };
     };
-    v1_organization_user_links_unlink_create: {
+    v1_people_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPersonWithAccountList"];
+                };
+            };
+        };
+    };
+    v1_people_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonWithAccountRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonWithAccount"];
+                };
+            };
+        };
+    };
+    v1_people_retrieve: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                /** @description Un valor de entero único que identifique este user person link. */
+                /** @description Un valor de entero único que identifique este person. */
                 id: number;
             };
             cookie?: never;
@@ -17648,7 +18333,181 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UserPersonLink"];
+                    "application/json": components["schemas"]["PersonWithAccount"];
+                };
+            };
+        };
+    };
+    v1_people_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este person. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PersonWithAccountRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonWithAccount"];
+                };
+            };
+        };
+    };
+    v1_people_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este person. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_people_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este person. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPersonWithAccountRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonWithAccount"];
+                };
+            };
+        };
+    };
+    v1_people_account_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este person. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OpenAccountRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonWithAccount"];
+                };
+            };
+        };
+    };
+    v1_people_activate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este person. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PersonStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonWithAccount"];
+                };
+            };
+        };
+    };
+    v1_people_deactivate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este person. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PersonStatusRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonWithAccount"];
+                };
+            };
+        };
+    };
+    v1_people_from_account_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterAccountHolderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonWithAccount"];
                 };
             };
         };
@@ -21531,29 +22390,6 @@ export interface operations {
             };
         };
     };
-    v1_users_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AccountRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Account"];
-                };
-            };
-        };
-    };
     v1_users_retrieve: {
         parameters: {
             query?: never;
@@ -21576,33 +22412,7 @@ export interface operations {
             };
         };
     };
-    v1_users_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este usuario. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AccountRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Account"];
-                };
-            };
-        };
-    };
-    v1_users_partial_update: {
+    v1_users_activate_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -21614,31 +22424,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedAccountRequest"];
+                "application/json": components["schemas"]["StatusChangeRequest"];
             };
         };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Account"];
-                };
-            };
-        };
-    };
-    v1_users_activate_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Un valor de entero único que identifique este usuario. */
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
         responses: {
             200: {
                 headers: {
@@ -21660,7 +22448,111 @@ export interface operations {
             };
             cookie?: never;
         };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StatusChangeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+        };
+    };
+    v1_users_identities_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este usuario. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdentityLinkRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+        };
+    };
+    v1_users_reactivate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este usuario. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StatusChangeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+        };
+    };
+    v1_users_resend_activation_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este usuario. */
+                id: number;
+            };
+            cookie?: never;
+        };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+        };
+    };
+    v1_users_revoke_identity_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este usuario. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdentityRevokeRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -21694,6 +22586,32 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    v1_users_suspend_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este usuario. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StatusChangeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
             };
         };
     };

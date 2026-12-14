@@ -45,7 +45,7 @@ describe("password flows", () => {
     });
     const user = userEvent.setup();
     renderAt("/forgot-password");
-    await user.type(await screen.findByLabelText("Usuario"), "ana");
+    await user.type(await screen.findByLabelText("Usuario o correo electrónico"), "ana");
     await user.click(screen.getByRole("button", { name: "Enviar enlace" }));
     expect(await screen.findByRole("status")).toHaveTextContent(/Si la cuenta existe/);
     expect(sent).toEqual({ username: "ana" });
@@ -56,7 +56,7 @@ describe("password flows", () => {
       "GET /api/v1/auth/session/": () => ({ body: anonymousSession }),
     });
     const user = userEvent.setup();
-    renderAt("/reset-password?uid=MQ&token=abc");
+    renderAt("/reset-password#uid=MQ&token=abc");
     await user.type(await screen.findByLabelText("Nueva contraseña"), "Strong-pass-123");
     await user.type(screen.getByLabelText("Confirmar nueva contraseña"), "Different-123");
     await user.click(screen.getByRole("button", { name: "Guardar contraseña" }));
@@ -74,7 +74,7 @@ describe("password flows", () => {
       },
     });
     const user = userEvent.setup();
-    renderAt("/reset-password?uid=MQ&token=abc");
+    renderAt("/reset-password#uid=MQ&token=abc");
     await user.type(await screen.findByLabelText("Nueva contraseña"), "Strong-pass-123");
     await user.type(screen.getByLabelText("Confirmar nueva contraseña"), "Strong-pass-123");
     await user.click(screen.getByRole("button", { name: "Guardar contraseña" }));
@@ -112,5 +112,70 @@ describe("password flows", () => {
     expect(await findAlert("La contraseña actual es incorrecta.")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Cambiar contraseña" }));
     expect(await screen.findByRole("status")).toHaveTextContent("La contraseña se cambió.");
+  });
+
+  it("activates an invitation with the token from the link's fragment", async () => {
+    let sent: unknown;
+    mockApi({
+      "GET /api/v1/auth/session/": () => ({ body: anonymousSession }),
+      "GET /api/v1/auth/oidc/providers/": () => ({ body: [] }),
+      "POST /api/v1/auth/invitation/accept/": (init) => {
+        sent = bodyOf(init);
+        return { status: 204 };
+      },
+    });
+    const user = userEvent.setup();
+    renderAt("/accept-invitation#token=tok_123");
+    await user.type(await screen.findByLabelText("Nueva contraseña"), "Strong-pass-123");
+    await user.type(screen.getByLabelText("Confirmar nueva contraseña"), "Strong-pass-123");
+    await user.click(screen.getByRole("button", { name: "Crear contraseña" }));
+    expect(await screen.findByRole("status")).toBeVisible();
+    expect(sent).toEqual({ token: "tok_123", new_password: "Strong-pass-123" });
+  });
+
+  it("offers activation with a configured identity provider", async () => {
+    let sent: unknown;
+    const assign = vi.fn();
+    // jsdom cannot navigate; only `assign` is read by the page.
+    vi.stubGlobal("location", {
+      assign,
+      href: window.location.href,
+      origin: window.location.origin,
+    });
+    mockApi({
+      "GET /api/v1/auth/session/": () => ({ body: anonymousSession }),
+      "GET /api/v1/auth/oidc/providers/": () => ({
+        body: [{ code: "inst", name: "Universidad", domains: [] }],
+      }),
+      "POST /api/v1/auth/oidc/inst/activate/": (init) => {
+        sent = bodyOf(init);
+        return { body: { redirect_url: "https://idp.example/authorize?x=1" } };
+      },
+    });
+    const user = userEvent.setup();
+    renderAt("/accept-invitation#token=tok_123");
+    await user.click(await screen.findByRole("button", { name: "Activar con Universidad" }));
+    expect(sent).toEqual({ token: "tok_123" });
+    expect(assign).toHaveBeenCalledWith("https://idp.example/authorize?x=1");
+  });
+
+  it("verifies an e-mail address only after an explicit confirmation", async () => {
+    let calls = 0;
+    mockApi({
+      "GET /api/v1/auth/session/": () => ({ body: anonymousSession }),
+      "POST /api/v1/auth/email/verify/": () => {
+        calls += 1;
+        return { status: 204 };
+      },
+    });
+    const user = userEvent.setup();
+    renderAt("/verify-email#token=tok_9");
+    const button = await screen.findByRole("button", { name: "Confirmar correo" });
+    expect(calls).toBe(0);
+    await user.click(button);
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      "Su correo electrónico quedó verificado.",
+    );
+    expect(calls).toBe(1);
   });
 });

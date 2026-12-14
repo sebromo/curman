@@ -15,6 +15,35 @@
 - **Master tables**: configurable, versioned formats filled per period and unit, with submit and
   approve, and XLSX/CSV export (ADR 0002).
 
+### Identity and accounts (ADR 0003)
+- **People and accounts in one place** (Institution › People): the person is the authoritative
+  record; creating a person can open their account (username = e-mail), which stays *pending*
+  until its owner activates it from a single-use link (stored only as a hash, carried in the URL
+  fragment). The list shows positions, the person's status and the account's status; a details
+  dialog shows the account, its institutional identities and roles. People can be deactivated
+  (with a reason) or deleted only when registered by mistake.
+- **Account lifecycle**: pending, active, suspended and deactivated, changed by explicit audited
+  operations with a reason; the person's status is separate and also blocks sign-in.
+  Administration › User accounts is an account view over the same records (no creation or
+  editing of personal data there).
+- **Institutional sign-in with OpenID Connect** (optional, environment configuration): PKCE,
+  state and nonce, full ID-token validation, identities bound by `(issuer, subject)` through the
+  owner, an activation link or an administrator — never by e-mail, and no automatic accounts.
+- **E-mail changes** keep the account and its identities and require re-verification of the new
+  address (`/verify-email`). Delivery of every e-mailed link is recorded and shown; without
+  e-mail the operator issues links with `manage.py issue_activation_link`.
+- **Upgrade**: migration `organization 0004` adopts existing account links and stops, naming the
+  records, if people share an e-mail. `manage.py reconcile_identities` reports and explicitly
+  links accounts without a person. `POST`/`PATCH /api/v1/users/` were removed (accounts are opened
+  from their person); account links use `#token=` / `#uid=…&token=…` fragments.
+
+### Sign-in page
+- The sign-in, recovery, activation and e-mail verification pages use Carbon's split-screen login
+  layout outside the application shell: the form, the institution's logo, the language selector,
+  the configured institutional providers and every message on one side; a product presentation
+  over a public-domain photograph on the other (a compact banner on tablets and phones). Sign-in
+  still asks for the identifier and password together (see `docs/SECURITY.md`).
+
 ### Institutional configuration
 - **Institution area** (`/institution`): the foundational data in ordered sections (profile, unit
   types, structure, periods, people and positions, committees) with their state, progress and
