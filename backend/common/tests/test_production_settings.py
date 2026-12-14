@@ -62,3 +62,24 @@ def test_deploy_check_reports_no_errors() -> None:
         text=True,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_production_sends_a_csp_and_does_not_route_the_admin() -> None:
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("DJANGO_", "CURMAN_"))}
+    env.update(VALID_ENV)
+    code = (
+        "import django; django.setup()\n"
+        "from django.test import Client\n"
+        "c = Client(HTTP_HOST='quality.example.org')\n"
+        "live = c.get('/api/health/', secure=True)\n"
+        "print(live.status_code, live.headers.get('Content-Security-Policy'))\n"
+        "print(c.get('/admin/login/', secure=True).status_code)\n"
+    )
+    result = subprocess.run(  # noqa: S603
+        [sys.executable, "-c", code], cwd=BACKEND_DIR, env=env, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+    health, admin = result.stdout.strip().splitlines()
+    assert health.startswith("200 ") and "default-src 'none'" in health
+    assert "frame-ancestors 'none'" in health
+    assert admin == "404"

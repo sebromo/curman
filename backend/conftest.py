@@ -1,4 +1,5 @@
 import datetime
+import shutil
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -12,6 +13,34 @@ from apps.identity.models import User
 from apps.organization.models import OrganizationalUnit, Person, UnitType
 
 PASSWORD = "A-strong-password-1"  # noqa: S105
+
+LOCALE = Path(__file__).resolve().parent / "locale" / "es" / "LC_MESSAGES"
+
+
+def pytest_sessionstart(session: pytest.Session) -> None:
+    """The Spanish catalog (.mo) is built, not committed: compile it when it is missing or older
+    than the .po, if GNU gettext is installed."""
+    po, mo = LOCALE / "django.po", LOCALE / "django.mo"
+    stale = not mo.exists() or mo.stat().st_mtime < po.stat().st_mtime
+    if stale and shutil.which("msgfmt"):
+        from django.core.management import call_command
+
+        call_command("compilemessages", locale=["es"], verbosity=0)
+        # Catalogs read before the .mo existed are cached; drop them.
+        from django.utils.translation.reloader import translation_file_changed
+
+        translation_file_changed(None, mo)
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Tests of Spanish messages need the compiled catalog; without GNU gettext they are
+    skipped with the reason, not failed."""
+    if (LOCALE / "django.mo").exists():
+        return
+    skip = pytest.mark.skip(reason="Spanish catalog not compiled: install GNU gettext (msgfmt)")
+    for item in items:
+        if item.get_closest_marker("spanish_catalog"):
+            item.add_marker(skip)
 
 
 @pytest.fixture(autouse=True)

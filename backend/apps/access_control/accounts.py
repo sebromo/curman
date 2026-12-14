@@ -19,6 +19,7 @@ from django.core.cache import cache
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
+from django.db.models import QuerySet
 from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.encoding import force_bytes, force_str
@@ -239,12 +240,12 @@ def issue_activation(
     return activation, token
 
 
+def activation_links() -> QuerySet[AccountActivation]:
+    return AccountActivation.objects.filter(purpose=ActivationPurpose.ACTIVATION)
+
+
 def latest_activation(user: User) -> AccountActivation | None:
-    return (
-        AccountActivation.objects.filter(user=user, purpose=ActivationPurpose.ACTIVATION)
-        .order_by("-created_at")
-        .first()
-    )
+    return activation_links().filter(user=user).order_by("-created_at").first()
 
 
 def _consume(token: str, purpose: str) -> AccountActivation:

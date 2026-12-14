@@ -31,4 +31,6 @@ COPY --from=builder --chown=curman:curman /app/backend /app/backend
 WORKDIR /app/backend
 USER curman
 EXPOSE 8000
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--access-logfile", "-"]
+# Worker count comes from WEB_CONCURRENCY (gunicorn reads it), default 3.
+ENV WEB_CONCURRENCY=3
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--access-logfile", "-"]

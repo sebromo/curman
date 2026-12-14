@@ -64,13 +64,9 @@ function routes(record: (key: string, body: unknown) => void) {
       record("post", body(init));
       return { status: 201, body: { id: 13 } };
     },
-    "PATCH /api/v1/master-tables/report-blocks/11/": (init: RequestInit) => {
-      record("patch 11", body(init));
-      return { body: { id: 11 } };
-    },
-    "PATCH /api/v1/master-tables/report-blocks/12/": (init: RequestInit) => {
-      record("patch 12", body(init));
-      return { body: { id: 12 } };
+    "POST /api/v1/master-tables/reports/2/reorder/": (init: RequestInit) => {
+      record("reorder", body(init));
+      return { body: report };
     },
   };
 }
@@ -109,7 +105,7 @@ describe("ReportEditor", () => {
     ]);
   });
 
-  it("moves a block by renumbering the positions that change", async () => {
+  it("moves a block by saving the whole new order at once", async () => {
     await i18n.changeLanguage("es");
     const calls: [string, unknown][] = [];
     mockApi(routes((key, body) => calls.push([key, body])));
@@ -121,10 +117,7 @@ describe("ReportEditor", () => {
     if (!secondUp) throw new Error("second block has no move-up button");
     await user.click(secondUp);
 
-    await vi.waitFor(() => expect(calls).toHaveLength(2));
-    expect(calls).toEqual([
-      ["patch 12", { position: 1 }],
-      ["patch 11", { position: 2 }],
-    ]);
+    await vi.waitFor(() => expect(calls).toHaveLength(1));
+    expect(calls).toEqual([["reorder", { blocks: [12, 11] }]]);
   });
 });

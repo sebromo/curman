@@ -81,6 +81,7 @@ def test_inactive_user_cannot_log_in(user: User) -> None:
     assert login(client, headers).status_code == 400
 
 
+@pytest.mark.spanish_catalog
 def test_login_error_follows_accept_language(user: User) -> None:
     client, headers = csrf_client()
     spanish = login(client, headers, password="wrong")

@@ -17,6 +17,7 @@ from django.utils.translation import gettext as _
 from apps.audit import services as audit
 from apps.identity.models import User
 from apps.indicators import services as indicators
+from apps.module_registry.selectors import is_enabled
 from apps.organization.models import OrganizationalUnit
 
 from . import analysis
@@ -105,6 +106,8 @@ def push(*, feed_id: int, actor: User) -> dict[str, int]:
     )
     if not feed.is_active:
         raise ValidationError(_("This feed is inactive."))
+    if not is_enabled("indicators"):
+        raise ValidationError(_("The indicators module is disabled."))
     definition = _indicator(feed.indicator_code)
     check_feed(
         feed.view,
@@ -118,6 +121,16 @@ def push(*, feed_id: int, actor: User) -> dict[str, int]:
             "denominator_column": feed.denominator_column,
         },
     )
+    # The indicator records the whole figure: refuse a push that would leave units out.
+    hidden = analysis.units_outside_scope(feed.view, actor)
+    if hidden:
+        raise ValidationError(
+            _(
+                "The view also reads tables of units you cannot see (%(units)s), so your result "
+                "would be partial. Someone who can read all of them must push it."
+            )
+            % {"units": ", ".join(hidden[:5]) + ("…" if len(hidden) > 5 else "")}
+        )
     result = analysis.run(feed.view, actor, spec={**feed.view.spec, "limit": analysis.MAX_LIMIT})
     if result["truncated"]:
         raise ValidationError(
@@ -131,6 +144,25 @@ def push(*, feed_id: int, actor: User) -> dict[str, int]:
     if feed.unit_column:
         codes = {str(r.get(feed.unit_column) or "") for r in result["rows"]}
         units = dict(OrganizationalUnit.objects.filter(code__in=codes).values_list("code", "pk"))
+    # Each period (and unit) is one observation: two rows for it would overwrite each other.
+    seen: dict[tuple[str, str], int] = {}
+    duplicates: list[str] = []
+    for index, row in enumerate(result["rows"], start=1):
+        key = (
+            str(row.get(feed.period_column) or "").strip(),
+            str(row.get(feed.unit_column) or "") if feed.unit_column else "",
+        )
+        if key in seen:
+            duplicates.append(
+                _("Rows %(first)s and %(row)s are both for %(key)s.")
+                % {"first": seen[key], "row": index, "key": " / ".join(k for k in key if k)}
+            )
+        else:
+            seen[key] = index
+    if duplicates:
+        raise ValidationError(
+            [_("Group the view by period and unit so each has one row."), *duplicates[:MAX_ERRORS]]
+        )
     counts = {"created": 0, "revised": 0, "unchanged": 0}
     errors: list[str] = []
     for index, row in enumerate(result["rows"], start=1):

@@ -326,3 +326,55 @@ def test_email_login_is_case_insensitive(admin: User) -> None:
     )
     client_for(admin).post(f"/api/v1/users/{pk}/activate/", {}, format="json")
     assert login(APIClient(), "  EVA@Example.org ", PASSWORD).status_code == 200
+
+
+def test_throttle_ignores_forged_forwarded_for() -> None:
+    """Behind the bundled Nginx (one proxy), only the address Nginx appended counts."""
+    from rest_framework.request import Request
+    from rest_framework.test import APIRequestFactory
+    from rest_framework.throttling import ScopedRateThrottle
+
+    factory = APIRequestFactory()
+
+    def ident(forwarded: str) -> str:
+        request = factory.post(
+            "/api/v1/auth/login/", HTTP_X_FORWARDED_FOR=forwarded, REMOTE_ADDR="172.18.0.5"
+        )
+        return ScopedRateThrottle().get_ident(Request(request))
+
+    assert ident("1.1.1.1, 203.0.113.7") == "203.0.113.7"
+    assert ident("2.2.2.2, 203.0.113.7") == "203.0.113.7"
+
+
+def test_account_list_queries_do_not_grow_with_the_page(admin: User) -> None:
+    from django.db import connection
+    from django.test.utils import CaptureQueriesContext
+
+    from apps.access_control.accounts import issue_activation
+    from apps.access_control.models import Role, RoleAssignment
+    from apps.identity.models import ExternalIdentity
+
+    role = Role.objects.create(code="reader", name="Reader")
+
+    def add_accounts(start: int, count: int) -> None:
+        for i in range(start, start + count):
+            user = account_with_person(f"user{i:02d}", email=f"user{i}@example.org")
+            RoleAssignment.objects.create(user=user, role=role)
+            ExternalIdentity.objects.create(
+                user=user, provider="oidc", issuer="https://idp.test", subject=f"s{i}"
+            )
+            issue_activation(user, purpose="activation", actor=admin, deliver=False)
+
+    client = APIClient()
+    client.force_authenticate(admin)
+
+    def queries() -> int:
+        with CaptureQueriesContext(connection) as ctx:
+            res = client.get("/api/v1/users/?limit=50")
+        assert res.status_code == 200
+        return len(ctx.captured_queries)
+
+    add_accounts(0, 3)
+    few = queries()
+    add_accounts(3, 12)
+    assert queries() == few

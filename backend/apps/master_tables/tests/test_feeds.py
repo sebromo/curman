@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.utils import translation
 from rest_framework.test import APIClient
 
 from apps.identity.models import User
@@ -195,3 +196,59 @@ def test_api_creates_and_pushes_a_feed_in_scope(
     outsider = make_user("outsider")
     grant(outsider, FEED_PERMS, lab)
     assert client_for(outsider).post(f"{URL}{feed_id}/push/").status_code == 404
+
+
+def test_push_refuses_a_partial_result(
+    view: TableView,
+    data: None,  # noqa: F811
+    make_user: Callable[..., User],
+    grant: Callable[..., Any],
+    admin: User,
+    faculty: OrganizationalUnit,
+    dept: OrganizationalUnit,
+) -> None:
+    """Someone who reads only one department's tables cannot push their part as the figure."""
+    published_definition(faculty, admin)
+    pusher = make_user("dept-only")
+    grant(pusher, FEED_PERMS, dept)
+    feed = _feed(view, pusher)
+    with pytest.raises(ValidationError, match="LAB"):
+        feeds.push(feed_id=feed.pk, actor=pusher)
+    assert not IndicatorObservation.objects.exists()
+
+
+def test_push_refuses_two_rows_for_the_same_period_and_unit(
+    definition: MasterTableDefinition,  # noqa: F811
+    data: None,  # noqa: F811
+    author: User,
+    admin: User,
+    faculty: OrganizationalUnit,
+) -> None:
+    published_definition(faculty, admin)
+    by_program = TableView.objects.create(
+        definition=definition,
+        name="By program",
+        created_by=admin,
+        spec={**BY_PERIOD_AND_UNIT, "group_by": ["period", "unit_code", "program"]},
+    )
+    feed = _feed(by_program, author)
+    with translation.override("en"), pytest.raises(ValidationError) as caught:
+        feeds.push(feed_id=feed.pk, actor=author)
+    assert any("Group the view" in m for m in caught.value.messages)
+    assert not IndicatorObservation.objects.exists()
+
+
+def test_push_needs_the_indicators_module(
+    view: TableView,
+    data: None,  # noqa: F811
+    author: User,
+    admin: User,
+    faculty: OrganizationalUnit,
+) -> None:
+    from apps.module_registry.models import ModuleState
+
+    published_definition(faculty, admin)
+    feed = _feed(view, author)
+    ModuleState.objects.update_or_create(code="indicators", defaults={"enabled": False})
+    with translation.override("en"), pytest.raises(ValidationError, match="indicators module"):
+        feeds.push(feed_id=feed.pk, actor=author)

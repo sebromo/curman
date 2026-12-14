@@ -3,6 +3,7 @@
 import re
 
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.csp import CSP
 
 from .base import *  # noqa: F403
 from .base import (
@@ -45,6 +46,14 @@ if not ALLOW_INSECURE_HTTP:
     CSRF_COOKIE_SECURE = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
+# Django serves only the API (JSON) and file downloads in production; the SPA gets its own policy
+# from Nginx. Nothing Django returns needs to run scripts, load resources or be framed.
+SECURE_CSP = {
+    "default-src": [CSP.NONE],
+    "base-uri": [CSP.NONE],
+    "form-action": [CSP.NONE],
+    "frame-ancestors": [CSP.NONE],
+}
 
 
 def _validate_production_settings() -> None:

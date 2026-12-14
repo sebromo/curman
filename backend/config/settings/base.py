@@ -47,6 +47,8 @@ AUTHENTICATION_BACKENDS = [
 MIDDLEWARE = [
     "common.request_context.RequestIdMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    # Sends SECURE_CSP when set (production): Django itself serves only JSON and downloads.
+    "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -77,6 +79,7 @@ TEMPLATES = [
     },
 ]
 
+STATEMENT_TIMEOUT_MS = env.int("CURMAN_DB_STATEMENT_TIMEOUT_MS", default=0)
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -88,6 +91,9 @@ DATABASES = {
         "CONN_MAX_AGE": 60,
         "CONN_HEALTH_CHECKS": True,
         "ATOMIC_REQUESTS": True,
+        # A ceiling on any one query (0 = none), so a heavy dataset view or report cannot hold
+        # a gunicorn worker indefinitely. Compose sets 30 s for the app, none for migrations.
+        "OPTIONS": {"options": f"-c statement_timeout={STATEMENT_TIMEOUT_MS}"},
     }
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -203,6 +209,10 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "common.exceptions.api_exception_handler",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"login": "10/min", "password_reset": "5/hour"},
+    # Proxies in front of Django that append to X-Forwarded-For (the bundled Nginx is one; add
+    # one per institutional proxy). Throttles then key on the address the nearest trusted proxy
+    # saw, so a client cannot get a fresh bucket by sending its own X-Forwarded-For.
+    "NUM_PROXIES": env.int("CURMAN_NUM_PROXIES", default=1),
 }
 
 SPECTACULAR_SETTINGS = {

@@ -87,7 +87,8 @@
     "snapshot": {
       "draft": "Borrador",
       "submitted": "En revisión",
-      "approved": "Aprobado"
+      "approved": "Aprobado",
+      "finalized": "Finalizada (sin revisión)"
     },
     "type": {
       "text": "Texto",

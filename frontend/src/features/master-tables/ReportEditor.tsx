@@ -192,22 +192,19 @@ export default function ReportEditor({
     }
   }
 
-  // Renumbers the blocks in their new order, saving only the positions that changed.
+  // Sends the whole new order at once: the server saves it in one transaction.
   const move = (index: number, step: -1 | 1) =>
     act(async () => {
-      const order = [...blocks];
+      const order = blocks.map((b) => b.id);
       const [moved] = order.splice(index, 1);
-      if (!moved) return;
+      if (moved === undefined) return;
       order.splice(index + step, 0, moved);
-      for (const [i, block] of order.entries()) {
-        if (block.position === i + 1) continue;
-        await unwrap(
-          api.PATCH("/api/v1/master-tables/report-blocks/{id}/", {
-            params: { path: { id: block.id } },
-            body: { position: i + 1 },
-          }),
-        );
-      }
+      await unwrap(
+        api.POST("/api/v1/master-tables/reports/{id}/reorder/", {
+          params: { path: { id: reportId } },
+          body: { blocks: order },
+        }),
+      );
     });
 
   const remove = (block: Block) =>

@@ -101,10 +101,16 @@ def _clean_value(column: MasterTableColumn, raw: Any) -> tuple[Any, str | None]:
             value: Any = int(str(raw))
             number = Decimal(value)
         elif t == ColumnType.DECIMAL:
-            number = Decimal(str(raw).replace(",", "."))
-            value = str(number)
+            number = Decimal(str(raw).strip().replace(",", "."))
+            # NaN and Infinity are not amounts; 1e3 is stored as 1000 so views can read it.
+            if not number.is_finite():
+                raise ValueError(raw)
+            value = format(number, "f")
         elif t == ColumnType.DATE:
-            parsed = raw if isinstance(raw, date) else parse_date(str(raw))
+            try:
+                parsed = raw if isinstance(raw, date) else parse_date(str(raw))
+            except ValueError:  # well formed but impossible, like 2026-02-30
+                parsed = None
             if parsed is None:
                 return None, _("Not a valid date (YYYY-MM-DD).")
             return parsed.isoformat(), None

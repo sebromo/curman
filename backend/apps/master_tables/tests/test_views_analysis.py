@@ -377,3 +377,51 @@ def test_api_preview_runs_unsaved_specs_within_scope(
     assert refused.status_code == 403
     nobody = make_user("nobody")
     assert client_for(nobody).get(URL).status_code == 403
+
+
+def test_values_kept_as_entered_never_break_a_view(
+    definition: MasterTableDefinition, admin: User, dept: OrganizationalUnit
+) -> None:
+    """A draft keeps invalid values as entered. Views read them as empty: an impossible date
+    must not fail the query, and an integer column counts only whole numbers."""
+    _table(
+        definition,
+        dept,
+        "2027-1",
+        [
+            {"program": "A", "enrolled": "12.5", "passed": "1e3", "start": "2026-02-30"},
+            {"program": "B", "enrolled": "7", "passed": "NaN", "start": "2026-19-45"},
+        ],
+        admin,
+        status="draft",
+    )
+    view = _view(definition, admin)
+    result = analysis.run(view, admin, spec={**view.spec, "statuses": ["draft"]})
+    rows = {r["program"]: r for r in result["rows"]}
+    assert rows["A"]["start"] is None and rows["B"]["start"] is None
+    assert rows["A"]["enrolled"] is None and rows["B"]["enrolled"] == 7
+    # 1e3 is stored as 1000 on entry; NaN is kept as entered and reads as empty.
+    assert rows["A"]["passed"] == 1000 and rows["B"]["passed"] is None
+
+
+@pytest.mark.parametrize("raw", ["NaN", "Infinity", "-inf", "sNaN"])
+def test_decimal_columns_refuse_non_finite_values(
+    definition: MasterTableDefinition, raw: str
+) -> None:
+    column = definition.columns.get(code="passed")
+    value, error = services._clean_value(column, raw)
+    assert value is None and error
+
+
+def test_decimal_exponents_are_stored_as_plain_numbers(
+    definition: MasterTableDefinition,
+) -> None:
+    column = definition.columns.get(code="passed")
+    assert services._clean_value(column, "1e3") == ("1000", None)
+    assert services._clean_value(column, "2,5") == ("2.5", None)
+
+
+def test_impossible_dates_are_refused_on_entry(definition: MasterTableDefinition) -> None:
+    column = definition.columns.get(code="start")
+    value, error = services._clean_value(column, "2026-02-30")
+    assert value is None and error and "-MM-DD" in error

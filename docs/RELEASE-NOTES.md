@@ -10,6 +10,21 @@
   records; evidence requests and meeting decisions that pointed at a survey keep their text but
   lose that target. Back up the database before applying it.
 
+### Security and reliability (code review, 2026-12-14)
+- Login and password-reset throttles key on the address the trusted proxy saw
+  (`CURMAN_NUM_PROXIES`, default 1), so a forged `X-Forwarded-For` no longer resets them.
+- The Django admin is no longer routed or proxied in production.
+- Django's own responses carry a Content-Security-Policy that allows nothing.
+- Indicator feeds refuse a push that would record a partial figure (the view reads units the
+  pusher cannot see) or two rows for the same period and unit, and need the indicators module.
+- Views read impossible dates and non-whole numbers in integer columns as empty instead of
+  failing; decimal entry refuses NaN and Infinity.
+- Report blocks are reordered in one transaction; a report runs each view once.
+- Requests get a database statement timeout (`CURMAN_DB_STATEMENT_TIMEOUT_MS`, 30 s in Compose)
+  and gunicorn workers come from `WEB_CONCURRENCY`.
+- Tables finalized without review show as such; the account list no longer runs queries per
+  account.
+
 ### Data pipeline (ADR 0004)
 - **Import** into master tables from CSV, TXT, JSON or XLSX, with a preview before saving.
 - **Views** process a format's rows in PostgreSQL: filter, group, aggregate, derived columns.
