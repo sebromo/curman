@@ -409,8 +409,8 @@ class ActionViewSet(ScopedViewSet):
         )
         return Response(self.get_serializer(done).data)
 
-    def apply_filters(self, qs: Any) -> Any:
-        qs = super().apply_filters(qs)
+    def filter_queryset(self, qs: Any) -> Any:
+        qs = super().filter_queryset(qs)
         if self.action == "list" and self.request.query_params.get("overdue") == "true":
             qs = selectors.overdue(qs)
         return qs

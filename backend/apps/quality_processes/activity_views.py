@@ -144,13 +144,11 @@ class ProcessActivityViewSet(ScopedViewSet):
     def get_queryset(self) -> Any:
         mine = acts.assigned_to(self.actor)
         if self.request.query_params.get("mine") == "true":
-            return self.apply_filters(
-                ProcessActivity.objects.filter(pk__in=mine.values("pk")).select_related(
-                    "process__responsible_unit", "responsible", "requirement"
-                )
+            return ProcessActivity.objects.filter(pk__in=mine.values("pk")).select_related(
+                "process__responsible_unit", "responsible", "requirement"
             )
         scoped = super().get_queryset()
-        return scoped | self.apply_filters(ProcessActivity.objects.filter(pk__in=mine.values("pk")))
+        return scoped | ProcessActivity.objects.filter(pk__in=mine.values("pk"))
 
     def check_object_permissions(self, request: Request, obj: Any) -> None:
         if self.action in ("retrieve", "change_status", "comments") and acts.is_involved(

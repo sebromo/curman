@@ -346,10 +346,8 @@ class CommitmentViewSet(ScopedReadOnlyViewSet):
     def get_queryset(self) -> Any:
         mine = services.commitments_for(self.actor)
         if self.request.query_params.get("mine") == "true":
-            return self.apply_filters(mine.select_related("meeting", "responsible"))
-        return super().get_queryset() | self.apply_filters(
-            Commitment.objects.filter(pk__in=mine.values("pk"))
-        )
+            return mine.select_related("meeting", "responsible")
+        return super().get_queryset() | Commitment.objects.filter(pk__in=mine.values("pk"))
 
     def check_object_permissions(self, request: Request, obj: Any) -> None:
         if self.action in ("retrieve", "set_status") and services._is_responsible(obj, self.actor):
