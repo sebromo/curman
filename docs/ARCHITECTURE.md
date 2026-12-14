@@ -157,7 +157,8 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
   dependent modules. No export view for disabled modules.
 - Audit trail is protected by ORM guards and a database trigger, not cryptographically; the
   database owner could drop the trigger. Only create/update and key service operations are audited.
-- No SIS/LMS integrations and no structured JSON logging (logs carry the request id).
+- No structured JSON logging (logs carry the request id). There are no SIS/LMS integrations, by
+  design: institutional data comes in through file import.
 - Background work (reminders, notification e-mails) runs as management commands scheduled by the
   operator (cron or a systemd timer); there is no in-process scheduler. See `docs/DEVELOPMENT.md`.
 - Exports are generated synchronously in the request; very large reports are bounded by request

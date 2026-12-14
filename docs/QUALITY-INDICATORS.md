@@ -59,7 +59,7 @@ number.
 
 ## Current limits
 
-Not included: automatic calculations from institutional systems (SIS/LMS), configurable rate
-multipliers, and direct links between indicator results and quality-process requirements. Threshold
+Not included: configurable rate multipliers, and direct links between indicator results and quality-process requirements. Threshold
 semantics are stored but not yet used to raise alerts. These require explicit product decisions and
-are not implied by the current API.
+are not implied by the current API. Indicators will never be fed by integrations with
+institutional systems; the planned source is a dataset view (see `docs/MODULES.md`).
