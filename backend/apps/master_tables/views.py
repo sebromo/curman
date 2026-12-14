@@ -10,6 +10,7 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import mixins, serializers
 from rest_framework.decorators import action
+from rest_framework.parsers import MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 
@@ -17,7 +18,7 @@ from apps.access_control.drf import ScopedViewSet, convert_errors
 from apps.audit import services as audit
 from common import exports
 
-from . import services
+from . import imports, services
 from .models import (
     DefinitionStatus,
     MasterTableColumn,
@@ -138,6 +139,33 @@ class RowsOutSerializer(serializers.Serializer[None]):
     quality = QualitySerializer()
 
 
+class TableImportUploadSerializer(serializers.Serializer[None]):
+    file = serializers.FileField(help_text="CSV, TXT, JSON or XLSX.")
+    mapping = serializers.JSONField(
+        required=False,
+        help_text="Column code → file header (or null). Omit to use the suggested mapping.",
+    )
+    mode = serializers.ChoiceField(choices=["replace", "append"], default="replace")
+
+    def validate_mapping(self, value: Any) -> dict[str, Any]:
+        if not isinstance(value, dict) or not all(
+            isinstance(v, str | type(None)) for v in value.values()
+        ):
+            raise serializers.ValidationError(_("Use an object of column codes to file headers."))
+        return value
+
+
+class TableImportPreviewSerializer(serializers.Serializer[None]):
+    format = serializers.ChoiceField(choices=list(imports.FORMATS))
+    headers = serializers.ListField(child=serializers.CharField())
+    mapping = serializers.DictField(child=serializers.CharField(allow_null=True))
+    unmapped_headers = serializers.ListField(child=serializers.CharField())
+    total_rows = serializers.IntegerField()
+    sample = serializers.ListField(child=serializers.DictField())
+    problem_count = serializers.IntegerField()
+    problems = ProblemSerializer(many=True)
+
+
 class MasterTableReviewSerializer(serializers.Serializer[None]):
     approve = serializers.BooleanField()
     notes = serializers.CharField(required=False, allow_blank=True, default="")
@@ -232,6 +260,8 @@ class SnapshotViewSet(ScopedViewSet):
         "submit": services.PERM_FILL,
         "review": services.PERM_APPROVE,
         "export": "master_tables.view_mastertablesnapshot",
+        "import_preview": services.PERM_FILL,
+        "import_file": services.PERM_FILL,
     }
 
     def perform_create(self, serializer: Any) -> None:
@@ -270,6 +300,39 @@ class SnapshotViewSet(ScopedViewSet):
             )
         )
         return Response(services.quality(MasterTableSnapshot.objects.get(pk=snapshot.pk)))
+
+    def _upload(self) -> dict[str, Any]:
+        body = TableImportUploadSerializer(data=self.request.data)
+        body.is_valid(raise_exception=True)
+        upload = body.validated_data["file"]
+        return {
+            "snapshot_id": self.get_object().pk,
+            "filename": upload.name or "",
+            "content": upload.read(imports.MAX_IMPORT_BYTES + 1),
+            "mapping": body.validated_data.get("mapping"),
+            "actor": self.actor,
+            "mode": body.validated_data["mode"],
+        }
+
+    @extend_schema(
+        request={"multipart/form-data": TableImportUploadSerializer},
+        responses=TableImportPreviewSerializer,
+    )
+    @action(
+        detail=True, methods=["post"], url_path="import/preview", parser_classes=[MultiPartParser]
+    )
+    def import_preview(self, request: Request, pk: str | None = None) -> Response:
+        args = self._upload()
+        del args["mode"]
+        return Response(_domain(lambda: services.preview_import(**args)))
+
+    @extend_schema(
+        request={"multipart/form-data": TableImportUploadSerializer}, responses=QualitySerializer
+    )
+    @action(detail=True, methods=["post"], url_path="import", parser_classes=[MultiPartParser])
+    def import_file(self, request: Request, pk: str | None = None) -> Response:
+        args = self._upload()
+        return Response(_domain(lambda: services.apply_import(**args)))
 
     @extend_schema(request=None, responses=SnapshotSerializer)
     @action(detail=True, methods=["post"])

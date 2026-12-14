@@ -27,6 +27,15 @@ project rules forbid, and nobody has validated which official formats apply.
 - CurMan ships **no** official formats. A definition records its `source_reference`; whether it
   matches an MEN/CNA format is an institutional validation.
 
+- Files are imported into a draft table (2026-12-14): CSV and TXT (delimiter detected: comma,
+  semicolon, tab or `|`; UTF-8 or Windows-1252), JSON (a list of flat objects, or `{"rows": [...]}`)
+  and XLSX (first sheet, first non-empty row as headers) are read with the standard library and
+  openpyxl in `master_tables/imports.py`. Each table column is mapped to a file header
+  (suggested by code or label, ignoring case and accents, and adjustable). The mapped rows go
+  through the same `check_rows` as typed rows; a preview writes nothing. Applying replaces or
+  appends rows; rows with problems are kept as entered and block submission, as for typed rows.
+  Limits: 5 MB, 20,000 rows, and XLSX archives expanding beyond 60 MB are refused.
+
 ## Consequences
 
 - Ordinary format changes are data changes (a new version), never code changes, and historic

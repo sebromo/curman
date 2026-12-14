@@ -2654,6 +2654,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/tables/{id}/import/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_tables_import_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/tables/{id}/import/preview/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_tables_import_preview_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/master-tables/tables/{id}/review/": {
         parameters: {
             query?: never;
@@ -6909,6 +6943,14 @@ export interface components {
          * @enum {string}
          */
         FollowUpDecisionEnum: "continue" | "modify" | "close" | "replace";
+        /**
+         * @description * `csv` - csv
+         *     * `txt` - txt
+         *     * `json` - json
+         *     * `xlsx` - xlsx
+         * @enum {string}
+         */
+        FormatEnum: "csv" | "txt" | "json" | "xlsx";
         FrameworkNode: {
             readonly id: number;
             version: number;
@@ -7113,10 +7155,16 @@ export interface components {
             data_source: string | null;
             notes: string | null;
         };
+        /**
+         * @description * `create` - create
+         *     * `revise` - revise
+         * @enum {string}
+         */
+        ImportUploadModeEnum: "create" | "revise";
         ImportUploadRequest: {
             definition: number;
             /** @default create */
-            mode: components["schemas"]["ModeEnum"];
+            mode: components["schemas"]["ImportUploadModeEnum"];
             /** Format: binary */
             file: string;
         };
@@ -7684,12 +7732,6 @@ export interface components {
          * @enum {string}
          */
         ModalityEnum: "on_site" | "virtual" | "blended" | "distance";
-        /**
-         * @description * `create` - create
-         *     * `revise` - revise
-         * @enum {string}
-         */
-        ModeEnum: "create" | "revise";
         Module: {
             code: string;
             name: string;
@@ -11198,6 +11240,37 @@ export interface components {
          * @enum {string}
          */
         SurveyVersionStatusEnum: "draft" | "published" | "closed";
+        TableImportPreview: {
+            format: components["schemas"]["FormatEnum"];
+            headers: string[];
+            mapping: {
+                [key: string]: string | null;
+            };
+            unmapped_headers: string[];
+            total_rows: number;
+            sample: {
+                [key: string]: unknown;
+            }[];
+            problem_count: number;
+            problems: components["schemas"]["Problem"][];
+        };
+        /**
+         * @description * `replace` - replace
+         *     * `append` - append
+         * @enum {string}
+         */
+        TableImportUploadModeEnum: "replace" | "append";
+        TableImportUploadRequest: {
+            /**
+             * Format: binary
+             * @description CSV, TXT, JSON or XLSX.
+             */
+            file: string;
+            /** @description Column code → file header (or null). Omit to use the suggested mapping. */
+            mapping?: unknown;
+            /** @default replace */
+            mode: components["schemas"]["TableImportUploadModeEnum"];
+        };
         TokenPasswordRequest: {
             token: string;
             new_password: string;
@@ -16829,6 +16902,58 @@ export interface operations {
                 };
                 content: {
                     "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_import_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["TableImportUploadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Quality"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_import_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["TableImportUploadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImportPreview"];
                 };
             };
         };

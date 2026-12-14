@@ -5681,6 +5681,64 @@ paths:
                 type: string
                 format: binary
           description: ''
+  /api/v1/master-tables/tables/{id}/import/:
+    post:
+      operationId: v1_master_tables_tables_import_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este master table snapshot.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TableImportUploadRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quality'
+          description: ''
+  /api/v1/master-tables/tables/{id}/import/preview/:
+    post:
+      operationId: v1_master_tables_tables_import_preview_create
+      description: 'Create/read/update with audit. Deletion is not exposed: records
+        are deactivated.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este master table snapshot.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TableImportUploadRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableImportPreview'
+          description: ''
   /api/v1/master-tables/tables/{id}/review/:
     post:
       operationId: v1_master_tables_tables_review_create
@@ -15652,6 +15710,18 @@ components:
         * `modify` - Modificar
         * `close` - Cerrar
         * `replace` - Reemplazar por una nueva acción
+    FormatEnum:
+      enum:
+      - csv
+      - txt
+      - json
+      - xlsx
+      type: string
+      description: |-
+        * `csv` - csv
+        * `txt` - txt
+        * `json` - json
+        * `xlsx` - xlsx
     FrameworkNode:
       type: object
       properties:
@@ -16216,6 +16286,14 @@ components:
       - numerator
       - qualitative_value
       - value
+    ImportUploadModeEnum:
+      enum:
+      - create
+      - revise
+      type: string
+      description: |-
+        * `create` - create
+        * `revise` - revise
     ImportUploadRequest:
       type: object
       properties:
@@ -16223,7 +16301,7 @@ components:
           type: integer
         mode:
           allOf:
-          - $ref: '#/components/schemas/ModeEnum'
+          - $ref: '#/components/schemas/ImportUploadModeEnum'
           default: create
         file:
           type: string
@@ -17602,14 +17680,6 @@ components:
         * `virtual` - Virtual
         * `blended` - Híbrida
         * `distance` - A distancia
-    ModeEnum:
-      enum:
-      - create
-      - revise
-      type: string
-      description: |-
-        * `create` - create
-        * `revise` - revise
     Module:
       type: object
       properties:
@@ -24892,6 +24962,70 @@ components:
         * `draft` - Borrador
         * `published` - Publicada (recolectando)
         * `closed` - Cerrado
+    TableImportPreview:
+      type: object
+      properties:
+        format:
+          $ref: '#/components/schemas/FormatEnum'
+        headers:
+          type: array
+          items:
+            type: string
+        mapping:
+          type: object
+          additionalProperties:
+            type: string
+            nullable: true
+        unmapped_headers:
+          type: array
+          items:
+            type: string
+        total_rows:
+          type: integer
+        sample:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        problem_count:
+          type: integer
+        problems:
+          type: array
+          items:
+            $ref: '#/components/schemas/Problem'
+      required:
+      - format
+      - headers
+      - mapping
+      - problem_count
+      - problems
+      - sample
+      - total_rows
+      - unmapped_headers
+    TableImportUploadModeEnum:
+      enum:
+      - replace
+      - append
+      type: string
+      description: |-
+        * `replace` - replace
+        * `append` - append
+    TableImportUploadRequest:
+      type: object
+      properties:
+        file:
+          type: string
+          format: binary
+          description: CSV, TXT, JSON or XLSX.
+        mapping:
+          description: Column code → file header (or null). Omit to use the suggested
+            mapping.
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/TableImportUploadModeEnum'
+          default: replace
+      required:
+      - file
     TokenPasswordRequest:
       type: object
       properties:
