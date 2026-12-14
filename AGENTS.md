@@ -85,7 +85,9 @@ under `backend/apps/<module>/` and feature folders under `frontend/src/features/
   `transaction.atomic`, row-locking with `select_for_update` where races matter) and
   `selectors.py` (reads). Never only in serializers or views.
 - API: `/api/v1/…`, DRF, JSON only, session authentication with CSRF. Server-side pagination and
-  filtering for collections. Annotate views with `drf-spectacular` so the schema stays complete;
+  filtering for collections: set `search_fields` (DRF `SearchFilter`), `filter_fields` (exact
+  match) and, only to narrow the default, `ordering_fields` (DRF `OrderingFilter`) on the
+  scoped viewsets (`access_control/filters.py`); do not hand-build query-parameter parsing. Annotate views with `drf-spectacular` so the schema stays complete;
   after API changes run `scripts/generate-api-types.sh` and commit `openapi/schema.yaml` and
   `frontend/src/shared/api/schema.d.ts`.
 - Do not expose stack traces, SQL or secrets. Use `gettext` for user-visible messages.

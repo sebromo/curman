@@ -167,7 +167,7 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
   pending validation and loaded only on request. Quality processes (`quality_processes`) and
   `EvaluationModel` pin the framework version they use; the applicability engine reports, but
   never changes, a pin.
-- Most frontend screens are list/create views per module (search, pagination, key actions), with
+- Most frontend screens are list/create views per module (search, sorting, pagination, key actions), with
   detail screens for quality processes, evaluations and indicators. The home page shows scoped
   counts only; there are no institution-wide analytical dashboards. Exports (PDF/XLSX/CSV) exist
   per quality process, master table and survey, not as institution-wide reports. Some feature

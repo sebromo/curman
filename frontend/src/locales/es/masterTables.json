@@ -94,5 +94,34 @@
   "errors": {
     "load": "No se pudo cargar el cuadro.",
     "save": "No se pudo guardar el cuadro."
+  },
+  "import": {
+    "title": "Importar desde un archivo",
+    "help": "Llene esta tabla desde un archivo CSV, TXT, JSON o XLSX que haya preparado. No se guarda nada hasta que confirme.",
+    "file": "Archivo",
+    "formats": "CSV o TXT (separado por coma, punto y coma, tabulador o |), JSON (una lista de objetos) o XLSX (primera hoja). La primera fila contiene los encabezados. Hasta 5 MB y 20.000 filas.",
+    "choose": "Elegir archivo",
+    "remove": "Quitar archivo",
+    "summary_one": "{{count}} fila leída del archivo {{format}}.",
+    "summary_many": "{{count}} filas leídas del archivo {{format}}.",
+    "summary_other": "{{count}} filas leídas del archivo {{format}}.",
+    "problemSummary_one": "{{count}} fila tiene problemas.",
+    "problemSummary_many": "{{count}} filas tienen problemas.",
+    "problemSummary_other": "{{count}} filas tienen problemas.",
+    "mapping": "Qué columna del archivo llena cada columna de la tabla",
+    "notImported": "— No se importa —",
+    "ignored": "Columnas del archivo que no se importan: {{headers}}",
+    "sample": "Primeras filas tal como se guardarán",
+    "mode": "Filas existentes",
+    "replace": "Reemplazarlas",
+    "append": "Conservarlas y agregar las del archivo",
+    "problemsKept": "Las filas con problemas se guardan tal como están para que las corrija aquí; la tabla no se puede enviar hasta corregirlas.",
+    "apply_one": "Importar {{count}} fila",
+    "apply_many": "Importar {{count}} filas",
+    "apply_other": "Importar {{count}} filas",
+    "done_one": "{{count}} fila en la tabla después de la importación.",
+    "done_many": "{{count}} filas en la tabla después de la importación.",
+    "done_other": "{{count}} filas en la tabla después de la importación.",
+    "failed": "No fue posible importar el archivo."
   }
 }

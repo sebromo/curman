@@ -1,3 +1,4 @@
+import { Button, Select, SelectItem, TextArea, TextInput } from "@carbon/react";
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -100,94 +101,116 @@ export default function IndicatorEditor({
     <section className="card">
       <h2>{t("editor.title", { code: definition.code, version: definition.version })}</h2>
       <form className="inline-form" onSubmit={(event) => void save(event)}>
-        <label>
-          {t("fields.name")}
-          <input name="name" required defaultValue={definition.name} />
-        </label>
-        <label>
-          {t("fields.definition")}
-          <textarea name="definition" required defaultValue={definition.definition} />
-        </label>
-        <label>
-          {t("fields.dimension")}
-          <input name="dimension" required defaultValue={definition.dimension} />
-        </label>
-        <label>
-          {t("fields.measurementType")}
-          <select name="measurement_type" defaultValue={definition.measurement_type} required>
-            {MEASUREMENT_TYPES.map((value) => (
-              <option key={value} value={value}>
-                {t(`measurement.${value}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t("fields.unit")}
-          <input name="unit" required defaultValue={definition.unit} />
-        </label>
-        <label>
-          {t("fields.frequency")}
-          <select name="frequency" defaultValue={definition.frequency} required>
-            {FREQUENCIES.map((value) => (
-              <option key={value} value={value}>
-                {t(`frequency.${value}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t("fields.source")}
-          <textarea name="source" required defaultValue={definition.source} />
-        </label>
-        <label>
-          {t("fields.population")}
-          <textarea name="population" defaultValue={definition.population} />
-        </label>
-        <label>
-          {t("fields.numerator")}
-          <textarea name="numerator_definition" defaultValue={definition.numerator_definition} />
-        </label>
-        <label>
-          {t("fields.denominator")}
-          <textarea
-            name="denominator_definition"
-            defaultValue={definition.denominator_definition}
-          />
-        </label>
-        <label>
-          {t("fields.target")}
-          <input name="target" type="number" step="0.0001" defaultValue={definition.target ?? ""} />
-        </label>
-        <label>
-          {t("fields.effectiveFrom")}
-          <input
-            name="effective_from"
-            type="date"
-            required
-            defaultValue={definition.effective_from.slice(0, 10)}
-          />
-        </label>
-        <label>
-          {t("fields.effectiveUntil")}
-          <input
-            name="effective_until"
-            type="date"
-            defaultValue={definition.effective_until?.slice(0, 10) ?? ""}
-          />
-        </label>
+        <TextInput
+          id="indicator-name"
+          labelText={t("fields.name")}
+          name="name"
+          required
+          defaultValue={definition.name}
+        />
+        <TextArea
+          id="indicator-definition"
+          labelText={t("fields.definition")}
+          name="definition"
+          required
+          defaultValue={definition.definition}
+        />
+        <TextInput
+          id="indicator-dimension"
+          labelText={t("fields.dimension")}
+          name="dimension"
+          required
+          defaultValue={definition.dimension}
+        />
+        <Select
+          id="indicator-measurement-type"
+          labelText={t("fields.measurementType")}
+          name="measurement_type"
+          defaultValue={definition.measurement_type}
+          required
+        >
+          {MEASUREMENT_TYPES.map((value) => (
+            <SelectItem key={value} value={value} text={t(`measurement.${value}`)} />
+          ))}
+        </Select>
+        <TextInput
+          id="indicator-unit"
+          labelText={t("fields.unit")}
+          name="unit"
+          required
+          defaultValue={definition.unit}
+        />
+        <Select
+          id="indicator-frequency"
+          labelText={t("fields.frequency")}
+          name="frequency"
+          defaultValue={definition.frequency}
+          required
+        >
+          {FREQUENCIES.map((value) => (
+            <SelectItem key={value} value={value} text={t(`frequency.${value}`)} />
+          ))}
+        </Select>
+        <TextArea
+          id="indicator-source"
+          labelText={t("fields.source")}
+          name="source"
+          required
+          defaultValue={definition.source}
+        />
+        <TextArea
+          id="indicator-population"
+          labelText={t("fields.population")}
+          name="population"
+          defaultValue={definition.population}
+        />
+        <TextArea
+          id="indicator-numerator-definition"
+          labelText={t("fields.numerator")}
+          name="numerator_definition"
+          defaultValue={definition.numerator_definition}
+        />
+        <TextArea
+          id="indicator-denominator-definition"
+          labelText={t("fields.denominator")}
+          name="denominator_definition"
+          defaultValue={definition.denominator_definition}
+        />
+        <TextInput
+          id="indicator-target"
+          labelText={t("fields.target")}
+          name="target"
+          type="number"
+          step="0.0001"
+          defaultValue={definition.target ?? ""}
+        />
+        <TextInput
+          id="indicator-effective-from"
+          labelText={t("fields.effectiveFrom")}
+          name="effective_from"
+          type="date"
+          required
+          defaultValue={definition.effective_from.slice(0, 10)}
+        />
+        <TextInput
+          id="indicator-effective-until"
+          labelText={t("fields.effectiveUntil")}
+          name="effective_until"
+          type="date"
+          defaultValue={definition.effective_until?.slice(0, 10) ?? ""}
+        />
         {error && (
           <p className="error" role="alert">
             {error}
           </p>
         )}
         <div className="form-actions">
-          <button type="submit" disabled={busy}>
+          <Button type="submit" disabled={busy}>
             {t("actions.save")}
-          </button>
-          <button type="button" onClick={onCancel} disabled={busy}>
+          </Button>
+          <Button kind="secondary" type="button" onClick={onCancel} disabled={busy}>
             {t("actions.cancel")}
-          </button>
+          </Button>
         </div>
       </form>
     </section>

@@ -1,3 +1,4 @@
+import { Button, Checkbox, Select, SelectItem, Tag, TextArea, TextInput } from "@carbon/react";
 import { useCallback, useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -57,8 +58,11 @@ function RequirementStatusSelect({ row, onDone }: { row: Row; onDone: () => void
 
   return (
     <>
-      <select
-        aria-label={t("requirements.statusFor", { code: display(row.code) })}
+      <Select
+        id={`requirement-status-${display(row.id)}`}
+        labelText={t("requirements.statusFor", { code: display(row.code) })}
+        hideLabel
+        size="sm"
         value={askReason ? "not_applicable" : display(row.status)}
         onChange={(event) => {
           if (event.target.value === "not_applicable") setAskReason(true);
@@ -66,11 +70,9 @@ function RequirementStatusSelect({ row, onDone }: { row: Row; onDone: () => void
         }}
       >
         {REQUIREMENT_STATUSES.map((s) => (
-          <option key={s} value={s}>
-            {t(`requirementStatus.${s}`)}
-          </option>
+          <SelectItem key={s} value={s} text={t(`requirementStatus.${s}`)} />
         ))}
-      </select>
+      </Select>
       {askReason && (
         <form
           className="inline-form compact"
@@ -80,16 +82,19 @@ function RequirementStatusSelect({ row, onDone }: { row: Row; onDone: () => void
             void save({ status: "not_applicable", not_applicable_reason: reason });
           }}
         >
-          <input
+          <TextInput
+            id={`requirement-na-reason-${display(row.id)}`}
             name="reason"
             required
-            aria-label={t("requirements.naReason")}
+            labelText={t("requirements.naReason")}
+            hideLabel
+            size="sm"
             placeholder={t("requirements.naReason")}
           />
-          <button type="submit">{t("actions.save")}</button>
-          <button type="button" onClick={() => setAskReason(false)}>
+          <Button type="submit">{t("actions.save")}</Button>
+          <Button kind="secondary" type="button" onClick={() => setAskReason(false)}>
             {t("actions.cancel")}
-          </button>
+          </Button>
         </form>
       )}
       {error && (
@@ -279,9 +284,9 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
     <section className="card detail" aria-labelledby="process-title">
       <div className="card-header">
         <h2 id="process-title">{process.name}</h2>
-        <button type="button" onClick={onClose}>
+        <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("actions.close")}
-        </button>
+        </Button>
       </div>
       <dl className="facts">
         <dt>{t("columns.kind")}</dt>
@@ -292,7 +297,9 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         <dd>{process.unit_label}</dd>
         <dt>{t("columns.status")}</dt>
         <dd>
-          <span className="badge">{t(`status.${process.status}`)}</span>
+          <Tag size="sm" type="gray">
+            {t(`status.${process.status}`)}
+          </Tag>
         </dd>
         <dt>{t("columns.referenceDate")}</dt>
         <dd>{process.reference_date ? format.day(process.reference_date) : "—"}</dd>
@@ -343,46 +350,38 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         >
           <h3>{t("schedule.title")}</h3>
           <p className="muted">{t("schedule.help")}</p>
-          <div className="field">
-            <label htmlFor="edit-planned-start">{t("wizard.plannedStart")}</label>
-            <input
-              id="edit-planned-start"
-              name="planned_start"
-              type="date"
-              defaultValue={process.planned_start ?? ""}
-            />
-          </div>
-          <div className="field">
-            <label htmlFor="edit-planned-end">{t("wizard.plannedEnd")}</label>
-            <input
-              id="edit-planned-end"
-              name="planned_end"
-              type="date"
-              min={process.planned_start ?? undefined}
-              defaultValue={process.planned_end ?? ""}
-            />
-          </div>
-          <div className="field">
-            <label htmlFor="edit-observation-start">{t("wizard.observationStart")}</label>
-            <input
-              id="edit-observation-start"
-              name="observation_start"
-              type="date"
-              defaultValue={process.observation_start ?? ""}
-            />
-          </div>
-          <div className="field">
-            <label htmlFor="edit-observation-end">{t("wizard.observationEnd")}</label>
-            <input
-              id="edit-observation-end"
-              name="observation_end"
-              type="date"
-              min={process.observation_start ?? undefined}
-              defaultValue={process.observation_end ?? ""}
-            />
-          </div>
+          <TextInput
+            id="edit-planned-start"
+            labelText={t("wizard.plannedStart")}
+            name="planned_start"
+            type="date"
+            defaultValue={process.planned_start ?? ""}
+          />
+          <TextInput
+            id="edit-planned-end"
+            labelText={t("wizard.plannedEnd")}
+            name="planned_end"
+            type="date"
+            min={process.planned_start ?? undefined}
+            defaultValue={process.planned_end ?? ""}
+          />
+          <TextInput
+            id="edit-observation-start"
+            labelText={t("wizard.observationStart")}
+            name="observation_start"
+            type="date"
+            defaultValue={process.observation_start ?? ""}
+          />
+          <TextInput
+            id="edit-observation-end"
+            labelText={t("wizard.observationEnd")}
+            name="observation_end"
+            type="date"
+            min={process.observation_start ?? undefined}
+            defaultValue={process.observation_end ?? ""}
+          />
           <div className="form-actions">
-            <button type="submit">{t("actions.save")}</button>
+            <Button type="submit">{t("actions.save")}</Button>
           </div>
         </form>
       )}
@@ -409,20 +408,21 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         >
           <h3>{t("version.title")}</h3>
           <p className="muted">{t("version.help")}</p>
-          <div className="field">
-            <label htmlFor="pin-version">{t("version.manual")}</label>
-            <input id="pin-version" name="version" type="number" min={1} />
-          </div>
-          <div className="field">
-            <label htmlFor="pin-reason">{t("version.reason")}</label>
-            <textarea id="pin-reason" name="reason" />
-          </div>
-          <div className="field">
-            <label htmlFor="pin-unvalidated">{t("version.includeUnvalidated")}</label>
-            <input id="pin-unvalidated" name="include_unvalidated" type="checkbox" />
-          </div>
+          <TextInput
+            id="pin-version"
+            labelText={t("version.manual")}
+            name="version"
+            type="number"
+            min={1}
+          />
+          <TextArea id="pin-reason" labelText={t("version.reason")} name="reason" />
+          <Checkbox
+            id="pin-unvalidated"
+            labelText={t("version.includeUnvalidated")}
+            name="include_unvalidated"
+          />
           <div className="form-actions">
-            <button type="submit">{t("version.pin")}</button>
+            <Button type="submit">{t("version.pin")}</Button>
           </div>
         </form>
       )}
@@ -459,30 +459,36 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
               {(to === "cancelled" ||
                 (BACKWARD_OR_CANCEL.has(to) && to !== "evidence_collection") ||
                 to === "consolidation") && (
-                <input
+                <TextInput
+                  id={`transition-${to}-notes`}
                   name="notes"
-                  aria-label={t("transitions.notes")}
+                  labelText={t("transitions.notes")}
+                  hideLabel
                   placeholder={t("transitions.notes")}
                 />
               )}
               {to === "submitted" && (
                 <>
-                  <input
+                  <TextInput
+                    id={`transition-${to}-submitted-on`}
                     name="submitted_on"
                     type="date"
                     required
-                    aria-label={t("transitions.submittedOn")}
+                    labelText={t("transitions.submittedOn")}
+                    hideLabel
                   />
-                  <input
+                  <TextInput
+                    id={`transition-${to}-external-reference`}
                     name="external_reference"
-                    aria-label={t("transitions.externalReference")}
+                    labelText={t("transitions.externalReference")}
+                    hideLabel
                     placeholder={t("transitions.externalReference")}
                   />
                 </>
               )}
-              <button type="submit" disabled={blockers.length > 0}>
+              <Button type="submit" disabled={blockers.length > 0}>
                 {t("transitions.to", { status: t(`status.${to}`) })}
-              </button>
+              </Button>
               {blockers.length > 0 && (
                 <ul className="blockers">
                   {blockers.map((b) => (
@@ -497,9 +503,14 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
       )}
 
       {canChange && process.framework_version && !locked && (
-        <button type="button" onClick={() => void run("map-requirements")}>
+        <Button
+          kind="tertiary"
+          size="sm"
+          type="button"
+          onClick={() => void run("map-requirements")}
+        >
           {t("requirements.map")}
-        </button>
+        </Button>
       )}
 
       <ResourceList
@@ -557,36 +568,38 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         {canChange && !locked && availablePreviousProcesses.length > 0 && (
           <form className="inline-form" onSubmit={(event) => void linkPreviousProcesses(event)}>
             <h4>{t("history.linkPreviousProcesses")}</h4>
-            <div className="field">
-              <label htmlFor="detail-previous-relation">{t("wizard.relationType")}</label>
-              <select id="detail-previous-relation" name="previous_process_relation">
-                {(["continuity", "renewal", "reference"] as const).map((value) => (
-                  <option key={value} value={value}>
-                    {t(`wizard.relation.${value}`)}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <Select
+              id="detail-previous-relation"
+              labelText={t("wizard.relationType")}
+              name="previous_process_relation"
+            >
+              {(["continuity", "renewal", "reference"] as const).map((value) => (
+                <SelectItem key={value} value={value} text={t(`wizard.relation.${value}`)} />
+              ))}
+            </Select>
             {availablePreviousProcesses.map((candidate) => (
-              <label className="check-option" key={candidate.id}>
-                <input
-                  type="checkbox"
-                  checked={selectedPreviousIds.includes(candidate.id)}
-                  onChange={(event) => {
-                    setSelectedPreviousIds((current) =>
-                      event.target.checked
-                        ? [...current, candidate.id]
-                        : current.filter((value) => value !== candidate.id),
-                    );
-                  }}
-                />
-                {candidate.name} — {t(`status.${candidate.status}`)}
-              </label>
+              <Checkbox
+                key={candidate.id}
+                id={`link-previous-${candidate.id}`}
+                labelText={
+                  <>
+                    {candidate.name} — {t(`status.${candidate.status}`)}
+                  </>
+                }
+                checked={selectedPreviousIds.includes(candidate.id)}
+                onChange={(event) => {
+                  setSelectedPreviousIds((current) =>
+                    event.target.checked
+                      ? [...current, candidate.id]
+                      : current.filter((value) => value !== candidate.id),
+                  );
+                }}
+              />
             ))}
             <div className="form-actions">
-              <button type="submit" disabled={selectedPreviousIds.length === 0}>
+              <Button type="submit" disabled={selectedPreviousIds.length === 0}>
                 {t("history.link")}
-              </button>
+              </Button>
             </div>
           </form>
         )}
@@ -683,39 +696,39 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
           <fieldset>
             <legend>{t("plan.findings")}</legend>
             {planEligibleFindings.map((finding) => (
-              <label className="check-option" key={finding.id}>
-                <input
-                  type="checkbox"
-                  checked={selectedFindingIds.includes(finding.id)}
-                  onChange={(event) => {
-                    setSelectedFindingIds((current) =>
-                      event.target.checked
-                        ? [...current, finding.id]
-                        : current.filter((value) => value !== finding.id),
-                    );
-                  }}
-                />
-                {finding.requirement_code && `${finding.requirement_code} — `}
-                {finding.description}
-              </label>
+              <Checkbox
+                key={finding.id}
+                id={`plan-finding-${finding.id}`}
+                labelText={
+                  <>
+                    {finding.requirement_code && `${finding.requirement_code} — `}
+                    {finding.description}
+                  </>
+                }
+                checked={selectedFindingIds.includes(finding.id)}
+                onChange={(event) => {
+                  setSelectedFindingIds((current) =>
+                    event.target.checked
+                      ? [...current, finding.id]
+                      : current.filter((value) => value !== finding.id),
+                  );
+                }}
+              />
             ))}
           </fieldset>
-          <div className="field">
-            <label htmlFor="plan-title">{t("plan.name")}</label>
-            <input id="plan-title" name="title" required />
-          </div>
-          <div className="field">
-            <label htmlFor="plan-start">{t("plan.start")}</label>
-            <input id="plan-start" name="start_date" type="date" required />
-          </div>
-          <div className="field">
-            <label htmlFor="plan-end">{t("plan.end")}</label>
-            <input id="plan-end" name="end_date" type="date" required />
-          </div>
+          <TextInput id="plan-title" labelText={t("plan.name")} name="title" required />
+          <TextInput
+            id="plan-start"
+            labelText={t("plan.start")}
+            name="start_date"
+            type="date"
+            required
+          />
+          <TextInput id="plan-end" labelText={t("plan.end")} name="end_date" type="date" required />
           <div className="form-actions">
-            <button type="submit" disabled={selectedFindingIds.length === 0}>
+            <Button type="submit" disabled={selectedFindingIds.length === 0}>
               {t("plan.create")}
-            </button>
+            </Button>
           </div>
         </form>
       )}
@@ -744,42 +757,41 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
             }}
           >
             <h3>{t("decision.title")}</h3>
-            <div className="field">
-              <label htmlFor="d-outcome">{t("decision.outcome")}</label>
-              <select id="d-outcome" name="outcome" required>
-                {DECISION_OUTCOMES.map((o) => (
-                  <option key={o} value={o}>
-                    {t(`outcome.${o}`)}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="d-number">{t("decision.number")}</label>
-              <input id="d-number" name="resolution_number" />
-            </div>
-            <div className="field">
-              <label htmlFor="d-date">{t("decision.date")}</label>
-              <input id="d-date" name="resolution_date" type="date" required />
-            </div>
-            <div className="field">
-              <label htmlFor="d-years">{t("decision.years")}</label>
-              <input id="d-years" name="valid_years" type="number" min={0} max={20} />
-            </div>
-            <div className="field">
-              <label htmlFor="d-until">{t("decision.until")}</label>
-              <input id="d-until" name="valid_until" type="date" />
-            </div>
-            <div className="field">
-              <label htmlFor="d-recs">{t("decision.recommendations")}</label>
-              <textarea id="d-recs" name="recommendations" />
-            </div>
-            <div className="field">
-              <label htmlFor="d-notes">{t("decision.notes")}</label>
-              <textarea id="d-notes" name="notes" />
-            </div>
+            <Select id="d-outcome" labelText={t("decision.outcome")} name="outcome" required>
+              {DECISION_OUTCOMES.map((o) => (
+                <SelectItem key={o} value={o} text={t(`outcome.${o}`)} />
+              ))}
+            </Select>
+            <TextInput id="d-number" labelText={t("decision.number")} name="resolution_number" />
+            <TextInput
+              id="d-date"
+              labelText={t("decision.date")}
+              name="resolution_date"
+              type="date"
+              required
+            />
+            <TextInput
+              id="d-years"
+              labelText={t("decision.years")}
+              name="valid_years"
+              type="number"
+              min={0}
+              max={20}
+            />
+            <TextInput
+              id="d-until"
+              labelText={t("decision.until")}
+              name="valid_until"
+              type="date"
+            />
+            <TextArea
+              id="d-recs"
+              labelText={t("decision.recommendations")}
+              name="recommendations"
+            />
+            <TextArea id="d-notes" labelText={t("decision.notes")} name="notes" />
             <div className="form-actions">
-              <button type="submit">{t("decision.save")}</button>
+              <Button type="submit">{t("decision.save")}</Button>
             </div>
           </form>
         )}

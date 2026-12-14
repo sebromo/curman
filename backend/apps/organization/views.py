@@ -109,7 +109,7 @@ class OrganizationalUnitViewSet(ScopedViewSet):
         return Response(self.get_serializer(done).data)
 
     @extend_schema(request=None, responses=UnitTreeNodeSerializer(many=True))
-    @action(detail=False, methods=["get"])
+    @action(detail=False, methods=["get"], pagination_class=None)
     def tree(self, request: Request) -> Response:
         units: Any = self.get_queryset()
         q = scope_q(request.user, "organization.view_organizationalunit", "path")

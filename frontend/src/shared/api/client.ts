@@ -15,7 +15,7 @@ export class ApiError extends Error {
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
-function readCookie(name: string): string | undefined {
+export function readCookie(name: string): string | undefined {
   const prefix = `${name}=`;
   return document.cookie
     .split("; ")
@@ -48,6 +48,15 @@ function extractFields(body: unknown): Record<string, string> {
     else if (typeof value === "string") fields[key] = value;
   }
   return fields;
+}
+
+/** The `ApiError` for a failed response with the given (parsed) body. */
+export function apiErrorFrom(status: number, body: unknown): ApiError {
+  return new ApiError(
+    status,
+    extractMessage(body) ?? i18n.t("errors.generic"),
+    extractFields(body),
+  );
 }
 
 export interface RequestOptions {
@@ -87,12 +96,6 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
 
   if (response.status === 204) return undefined as T;
   const body: unknown = await response.json().catch(() => undefined);
-  if (!response.ok) {
-    throw new ApiError(
-      response.status,
-      extractMessage(body) ?? i18n.t("errors.generic"),
-      extractFields(body),
-    );
-  }
+  if (!response.ok) throw apiErrorFrom(response.status, body);
   return body as T;
 }

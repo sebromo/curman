@@ -14,6 +14,7 @@ from apps.access_control.services import require
 from apps.audit import services as audit
 from apps.identity.models import User
 
+from . import imports
 from .models import (
     ColumnType,
     DefinitionStatus,
@@ -270,3 +271,77 @@ def review(*, snapshot_id: int, approve: bool, actor: User, notes: str = "") -> 
         context=notes[:200],
     )
     return snapshot
+
+
+PREVIEW_ROWS = 20
+PREVIEW_PROBLEMS = 100
+
+
+def _import_target(snapshot_id: int, actor: User, *, lock: bool) -> MasterTableSnapshot:
+    snapshots = MasterTableSnapshot.objects.select_related("unit", "definition")
+    snapshot = (snapshots.select_for_update() if lock else snapshots).get(pk=snapshot_id)
+    require(actor, PERM_FILL, snapshot.unit)
+    if snapshot.status != SnapshotStatus.DRAFT:
+        raise ValidationError(_("Only draft tables can change."))
+    return snapshot
+
+
+def preview_import(
+    *,
+    snapshot_id: int,
+    filename: str,
+    content: bytes,
+    actor: User,
+    mapping: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Read a file and show how it would fill the table, without writing anything."""
+    snapshot = _import_target(snapshot_id, actor, lock=False)
+    columns = list(snapshot.definition.columns.all())
+    source = imports.read_file(filename, content)
+    chosen = imports.clean_mapping(columns, source.headers, mapping)
+    cleaned, problems = check_rows(columns, imports.map_rows(source, chosen))
+    used = {h for h in chosen.values() if h}
+    return {
+        "format": source.format,
+        "headers": source.headers,
+        "mapping": chosen,
+        "unmapped_headers": [h for h in source.headers if h not in used],
+        "total_rows": len(cleaned),
+        "sample": cleaned[:PREVIEW_ROWS],
+        "problem_count": len(problems),
+        "problems": problems[:PREVIEW_PROBLEMS],
+    }
+
+
+@transaction.atomic
+def apply_import(
+    *,
+    snapshot_id: int,
+    filename: str,
+    content: bytes,
+    actor: User,
+    mapping: dict[str, Any] | None = None,
+    mode: str = "replace",
+) -> dict[str, Any]:
+    """Fill the table from a file: `replace` its rows or `append` to them. As with typed rows,
+    rows with problems are kept as entered so they can be fixed before submission."""
+    snapshot = _import_target(snapshot_id, actor, lock=True)
+    columns = list(snapshot.definition.columns.all())
+    source = imports.read_file(filename, content)
+    chosen = imports.clean_mapping(columns, source.headers, mapping)
+    if not any(chosen.values()):
+        raise ValidationError({"mapping": _("Map at least one column of the file.")})
+    incoming = imports.map_rows(source, chosen)
+    existing = [dict(r.values) for r in snapshot.rows.all()] if mode == "append" else []
+    if len(existing) + len(incoming) > imports.MAX_IMPORT_ROWS:
+        raise ValidationError(
+            _("The table would have more than %(max)s rows.") % {"max": imports.MAX_IMPORT_ROWS}
+        )
+    replace_rows(snapshot_id=snapshot.pk, rows=existing + incoming, actor=actor)
+    audit.record(
+        actor=actor,
+        action="master_tables.import",
+        entity=snapshot,
+        changes={"format": source.format, "mode": mode, "rows": len(incoming)},
+    )
+    return quality(MasterTableSnapshot.objects.get(pk=snapshot.pk))

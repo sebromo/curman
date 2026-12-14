@@ -188,7 +188,7 @@ class EvidenceItemViewSet(ScopedViewSet):
         return Response(EvidenceVersionSerializer(version).data, status=201)
 
     @extend_schema(responses=UsageSerializer(many=True))
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get"], pagination_class=None)
     def usages(self, request: Request, pk: str | None = None) -> Response:
         return Response(services.usages(self.get_object()))
 
@@ -226,7 +226,7 @@ class EvidenceVersionViewSet(ScopedReadOnlyViewSet):
         return Response(self.get_serializer(done).data)
 
     @extend_schema(responses=EvidenceReviewSerializer(many=True))
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get"], pagination_class=None)
     def reviews(self, request: Request, pk: str | None = None) -> Response:
         version = self.get_object()
         return Response(
@@ -407,9 +407,9 @@ class EvidenceRequestViewSet(ScopedViewSet):
     def get_queryset(self) -> Any:
         mine = request_services.addressed_to(self.actor)
         if self.request.query_params.get("mine") == "true":
-            return self.apply_filters(mine.select_related(*self._related()))
+            return mine.select_related(*self._related())
         scoped = super().get_queryset()
-        return (scoped | self.apply_filters(mine)).distinct()
+        return (scoped | mine).distinct()
 
     @staticmethod
     def _related() -> tuple[str, ...]:
@@ -480,7 +480,7 @@ class EvidenceRequestViewSet(ScopedViewSet):
         return Response(self.get_serializer(done).data)
 
     @extend_schema(responses=EvidenceRequestEventSerializer(many=True))
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get"], pagination_class=None)
     def events(self, request: Request, pk: str | None = None) -> Response:
         item = self.get_object()
         rows = item.events.select_related("actor", "version")
