@@ -161,7 +161,8 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         "Cuadros maestros",
         "Master tables",
         "Formatos configurables y versionados de información institucional por periodo",
-        requires=("organization", "quality_processes"),
+        # Feeds write indicator observations through indicators.services.
+        requires=("organization", "quality_processes", "indicators"),
         view_permission="master_tables.view_mastertabledefinition",
     ),
 )

@@ -55,7 +55,14 @@ from django.utils.translation import gettext as _
 from apps.access_control.services import scope_q
 from apps.identity.models import User
 
-from .models import ColumnType, MasterTableDefinition, MasterTableRow, SnapshotStatus, TableView
+from .models import (
+    ColumnType,
+    MasterTableDefinition,
+    MasterTableRow,
+    MasterTableSnapshot,
+    SnapshotStatus,
+    TableView,
+)
 
 PERM_VIEW_TABLES = "master_tables.view_mastertablesnapshot"
 MAX_LIMIT = 5000
@@ -293,6 +300,19 @@ def _out(value: Any) -> Any:
     if isinstance(value, date):
         return value.isoformat()
     return value
+
+
+def units_outside_scope(view: TableView, actor: User) -> list[str]:
+    """Units whose tables the view reads but `actor` cannot see. A result run for `actor` leaves
+    their rows out, so it is not the whole figure."""
+    query = _Query(view.definition, view.spec)
+    scope = scope_q(actor, PERM_VIEW_TABLES, "unit__path")
+    if scope is None:
+        return []
+    hidden = MasterTableSnapshot.objects.filter(
+        definition=view.definition, status__in=query.statuses()
+    ).exclude(scope)
+    return sorted(set(hidden.values_list("unit__name", flat=True)))
 
 
 def run(view: TableView, actor: User, *, spec: dict[str, Any] | None = None) -> dict[str, Any]:

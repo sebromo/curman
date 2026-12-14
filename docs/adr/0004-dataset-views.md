@@ -38,6 +38,9 @@ calculation). There was no shared step between "rows" and "charts".
   calls `indicators.services.record_or_revise` for each row: a new period and unit gets an
   observation, a changed value gets a revision, an equal value is left alone. The push is all or
   nothing, and the indicators module checks the person's permission to record observations.
+  A push is refused when the view reads tables of units the person pushing cannot see (their
+  result would be a partial figure), when two result rows share a period and unit (one would
+  silently revise the other), and while the indicators module is disabled.
   `master_tables` depends on `indicators`, never the reverse, so there is no cycle; the
   indicator's own CSV import stays as a second path.
 - A `DatasetReport` (report or dashboard) belongs to a responsible unit and holds ordered
