@@ -3,6 +3,7 @@ from typing import Any
 from django.conf import settings
 from django.contrib.auth import login, update_session_auth_hash
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db.models import Prefetch
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_protect
@@ -37,6 +38,7 @@ from .account_serializers import (
     TokenSerializer,
 )
 from .drf import ScopedReadOnlyViewSet, convert_errors
+from .models import RoleAssignment
 
 
 def _current(request: Request) -> User:
@@ -200,7 +202,25 @@ class AccountViewSet(ScopedReadOnlyViewSet):
     }
 
     def get_queryset(self) -> Any:
-        qs = super().get_queryset()
+        # Everything the serializer shows per account, in a fixed number of queries per page.
+        qs = (
+            super()
+            .get_queryset()
+            .select_related("person")
+            .prefetch_related(
+                "external_identities",
+                Prefetch(
+                    "role_assignments",
+                    queryset=RoleAssignment.objects.active().select_related("role", "scope_unit"),
+                    to_attr="active_assignments",
+                ),
+                Prefetch(
+                    "activations",
+                    queryset=accounts.activation_links().order_by("-created_at"),
+                    to_attr="activation_links",
+                ),
+            )
+        )
         if self.action == "list" and self.request.query_params.get("without_person") == "true":
             qs = qs.exclude(pk__in=org_selectors.linked_user_ids())
         return qs

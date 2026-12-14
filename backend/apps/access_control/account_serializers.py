@@ -1,10 +1,10 @@
 from typing import Any
 
+from django.core.exceptions import ObjectDoesNotExist
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.identity.models import AccountStatus, ExternalIdentity, User
-from apps.organization import selectors as org_selectors
 from apps.organization.models import Person
 
 from . import accounts
@@ -156,7 +156,11 @@ class AccountSerializer(serializers.ModelSerializer[User]):
 
     @extend_schema_field(AccountPersonSerializer(allow_null=True))
     def get_person(self, obj: User) -> dict[str, Any] | None:
-        person = org_selectors.person_for_user(obj)
+        # `Person.user` is one-to-one; the account list selects it with the account.
+        try:
+            person = obj.person
+        except ObjectDoesNotExist:
+            person = None
         return AccountPersonSerializer(person).data if person else None
 
     @extend_schema_field(ExternalIdentitySerializer(many=True))
@@ -165,14 +169,21 @@ class AccountSerializer(serializers.ModelSerializer[User]):
 
     @extend_schema_field(AccountRoleSerializer(many=True))
     def get_roles(self, obj: User) -> list[dict[str, Any]]:
-        assignments = (
-            RoleAssignment.objects.active().filter(user=obj).select_related("role", "scope_unit")
-        )
+        assignments = getattr(obj, "active_assignments", None)
+        if assignments is None:
+            assignments = (
+                RoleAssignment.objects.active()
+                .filter(user=obj)
+                .select_related("role", "scope_unit")
+            )
         return [AccountRoleSerializer(a).data for a in assignments]
 
     @extend_schema_field(ActivationSummarySerializer(allow_null=True))
     def get_activation(self, obj: User) -> dict[str, Any] | None:
-        activation = accounts.latest_activation(obj)
+        links = getattr(obj, "activation_links", None)
+        activation = (
+            (links[0] if links else None) if links is not None else accounts.latest_activation(obj)
+        )
         return ActivationSummarySerializer(activation).data if activation else None
 
     def get_has_usable_password(self, obj: User) -> bool:
