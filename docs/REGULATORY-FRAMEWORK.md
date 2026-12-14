@@ -230,5 +230,5 @@ MEN applicability and pre-filing transition rules; Ley 30 de 1992, Ley 1188 de 2
 - Aspects, weights and scoring configuration for the loaded models (scoring is configured in the
   evaluation engine per institution).
 - Editing forms in the SPA exist for instruments only; other content is edited through the API,
-  datasets or the Django admin.
+  or datasets (the Django admin is available in development only).
 - Impact analysis between versions and formal approval records beyond the verification history.

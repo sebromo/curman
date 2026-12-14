@@ -61,7 +61,9 @@ in [AUTHORIZATION.md](AUTHORIZATION.md); deployment hardening in [DEPLOYMENT.md]
   the lifetime; a session authenticated outside the API login (Django admin) starts its clock on
   its first request. Changing one's password keeps the current session and invalidates the others
   (`update_session_auth_hash`).
-- **Login protection:** request throttling (`login` 10/min per client) plus a per-username lockout:
+- **Login protection:** request throttling (`login` 10/min per client, the client being the address
+  the nearest trusted proxy appended to `X-Forwarded-For`, see `CURMAN_NUM_PROXIES`) plus a
+  per-username lockout:
   after `CURMAN_LOGIN_FAILURE_LIMIT` consecutive failures (default 5) logins for that username are
   refused (HTTP 429) for `CURMAN_LOGIN_LOCKOUT_SECONDS` (default 900), even with the right password.
   Counters live in the database cache table `curman_cache` so they are shared by all gunicorn
@@ -144,8 +146,8 @@ The Nginx container (`docker/nginx/`) sends `X-Content-Type-Options`, `X-Frame-O
 included in each `location` (an `add_header` inside a location would otherwise drop the
 server-level ones). The single-page application additionally gets a Content Security Policy
 (`docker/nginx/spa-csp.conf`): only same-origin scripts, styles, fonts, images (plus `data:`) and
-API calls; no inline scripts; no framing. The proxied Django admin is excluded from that CSP
-because it uses inline scripts. HSTS is set by Django in production (one year, subdomains
+API calls; no inline scripts; no framing. The Django admin is not routed or proxied in
+production; it exists only in development. HSTS is set by Django in production (one year, subdomains
 included). `manage.py check --deploy` passes without errors (a test enforces it); its remaining
 warning, `SECURE_HSTS_PRELOAD`, is left off on purpose: browser preload lists are hard to leave and
 the decision belongs to the institution that owns the domain.

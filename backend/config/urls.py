@@ -1,9 +1,9 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
     path("api/health/", include("common.urls")),
     path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/v1/auth/", include("apps.identity.urls")),
@@ -25,3 +25,8 @@ urlpatterns = [
     path("api/v1/master-tables/", include("apps.master_tables.urls")),
     path("api/v1/workspace/", include("apps.workspace.urls")),
 ]
+
+# The Django admin is a development tool only. Its login bypasses the API's lockout and
+# throttles, so production does not route it (superusers use manage.py instead).
+if settings.DEBUG:
+    urlpatterns.append(path("admin/", admin.site.urls))

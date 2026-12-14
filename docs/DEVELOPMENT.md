@@ -151,8 +151,13 @@ in front of it (forwarding `X-Forwarded-Proto: https`); production settings redi
 set secure cookies. For a local trial over plain HTTP only:
 `CURMAN_ALLOW_INSECURE_HTTP=true docker compose up -d --build`.
 
-The Django admin at `/admin/` is the temporary interface for managing regulatory data until the
-dedicated administration screens exist. Restrict network access to it according to local policy.
+The Django admin at `/admin/` exists only in development (`DEBUG`). Production neither routes it
+in Django nor proxies it in Nginx, because its login does not go through the API's lockout and
+throttles; superusers use `manage.py` for emergencies.
+
+Throttles identify clients by the address the nearest trusted proxy appended to
+`X-Forwarded-For`. `CURMAN_NUM_PROXIES` (default `1`, the bundled Nginx) counts the proxies that
+append to that header; add one for each institutional proxy or load balancer in front of Nginx.
 
 ## Scheduled jobs
 

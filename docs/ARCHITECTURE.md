@@ -34,7 +34,7 @@ they are implemented.
 
 ## Request flow
 
-Browser → Nginx (static SPA; proxies `/api`, `/admin`, `/static`) → gunicorn/Django → PostgreSQL.
+Browser → Nginx (static SPA; proxies `/api`, `/static`) → gunicorn/Django → PostgreSQL.
 The SPA and API share one origin, so authentication is Django's **session cookie with CSRF
 protection** (no JWT). The SPA reads the `csrftoken` cookie and sends `X-CSRFToken` on unsafe
 requests; login itself is CSRF-protected.

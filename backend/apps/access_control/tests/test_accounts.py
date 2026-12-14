@@ -326,3 +326,39 @@ def test_email_login_is_case_insensitive(admin: User) -> None:
     )
     client_for(admin).post(f"/api/v1/users/{pk}/activate/", {}, format="json")
     assert login(APIClient(), "  EVA@Example.org ", PASSWORD).status_code == 200
+
+
+def test_throttle_ignores_forged_forwarded_for() -> None:
+    """Behind the bundled Nginx (one proxy), only the address Nginx appended counts."""
+    from rest_framework.request import Request
+    from rest_framework.test import APIRequestFactory
+    from rest_framework.throttling import ScopedRateThrottle
+
+    factory = APIRequestFactory()
+
+    def ident(forwarded: str) -> str:
+        request = factory.post(
+            "/api/v1/auth/login/", HTTP_X_FORWARDED_FOR=forwarded, REMOTE_ADDR="172.18.0.5"
+        )
+        return ScopedRateThrottle().get_ident(Request(request))
+
+    assert ident("1.1.1.1, 203.0.113.7") == "203.0.113.7"
+    assert ident("2.2.2.2, 203.0.113.7") == "203.0.113.7"
+
+
+@override_settings(DEBUG=False)
+def test_admin_is_not_routed_in_production() -> None:
+    from importlib import reload
+
+    from django.urls import clear_url_caches
+
+    from config import urls
+
+    try:
+        reload(urls)
+        clear_url_caches()
+        assert APIClient().get("/admin/login/").status_code == 404
+    finally:
+        with override_settings(DEBUG=True):
+            reload(urls)
+            clear_url_caches()
