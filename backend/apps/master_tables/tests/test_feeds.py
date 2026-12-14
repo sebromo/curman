@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.utils import translation
 from rest_framework.test import APIClient
 
 from apps.identity.models import User
@@ -231,7 +232,7 @@ def test_push_refuses_two_rows_for_the_same_period_and_unit(
         spec={**BY_PERIOD_AND_UNIT, "group_by": ["period", "unit_code", "program"]},
     )
     feed = _feed(by_program, author)
-    with pytest.raises(ValidationError) as caught:
+    with translation.override("en"), pytest.raises(ValidationError) as caught:
         feeds.push(feed_id=feed.pk, actor=author)
     assert any("Group the view" in m for m in caught.value.messages)
     assert not IndicatorObservation.objects.exists()
@@ -249,5 +250,5 @@ def test_push_needs_the_indicators_module(
     published_definition(faculty, admin)
     feed = _feed(view, author)
     ModuleState.objects.update_or_create(code="indicators", defaults={"enabled": False})
-    with pytest.raises(ValidationError, match="indicators module"):
+    with translation.override("en"), pytest.raises(ValidationError, match="indicators module"):
         feeds.push(feed_id=feed.pk, actor=author)
