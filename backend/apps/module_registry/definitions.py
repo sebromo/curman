@@ -117,7 +117,7 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         "Indicadores",
         "Indicators",
         "Definición, seguimiento y trazabilidad de indicadores institucionales",
-        requires=("organization", "evidence"),
+        requires=("organization", "evidence", "notifications"),
         view_permission="indicators.view_indicatordefinition",
     ),
     ModuleDefinition(

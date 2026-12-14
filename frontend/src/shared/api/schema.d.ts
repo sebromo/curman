@@ -10120,9 +10120,9 @@ export interface components {
         PatchedRetentionRuleRequest: {
             kind?: components["schemas"]["QualityProcessKindEnum"];
             retention_years?: number;
-            /** @description Where the period comes from, e.g. the institution's retention schedule. */
+            /** @description De dónde sale el plazo, por ejemplo la tabla de retención documental de la institución. */
             basis?: string;
-            /** @description What happens when the period is reached, e.g. transfer to the archive. */
+            /** @description Qué ocurre al cumplirse el plazo, por ejemplo la transferencia al archivo histórico. */
             disposition?: string;
         };
         PatchedReviewRequest: {
@@ -11066,9 +11066,9 @@ export interface components {
             readonly id: number;
             kind: components["schemas"]["QualityProcessKindEnum"];
             retention_years: number;
-            /** @description Where the period comes from, e.g. the institution's retention schedule. */
+            /** @description De dónde sale el plazo, por ejemplo la tabla de retención documental de la institución. */
             basis: string;
-            /** @description What happens when the period is reached, e.g. transfer to the archive. */
+            /** @description Qué ocurre al cumplirse el plazo, por ejemplo la transferencia al archivo histórico. */
             disposition?: string;
             readonly updated_by_username: string;
             /** Format: date-time */
@@ -11077,9 +11077,9 @@ export interface components {
         RetentionRuleRequest: {
             kind: components["schemas"]["QualityProcessKindEnum"];
             retention_years: number;
-            /** @description Where the period comes from, e.g. the institution's retention schedule. */
+            /** @description De dónde sale el plazo, por ejemplo la tabla de retención documental de la institución. */
             basis: string;
-            /** @description What happens when the period is reached, e.g. transfer to the archive. */
+            /** @description Qué ocurre al cumplirse el plazo, por ejemplo la transferencia al archivo histórico. */
             disposition?: string;
         };
         Review: {

@@ -10,6 +10,17 @@
   records; evidence requests and meeting decisions that pointed at a survey keep their text but
   lose that target. Back up the database before applying it.
 
+### Indicator alerts, archiving and retention
+- **Threshold alerts**: a validated indicator value that reaches the warning or critical threshold
+  (read by the definition's direction) is tagged in the trend table and notifies the responsible
+  person and the unit's indicator managers (new notification kind *Indicator alert*).
+- **Archived processes are read-only** with everything under them, and have their own list.
+- **Retention periods** per kind of process, set by the institution (no defaults). CurMan shows
+  when they are reached and never deletes anything.
+- **Archive package**: a ZIP with the dossier, decisions, evidence files and a checksummed
+  manifest, for the institution's records-management system.
+- Migrations: `indicators.0004`, `notifications.0003`, `quality_processes.0005` (all additive).
+
 ### Issued reports and new format versions
 - **Issue a report**: a frozen, read-only copy with its numbers and the view and chart
   definitions behind them, a note, the issuer and the time. Print or export it to XLSX like a

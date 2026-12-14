@@ -151,7 +151,10 @@ Foreign keys are `PROTECT`; units, people and plans are deactivated, never delet
 
 ## Known limitations
 
-- Deletion is not exposed by the API; there is no archival UI yet.
+- Deletion is not exposed by the API. Archived quality processes are read-only, and their retention
+  periods are shown, never enforced by deletion: disposal belongs to the institution's
+  records-management system, which receives the archive package. Other records (evidence items,
+  meetings, datasets) have no retention periods of their own yet.
 - Scope model has institution and organizational-unit scopes only (no committee/process scopes).
 - Disabling a module does not yet check for "active processes"; it only blocks new operations and
   dependent modules. No export view for disabled modules.

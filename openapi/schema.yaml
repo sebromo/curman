@@ -25572,12 +25572,12 @@ components:
         basis:
           type: string
           minLength: 1
-          description: Where the period comes from, e.g. the institution's retention
-            schedule.
+          description: De dónde sale el plazo, por ejemplo la tabla de retención documental
+            de la institución.
         disposition:
           type: string
-          description: What happens when the period is reached, e.g. transfer to the
-            archive.
+          description: Qué ocurre al cumplirse el plazo, por ejemplo la transferencia
+            al archivo histórico.
     PatchedReviewRequest:
       type: object
       properties:
@@ -27872,12 +27872,12 @@ components:
           minimum: 1
         basis:
           type: string
-          description: Where the period comes from, e.g. the institution's retention
-            schedule.
+          description: De dónde sale el plazo, por ejemplo la tabla de retención documental
+            de la institución.
         disposition:
           type: string
-          description: What happens when the period is reached, e.g. transfer to the
-            archive.
+          description: Qué ocurre al cumplirse el plazo, por ejemplo la transferencia
+            al archivo histórico.
         updated_by_username:
           type: string
           readOnly: true
@@ -27904,12 +27904,12 @@ components:
         basis:
           type: string
           minLength: 1
-          description: Where the period comes from, e.g. the institution's retention
-            schedule.
+          description: De dónde sale el plazo, por ejemplo la tabla de retención documental
+            de la institución.
         disposition:
           type: string
-          description: What happens when the period is reached, e.g. transfer to the
-            archive.
+          description: Qué ocurre al cumplirse el plazo, por ejemplo la transferencia
+            al archivo histórico.
       required:
       - basis
       - kind

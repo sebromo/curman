@@ -1,3 +1,4 @@
+# ruff: noqa: F811  (pytest fixtures imported from test_processes are parameters here)
 """Archived processes: read-only record, retention periods and the archive package."""
 
 import datetime
