@@ -24,6 +24,7 @@ from .models import (
     MasterTableColumn,
     MasterTableDefinition,
     MasterTableSnapshot,
+    TableChart,
     TableView,
 )
 
@@ -520,3 +521,70 @@ class TableViewViewSet(ScopedViewSet):
         self.check_scope_for_data({"definition": definition})
         view = TableView(definition=definition, spec=body.validated_data["spec"])
         return Response(_domain(lambda: analysis.run(view, self.actor)))
+
+
+class TableChartSerializer(serializers.ModelSerializer[TableChart]):
+    view_name = serializers.CharField(source="view.name", read_only=True)
+    values = serializers.ListField(child=serializers.CharField(), min_length=1, max_length=10)
+
+    class Meta:
+        model = TableChart
+        fields = [
+            "id",
+            "view",
+            "view_name",
+            "title",
+            "kind",
+            "category",
+            "values",
+            "series",
+            "position",
+            "is_active",
+            "created_at",
+        ]
+        read_only_fields = ["created_at"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instance = self.instance
+
+        def current(name: str, default: Any = None) -> Any:
+            return attrs.get(name, getattr(instance, name, default))
+
+        view = current("view")
+        if instance is not None and view != instance.view:
+            raise serializers.ValidationError(
+                {"view": _("A chart cannot move to another view; create a new chart.")}
+            )
+        _domain(
+            lambda: analysis.check_chart(
+                view,
+                self.context["request"].user,
+                kind=current("kind", "bar"),
+                category=current("category", ""),
+                values=current("values", []),
+                series=current("series", ""),
+            )
+        )
+        return attrs
+
+
+class TableChartViewSet(ScopedViewSet):
+    """Charts of dataset views. Their data is the view's result for the reader."""
+
+    module_code = MODULE
+    queryset = TableChart.objects.select_related("view__definition")
+    serializer_class = TableChartSerializer
+    unit_field = "view__definition__responsible_unit"
+    filter_fields = ("view", "kind", "is_active")
+    search_fields = ("title", "view__name")
+    action_permissions = {"data": "master_tables.view_tablechart"}
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.validated_data["created_by"] = self.actor
+        super().perform_create(serializer)
+
+    @extend_schema(responses=ViewResultSerializer)
+    @action(detail=True, methods=["get"])
+    def data(self, request: Request, pk: str | None = None) -> Response:
+        chart = self.get_object()
+        return Response(_domain(lambda: analysis.run(chart.view, self.actor)))

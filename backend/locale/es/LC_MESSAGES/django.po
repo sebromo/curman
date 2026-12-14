@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:59+0000\n"
+"POT-Creation-Date: 2026-12-14 16:08+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1611,6 +1611,27 @@ msgstr "Ordene solo por una columna del resultado."
 msgid "limit must be between 1 and %(max)s."
 msgstr "limit debe estar entre 1 y %(max)s."
 
+#: apps/master_tables/analysis.py:410 apps/master_tables/analysis.py:419
+msgid "Choose a column of the view's result."
+msgstr "Elija una columna del resultado de la vista."
+
+#: apps/master_tables/analysis.py:412
+msgid "Choose at least one column to plot."
+msgstr "Elija al menos una columna para graficar."
+
+#: apps/master_tables/analysis.py:416
+#, python-format
+msgid "%(code)s is not a number column of the view."
+msgstr "%(code)s no es una columna numérica de la vista."
+
+#: apps/master_tables/analysis.py:421
+msgid "Pie and donut charts plot exactly one column."
+msgstr "Los gráficos de torta y de dona grafican exactamente una columna."
+
+#: apps/master_tables/analysis.py:423
+msgid "Split into series only when plotting one column."
+msgstr "Divida en series solo cuando grafique una columna."
+
 #: apps/master_tables/imports.py:43
 #, python-format
 msgid "The file has more than %(max)s rows."
@@ -1670,7 +1691,7 @@ msgid "Regulatory or institutional source of the format (pending validation)."
 msgstr ""
 "Fuente normativa o institucional del formato (pendiente de validación)."
 
-#: apps/master_tables/models.py:62 apps/master_tables/views.py:198
+#: apps/master_tables/models.py:62 apps/master_tables/views.py:199
 msgid "A published format cannot change; create a new version."
 msgstr "Un formato publicado no puede cambiar; cree una nueva versión."
 
@@ -1703,9 +1724,53 @@ msgid "Key columns identify a row; their combination is unique."
 msgstr "Las columnas clave identifican una fila; su combinación es única."
 
 #: apps/master_tables/models.py:167 apps/master_tables/services.py:186
-#: apps/master_tables/services.py:285 apps/master_tables/views.py:278
+#: apps/master_tables/services.py:285 apps/master_tables/views.py:279
 msgid "Only draft tables can change."
 msgstr "Solo los cuadros en borrador pueden cambiar."
+
+#: apps/master_tables/models.py:217
+msgid "Bars"
+msgstr "Barras"
+
+#: apps/master_tables/models.py:218
+msgid "Grouped bars"
+msgstr "Barras agrupadas"
+
+#: apps/master_tables/models.py:219
+msgid "Stacked bars"
+msgstr "Barras apiladas"
+
+#: apps/master_tables/models.py:220
+msgid "Line"
+msgstr "Línea"
+
+#: apps/master_tables/models.py:221
+msgid "Area"
+msgstr "Área"
+
+#: apps/master_tables/models.py:222
+msgid "Donut"
+msgstr "Dona"
+
+#: apps/master_tables/models.py:223
+msgid "Pie"
+msgstr "Torta"
+
+#: apps/master_tables/models.py:224
+msgid "Scatter"
+msgstr "Dispersión"
+
+#: apps/master_tables/models.py:236
+msgid "Output column on the category axis (or pie slices)."
+msgstr "Columna del resultado en el eje de categorías (o porciones de la torta)."
+
+#: apps/master_tables/models.py:239
+msgid "Numeric output columns to plot; each is a series."
+msgstr "Columnas numéricas del resultado que se grafican; cada una es una serie."
+
+#: apps/master_tables/models.py:244
+msgid "Optional output column whose values split the data into series."
+msgstr "Columna opcional del resultado cuyos valores dividen los datos en series."
 
 #: apps/master_tables/services.py:40
 msgid "Only draft formats can be published."
@@ -1800,21 +1865,25 @@ msgstr "Asocie al menos una columna del archivo."
 msgid "The table would have more than %(max)s rows."
 msgstr "La tabla tendría más de %(max)s filas."
 
-#: apps/master_tables/views.py:60
+#: apps/master_tables/views.py:61
 msgid "Expected a list of texts."
 msgstr "Se esperaba una lista de textos."
 
-#: apps/master_tables/views.py:155
+#: apps/master_tables/views.py:156
 msgid "Use an object of column codes to file headers."
 msgstr "Use un objeto que asocie códigos de columna con encabezados del archivo."
 
-#: apps/master_tables/views.py:276
+#: apps/master_tables/views.py:277
 msgid "Only the notes can be edited."
 msgstr "Solo se pueden editar las notas."
 
-#: apps/master_tables/views.py:402
+#: apps/master_tables/views.py:457
 msgid "A view cannot move to another format; create a new view."
 msgstr "Una vista no puede pasar a otro formato; cree una vista nueva."
+
+#: apps/master_tables/views.py:556
+msgid "A chart cannot move to another view; create a new chart."
+msgstr "Un gráfico no puede pasar a otra vista; cree un gráfico nuevo."
 
 #: apps/module_registry/services.py:28 apps/module_registry/services.py:45
 msgid "Unknown module."

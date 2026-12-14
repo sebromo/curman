@@ -2498,6 +2498,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/charts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        get: operations["v1_master_tables_charts_list"];
+        put?: never;
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        post: operations["v1_master_tables_charts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/charts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        get: operations["v1_master_tables_charts_retrieve"];
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        put: operations["v1_master_tables_charts_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        patch: operations["v1_master_tables_charts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/charts/{id}/data/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Charts of dataset views. Their data is the view's result for the reader. */
+        get: operations["v1_master_tables_charts_data_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/master-tables/columns/": {
         parameters: {
             query?: never;
@@ -9174,6 +9228,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["SurveyVersion"][];
         };
+        PaginatedTableChartList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["TableChart"][];
+        };
         PaginatedTableViewList: {
             /** @example 123 */
             count: number;
@@ -10001,6 +10070,18 @@ export interface components {
             min_group_size?: number;
             requirements?: number[];
             indicators?: number[];
+        };
+        PatchedTableChartRequest: {
+            view?: number;
+            title?: string;
+            kind?: components["schemas"]["TableChartKindEnum"];
+            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            category?: string;
+            values?: string[];
+            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            series?: string;
+            position?: number;
+            is_active?: boolean;
         };
         PatchedTableViewRequest: {
             definition?: number;
@@ -11232,6 +11313,46 @@ export interface components {
          * @enum {string}
          */
         SurveyVersionStatusEnum: "draft" | "published" | "closed";
+        TableChart: {
+            readonly id: number;
+            view: number;
+            readonly view_name: string;
+            title: string;
+            kind?: components["schemas"]["TableChartKindEnum"];
+            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            category: string;
+            values: string[];
+            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            series?: string;
+            position?: number;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `bar` - Barras
+         *     * `grouped_bar` - Barras agrupadas
+         *     * `stacked_bar` - Barras apiladas
+         *     * `line` - Línea
+         *     * `area` - Área
+         *     * `donut` - Dona
+         *     * `pie` - Torta
+         *     * `scatter` - Dispersión
+         * @enum {string}
+         */
+        TableChartKindEnum: "bar" | "grouped_bar" | "stacked_bar" | "line" | "area" | "donut" | "pie" | "scatter";
+        TableChartRequest: {
+            view: number;
+            title: string;
+            kind?: components["schemas"]["TableChartKindEnum"];
+            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            category: string;
+            values: string[];
+            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            series?: string;
+            position?: number;
+            is_active?: boolean;
+        };
         TableImportPreview: {
             format: components["schemas"]["FormatEnum"];
             headers: string[];
@@ -16973,6 +17094,149 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TraceRow"][];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTableChartList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableChartRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableChart"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table chart. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableChart"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table chart. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableChartRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableChart"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table chart. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTableChartRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableChart"];
+                };
+            };
+        };
+    };
+    v1_master_tables_charts_data_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table chart. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewResult"];
                 };
             };
         };

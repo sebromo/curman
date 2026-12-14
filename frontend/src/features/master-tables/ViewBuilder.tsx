@@ -16,6 +16,7 @@ import { ApiError, apiRequest } from "@/shared/api/client";
 import type { components } from "@/shared/api/schema";
 import { useApiData } from "@/shared/api/useApiData";
 
+import ChartsPanel from "./ChartsPanel";
 import ViewResults from "./ViewResults";
 import type { ViewResult } from "./ViewResults";
 
@@ -76,7 +77,16 @@ function valueText(value: unknown): string {
  * Builds a dataset view step by step (which tables, filters, calculated columns, grouping,
  * totals, sorting), runs it in the database to preview the result, and saves it.
  */
-export default function ViewBuilder({ view, onSaved }: { view: TableView; onSaved: () => void }) {
+export default function ViewBuilder({
+  view,
+  onSaved,
+  canChart = false,
+}: {
+  view: TableView;
+  onSaved: () => void;
+  /** Whether the reader may add charts (the backend checks it again). */
+  canChart?: boolean;
+}) {
   const { t } = useTranslation("masterTables");
   const definition = useApiData<Definition>(
     `/api/v1/master-tables/definitions/${String(view.definition)}/`,
@@ -87,6 +97,7 @@ export default function ViewBuilder({ view, onSaved }: { view: TableView; onSave
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [chartsKey, setChartsKey] = useState(0);
 
   if (definition.error) return <Notice kind="error">{definition.error}</Notice>;
   if (!definition.data) return <LoadingState />;
@@ -168,6 +179,7 @@ export default function ViewBuilder({ view, onSaved }: { view: TableView; onSave
         body: { spec },
       });
       setSaved(true);
+      setChartsKey((n) => n + 1);
       onSaved();
     });
 
@@ -482,6 +494,7 @@ export default function ViewBuilder({ view, onSaved }: { view: TableView; onSave
         </Button>
       </div>
       {result && <ViewResults result={result} label={view.name} />}
+      <ChartsPanel key={chartsKey} viewId={view.id} canEdit={canChart} />
     </Section>
   );
 }

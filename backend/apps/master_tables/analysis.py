@@ -399,3 +399,25 @@ def _respond(
         "rows": [{code: _out(row[alias]) for code, alias in aliases} for row in fetched[:limit]],
         "truncated": len(fetched) > limit,
     }
+
+
+def check_chart(
+    view: TableView, actor: User, *, kind: str, category: str, values: Any, series: str
+) -> None:
+    """A chart may only use its view's output columns; plotted values must be numbers."""
+    columns = {c["code"]: c["type"] for c in run(view, actor)["columns"]}
+    if category not in columns:
+        raise ValidationError({"category": _("Choose a column of the view's result.")})
+    if not isinstance(values, list) or not values or not all(isinstance(v, str) for v in values):
+        raise ValidationError({"values": _("Choose at least one column to plot.")})
+    for code in values:
+        if columns.get(code) != NUMBER:
+            raise ValidationError(
+                {"values": _("%(code)s is not a number column of the view.") % {"code": code}}
+            )
+    if series and series not in columns:
+        raise ValidationError({"series": _("Choose a column of the view's result.")})
+    if kind in ("pie", "donut") and (len(values) != 1 or series):
+        raise ValidationError({"values": _("Pie and donut charts plot exactly one column.")})
+    if series and len(values) != 1:
+        raise ValidationError({"series": _("Split into series only when plotting one column.")})

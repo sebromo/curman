@@ -36,6 +36,8 @@ const definition = {
   ],
 };
 
+const emptyResult = { columns: [], rows: [], truncated: false };
+
 function bodyOf(init: RequestInit): unknown {
   return typeof init.body === "string" ? JSON.parse(init.body) : null;
 }
@@ -47,6 +49,10 @@ describe("ViewBuilder", () => {
     const onSaved = vi.fn();
     mockApi({
       "GET /api/v1/master-tables/definitions/2/": () => ({ body: definition }),
+      "GET /api/v1/master-tables/views/4/results/": () => ({ body: emptyResult }),
+      "GET /api/v1/master-tables/charts/?view=4&is_active=true&limit=50": () => ({
+        body: { count: 0, results: [] },
+      }),
       "POST /api/v1/master-tables/views/preview/": (init) => {
         bodies.push(bodyOf(init));
         return {
@@ -98,6 +104,10 @@ describe("ViewBuilder", () => {
     await i18n.changeLanguage("es");
     mockApi({
       "GET /api/v1/master-tables/definitions/2/": () => ({ body: definition }),
+      "GET /api/v1/master-tables/views/4/results/": () => ({ body: emptyResult }),
+      "GET /api/v1/master-tables/charts/?view=4&is_active=true&limit=50": () => ({
+        body: { count: 0, results: [] },
+      }),
       "POST /api/v1/master-tables/views/preview/": () => ({
         status: 400,
         body: { spec: ["La suma y el promedio necesitan una columna numérica."] },
