@@ -10,6 +10,14 @@
   records; evidence requests and meeting decisions that pointed at a survey keep their text but
   lose that target. Back up the database before applying it.
 
+### Issued reports and new format versions
+- **Issue a report**: a frozen, read-only copy with its numbers and the view and chart
+  definitions behind them, a note, the issuer and the time. Print or export it to XLSX like a
+  live report. Issuing needs the new `issue_datasetreport` permission (quality coordinators
+  have it).
+- **Copy a view to the current version** of its format, with its charts and indicator feeds,
+  once a newer version is published.
+
 ### Security and reliability (code review, 2026-12-14)
 - Login and password-reset throttles key on the address the trusted proxy saw
   (`CURMAN_NUM_PROXIES`, default 1), so a forged `X-Forwarded-For` no longer resets them.

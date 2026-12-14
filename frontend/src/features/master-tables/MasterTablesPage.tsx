@@ -302,7 +302,17 @@ export default function MasterTablesPage() {
           { name: "name", label: t("fields.name"), type: "text", required: true },
           { name: "description", label: t("fields.purpose"), type: "textarea" },
         ]}
-        rowActions={[{ label: t("actions.open"), run: openWith("view") }]}
+        rowActions={[
+          { label: t("actions.open"), run: openWith("view") },
+          {
+            label: t("actions.copyToVersion"),
+            // A newer version of the format was published: its tables need their own view.
+            visible: (row) =>
+              row.definition_status === "retired" && can("master_tables.add_tableview"),
+            confirm: () => t("confirm.copyToVersion"),
+            run: (row) => post(`${BASE}views/${display(row.id)}/copy-to-version/`),
+          },
+        ]}
       />
       {viewId !== null && <SelectedView key={viewId} id={viewId} onChanged={bump} />}
       <ResourceList
@@ -329,6 +339,7 @@ export default function MasterTablesPage() {
           key={reportId}
           reportId={reportId}
           canEdit={can("master_tables.change_datasetreport")}
+          canIssue={can("master_tables.issue_datasetreport")}
         />
       )}
     </>

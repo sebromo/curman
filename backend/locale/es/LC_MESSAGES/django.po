@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 21:28+0000\n"
+"POT-Creation-Date: 2026-12-14 21:52+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1659,7 +1659,10 @@ msgstr "El módulo de indicadores está deshabilitado."
 msgid ""
 "The view also reads tables of units you cannot see (%(units)s), so your "
 "result would be partial. Someone who can read all of them must push it."
-msgstr "La vista también lee tablas de unidades que usted no puede ver (%(units)s), así que su resultado sería parcial. Debe enviarla alguien que pueda leerlas todas."
+msgstr ""
+"La vista también lee tablas de unidades que usted no puede ver (%(units)s), "
+"así que su resultado sería parcial. Debe enviarla alguien que pueda leerlas "
+"todas."
 
 #: apps/master_tables/feeds.py:137
 #, python-format
@@ -1680,7 +1683,8 @@ msgstr "Las filas %(first)s y %(row)s corresponden ambas a %(key)s."
 
 #: apps/master_tables/feeds.py:164
 msgid "Group the view by period and unit so each has one row."
-msgstr "Agrupe la vista por periodo y unidad para que cada uno tenga una sola fila."
+msgstr ""
+"Agrupe la vista por periodo y unidad para que cada uno tenga una sola fila."
 
 #: apps/master_tables/feeds.py:177
 #, python-format
@@ -1760,11 +1764,11 @@ msgstr ""
 "Si está activa, una segunda persona aprueba cada tabla. Si no, enviar una "
 "tabla completa la da por terminada."
 
-#: apps/master_tables/models.py:69 apps/master_tables/views.py:220
+#: apps/master_tables/models.py:69 apps/master_tables/views.py:221
 msgid "A published format cannot change; create a new version."
 msgstr "Un formato publicado no puede cambiar; cree una nueva versión."
 
-#: apps/master_tables/models.py:73 apps/master_tables/models.py:326
+#: apps/master_tables/models.py:73 apps/master_tables/models.py:330
 msgid "Text"
 msgstr "Texto"
 
@@ -1793,62 +1797,62 @@ msgid "Key columns identify a row; their combination is unique."
 msgstr "Las columnas clave identifican una fila; su combinación es única."
 
 #: apps/master_tables/models.py:174 apps/master_tables/services.py:193
-#: apps/master_tables/services.py:303 apps/master_tables/views.py:300
+#: apps/master_tables/services.py:303 apps/master_tables/views.py:301
 msgid "Only draft tables can change."
 msgstr "Solo los cuadros en borrador pueden cambiar."
 
-#: apps/master_tables/models.py:224
+#: apps/master_tables/models.py:228
 msgid "Bars"
 msgstr "Barras"
 
-#: apps/master_tables/models.py:225
+#: apps/master_tables/models.py:229
 msgid "Grouped bars"
 msgstr "Barras agrupadas"
 
-#: apps/master_tables/models.py:226
+#: apps/master_tables/models.py:230
 msgid "Stacked bars"
 msgstr "Barras apiladas"
 
-#: apps/master_tables/models.py:227
+#: apps/master_tables/models.py:231
 msgid "Line"
 msgstr "Línea"
 
-#: apps/master_tables/models.py:228
+#: apps/master_tables/models.py:232
 msgid "Area"
 msgstr "Área"
 
-#: apps/master_tables/models.py:229
+#: apps/master_tables/models.py:233
 msgid "Donut"
 msgstr "Dona"
 
-#: apps/master_tables/models.py:230
+#: apps/master_tables/models.py:234
 msgid "Pie"
 msgstr "Torta"
 
-#: apps/master_tables/models.py:231
+#: apps/master_tables/models.py:235
 msgid "Scatter"
 msgstr "Dispersión"
 
-#: apps/master_tables/models.py:243
+#: apps/master_tables/models.py:247
 msgid "Output column on the category axis (or pie slices)."
 msgstr ""
 "Columna del resultado en el eje de categorías (o porciones de la torta)."
 
-#: apps/master_tables/models.py:246
+#: apps/master_tables/models.py:250
 msgid "Numeric output columns to plot; each is a series."
 msgstr ""
 "Columnas numéricas del resultado que se grafican; cada una es una serie."
 
-#: apps/master_tables/models.py:251
+#: apps/master_tables/models.py:255
 msgid "Optional output column whose values split the data into series."
 msgstr ""
 "Columna opcional del resultado cuyos valores dividen los datos en series."
 
-#: apps/master_tables/models.py:274
+#: apps/master_tables/models.py:278
 msgid "Code of the indicator; its current published version is fed."
 msgstr "Código del indicador; se alimenta su versión publicada vigente."
 
-#: apps/master_tables/models.py:281
+#: apps/master_tables/models.py:285
 msgid ""
 "Optional output column with unit codes; without it, every row is for the "
 "indicator's own unit."
@@ -1856,21 +1860,45 @@ msgstr ""
 "Columna opcional del resultado con códigos de unidad; sin ella, cada fila "
 "corresponde a la unidad del indicador."
 
-#: apps/master_tables/models.py:327
+#: apps/master_tables/models.py:331
 msgid "Table of a view"
 msgstr "Tabla de una vista"
 
-#: apps/master_tables/models.py:328
+#: apps/master_tables/models.py:332
 msgid "Chart"
 msgstr "Gráfico"
+
+#: apps/master_tables/models.py:394
+msgid "An issued report cannot be changed."
+msgstr "Un informe emitido no se puede modificar."
+
+#: apps/master_tables/models.py:398
+msgid "An issued report cannot be deleted."
+msgstr "Un informe emitido no se puede eliminar."
 
 #: apps/master_tables/reports.py:38
 msgid "Choose a view you can read."
 msgstr "Elija una vista que pueda consultar."
 
-#: apps/master_tables/reports.py:117
+#: apps/master_tables/reports.py:123
 msgid "List every block of the report once."
 msgstr "Incluya cada bloque del informe una sola vez."
+
+#: apps/master_tables/reports.py:187
+#, python-format
+msgid ""
+"The report reads tables of units you cannot see (%(units)s), so the issued "
+"copy would be partial. Someone who can read all of them must issue it."
+msgstr "El informe lee tablas de unidades que usted no puede ver (%(units)s), así que la copia emitida sería parcial. Debe emitirla alguien que pueda leerlas todas."
+
+#: apps/master_tables/reports.py:194
+msgid "The report has no blocks to issue."
+msgstr "El informe no tiene bloques para emitir."
+
+#: apps/master_tables/reports.py:198
+#, python-format
+msgid "Some blocks cannot be shown (%(blocks)s); fix them before issuing."
+msgstr "Algunos bloques no se pueden mostrar (%(blocks)s); corríjalos antes de emitir."
 
 #: apps/master_tables/services.py:40
 msgid "Only draft formats can be published."
@@ -1965,48 +1993,83 @@ msgstr "Asocie al menos una columna del archivo."
 msgid "The table would have more than %(max)s rows."
 msgstr "La tabla tendría más de %(max)s filas."
 
-#: apps/master_tables/views.py:67
+#: apps/master_tables/versions.py:37
+msgid "The format has no published version."
+msgstr "El formato no tiene una versión publicada."
+
+#: apps/master_tables/versions.py:46
+#, python-format
+msgid "%(step)s does not fit the new version: %(error)s"
+msgstr "%(step)s no se ajusta a la nueva versión: %(error)s"
+
+#: apps/master_tables/versions.py:59
+msgid "Choose another version of the same format."
+msgstr "Elija otra versión del mismo formato."
+
+#: apps/master_tables/versions.py:61
+msgid "Choose a published version."
+msgstr "Elija una versión publicada."
+
+#: apps/master_tables/versions.py:63
+msgid "This view was already copied to that version."
+msgstr "Esta vista ya se copió a esa versión."
+
+#: apps/master_tables/versions.py:73
+msgid "The view"
+msgstr "La vista"
+
+#: apps/master_tables/versions.py:78
+#, python-format
+msgid "Chart “%(title)s”"
+msgstr "El gráfico «%(title)s»"
+
+#: apps/master_tables/versions.py:109
+#, python-format
+msgid "Feed to %(code)s"
+msgstr "La alimentación de %(code)s"
+
+#: apps/master_tables/views.py:68
 msgid "Expected a list of texts."
 msgstr "Se esperaba una lista de textos."
 
-#: apps/master_tables/views.py:177
+#: apps/master_tables/views.py:178
 msgid "Use an object of column codes to file headers."
 msgstr ""
 "Use un objeto que asocie códigos de columna con encabezados del archivo."
 
-#: apps/master_tables/views.py:298
+#: apps/master_tables/views.py:299
 msgid "Only the notes can be edited."
 msgstr "Solo se pueden editar las notas."
 
-#: apps/master_tables/views.py:478
+#: apps/master_tables/views.py:483
 msgid "A view cannot move to another format; create a new view."
 msgstr "Una vista no puede pasar a otro formato; cree una vista nueva."
 
-#: apps/master_tables/views.py:577
+#: apps/master_tables/views.py:601
 msgid "A chart cannot move to another view; create a new chart."
 msgstr "Un gráfico no puede pasar a otra vista; cree un gráfico nuevo."
 
-#: apps/master_tables/views.py:651
+#: apps/master_tables/views.py:675
 msgid "A feed cannot move to another view; create a new feed."
 msgstr "Una alimentación no puede pasar a otra vista; cree una nueva."
 
-#: apps/master_tables/views.py:783
+#: apps/master_tables/views.py:872 apps/master_tables/views.py:954
 msgid "The report has no tables or charts to export."
 msgstr "El informe no tiene tablas ni gráficos para exportar."
 
-#: apps/master_tables/views.py:802
+#: apps/master_tables/views.py:891
 msgid "A block cannot move to another report."
 msgstr "Un bloque no puede pasar a otro informe."
 
-#: apps/master_tables/views.py:807
+#: apps/master_tables/views.py:896
 msgid "A text block needs text only."
 msgstr "Un bloque de texto solo lleva texto."
 
-#: apps/master_tables/views.py:809
+#: apps/master_tables/views.py:898
 msgid "Choose the view to show as a table."
 msgstr "Elija la vista que se muestra como tabla."
 
-#: apps/master_tables/views.py:811
+#: apps/master_tables/views.py:900
 msgid "Choose the chart to show."
 msgstr "Elija el gráfico que se muestra."
 

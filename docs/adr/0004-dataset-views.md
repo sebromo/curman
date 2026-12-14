@@ -49,6 +49,18 @@ calculation). There was no shared step between "rows" and "charts".
   their scope. A block may only point at views its author can read. The visual PDF is the
   browser's print with a print stylesheet (no server-side rendering library); XLSX export gives
   one sheet per table or chart block through `common/exports`; reportlab stays for tabular PDFs.
+- An **issued report** (`IssuedReport`) freezes a report for accreditation or official use: the
+  rendered blocks with their numbers, plus copies of each view's format version and spec and each
+  chart's settings, the issuer, the time and a note. It can never be changed or deleted, unlike
+  the live report, whose numbers move when views are edited or tables approved. Issuing needs
+  `issue_datasetreport` and, like feed pushes, a person who sees every unit the views read, so
+  the copy is the whole figure; it is read with the report's permission and scope.
+- **New format versions.** A view reads one format version. When a new version is published,
+  "copy to the current version" copies the view with its active charts and indicator feeds, after
+  checking that the spec, each chart and each feed still fit the new columns (all or nothing).
+  The copy records its source; the original keeps reading the old version, and reports keep
+  their blocks. Indicator series stay continuous through the copied feed. Views that read
+  several versions at once are not supported.
 
 ## Consequences
 

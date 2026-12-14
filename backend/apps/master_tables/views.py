@@ -14,16 +14,17 @@ from rest_framework.parsers import MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.access_control.drf import ScopedViewSet, convert_errors
+from apps.access_control.drf import ScopedReadOnlyViewSet, ScopedViewSet, convert_errors
 from apps.audit import services as audit
 from common import exports
 
-from . import analysis, feeds, imports, reports, services
+from . import analysis, feeds, imports, reports, services, versions
 from .models import (
     BlockKind,
     ChartKind,
     DatasetReport,
     DefinitionStatus,
+    IssuedReport,
     MasterTableColumn,
     MasterTableDefinition,
     MasterTableSnapshot,
@@ -449,6 +450,8 @@ class SpecField(serializers.JSONField):
 
 class TableViewSerializer(serializers.ModelSerializer[TableView]):
     definition_label = serializers.CharField(source="definition.__str__", read_only=True)
+    # "retired" once a newer version of the format is published: the view can be copied to it.
+    definition_status = serializers.CharField(source="definition.status", read_only=True)
     spec = SpecField(
         required=False,
         help_text="Filters, derived columns, grouping, aggregates, select, sort and limit "
@@ -461,14 +464,16 @@ class TableViewSerializer(serializers.ModelSerializer[TableView]):
             "id",
             "definition",
             "definition_label",
+            "definition_status",
             "name",
             "description",
             "spec",
             "is_active",
+            "source",
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["created_at", "updated_at"]
+        read_only_fields = ["source", "created_at", "updated_at"]
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         instance = self.instance
@@ -508,6 +513,13 @@ class ViewPreviewSerializer(serializers.Serializer[None]):
     spec = SpecField()
 
 
+class ViewCopySerializer(serializers.Serializer[None]):
+    # Leave out to copy to the format's current published version.
+    definition = serializers.PrimaryKeyRelatedField(
+        queryset=MasterTableDefinition.objects.all(), required=False
+    )
+
+
 class TableViewViewSet(ScopedViewSet):
     """Saved dataset views and their results. Results only include rows of tables the reader
     may see, whoever saved the view."""
@@ -521,6 +533,7 @@ class TableViewViewSet(ScopedViewSet):
     action_permissions = {
         "results": "master_tables.view_tableview",
         "preview": "master_tables.view_tableview",
+        "copy_to_version": "master_tables.add_tableview",
     }
 
     def perform_create(self, serializer: Any) -> None:
@@ -531,6 +544,17 @@ class TableViewViewSet(ScopedViewSet):
     @action(detail=True, methods=["get"])
     def results(self, request: Request, pk: str | None = None) -> Response:
         return Response(_domain(lambda: analysis.run(self.get_object(), self.actor)))
+
+    @extend_schema(request=ViewCopySerializer, responses={201: TableViewSerializer})
+    @action(detail=True, methods=["post"], url_path="copy-to-version")
+    def copy_to_version(self, request: Request, pk: str | None = None) -> Response:
+        """Copy the view, with its charts and feeds, to another version of its format."""
+        body = ViewCopySerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        view = self.get_object()
+        target = body.validated_data.get("definition") or versions.current_version(view)
+        copy = versions.copy_view(view_id=view.pk, definition_id=target.pk, actor=self.actor)
+        return Response(TableViewSerializer(copy).data, status=201)
 
     @extend_schema(request=ViewPreviewSerializer, responses=ViewResultSerializer)
     @action(detail=False, methods=["post"])
@@ -732,6 +756,61 @@ class RenderedReportSerializer(serializers.Serializer[None]):
     blocks = RenderedBlockSerializer(many=True)
 
 
+class IssueRequestSerializer(serializers.Serializer[None]):
+    note = serializers.CharField(max_length=300, required=False, allow_blank=True, default="")
+
+
+class IssuedSourceChartSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    title = serializers.CharField()
+    kind = serializers.ChoiceField(choices=ChartKind.choices)
+    category = serializers.CharField()
+    values = serializers.ListField(child=serializers.CharField())
+    series = serializers.CharField(allow_blank=True)
+
+
+class IssuedSourceSerializer(serializers.Serializer[None]):
+    view = serializers.IntegerField()
+    name = serializers.CharField()
+    format = serializers.CharField()
+    format_name = serializers.CharField()
+    version = serializers.IntegerField()
+    spec = SpecField()
+    charts = IssuedSourceChartSerializer(many=True)
+
+
+class IssuedReportSerializer(serializers.ModelSerializer[IssuedReport]):
+    """An issued report. Read-only: issued copies are never changed or deleted."""
+
+    content = RenderedReportSerializer(read_only=True)
+    sources = IssuedSourceSerializer(many=True, read_only=True)
+    issued_by_username = serializers.CharField(source="issued_by.username", read_only=True)
+
+    class Meta:
+        model = IssuedReport
+        fields = [
+            "id",
+            "report",
+            "title",
+            "description",
+            "note",
+            "issued_by_username",
+            "issued_at",
+            "content",
+            "sources",
+        ]
+        read_only_fields = fields
+
+
+class IssuedReportListSerializer(serializers.ModelSerializer[IssuedReport]):
+    issued_by_username = serializers.CharField(source="issued_by.username", read_only=True)
+
+    class Meta:
+        model = IssuedReport
+        fields = ["id", "report", "title", "note", "issued_by_username", "issued_at"]
+        read_only_fields = fields
+
+
 class ReportOrderSerializer(serializers.Serializer[None]):
     blocks = serializers.ListField(child=serializers.IntegerField(), max_length=500)
 
@@ -750,6 +829,7 @@ class DatasetReportViewSet(ScopedViewSet):
         "render": "master_tables.view_datasetreport",
         "export": "master_tables.view_datasetreport",
         "reorder": "master_tables.change_datasetreport",
+        "issue": "master_tables.issue_datasetreport",
     }
 
     def perform_create(self, serializer: Any) -> None:
@@ -760,6 +840,15 @@ class DatasetReportViewSet(ScopedViewSet):
     @action(detail=True, methods=["get"], pagination_class=None)
     def render(self, request: Request, pk: str | None = None) -> Response:
         return Response(reports.render(self.get_object(), self.actor))
+
+    @extend_schema(request=IssueRequestSerializer, responses={201: IssuedReportSerializer})
+    @action(detail=True, methods=["post"])
+    def issue(self, request: Request, pk: str | None = None) -> Response:
+        """Freeze the report as it shows now, as a read-only issued copy."""
+        body = IssueRequestSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        issued = reports.issue(self.get_object(), self.actor, body.validated_data["note"])
+        return Response(IssuedReportSerializer(issued).data, status=201)
 
     @extend_schema(request=ReportOrderSerializer, responses=RenderedReportSerializer)
     @action(detail=True, methods=["post"], pagination_class=None)
@@ -832,3 +921,36 @@ class ReportBlockViewSet(mixins.DestroyModelMixin, ScopedViewSet):
     def perform_destroy(self, instance: ReportBlock) -> None:
         instance.delete()
         audit.record(actor=self.actor, action="update", entity=instance.report)
+
+
+class IssuedReportViewSet(ScopedReadOnlyViewSet):
+    """Issued copies of reports, read with the report's permission and scope. The list leaves
+    out their content; open one to read it."""
+
+    module_code = MODULE
+    queryset = IssuedReport.objects.select_related("issued_by")
+    serializer_class = IssuedReportSerializer
+    unit_field = "report__responsible_unit"
+    filter_fields = ("report",)
+    search_fields = ("title", "note")
+    action_permissions = {
+        "list": "master_tables.view_datasetreport",
+        "retrieve": "master_tables.view_datasetreport",
+        "export": "master_tables.view_datasetreport",
+    }
+
+    def get_serializer_class(self) -> Any:
+        return IssuedReportListSerializer if self.action == "list" else IssuedReportSerializer
+
+    @extend_schema(
+        parameters=[OpenApiParameter("as", str, enum=["xlsx"], required=False)],
+        responses={(200, "application/octet-stream"): OpenApiTypes.BINARY},
+    )
+    @action(detail=True, methods=["get"])
+    def export(self, request: Request, pk: str | None = None) -> HttpResponse:
+        issued = self.get_object()
+        tables = reports.tables_of(issued.content)
+        if not tables:
+            raise serializers.ValidationError(_("The report has no tables or charts to export."))
+        name = f"report-{issued.report_id}-issued-{issued.issued_at:%Y%m%d}"
+        return exports.file_response(exports.xlsx_bytes(tables), exports.XLSX, f"{name}.xlsx")

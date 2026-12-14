@@ -60,6 +60,9 @@ function routes(record: (key: string, body: unknown) => void) {
     "GET /api/v1/master-tables/charts/?is_active=true&limit=200": () => ({
       body: { count: 0, results: [] },
     }),
+    "GET /api/v1/master-tables/issued-reports/?report=2&limit=50": () => ({
+      body: { count: 0, results: [] },
+    }),
     "POST /api/v1/master-tables/report-blocks/": (init: RequestInit) => {
       record("post", body(init));
       return { status: 201, body: { id: 13 } };

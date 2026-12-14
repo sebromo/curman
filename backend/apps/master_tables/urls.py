@@ -11,4 +11,5 @@ router.register("charts", views.TableChartViewSet, basename="master-table-chart"
 router.register("feeds", views.TableIndicatorFeedViewSet, basename="master-table-feed")
 router.register("reports", views.DatasetReportViewSet, basename="master-table-report")
 router.register("report-blocks", views.ReportBlockViewSet, basename="master-table-report-block")
+router.register("issued-reports", views.IssuedReportViewSet, basename="master-table-issued-report")
 urlpatterns = router.urls

@@ -348,6 +348,13 @@
     "value_column",
     "view_name"
   ],
+  "/api/v1/master-tables/issued-reports/": [
+    "id",
+    "issued_at",
+    "issued_by_username",
+    "note",
+    "title"
+  ],
   "/api/v1/master-tables/report-blocks/": ["heading", "id", "kind", "position", "text"],
   "/api/v1/master-tables/reports/": [
     "created_at",
@@ -371,6 +378,7 @@
   ],
   "/api/v1/master-tables/views/": [
     "created_at",
+    "definition_status",
     "description",
     "id",
     "is_active",

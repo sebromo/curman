@@ -5,6 +5,7 @@ from collections.abc import Callable
 from typing import Any
 
 import pytest
+from django.core.exceptions import ValidationError
 from openpyxl import load_workbook
 from rest_framework.test import APIClient
 
@@ -216,3 +217,72 @@ def test_reorder_saves_the_whole_order_at_once(
     reader = make_user("reader")
     grant(reader, ["master_tables.view_datasetreport"], faculty)
     assert client_for(reader).post(url, {"blocks": ids}, format="json").status_code == 403
+
+
+ISSUED = "/api/v1/master-tables/issued-reports/"
+
+
+def test_issued_report_stays_as_issued(
+    view: TableView,
+    chart: TableChart,
+    data: None,  # noqa: F811
+    author: User,
+    admin: User,
+    faculty: OrganizationalUnit,
+    dept: OrganizationalUnit,
+    make_user: Callable[..., User],
+    grant: Callable[..., Any],
+    client_for: Callable[..., APIClient],
+) -> None:
+    from apps.master_tables.models import IssuedReport
+
+    grant(author, ["master_tables.issue_datasetreport"], faculty)
+    client = client_for(author)
+    report_id = _report(client, faculty)
+    client.post(BLOCKS, {"report": report_id, "kind": "table", "view": view.pk}, format="json")
+    client.post(BLOCKS, {"report": report_id, "kind": "chart", "chart": chart.pk}, format="json")
+
+    res = client.post(f"{REPORTS}{report_id}/issue/", {"note": "CNA 2027"}, format="json")
+    assert res.status_code == 201, res.content
+    issued = res.json()
+    assert issued["note"] == "CNA 2027" and issued["issued_by_username"] == "author"
+    before = issued["content"]["blocks"][0]["result"]["rows"]
+    assert {"period": "2026-1", "students": 55} in before
+    (source,) = issued["sources"]
+    assert source["spec"] == view.spec and source["charts"][0]["title"] == "Students"
+
+    # Editing the view changes the live report but not the issued copy.
+    view.spec = {**view.spec, "aggregates": [{"code": "students", "fn": "count"}]}
+    view.save()
+    live = client.get(f"{REPORTS}{report_id}/render/").json()["blocks"][0]["result"]["rows"]
+    assert live != before
+    again = client.get(f"{ISSUED}{issued['id']}/").json()
+    assert again["content"]["blocks"][0]["result"]["rows"] == before
+    assert again["sources"][0]["spec"]["aggregates"][0]["fn"] == "sum"
+
+    listed = client.get(f"{ISSUED}?report={report_id}").json()["results"]
+    assert [i["id"] for i in listed] == [issued["id"]] and "content" not in listed[0]
+    export = client.get(f"{ISSUED}{issued['id']}/export/")
+    assert export.status_code == 200
+    assert len(load_workbook(io.BytesIO(export.content)).sheetnames) == 2
+
+    # Issued copies are never changed or deleted.
+    copy = IssuedReport.objects.get(pk=issued["id"])
+    with pytest.raises(ValidationError):
+        copy.save()
+    with pytest.raises(ValidationError):
+        copy.delete()
+    assert client.delete(f"{ISSUED}{issued['id']}/").status_code in (403, 405)
+
+    # Issuing needs its own permission, and the whole figure.
+    editor = make_user("editor")
+    grant(editor, REPORT_PERMS, faculty)
+    assert client_for(editor).post(f"{REPORTS}{report_id}/issue/").status_code == 403
+    partial = make_user("partial")
+    grant(partial, [*REPORT_PERMS, "master_tables.issue_datasetreport"], dept)
+    dept_report = DatasetReport.objects.create(
+        title="Dept", responsible_unit=dept, created_by=admin
+    )
+    ReportBlock.objects.create(report=dept_report, kind="table", view=view)
+    res = client_for(partial).post(f"{REPORTS}{dept_report.pk}/issue/")
+    assert res.status_code == 400 and "LAB" in str(res.json())

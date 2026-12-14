@@ -54,7 +54,8 @@
     "return": "Devolver",
     "exportXlsx": "Exportar XLSX",
     "exportCsv": "Exportar CSV",
-    "finalize": "Finalizar"
+    "finalize": "Finalizar",
+    "copyToVersion": "Copiar a la versión vigente"
   },
   "confirm": {
     "publish": "Publicado, el formato no podrá cambiar; la versión anterior quedará retirada.",
@@ -62,7 +63,8 @@
     "deleteColumn": "¿Eliminar esta columna del borrador?",
     "submit": "El cuadro quedará bloqueado mientras se revisa.",
     "approve": "El cuadro aprobado queda congelado como registro del periodo.",
-    "finalize": "¿Finalizar esta tabla? Quedará congelada y la leerán las vistas; ninguna otra persona la revisa."
+    "finalize": "¿Finalizar esta tabla? Quedará congelada y la leerán las vistas; ninguna otra persona la revisa.",
+    "copyToVersion": "¿Copiar esta vista, con sus gráficos y alimentaciones de indicadores, a la versión vigente de su formato? La original sigue leyendo las tablas de la versión anterior y los informes conservan sus bloques."
   },
   "editor": {
     "title": "{{name}} · {{period}}",
@@ -268,5 +270,18 @@
       "table": "Tabla de una vista",
       "chart": "Gráfico"
     }
+  },
+  "issued": {
+    "title": "Copias emitidas",
+    "help": "Una copia emitida conserva el informe tal como se ve ahora, con las definiciones de vistas y gráficos que lo respaldan. Nunca cambia, así que úsela para acreditación y entregas oficiales.",
+    "none": "Este informe aún no se ha emitido.",
+    "note": "Nota de la copia",
+    "noteHelp": "Por ejemplo: autoevaluación CNA 2027.",
+    "issue": "Emitir una copia",
+    "failed": "No fue posible cargar o crear las copias emitidas.",
+    "stamp": "Emitido el {{when}} por {{who}}. Esta copia no cambia.",
+    "backToLive": "Volver al informe vigente",
+    "sources": "Definiciones usadas",
+    "source": "{{view}}: {{format}}, versión {{version}}"
   }
 }
