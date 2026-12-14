@@ -29,6 +29,10 @@ echo "== OpenAPI schema is current =="
 "$PY/python" backend/manage.py spectacular --file /tmp/curman-schema.yaml --validate --fail-on-warn
 diff -q /tmp/curman-schema.yaml openapi/schema.yaml \
   || { echo "openapi/schema.yaml is stale: run scripts/generate-api-types.sh" >&2; exit 1; }
+"$PY/python" scripts/ordering-fields.py openapi/schema.yaml /tmp/curman-ordering.json
+(cd frontend && npx prettier --stdin-filepath ordering.json < /tmp/curman-ordering.json) \
+  | diff -q - frontend/src/shared/api/ordering.json >/dev/null \
+  || { echo "frontend/src/shared/api/ordering.json is stale: run scripts/generate-api-types.sh" >&2; exit 1; }
 
 echo "== Frontend: types, lint, format, tests, production build =="
 (cd frontend && npm run check)

@@ -8140,21 +8140,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Assessment"][];
         };
-        PaginatedAssessmentRevisionList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["AssessmentRevision"][];
-        };
         PaginatedAssignmentList: {
             /** @example 123 */
             count: number;
@@ -8395,21 +8380,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["EvidenceLink"][];
         };
-        PaginatedEvidenceRequestEventList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["EvidenceRequestEvent"][];
-        };
         PaginatedEvidenceRequestList: {
             /** @example 123 */
             count: number;
@@ -8424,21 +8394,6 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["EvidenceRequest"][];
-        };
-        PaginatedEvidenceReviewList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["EvidenceReview"][];
         };
         PaginatedEvidenceVersionList: {
             /** @example 123 */
@@ -8484,21 +8439,6 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["FrameworkNode"][];
-        };
-        PaginatedFrameworkTreeNodeList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["FrameworkTreeNode"][];
         };
         PaginatedFrameworkVersionList: {
             /** @example 123 */
@@ -8845,21 +8785,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["ProcessActivity"][];
         };
-        PaginatedProcessSnapshotList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["ProcessSnapshot"][];
-        };
         PaginatedProcessTypeList: {
             /** @example 123 */
             count: number;
@@ -9130,21 +9055,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Snapshot"][];
         };
-        PaginatedStatusChangeList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["StatusChange"][];
-        };
         PaginatedSurveyList: {
             /** @example 123 */
             count: number;
@@ -9190,21 +9100,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["UnitReorganization"][];
         };
-        PaginatedUnitTreeNodeList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["UnitTreeNode"][];
-        };
         PaginatedUnitTypeList: {
             /** @example 123 */
             count: number;
@@ -9219,21 +9114,6 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["UnitType"][];
-        };
-        PaginatedUsageList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["Usage"][];
         };
         PaginatedUserPersonLinkList: {
             /** @example 123 */
@@ -11570,10 +11450,20 @@ export interface operations {
     v1_assignments_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "end_date" | "id" | "is_active" | "scope_type" | "start_date" | "-created_at" | "-end_date" | "-id" | "-is_active" | "-scope_type" | "-start_date";
+                /** @description Exact match */
+                role?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                user?: string;
             };
             header?: never;
             path?: never;
@@ -11661,10 +11551,22 @@ export interface operations {
     v1_audit_records_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                action?: string;
+                /** @description Exact match */
+                actor?: string;
+                /** @description Exact match */
+                entity_id?: string;
+                /** @description Exact match */
+                entity_type?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "action" | "actor_username" | "context" | "entity_id" | "entity_label" | "entity_type" | "id" | "request_id" | "timestamp" | "-action" | "-actor_username" | "-context" | "-entity_id" | "-entity_label" | "-entity_type" | "-id" | "-request_id" | "-timestamp";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -12049,10 +11951,20 @@ export interface operations {
     v1_curriculum_courses_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                component?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "component" | "credits" | "hours" | "id" | "name" | "name_en" | "term" | "-code" | "-component" | "-credits" | "-hours" | "-id" | "-name" | "-name_en" | "-term";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                term?: string;
+                /** @description Exact match */
+                version?: string;
             };
             header?: never;
             path?: never;
@@ -12170,10 +12082,22 @@ export interface operations {
     v1_curriculum_programs_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Exact match */
+                level?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                modality?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "id" | "is_active" | "level" | "modality" | "name" | "name_en" | "-code" | "-description" | "-id" | "-is_active" | "-level" | "-modality" | "-name" | "-name_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                unit?: string;
             };
             header?: never;
             path?: never;
@@ -12295,6 +12219,14 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "closed_on" | "decision" | "findings" | "id" | "opened_on" | "recommendations" | "status" | "title" | "-closed_on" | "-decision" | "-findings" | "-id" | "-opened_on" | "-recommendations" | "-status" | "-title";
+                /** @description Exact match */
+                program?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -12416,6 +12348,14 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "description" | "effective_from" | "id" | "label" | "published_at" | "status" | "-description" | "-effective_from" | "-id" | "-label" | "-published_at" | "-status";
+                /** @description Exact match */
+                program?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -12603,10 +12543,20 @@ export interface operations {
     v1_evaluation_assignments_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                evaluation?: string;
+                /** @description Exact match */
+                evaluator?: string;
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "assigned_at" | "criterion_code" | "ended_at" | "evaluator_username" | "id" | "is_active" | "-assigned_at" | "-criterion_code" | "-ended_at" | "-evaluator_username" | "-id" | "-is_active";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -12696,8 +12646,14 @@ export interface operations {
             query?: {
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                model?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "id" | "label" | "label_en" | "max_value" | "min_value" | "-code" | "-id" | "-label" | "-label_en" | "-max_value" | "-min_value";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -12817,8 +12773,16 @@ export interface operations {
             query?: {
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                model?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "id" | "name" | "name_en" | "position" | "weight" | "-code" | "-id" | "-name" | "-name_en" | "-position" | "-weight";
+                /** @description Exact match */
+                parent?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -12938,8 +12902,18 @@ export interface operations {
             query?: {
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                model?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "closed_at" | "created_at" | "id" | "name" | "period" | "status" | "-closed_at" | "-created_at" | "-id" | "-name" | "-period" | "-status";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
+                /** @description Exact match */
+                subject_unit?: string;
             };
             header?: never;
             path?: never;
@@ -13103,8 +13077,14 @@ export interface operations {
             query?: {
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                model?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "description" | "id" | "label" | "label_en" | "value" | "-description" | "-id" | "-label" | "-label_en" | "-value";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -13222,10 +13202,18 @@ export interface operations {
     v1_evaluation_models_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                code?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "decimals" | "description" | "id" | "missing_policy" | "name" | "name_en" | "published_at" | "scale_max" | "scale_min" | "status" | "version" | "weight_tolerance" | "-code" | "-decimals" | "-description" | "-id" | "-missing_policy" | "-name" | "-name_en" | "-published_at" | "-scale_max" | "-scale_min" | "-status" | "-version" | "-weight_tolerance";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -13387,10 +13375,18 @@ export interface operations {
     v1_evaluation_results_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                evaluation?: string;
+                /** @description Exact match */
+                is_final?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "calculated_at" | "id" | "is_final" | "reason" | "sequence" | "total" | "-calculated_at" | "-id" | "-is_final" | "-reason" | "-sequence" | "-total";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -13433,10 +13429,16 @@ export interface operations {
     v1_evaluation_scores_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                evaluation?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "applicable" | "id" | "narrative" | "updated_at" | "value" | "-applicable" | "-id" | "-narrative" | "-updated_at" | "-value";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -13479,10 +13481,16 @@ export interface operations {
     v1_evidence_categories_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "id" | "is_active" | "name" | "name_en" | "-code" | "-description" | "-id" | "-is_active" | "-name" | "-name_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -13600,10 +13608,22 @@ export interface operations {
     v1_evidence_items_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                category?: string;
+                /** @description Exact match */
+                confidentiality?: string;
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "category_label" | "confidentiality" | "created_at" | "description" | "document_type" | "id" | "is_active" | "name" | "period" | "source" | "valid_from" | "valid_until" | "-category_label" | "-confidentiality" | "-created_at" | "-description" | "-document_type" | "-id" | "-is_active" | "-name" | "-period" | "-source" | "-valid_from" | "-valid_until";
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -13746,12 +13766,7 @@ export interface operations {
     };
     v1_evidence_items_usages_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este evidence item. */
@@ -13766,7 +13781,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedUsageList"];
+                    "application/json": components["schemas"]["Usage"][];
                 };
             };
         };
@@ -13778,6 +13793,20 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "id" | "linked_at" | "purpose" | "reuse_justification" | "target_id" | "target_ref" | "-id" | "-linked_at" | "-purpose" | "-reuse_justification" | "-target_id" | "-target_ref";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                target_id?: string;
+                /** @description Exact match */
+                target_type__app_label?: string;
+                /** @description Exact match */
+                target_type__model?: string;
+                /** @description Exact match */
+                version?: string;
+                /** @description Exact match */
+                version__item?: string;
             };
             header?: never;
             path?: never;
@@ -13847,6 +13876,20 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "closed_at" | "created_at" | "description" | "due_date" | "id" | "justification" | "priority" | "response_version_number" | "status" | "target_id" | "title" | "-closed_at" | "-created_at" | "-description" | "-due_date" | "-id" | "-justification" | "-priority" | "-response_version_number" | "-status" | "-target_id" | "-title";
+                /** @description Exact match */
+                priority?: string;
+                /** @description Exact match */
+                requested_from?: string;
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
+                /** @description Exact match */
+                target_id?: string;
             };
             header?: never;
             path?: never;
@@ -13989,12 +14032,7 @@ export interface operations {
     };
     v1_evidence_requests_events_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este evidence request. */
@@ -14009,7 +14047,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedEvidenceRequestEventList"];
+                    "application/json": components["schemas"]["EvidenceRequestEvent"][];
                 };
             };
         };
@@ -14069,10 +14107,18 @@ export interface operations {
     v1_evidence_versions_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                item?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "content_type" | "id" | "item_name" | "notes" | "number" | "original_filename" | "review_notes" | "sha256" | "size" | "uploaded_at" | "verification_status" | "verified_at" | "-content_type" | "-id" | "-item_name" | "-notes" | "-number" | "-original_filename" | "-review_notes" | "-sha256" | "-size" | "-uploaded_at" | "-verification_status" | "-verified_at";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                verification_status?: string;
             };
             header?: never;
             path?: never;
@@ -14136,12 +14182,7 @@ export interface operations {
     };
     v1_evidence_versions_reviews_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este evidence version. */
@@ -14156,7 +14197,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedEvidenceReviewList"];
+                    "application/json": components["schemas"]["EvidenceReview"][];
                 };
             };
         };
@@ -14190,10 +14231,24 @@ export interface operations {
     v1_governance_commitments_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                due_date__gte?: string;
+                /** @description Exact match */
+                due_date__lte?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                meeting?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "completed_at" | "completion_notes" | "description" | "due_date" | "id" | "meeting_title" | "status" | "-completed_at" | "-completion_notes" | "-description" | "-due_date" | "-id" | "-meeting_title" | "-status";
+                /** @description Exact match */
+                responsible?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -14284,10 +14339,22 @@ export interface operations {
     v1_governance_meetings_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                committee?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                minutes_status?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "cancellation_reason" | "created_at" | "id" | "location" | "minutes" | "minutes_approved_at" | "minutes_status" | "scheduled_end" | "scheduled_start" | "status" | "title" | "-cancellation_reason" | "-created_at" | "-id" | "-location" | "-minutes" | "-minutes_approved_at" | "-minutes_status" | "-scheduled_end" | "-scheduled_start" | "-status" | "-title";
+                /** @description Exact match */
+                process?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -14587,6 +14654,18 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "budget" | "deadline" | "deliverable_notes" | "deliverable_status" | "description" | "expected_deliverable" | "id" | "observations" | "priority" | "progress" | "resources" | "start_date" | "status" | "verified_at" | "-budget" | "-deadline" | "-deliverable_notes" | "-deliverable_status" | "-description" | "-expected_deliverable" | "-id" | "-observations" | "-priority" | "-progress" | "-resources" | "-start_date" | "-status" | "-verified_at";
+                /** @description Exact match */
+                plan?: string;
+                /** @description Exact match */
+                priority?: string;
+                /** @description Exact match */
+                responsible_person?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -14729,12 +14808,7 @@ export interface operations {
     };
     v1_improvement_plans_actions_history_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este improvement action. */
@@ -14749,7 +14823,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedHistoryList"];
+                    "application/json": components["schemas"]["History"][];
                 };
             };
         };
@@ -14854,10 +14928,22 @@ export interface operations {
     v1_improvement_plans_evaluations_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                judgment?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                objective?: string;
+                /** @description Exact match */
+                objective__plan?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "analysis" | "approved_at" | "created_at" | "decision" | "evaluated_on" | "evaluator_username" | "id" | "judgment" | "methodology" | "status" | "sustainability" | "unintended_consequences" | "-analysis" | "-approved_at" | "-created_at" | "-decision" | "-evaluated_on" | "-evaluator_username" | "-id" | "-judgment" | "-methodology" | "-status" | "-sustainability" | "-unintended_consequences";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -14945,10 +15031,16 @@ export interface operations {
     v1_improvement_plans_history_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                action?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "id" | "note" | "progress" | "recorded_at" | "-id" | "-note" | "-progress" | "-recorded_at";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -14993,8 +15085,16 @@ export interface operations {
             query?: {
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                objective?: string;
+                /** @description Exact match */
+                objective__plan?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "id" | "measured_on" | "notes" | "qualitative_result" | "recorded_at" | "recorded_by_username" | "value" | "-id" | "-measured_on" | "-notes" | "-qualitative_result" | "-recorded_at" | "-recorded_by_username" | "-value";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -15060,10 +15160,18 @@ export interface operations {
     v1_improvement_plans_objectives_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                effectiveness?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "baseline_date" | "baseline_description" | "baseline_value" | "created_at" | "description" | "direction" | "effectiveness" | "expected_outcome" | "follow_up_frequency" | "id" | "position" | "source_finding" | "target_date" | "target_value" | "unit_of_measure" | "-baseline_date" | "-baseline_description" | "-baseline_value" | "-created_at" | "-description" | "-direction" | "-effectiveness" | "-expected_outcome" | "-follow_up_frequency" | "-id" | "-position" | "-source_finding" | "-target_date" | "-target_value" | "-unit_of_measure";
+                /** @description Exact match */
+                plan?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -15185,6 +15293,16 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "description" | "end_date" | "expected_outcomes" | "id" | "objectives" | "origin" | "origin_reference" | "start_date" | "status" | "title" | "verification_required" | "-created_at" | "-description" | "-end_date" | "-expected_outcomes" | "-id" | "-objectives" | "-origin" | "-origin_reference" | "-start_date" | "-status" | "-title" | "-verification_required";
+                /** @description Exact match */
+                origin?: string;
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -15368,10 +15486,24 @@ export interface operations {
     v1_indicators_definitions_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                frequency?: string;
+                /** @description Exact match */
+                is_current?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                measurement_type?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "baseline_period" | "baseline_value" | "calculation_rules" | "change_reason" | "code" | "created_at" | "created_by_label" | "definition" | "denominator_definition" | "dimension" | "direction" | "disaggregation" | "effective_from" | "effective_until" | "frequency" | "id" | "is_current" | "measurement_type" | "name" | "numerator_definition" | "population" | "published_at" | "published_by_label" | "purpose" | "source" | "status" | "target" | "threshold_critical" | "threshold_warning" | "unit" | "version" | "-baseline_period" | "-baseline_value" | "-calculation_rules" | "-change_reason" | "-code" | "-created_at" | "-created_by_label" | "-definition" | "-denominator_definition" | "-dimension" | "-direction" | "-disaggregation" | "-effective_from" | "-effective_until" | "-frequency" | "-id" | "-is_current" | "-measurement_type" | "-name" | "-numerator_definition" | "-population" | "-published_at" | "-published_by_label" | "-purpose" | "-source" | "-status" | "-target" | "-threshold_critical" | "-threshold_warning" | "-unit" | "-version";
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -15557,10 +15689,18 @@ export interface operations {
     v1_indicators_imports_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                definition?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "applied_at" | "created_at" | "definition_code" | "filename" | "id" | "sha256" | "status" | "uploaded_by_username" | "-applied_at" | "-created_at" | "-definition_code" | "-filename" | "-id" | "-sha256" | "-status" | "-uploaded_by_username";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -15670,10 +15810,20 @@ export interface operations {
     v1_indicators_observations_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                definition?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "definition_code" | "definition_name" | "id" | "period" | "-created_at" | "-definition_code" | "-definition_name" | "-id" | "-period";
+                /** @description Exact match */
+                period?: string;
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -15818,10 +15968,20 @@ export interface operations {
     v1_learning_outcomes_alignments_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                framework_node?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "id" | "node_code" | "node_name" | "outcome_code" | "rationale" | "-id" | "-node_code" | "-node_name" | "-outcome_code" | "-rationale";
+                /** @description Exact match */
+                outcome?: string;
+                /** @description Exact match */
+                outcome__curriculum_version?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -15943,6 +16103,16 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "assessed_at" | "id" | "method" | "observations" | "period" | "result" | "students_achieved" | "students_assessed" | "-assessed_at" | "-id" | "-method" | "-observations" | "-period" | "-result" | "-students_achieved" | "-students_assessed";
+                /** @description Exact match */
+                outcome?: string;
+                /** @description Exact match */
+                outcome__curriculum_version?: string;
+                /** @description Exact match */
+                period?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -16060,10 +16230,16 @@ export interface operations {
     v1_learning_outcomes_levels_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "id" | "is_active" | "name" | "name_en" | "value" | "-code" | "-id" | "-is_active" | "-name" | "-name_en" | "-value";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -16185,6 +16361,16 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "id" | "-id";
+                /** @description Exact match */
+                raa?: string;
+                /** @description Exact match */
+                raa__curriculum_version?: string;
+                /** @description Exact match */
+                rap?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -16302,10 +16488,22 @@ export interface operations {
     v1_learning_outcomes_outcomes_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                course?: string;
+                /** @description Exact match */
+                curriculum_version?: string;
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Exact match */
+                kind?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "description_en" | "id" | "is_active" | "kind" | "target" | "-code" | "-description" | "-description_en" | "-id" | "-is_active" | "-kind" | "-target";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -16509,10 +16707,16 @@ export interface operations {
     v1_master_tables_columns_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                definition?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "data_type" | "help_text" | "id" | "is_key" | "label" | "max_value" | "min_value" | "position" | "required" | "-code" | "-data_type" | "-help_text" | "-id" | "-is_key" | "-label" | "-max_value" | "-min_value" | "-position" | "-required";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -16625,10 +16829,20 @@ export interface operations {
     v1_master_tables_definitions_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                code?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "created_at" | "data_sources" | "id" | "name" | "published_at" | "purpose" | "source_reference" | "status" | "version" | "-code" | "-created_at" | "-data_sources" | "-id" | "-name" | "-published_at" | "-purpose" | "-source_reference" | "-status" | "-version";
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -16764,10 +16978,24 @@ export interface operations {
     v1_master_tables_tables_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                definition?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "approved_at" | "approved_by_username" | "created_at" | "id" | "notes" | "period" | "review_notes" | "status" | "-approved_at" | "-approved_by_username" | "-created_at" | "-id" | "-notes" | "-period" | "-review_notes" | "-status";
+                /** @description Exact match */
+                period?: string;
+                /** @description Exact match */
+                process?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
+                /** @description Exact match */
+                unit?: string;
             };
             header?: never;
             path?: never;
@@ -17240,6 +17468,14 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "end_date" | "id" | "position" | "start_date" | "-end_date" | "-id" | "-position" | "-start_date";
+                /** @description Exact match */
+                person?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                unit?: string;
             };
             header?: never;
             path?: never;
@@ -17357,10 +17593,20 @@ export interface operations {
     v1_organization_committees_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                committee_type?: string;
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "committee_type" | "description" | "end_date" | "id" | "is_active" | "name" | "name_en" | "start_date" | "-committee_type" | "-description" | "-end_date" | "-id" | "-is_active" | "-name" | "-name_en" | "-start_date";
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -17587,10 +17833,20 @@ export interface operations {
     v1_organization_memberships_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                committee?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "end_date" | "id" | "responsibilities" | "role" | "start_date" | "-end_date" | "-id" | "-responsibilities" | "-role" | "-start_date";
+                /** @description Exact match */
+                person?: string;
+                /** @description Exact match */
+                role?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -17708,10 +17964,18 @@ export interface operations {
     v1_organization_people_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "email" | "first_name" | "id" | "institutional_code" | "is_active" | "last_name" | "person_type" | "-email" | "-first_name" | "-id" | "-institutional_code" | "-is_active" | "-last_name" | "-person_type";
+                /** @description Exact match */
+                person_type?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -17829,10 +18093,18 @@ export interface operations {
     v1_organization_periods_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Exact match */
+                is_current?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "end_date" | "id" | "is_active" | "is_current" | "kind" | "name" | "start_date" | "-code" | "-end_date" | "-id" | "-is_active" | "-is_current" | "-kind" | "-name" | "-start_date";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -17976,6 +18248,12 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "effective_date" | "id" | "reason" | "-created_at" | "-effective_date" | "-id" | "-reason";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                unit?: string;
             };
             header?: never;
             path?: never;
@@ -18037,10 +18315,16 @@ export interface operations {
     v1_organization_unit_types_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "id" | "is_active" | "name" | "name_en" | "-code" | "-id" | "-is_active" | "-name" | "-name_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -18158,10 +18442,20 @@ export interface operations {
     v1_organization_units_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "effective_from" | "effective_until" | "id" | "is_active" | "name" | "name_en" | "path" | "-code" | "-description" | "-effective_from" | "-effective_until" | "-id" | "-is_active" | "-name" | "-name_en" | "-path";
+                /** @description Exact match */
+                parent?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                type?: string;
             };
             header?: never;
             path?: never;
@@ -18326,12 +18620,7 @@ export interface operations {
     };
     v1_organization_units_tree_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -18343,7 +18632,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedUnitTreeNodeList"];
+                    "application/json": components["schemas"]["UnitTreeNode"][];
                 };
             };
         };
@@ -18355,6 +18644,14 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "ended_at" | "id" | "linked_at" | "-ended_at" | "-id" | "-linked_at";
+                /** @description Exact match */
+                person?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                user?: string;
             };
             header?: never;
             path?: never;
@@ -18397,10 +18694,18 @@ export interface operations {
     v1_people_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "email" | "first_name" | "id" | "institutional_code" | "is_active" | "last_name" | "person_type" | "updated_at" | "-created_at" | "-email" | "-first_name" | "-id" | "-institutional_code" | "-is_active" | "-last_name" | "-person_type" | "-updated_at";
+                /** @description Exact match */
+                person_type?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -18640,10 +18945,30 @@ export interface operations {
     v1_quality_activities_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                due_date__gte?: string;
+                /** @description Exact match */
+                due_date__lte?: string;
+                /** @description Exact match */
+                kind?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "blocked_reason" | "completed_at" | "completion_notes" | "created_at" | "description" | "due_date" | "id" | "kind" | "priority" | "process_name" | "progress" | "requirement_code" | "requires_deliverable" | "source_reference" | "start_date" | "status" | "title" | "-blocked_reason" | "-completed_at" | "-completion_notes" | "-created_at" | "-description" | "-due_date" | "-id" | "-kind" | "-priority" | "-process_name" | "-progress" | "-requirement_code" | "-requires_deliverable" | "-source_reference" | "-start_date" | "-status" | "-title";
+                /** @description Exact match */
+                parent?: string;
+                /** @description Exact match */
+                process?: string;
+                /** @description Exact match */
+                requirement?: string;
+                /** @description Exact match */
+                responsible?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -18840,10 +19165,22 @@ export interface operations {
     v1_quality_assessment_assignments_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                assessor?: string;
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "assigned_at" | "due_date" | "ended_at" | "id" | "instructions" | "is_active" | "requirement_code" | "-assigned_at" | "-due_date" | "-ended_at" | "-id" | "-instructions" | "-is_active" | "-requirement_code";
+                /** @description Exact match */
+                process?: string;
+                /** @description Exact match */
+                requirement?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -18935,6 +19272,16 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "argument" | "created_at" | "evidence_gaps" | "id" | "improvement_proposals" | "level_label" | "requirement_code" | "requirement_name" | "review_notes" | "revision" | "status" | "strengths" | "submitted_at" | "updated_at" | "value" | "weaknesses" | "-argument" | "-created_at" | "-evidence_gaps" | "-id" | "-improvement_proposals" | "-level_label" | "-requirement_code" | "-requirement_name" | "-review_notes" | "-revision" | "-status" | "-strengths" | "-submitted_at" | "-updated_at" | "-value" | "-weaknesses";
+                /** @description Exact match */
+                process?: string;
+                /** @description Exact match */
+                requirement?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -19077,12 +19424,7 @@ export interface operations {
     };
     v1_quality_assessments_revisions_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este individual assessment. */
@@ -19097,7 +19439,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedAssessmentRevisionList"];
+                    "application/json": components["schemas"]["AssessmentRevision"][];
                 };
             };
         };
@@ -19174,10 +19516,22 @@ export interface operations {
     v1_quality_deliberations_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                committee?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "closed_at" | "conclusion" | "consensus" | "dissent_summary" | "id" | "opened_at" | "requirement_code" | "requirement_name" | "status" | "-closed_at" | "-conclusion" | "-consensus" | "-dissent_summary" | "-id" | "-opened_at" | "-requirement_code" | "-requirement_name" | "-status";
+                /** @description Exact match */
+                process?: string;
+                /** @description Exact match */
+                requirement?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -19295,10 +19649,22 @@ export interface operations {
     v1_quality_findings_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                kind?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "description" | "id" | "kind" | "requirement_code" | "source" | "-created_at" | "-description" | "-id" | "-kind" | "-requirement_code" | "-source";
+                /** @description Exact match */
+                process?: string;
+                /** @description Exact match */
+                requirement?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                source?: string;
             };
             header?: never;
             path?: never;
@@ -19420,6 +19786,16 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "approved_at" | "approved_by_username" | "correction_reason" | "created_at" | "decided_on" | "findings" | "id" | "justification" | "level_label" | "opportunities" | "requirement_code" | "requirement_name" | "scale_description" | "status" | "strengths" | "value" | "version" | "-approved_at" | "-approved_by_username" | "-correction_reason" | "-created_at" | "-decided_on" | "-findings" | "-id" | "-justification" | "-level_label" | "-opportunities" | "-requirement_code" | "-requirement_name" | "-scale_description" | "-status" | "-strengths" | "-value" | "-version";
+                /** @description Exact match */
+                process?: string;
+                /** @description Exact match */
+                requirement?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -19637,6 +20013,16 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "end_date" | "id" | "responsibilities" | "role" | "start_date" | "-end_date" | "-id" | "-responsibilities" | "-role" | "-start_date";
+                /** @description Exact match */
+                person?: string;
+                /** @description Exact match */
+                process?: string;
+                /** @description Exact match */
+                role?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -19754,10 +20140,26 @@ export interface operations {
     v1_quality_processes_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                kind?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "cutoff_date" | "description" | "external_reference" | "id" | "judgment_depth" | "kind" | "name" | "objectives" | "observation_end" | "observation_start" | "pin_provisional" | "pin_reason" | "planned_end" | "planned_start" | "process_type_code" | "reference_date" | "status" | "subject_kind" | "submitted_on" | "-created_at" | "-cutoff_date" | "-description" | "-external_reference" | "-id" | "-judgment_depth" | "-kind" | "-name" | "-objectives" | "-observation_end" | "-observation_start" | "-pin_provisional" | "-pin_reason" | "-planned_end" | "-planned_start" | "-process_type_code" | "-reference_date" | "-status" | "-subject_kind" | "-submitted_on";
+                /** @description Exact match */
+                process_type?: string;
+                /** @description Exact match */
+                program?: string;
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
+                /** @description Exact match */
+                subject_kind?: string;
             };
             header?: never;
             path?: never;
@@ -19974,12 +20376,7 @@ export interface operations {
     };
     v1_quality_processes_history_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este quality process. */
@@ -19994,7 +20391,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedStatusChangeList"];
+                    "application/json": components["schemas"]["StatusChange"][];
                 };
             };
         };
@@ -20179,12 +20576,7 @@ export interface operations {
     };
     v1_quality_processes_snapshots_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este quality process. */
@@ -20199,7 +20591,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedProcessSnapshotList"];
+                    "application/json": components["schemas"]["ProcessSnapshot"][];
                 };
             };
         };
@@ -20233,10 +20625,22 @@ export interface operations {
     v1_quality_requirements_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                depth?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "depth" | "id" | "name" | "not_applicable_reason" | "notes" | "position" | "status" | "-code" | "-depth" | "-id" | "-name" | "-not_applicable_reason" | "-notes" | "-position" | "-status";
+                /** @description Exact match */
+                parent?: string;
+                /** @description Exact match */
+                process?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -20331,10 +20735,18 @@ export interface operations {
     v1_regulatory_documents_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                access_kind?: string;
+                /** @description Exact match */
+                instrument?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "access_kind" | "accessed_on" | "content_type" | "id" | "notes" | "original_filename" | "publisher" | "sha256" | "size" | "source_url" | "uploaded_at" | "verification_notes" | "verified_at" | "-access_kind" | "-accessed_on" | "-content_type" | "-id" | "-notes" | "-original_filename" | "-publisher" | "-sha256" | "-size" | "-source_url" | "-uploaded_at" | "-verification_notes" | "-verified_at";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -20425,10 +20837,16 @@ export interface operations {
     v1_regulatory_frameworks_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                domain?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "description_en" | "domain" | "id" | "name" | "name_en" | "-code" | "-description" | "-description_en" | "-domain" | "-id" | "-name" | "-name_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -20546,10 +20964,18 @@ export interface operations {
     v1_regulatory_imports_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                dataset_code?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "dataset_code" | "dataset_version" | "file_name" | "id" | "imported_at" | "imported_by_username" | "sha256" | "status" | "-dataset_code" | "-dataset_version" | "-file_name" | "-id" | "-imported_at" | "-imported_by_username" | "-sha256" | "-status";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
             };
             header?: never;
             path?: never;
@@ -20592,10 +21018,24 @@ export interface operations {
     v1_regulatory_instruments_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                document_type?: string;
+                /** @description Exact match */
+                legal_status?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "document_type" | "effective_from" | "effective_until" | "gazette_reference" | "id" | "issue_date" | "issuing_authority" | "legal_status" | "number" | "official_name" | "official_name_en" | "provenance_notes" | "publication_date" | "source_kind" | "source_url" | "summary" | "summary_en" | "verification_status" | "year" | "-document_type" | "-effective_from" | "-effective_until" | "-gazette_reference" | "-id" | "-issue_date" | "-issuing_authority" | "-legal_status" | "-number" | "-official_name" | "-official_name_en" | "-provenance_notes" | "-publication_date" | "-source_kind" | "-source_url" | "-summary" | "-summary_en" | "-verification_status" | "-year";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                source_kind?: string;
+                /** @description Exact match */
+                verification_status?: string;
+                /** @description Exact match */
+                year?: string;
             };
             header?: never;
             path?: never;
@@ -20767,8 +21207,20 @@ export interface operations {
             query?: {
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                node_type?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "description_en" | "id" | "name" | "name_en" | "node_type_code" | "position" | "source_reference" | "verification_status" | "-code" | "-description" | "-description_en" | "-id" | "-name" | "-name_en" | "-node_type_code" | "-position" | "-source_reference" | "-verification_status";
+                /** @description Exact match */
+                parent?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                verification_status?: string;
+                /** @description Exact match */
+                version?: string;
             };
             header?: never;
             path?: never;
@@ -20912,10 +21364,18 @@ export interface operations {
     v1_regulatory_process_types_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                domain?: string;
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "domain" | "id" | "is_active" | "name" | "name_en" | "-code" | "-description" | "-domain" | "-id" | "-is_active" | "-name" | "-name_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -21037,6 +21497,18 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "as_of" | "date_basis" | "id" | "include_unvalidated" | "interpretive" | "min_verification" | "outcome" | "process_type_code" | "provisional" | "purpose" | "recorded_at" | "recorded_by_username" | "reference_date" | "subject_kind" | "subject_reference" | "-as_of" | "-date_basis" | "-id" | "-include_unvalidated" | "-interpretive" | "-min_verification" | "-outcome" | "-process_type_code" | "-provisional" | "-purpose" | "-recorded_at" | "-recorded_by_username" | "-reference_date" | "-subject_kind" | "-subject_reference";
+                /** @description Exact match */
+                outcome?: string;
+                /** @description Exact match */
+                process_type?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                subject_kind?: string;
+                /** @description Exact match */
+                version?: string;
             };
             header?: never;
             path?: never;
@@ -21102,10 +21574,24 @@ export interface operations {
     v1_regulatory_rules_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                framework_version?: string;
+                /** @description Exact match */
+                is_active?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "applies_from" | "applies_until" | "basis" | "code" | "date_basis" | "effect" | "id" | "is_active" | "notes" | "notes_en" | "priority" | "process_type_code" | "source_reference" | "subject_kind" | "verification_status" | "-applies_from" | "-applies_until" | "-basis" | "-code" | "-date_basis" | "-effect" | "-id" | "-is_active" | "-notes" | "-notes_en" | "-priority" | "-process_type_code" | "-source_reference" | "-subject_kind" | "-verification_status";
+                /** @description Exact match */
+                process_type?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                subject_kind?: string;
+                /** @description Exact match */
+                verification_status?: string;
             };
             header?: never;
             path?: never;
@@ -21304,10 +21790,24 @@ export interface operations {
     v1_regulatory_verification_events_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                instrument?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
+                /** @description Exact match */
+                node?: string;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "actor_username" | "from_status" | "id" | "notes" | "occurred_at" | "to_status" | "-actor_username" | "-from_status" | "-id" | "-notes" | "-occurred_at" | "-to_status";
+                /** @description Exact match */
+                rule?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                to_status?: string;
+                /** @description Exact match */
+                version?: string;
             };
             header?: never;
             path?: never;
@@ -21350,10 +21850,20 @@ export interface operations {
     v1_regulatory_versions_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                framework?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "description" | "description_en" | "effective_from" | "effective_until" | "framework_code" | "framework_name" | "id" | "label" | "published_at" | "status" | "transitional_provisions" | "verification_status" | "-description" | "-description_en" | "-effective_from" | "-effective_until" | "-framework_code" | "-framework_name" | "-id" | "-label" | "-published_at" | "-status" | "-transitional_provisions" | "-verification_status";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
+                /** @description Exact match */
+                verification_status?: string;
             };
             header?: never;
             path?: never;
@@ -21540,12 +22050,7 @@ export interface operations {
     };
     v1_regulatory_versions_tree_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este framework version. */
@@ -21560,7 +22065,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedFrameworkTreeNodeList"];
+                    "application/json": components["schemas"]["FrameworkTreeNode"][];
                 };
             };
         };
@@ -21598,6 +22103,10 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "id" | "is_system" | "name" | "name_en" | "-code" | "-description" | "-id" | "-is_system" | "-name" | "-name_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -21719,6 +22228,14 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "help_text" | "id" | "kind" | "max_length" | "max_value" | "min_value" | "position" | "required" | "text" | "-code" | "-help_text" | "-id" | "-kind" | "-max_length" | "-max_value" | "-min_value" | "-position" | "-required" | "-text";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                section?: string;
+                /** @description Exact match */
+                version?: string;
             };
             header?: never;
             path?: never;
@@ -21906,6 +22423,12 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "description" | "id" | "position" | "title" | "-description" | "-id" | "-position" | "-title";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                version?: string;
             };
             header?: never;
             path?: never;
@@ -22027,6 +22550,14 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "created_at" | "description" | "id" | "purpose" | "title" | "-code" | "-created_at" | "-description" | "-id" | "-purpose" | "-title";
+                /** @description Exact match */
+                process?: string;
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;
@@ -22170,6 +22701,14 @@ export interface operations {
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "anonymous" | "closed_at" | "closes_on" | "id" | "introduction" | "min_group_size" | "number" | "opens_on" | "privacy_notice" | "published_at" | "sampling_notes" | "status" | "survey_title" | "target_population" | "-anonymous" | "-closed_at" | "-closes_on" | "-id" | "-introduction" | "-min_group_size" | "-number" | "-opens_on" | "-privacy_notice" | "-published_at" | "-sampling_notes" | "-status" | "-survey_title" | "-target_population";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                status?: string;
+                /** @description Exact match */
+                survey?: string;
             };
             header?: never;
             path?: never;
@@ -22494,10 +23033,18 @@ export interface operations {
     v1_users_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                account_status?: string;
+                /** @description Exact match */
+                is_superuser?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "date_joined" | "id" | "is_superuser" | "last_login" | "status" | "username" | "-date_joined" | "-id" | "-is_superuser" | "-last_login" | "-status" | "-username";
+                /** @description Un término de búsqueda. */
+                search?: string;
             };
             header?: never;
             path?: never;

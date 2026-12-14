@@ -23,8 +23,8 @@ dependencies and the foundational flag). "Foundational" modules cannot be disabl
 | `notifications` | foundational | In-app notifications, per-user preferences per notification type, optional e-mail delivery by the `send_notification_emails` command | identity |
 | `governance` | functional | Meetings of committees: agenda, attendance, quorum, minutes (approved minutes immutable), decisions, commitments with follow-up | organization, quality_processes, notifications |
 | `workspace` | functional | Personal "my work" dashboard aggregating assignments, reviews, overdue items and notifications from other modules' selectors; `send_reminders` command | quality_processes, evidence, governance, improvement_plans, notifications |
-| `surveys` | functional | Versioned surveys (published versions immutable), question types and conditional display, single-use invitation links, anonymous or identified responses with mandatory data-protection notice, minimum group size for results, CSV export protected against formula injection, comparison between versions; identified answers need the separate `view_identified_responses` permission that no seeded role holds | organization, quality_processes, indicators, notifications |
-| `master_tables` | functional | Configurable, versioned tabular formats (columns frozen once published), per-period/unit tables with validation, completeness, submit/approve workflow (submitter cannot approve), XLSX/CSV export, import from CSV/TXT/JSON/XLSX files with preview, suggested column mapping, replace or append. No official formats are bundled. See [adr/0002-master-tables.md](adr/0002-master-tables.md) | organization, quality_processes |
+| `surveys` | functional (**frozen**: maintained, not extended; survey results from any tool come in through dataset import) | Versioned surveys (published versions immutable), question types and conditional display, single-use invitation links, anonymous or identified responses with mandatory data-protection notice, minimum group size for results, CSV export protected against formula injection, comparison between versions; identified answers need the separate `view_identified_responses` permission that no seeded role holds | organization, quality_processes, indicators, notifications |
+| `master_tables` | functional | Configurable, versioned tabular formats (columns frozen once published), per-period/unit tables with validation, completeness, submit/approve workflow (submitter cannot approve), XLSX/CSV export. No official formats are bundled. See [adr/0002-master-tables.md](adr/0002-master-tables.md) | organization, quality_processes |
 | `common` (not a module) | support | Liveness/readiness endpoints, request-id middleware, exception handler, immutability helper, CSV/XLSX/PDF export helpers with spreadsheet-formula neutralisation | — |
 
 `identity` deliberately has no institutional-person model: the person (`organization.Person`)
@@ -33,10 +33,20 @@ except a superuser's belongs to exactly one person (ADR 0003).
 
 ## Planned (not implemented)
 
-SIS/LMS integrations; validated regulatory content (the bundled baseline is pending validation;
+Validated regulatory content (the bundled baseline is pending validation;
 no MEN applicability rules, no aspects or weights of the CNA models); direct links from
 quality-process requirements to indicator observations; institution-wide report templates
 beyond the per-process reports. See "Known limitations" in `docs/ARCHITECTURE.md`.
+
+The data pipeline is the product's core and is being built in this order (architecture review of
+2026-12-14): file import into master tables (CSV, TXT, JSON, XLSX); dataset views (filter, group,
+aggregate, derived columns, run in PostgreSQL); Carbon Charts on views; indicators fed by views;
+dashboards and reports built from views. Until each step lands it is planned, not implemented.
+
+## Out of scope (by design)
+
+Integrations with SIS, LMS, survey platforms or any other institutional system. People bring that
+data in through the UI (file import or manual entry). See `AGENTS.md`.
 
 ## Rules for adding a module
 
