@@ -194,5 +194,30 @@
       "min": "Mínimo",
       "max": "Máximo"
     }
+  },
+  "charts": {
+    "sectionTitle": "Gráficos",
+    "help": "Los gráficos muestran el resultado actual de la vista guardada. Guarde la vista para actualizarlos.",
+    "none": "Esta vista aún no tiene gráficos.",
+    "new": "Nuevo gráfico",
+    "title": "Título",
+    "kind": "Tipo",
+    "category": "Eje de categorías",
+    "series": "Dividir en series por",
+    "values": "Valores que se grafican",
+    "add": "Agregar gráfico",
+    "hide": "Quitar gráfico",
+    "failed": "No fue posible cargar o guardar los gráficos.",
+    "empty": "(vacío)",
+    "kinds": {
+      "bar": "Barras",
+      "grouped_bar": "Barras agrupadas",
+      "stacked_bar": "Barras apiladas",
+      "line": "Línea",
+      "area": "Área",
+      "donut": "Dona",
+      "pie": "Torta",
+      "scatter": "Dispersión"
+    }
   }
 }

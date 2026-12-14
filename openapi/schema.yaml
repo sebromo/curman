@@ -5268,6 +5268,157 @@ paths:
                 items:
                   $ref: '#/components/schemas/TraceRow'
           description: ''
+  /api/v1/master-tables/charts/:
+    get:
+      operationId: v1_master_tables_charts_list
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTableChartList'
+          description: ''
+    post:
+      operationId: v1_master_tables_charts_create
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableChartRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableChart'
+          description: ''
+  /api/v1/master-tables/charts/{id}/:
+    get:
+      operationId: v1_master_tables_charts_retrieve
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table chart.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableChart'
+          description: ''
+    put:
+      operationId: v1_master_tables_charts_update
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table chart.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableChartRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableChart'
+          description: ''
+    patch:
+      operationId: v1_master_tables_charts_partial_update
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table chart.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTableChartRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableChart'
+          description: ''
+  /api/v1/master-tables/charts/{id}/data/:
+    get:
+      operationId: v1_master_tables_charts_data_retrieve
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table chart.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ViewResult'
+          description: ''
   /api/v1/master-tables/columns/:
     get:
       operationId: v1_master_tables_columns_list
@@ -20301,6 +20452,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/SurveyVersion'
+    PaginatedTableChartList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TableChart'
     PaginatedTableViewList:
       type: object
       required:
@@ -22125,6 +22299,41 @@ components:
           type: array
           items:
             type: integer
+    PatchedTableChartRequest:
+      type: object
+      properties:
+        view:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
+          type: string
+          minLength: 1
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
+          maxLength: 60
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+          maxItems: 10
+          minItems: 1
+        series:
+          type: string
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
+          maxLength: 60
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
     PatchedTableViewRequest:
       type: object
       properties:
@@ -25181,6 +25390,116 @@ components:
         * `draft` - Borrador
         * `published` - Publicada (recolectando)
         * `closed` - Cerrado
+    TableChart:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        view:
+          type: integer
+        view_name:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
+          type: string
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
+          maxLength: 60
+        values:
+          type: array
+          items:
+            type: string
+          maxItems: 10
+          minItems: 1
+        series:
+          type: string
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
+          maxLength: 60
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - id
+      - title
+      - values
+      - view
+      - view_name
+    TableChartKindEnum:
+      enum:
+      - bar
+      - grouped_bar
+      - stacked_bar
+      - line
+      - area
+      - donut
+      - pie
+      - scatter
+      type: string
+      description: |-
+        * `bar` - Barras
+        * `grouped_bar` - Barras agrupadas
+        * `stacked_bar` - Barras apiladas
+        * `line` - Línea
+        * `area` - Área
+        * `donut` - Dona
+        * `pie` - Torta
+        * `scatter` - Dispersión
+    TableChartRequest:
+      type: object
+      properties:
+        view:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
+          type: string
+          minLength: 1
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
+          maxLength: 60
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+          maxItems: 10
+          minItems: 1
+        series:
+          type: string
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
+          maxLength: 60
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
+      required:
+      - category
+      - title
+      - values
+      - view
     TableImportPreview:
       type: object
       properties:

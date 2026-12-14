@@ -27,6 +27,12 @@ calculation). There was no shared step between "rows" and "charts".
   (`MAX_LIMIT` rows).
 - Charts, indicators and reports will read from views, so every number has one definition.
 
+- A `TableChart` belongs to a view and names its category column, plotted number columns and
+  optional series column, validated against the view's output. It is drawn in the browser with
+  Carbon Charts (`@carbon/charts-react`), lazy-loaded so the library only loads on chart screens.
+  Checked in Chrome under the production Content-Security-Policy (`style-src 'self'`): no
+  violations, tooltips work.
+
 ## Consequences
 
 - One processing path to test and secure; adding an operation is a reviewed code change.

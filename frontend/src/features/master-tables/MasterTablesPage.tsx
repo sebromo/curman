@@ -41,10 +41,13 @@ function SelectedTable({ id, onChanged }: { id: number; onChanged: () => void })
 
 function SelectedView({ id, onChanged }: { id: number; onChanged: () => void }) {
   const { t } = useTranslation("masterTables");
+  const { can } = useAccess();
   const { data, error } = useApiData<TableView>(`${BASE}views/${String(id)}/`, t("errors.load"));
   if (error) return <Notice kind="error">{error}</Notice>;
   if (!data) return <LoadingState />;
-  return <ViewBuilder view={data} onSaved={onChanged} />;
+  return (
+    <ViewBuilder view={data} onSaved={onChanged} canChart={can("master_tables.add_tablechart")} />
+  );
 }
 
 export default function MasterTablesPage() {
