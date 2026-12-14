@@ -8,7 +8,7 @@ import {
   TableRow,
   TextArea,
 } from "@carbon/react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useAccess } from "@/app/AccessContext";
@@ -19,7 +19,9 @@ import { useApiData } from "@/shared/api/useApiData";
 import { useFormatters } from "@/shared/i18n/format";
 
 import { INDICATORS } from "./api";
-import TrendChart from "./TrendChart";
+
+// Carbon Charts (D3) only loads when a trend is shown.
+const TrendChart = lazy(() => import("./TrendChart"));
 
 type Trend = components["schemas"]["Trend"];
 
@@ -87,7 +89,9 @@ export default function TrendPanel({
       ) : (
         <>
           {numeric.length > 0 && (
-            <TrendChart points={numeric} references={references} unit={data.unit} />
+            <Suspense fallback={<LoadingState />}>
+              <TrendChart points={numeric} references={references} unit={data.unit} />
+            </Suspense>
           )}
           <div className="cm-table-scroll">
             <Table size="sm">

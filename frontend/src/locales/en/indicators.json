@@ -129,7 +129,7 @@
     "target": "Target",
     "baseline": "Baseline",
     "baselinePeriod": "baseline from {{period}}",
-    "notComparable": "The series includes periods measured with different definition versions (hollow points): they are not directly comparable.",
+    "notComparable": "The series includes periods measured with different definition versions (each version is a separate line): they are not directly comparable.",
     "empty": "No observations yet.",
     "tableCaption": "Values by period",
     "version": "Version",
@@ -138,7 +138,7 @@
     "rejectReason": "What must be corrected",
     "chartTitle_one": "Indicator trend, {{count}} period",
     "chartTitle_other": "Indicator trend, {{count}} periods",
-    "otherVersion": "measured with version {{version}}"
+    "series": "Definition version {{version}}"
   },
   "import": {
     "show": "Import CSV",

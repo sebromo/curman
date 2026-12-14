@@ -129,7 +129,7 @@
     "target": "Meta",
     "baseline": "Línea base",
     "baselinePeriod": "línea base de {{period}}",
-    "notComparable": "La serie incluye periodos medidos con versiones distintas de la definición (puntos huecos): no son directamente comparables.",
+    "notComparable": "La serie incluye periodos medidos con versiones distintas de la definición (cada versión es una línea aparte): no son directamente comparables.",
     "empty": "Aún no hay observaciones.",
     "tableCaption": "Valores por periodo",
     "version": "Versión",
@@ -138,7 +138,7 @@
     "rejectReason": "Qué debe corregirse",
     "chartTitle_one": "Tendencia del indicador, {{count}} periodo",
     "chartTitle_other": "Tendencia del indicador, {{count}} periodos",
-    "otherVersion": "medido con la versión {{version}}"
+    "series": "Versión {{version}} de la definición"
   },
   "import": {
     "show": "Importar CSV",
