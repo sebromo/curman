@@ -207,6 +207,10 @@ class TableView(models.Model):
     description = models.TextField(blank=True)
     spec = models.JSONField(default=dict, blank=True)
     is_active = models.BooleanField(default=True)
+    # The view of an earlier format version this one was copied from (see versions.py).
+    source = models.ForeignKey(
+        "self", on_delete=models.PROTECT, null=True, blank=True, related_name="copies"
+    )
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
     )
@@ -359,3 +363,36 @@ class ReportBlock(models.Model):
 
     def __str__(self) -> str:
         return f"{self.report} #{self.position} {self.kind}"
+
+
+class IssuedReport(models.Model):
+    """A report as it was issued: the text, tables and charts it showed, with copies of the
+    view and chart definitions behind them. A live report changes when views are edited or
+    tables approved; an issued copy never does, so it can stand as an accreditation record."""
+
+    report = models.ForeignKey(DatasetReport, on_delete=models.PROTECT, related_name="issues")
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    note = models.CharField(max_length=300, blank=True)
+    # The rendered report (see reports.render) and the definitions it used (reports.sources).
+    content = models.JSONField()
+    sources = models.JSONField()
+    issued_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    issued_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-issued_at", "-id"]
+        permissions = [("issue_datasetreport", "Can issue reports")]
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.issued_at:%Y-%m-%d})"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        if self.pk is not None:
+            raise ValidationError(_("An issued report cannot be changed."))
+        super().save(*args, **kwargs)
+
+    def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
+        raise ValidationError(_("An issued report cannot be deleted."))

@@ -54,7 +54,8 @@
     "return": "Return",
     "exportXlsx": "Export XLSX",
     "exportCsv": "Export CSV",
-    "finalize": "Finalize"
+    "finalize": "Finalize",
+    "copyToVersion": "Copy to the current version"
   },
   "confirm": {
     "publish": "Once published the format cannot change; the previous version will be retired.",
@@ -62,7 +63,8 @@
     "deleteColumn": "Delete this column from the draft?",
     "submit": "The table will be locked while under review.",
     "approve": "An approved table is frozen as the record for the period.",
-    "finalize": "Finalize this table? It will be frozen and read by views; no second person reviews it."
+    "finalize": "Finalize this table? It will be frozen and read by views; no second person reviews it.",
+    "copyToVersion": "Copy this view, with its charts and indicator feeds, to the current version of its format? The original keeps reading the earlier version's tables, and reports keep the blocks they have."
   },
   "editor": {
     "title": "{{name}} · {{period}}",
@@ -264,5 +266,18 @@
       "table": "Table from a view",
       "chart": "Chart"
     }
+  },
+  "issued": {
+    "title": "Issued copies",
+    "help": "An issued copy keeps the report exactly as it shows now, with the view and chart definitions behind it. It never changes, so use it for accreditation and official submissions.",
+    "none": "This report has not been issued yet.",
+    "note": "Note for the copy",
+    "noteHelp": "For example: CNA self-evaluation 2027.",
+    "issue": "Issue a copy",
+    "failed": "The issued copies could not be loaded or created.",
+    "stamp": "Issued on {{when}} by {{who}}. This copy does not change.",
+    "backToLive": "Back to the live report",
+    "sources": "Definitions used",
+    "source": "{{view}}: {{format}}, version {{version}}"
   }
 }

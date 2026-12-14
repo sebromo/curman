@@ -7633,6 +7633,120 @@ paths:
               schema:
                 $ref: '#/components/schemas/FeedPushResult'
           description: ''
+  /api/v1/master-tables/issued-reports/:
+    get:
+      operationId: v1_master_tables_issued_reports_list
+      description: |-
+        Issued copies of reports, read with the report's permission and scope. The list leaves
+        out their content; open one to read it.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - id
+          - issued_at
+          - issued_by_username
+          - note
+          - title
+          - -id
+          - -issued_at
+          - -issued_by_username
+          - -note
+          - -title
+      - name: report
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedIssuedReportListList'
+          description: ''
+  /api/v1/master-tables/issued-reports/{id}/:
+    get:
+      operationId: v1_master_tables_issued_reports_retrieve
+      description: |-
+        Issued copies of reports, read with the report's permission and scope. The list leaves
+        out their content; open one to read it.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este issued report.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IssuedReport'
+          description: ''
+  /api/v1/master-tables/issued-reports/{id}/export/:
+    get:
+      operationId: v1_master_tables_issued_reports_export_retrieve
+      description: |-
+        Issued copies of reports, read with the report's permission and scope. The list leaves
+        out their content; open one to read it.
+      parameters:
+      - in: query
+        name: as
+        schema:
+          type: string
+          enum:
+          - xlsx
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este issued report.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          description: ''
   /api/v1/master-tables/report-blocks/:
     get:
       operationId: v1_master_tables_report_blocks_list
@@ -7988,6 +8102,33 @@ paths:
               schema:
                 type: string
                 format: binary
+          description: ''
+  /api/v1/master-tables/reports/{id}/issue/:
+    post:
+      operationId: v1_master_tables_reports_issue_create
+      description: Freeze the report as it shows now, as a read-only issued copy.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IssueRequestRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IssuedReport'
           description: ''
   /api/v1/master-tables/reports/{id}/render/:
     get:
@@ -8461,12 +8602,14 @@ paths:
           type: string
           enum:
           - created_at
+          - definition_status
           - description
           - id
           - is_active
           - name
           - updated_at
           - -created_at
+          - -definition_status
           - -description
           - -id
           - -is_active
@@ -8587,6 +8730,34 @@ paths:
       - cookieAuth: []
       responses:
         '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+  /api/v1/master-tables/views/{id}/copy-to-version/:
+    post:
+      operationId: v1_master_tables_views_copy_to_version_create
+      description: Copy the view, with its charts and feeds, to another version of
+        its format.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViewCopyRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
           content:
             application/json:
               schema:
@@ -20680,6 +20851,139 @@ components:
       required:
       - access_kind
       - url
+    IssueRequestRequest:
+      type: object
+      properties:
+        note:
+          type: string
+          default: ''
+          maxLength: 300
+    IssuedReport:
+      type: object
+      description: 'An issued report. Read-only: issued copies are never changed or
+        deleted.'
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        report:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        note:
+          type: string
+          readOnly: true
+        issued_by_username:
+          type: string
+          readOnly: true
+        issued_at:
+          type: string
+          format: date-time
+          readOnly: true
+        content:
+          allOf:
+          - $ref: '#/components/schemas/RenderedReport'
+          readOnly: true
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/IssuedSource'
+          readOnly: true
+      required:
+      - content
+      - description
+      - id
+      - issued_at
+      - issued_by_username
+      - note
+      - report
+      - sources
+      - title
+    IssuedReportList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        report:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        note:
+          type: string
+          readOnly: true
+        issued_by_username:
+          type: string
+          readOnly: true
+        issued_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - id
+      - issued_at
+      - issued_by_username
+      - note
+      - report
+      - title
+    IssuedSource:
+      type: object
+      properties:
+        view:
+          type: integer
+        name:
+          type: string
+        format:
+          type: string
+        format_name:
+          type: string
+        version:
+          type: integer
+        spec:
+          $ref: '#/components/schemas/ViewSpec'
+        charts:
+          type: array
+          items:
+            $ref: '#/components/schemas/IssuedSourceChart'
+      required:
+      - charts
+      - format
+      - format_name
+      - name
+      - spec
+      - version
+      - view
+    IssuedSourceChart:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
+          type: string
+        values:
+          type: array
+          items:
+            type: string
+        series:
+          type: string
+      required:
+      - category
+      - id
+      - kind
+      - series
+      - title
+      - values
     JudgmentStatusEnum:
       enum:
       - draft
@@ -22642,6 +22946,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/InstrumentDocument'
+    PaginatedIssuedReportListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/IssuedReportList'
     PaginatedLevelList:
       type: object
       required:
@@ -28078,6 +28405,9 @@ components:
         definition_label:
           type: string
           readOnly: true
+        definition_status:
+          type: string
+          readOnly: true
         name:
           type: string
           maxLength: 200
@@ -28090,6 +28420,10 @@ components:
             and limit (see master_tables/analysis.py).
         is_active:
           type: boolean
+        source:
+          type: integer
+          readOnly: true
+          nullable: true
         created_at:
           type: string
           format: date-time
@@ -28102,8 +28436,10 @@ components:
       - created_at
       - definition
       - definition_label
+      - definition_status
       - id
       - name
+      - source
       - updated_at
     TableViewRequest:
       type: object
@@ -28809,6 +29145,11 @@ components:
         * `number` - number
         * `date` - date
         * `boolean` - boolean
+    ViewCopyRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
     ViewDerived:
       type: object
       properties:

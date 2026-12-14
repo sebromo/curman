@@ -15,6 +15,8 @@ const view = {
   id: 4,
   definition: 2,
   definition_label: "matricula v1",
+  definition_status: "published",
+  source: null,
   name: "Estudiantes por periodo",
   spec: {},
   created_at: "2026-12-14T10:00:00Z",

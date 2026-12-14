@@ -2726,6 +2726,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/issued-reports/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Issued copies of reports, read with the report's permission and scope. The list leaves
+         *     out their content; open one to read it.
+         */
+        get: operations["v1_master_tables_issued_reports_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/issued-reports/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Issued copies of reports, read with the report's permission and scope. The list leaves
+         *     out their content; open one to read it.
+         */
+        get: operations["v1_master_tables_issued_reports_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/issued-reports/{id}/export/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Issued copies of reports, read with the report's permission and scope. The list leaves
+         *     out their content; open one to read it.
+         */
+        get: operations["v1_master_tables_issued_reports_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/master-tables/report-blocks/": {
         parameters: {
             query?: never;
@@ -2829,6 +2889,23 @@ export interface paths {
         get: operations["v1_master_tables_reports_export_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/reports/{id}/issue/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Freeze the report as it shows now, as a read-only issued copy. */
+        post: operations["v1_master_tables_reports_issue_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3062,6 +3139,23 @@ export interface paths {
          *     may see, whoever saved the view.
          */
         patch: operations["v1_master_tables_views_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/views/{id}/copy-to-version/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Copy the view, with its charts and feeds, to another version of its format. */
+        post: operations["v1_master_tables_views_copy_to_version_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/master-tables/views/{id}/results/": {
@@ -7568,6 +7662,49 @@ export interface components {
             accessed_on?: string | null;
             notes?: string;
         };
+        IssueRequestRequest: {
+            /** @default  */
+            note: string;
+        };
+        /** @description An issued report. Read-only: issued copies are never changed or deleted. */
+        IssuedReport: {
+            readonly id: number;
+            readonly report: number;
+            readonly title: string;
+            readonly description: string;
+            readonly note: string;
+            readonly issued_by_username: string;
+            /** Format: date-time */
+            readonly issued_at: string;
+            readonly content: components["schemas"]["RenderedReport"];
+            readonly sources: components["schemas"]["IssuedSource"][];
+        };
+        IssuedReportList: {
+            readonly id: number;
+            readonly report: number;
+            readonly title: string;
+            readonly note: string;
+            readonly issued_by_username: string;
+            /** Format: date-time */
+            readonly issued_at: string;
+        };
+        IssuedSource: {
+            view: number;
+            name: string;
+            format: string;
+            format_name: string;
+            version: number;
+            spec: components["schemas"]["ViewSpec"];
+            charts: components["schemas"]["IssuedSourceChart"][];
+        };
+        IssuedSourceChart: {
+            id: number;
+            title: string;
+            kind: components["schemas"]["TableChartKindEnum"];
+            category: string;
+            values: string[];
+            series: string;
+        };
         /**
          * @description * `draft` - Borrador
          *     * `in_review` - En revisión
@@ -8615,6 +8752,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["InstrumentDocument"][];
+        };
+        PaginatedIssuedReportListList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["IssuedReportList"][];
         };
         PaginatedLevelList: {
             /** @example 123 */
@@ -11115,11 +11267,13 @@ export interface components {
             readonly id: number;
             definition: number;
             readonly definition_label: string;
+            readonly definition_status: string;
             name: string;
             description?: string;
             /** @description Filters, derived columns, grouping, aggregates, select, sort and limit (see master_tables/analysis.py). */
             spec?: components["schemas"]["ViewSpec"];
             is_active?: boolean;
+            readonly source: number | null;
             /** Format: date-time */
             readonly created_at: string;
             /** Format: date-time */
@@ -11390,6 +11544,9 @@ export interface components {
          * @enum {string}
          */
         ViewColumnTypeEnum: "text" | "number" | "date" | "boolean";
+        ViewCopyRequest: {
+            definition?: number;
+        };
         ViewDerived: {
             code: string;
             op: components["schemas"]["ViewDerivedOpEnum"];
@@ -17402,6 +17559,82 @@ export interface operations {
             };
         };
     };
+    v1_master_tables_issued_reports_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "id" | "issued_at" | "issued_by_username" | "note" | "title" | "-id" | "-issued_at" | "-issued_by_username" | "-note" | "-title";
+                /** @description Exact match */
+                report?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedIssuedReportListList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_issued_reports_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este issued report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IssuedReport"];
+                };
+            };
+        };
+    };
+    v1_master_tables_issued_reports_export_retrieve: {
+        parameters: {
+            query?: {
+                as?: "xlsx";
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este issued report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
     v1_master_tables_report_blocks_list: {
         parameters: {
             query?: {
@@ -17675,6 +17908,32 @@ export interface operations {
                 };
                 content: {
                     "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_issue_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este dataset report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["IssueRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IssuedReport"];
                 };
             };
         };
@@ -18046,7 +18305,7 @@ export interface operations {
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
                 /** @description Sort by one of these fields; prefix with '-' for descending order. */
-                ordering?: "created_at" | "description" | "id" | "is_active" | "name" | "updated_at" | "-created_at" | "-description" | "-id" | "-is_active" | "-name" | "-updated_at";
+                ordering?: "created_at" | "definition_status" | "description" | "id" | "is_active" | "name" | "updated_at" | "-created_at" | "-definition_status" | "-description" | "-id" | "-is_active" | "-name" | "-updated_at";
                 /** @description Un término de búsqueda. */
                 search?: string;
             };
@@ -18154,6 +18413,32 @@ export interface operations {
         };
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_copy_to_version_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ViewCopyRequest"];
+            };
+        };
+        responses: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };

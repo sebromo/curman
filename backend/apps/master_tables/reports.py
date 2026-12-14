@@ -13,13 +13,13 @@ from django.db import transaction
 from django.db.models import QuerySet
 from django.utils.translation import gettext as _
 
-from apps.access_control.services import scope_q
+from apps.access_control.services import require, scope_q
 from apps.audit import services as audit
 from apps.identity.models import User
 from common import exports
 
 from . import analysis
-from .models import BlockKind, DatasetReport, ReportBlock, TableChart, TableView
+from .models import BlockKind, DatasetReport, IssuedReport, ReportBlock, TableChart, TableView
 
 PERM_VIEW_VIEWS = "master_tables.view_tableview"
 
@@ -91,12 +91,18 @@ def render(report: DatasetReport, actor: User) -> dict[str, Any]:
 
 def export_tables(report: DatasetReport, actor: User) -> list[exports.Table]:
     """One sheet per table or chart block, with the data the reader sees."""
+    return tables_of(render(report, actor))
+
+
+def tables_of(rendered: dict[str, Any]) -> list[exports.Table]:
+    """One sheet per table or chart block of a rendered (or issued) report."""
+    report_title = rendered["title"]
     tables: list[exports.Table] = []
-    for block in render(report, actor)["blocks"]:
+    for block in rendered["blocks"]:
         result = block["result"]
         if not result:
             continue
-        title = block["heading"] or (block["chart"] or {}).get("title") or report.title
+        title = block["heading"] or (block["chart"] or {}).get("title") or report_title
         columns = result["columns"]
         tables.append(
             exports.Table(
@@ -123,3 +129,83 @@ def reorder(report: DatasetReport, block_ids: list[int], actor: User) -> None:
             changed.append(block)
     ReportBlock.objects.bulk_update(changed, ["position"])
     audit.record(actor=actor, action="master_tables.report_reorder", entity=report)
+
+
+PERM_ISSUE = "master_tables.issue_datasetreport"
+
+
+def _sources(report: DatasetReport) -> list[dict[str, Any]]:
+    """Copies of the definitions behind the report's numbers: each view's format version and
+    spec, and each chart's settings, as they were when it was issued."""
+    views: dict[int, dict[str, Any]] = {}
+    for block in _blocks(report):
+        chart = block.chart if block.kind == BlockKind.CHART else None
+        view = chart.view if chart else block.view if block.kind == BlockKind.TABLE else None
+        if view is None:
+            continue
+        entry = views.setdefault(
+            view.pk,
+            {
+                "view": view.pk,
+                "name": view.name,
+                "format": view.definition.code,
+                "format_name": view.definition.name,
+                "version": view.definition.version,
+                "spec": view.spec,
+                "charts": [],
+            },
+        )
+        if chart is not None and all(c["id"] != chart.pk for c in entry["charts"]):
+            entry["charts"].append(
+                {
+                    "id": chart.pk,
+                    "title": chart.title,
+                    "kind": chart.kind,
+                    "category": chart.category,
+                    "values": chart.values,
+                    "series": chart.series,
+                }
+            )
+    return list(views.values())
+
+
+@transaction.atomic
+def issue(report: DatasetReport, actor: User, note: str = "") -> IssuedReport:
+    """Freeze the report as it shows now. The copy must be the whole figure, so the person
+    issuing it has to see every unit the report's views read, and no block may fail."""
+    report = DatasetReport.objects.select_for_update().get(pk=report.pk)
+    require(actor, PERM_ISSUE, report.responsible_unit)
+    hidden: set[str] = set()
+    for block in _blocks(report):
+        view = block.chart.view if block.chart else block.view
+        if view is not None:
+            hidden.update(analysis.units_outside_scope(view, actor))
+    if hidden:
+        names = sorted(hidden)
+        raise ValidationError(
+            _(
+                "The report reads tables of units you cannot see (%(units)s), so the issued "
+                "copy would be partial. Someone who can read all of them must issue it."
+            )
+            % {"units": ", ".join(names[:5]) + ("…" if len(names) > 5 else "")}
+        )
+    content = render(report, actor)
+    if not content["blocks"]:
+        raise ValidationError(_("The report has no blocks to issue."))
+    failed = [b["heading"] or str(b["position"]) for b in content["blocks"] if b["error"]]
+    if failed:
+        raise ValidationError(
+            _("Some blocks cannot be shown (%(blocks)s); fix them before issuing.")
+            % {"blocks": ", ".join(failed)}
+        )
+    issued = IssuedReport.objects.create(
+        report=report,
+        title=report.title,
+        description=report.description,
+        note=note.strip(),
+        content=content,
+        sources=_sources(report),
+        issued_by=actor,
+    )
+    audit.record(actor=actor, action="master_tables.report_issue", entity=issued)
+    return issued

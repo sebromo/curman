@@ -1,5 +1,5 @@
 import { Button, FormGroup, Select, SelectItem, TextArea, TextInput } from "@carbon/react";
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { EmptyState, LoadingState, Notice, Section } from "@/design-system";
@@ -8,10 +8,8 @@ import type { components } from "@/shared/api/schema";
 import { api, unwrap } from "@/shared/api/typed";
 import { useApiData } from "@/shared/api/useApiData";
 
-import ViewResults from "./ViewResults";
-
-// Carbon Charts (D3) only loads when a report has a chart.
-const ViewChart = lazy(() => import("./ViewChart"));
+import IssuedReports, { IssuedReportView } from "./IssuedReports";
+import ReportBlockBody from "./ReportBlockBody";
 
 type Rendered = components["schemas"]["RenderedReport"];
 type Block = components["schemas"]["RenderedBlock"];
@@ -22,21 +20,6 @@ type TableChart = components["schemas"]["TableChart"];
 
 const BASE = "/api/v1/master-tables/";
 const KINDS: Kind[] = ["text", "table", "chart"];
-
-function BlockBody({ block }: { block: Block }) {
-  const { t } = useTranslation("masterTables");
-  if (block.error) return <Notice kind="error">{block.error}</Notice>;
-  if (block.kind === "text") return <p className="cm-report__text">{block.text}</p>;
-  if (!block.result) return <EmptyState title={t("reports.missing")} />;
-  if (block.kind === "chart" && block.chart) {
-    return (
-      <Suspense fallback={<LoadingState />}>
-        <ViewChart chart={block.chart} result={block.result} />
-      </Suspense>
-    );
-  }
-  return <ViewResults result={block.result} label={block.heading || t("reports.table")} />;
-}
 
 function BlockForm({
   reportId,
@@ -163,11 +146,14 @@ function BlockForm({
 export default function ReportEditor({
   reportId,
   canEdit,
+  canIssue = false,
 }: {
   reportId: number;
   canEdit: boolean;
+  canIssue?: boolean;
 }) {
   const { t } = useTranslation("masterTables");
+  const [issuedId, setIssuedId] = useState<number | null>(null);
   const { data, error, reload } = useApiData<Rendered>(
     `${BASE}reports/${String(reportId)}/render/`,
     t("reports.failed"),
@@ -175,6 +161,8 @@ export default function ReportEditor({
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  if (issuedId !== null)
+    return <IssuedReportView issuedId={issuedId} onClose={() => setIssuedId(null)} />;
   if (error) return <Notice kind="error">{error}</Notice>;
   if (!data) return <LoadingState />;
   const blocks = data.blocks;
@@ -242,7 +230,7 @@ export default function ReportEditor({
       {blocks.map((block, index) => (
         <article key={block.id} className="cm-report__block">
           {block.heading && <h3>{block.heading}</h3>}
-          <BlockBody block={block} />
+          <ReportBlockBody block={block} />
           {canEdit && (
             <div className="cm-row-actions cm-no-print">
               <Button
@@ -274,6 +262,7 @@ export default function ReportEditor({
         </article>
       ))}
       {canEdit && <BlockForm reportId={reportId} position={lastPosition + 1} onCreated={reload} />}
+      <IssuedReports reportId={reportId} canIssue={canIssue} onOpen={setIssuedId} />
     </Section>
   );
 }

@@ -32,6 +32,14 @@ test("a report gets ordered blocks and prints only itself", async ({ page }) => 
   await report.getByRole("button", { name: "Subir" }).nth(1).click();
   await expect(report.getByRole("article").first()).toContainText("Segundo párrafo.");
 
+  // An issued copy keeps the report as it is now.
+  await report.getByLabel("Nota de la copia").fill("Autoevaluación 2027");
+  await report.getByRole("button", { name: "Emitir una copia" }).click();
+  await expect(page.getByText(/Esta copia no cambia/)).toBeVisible();
+  await expect(page.getByText(/Autoevaluación 2027/)).toBeVisible();
+  await page.getByRole("button", { name: "Volver al informe vigente" }).click();
+  await expect(report.getByRole("button", { name: "Agregar bloque" })).toBeVisible();
+
   await page.emulateMedia({ media: "print" });
   await expect(report.getByRole("article").filter({ hasText: "Primer párrafo." })).toBeVisible();
   await expect(report.getByRole("button", { name: "Agregar bloque" })).toBeHidden();
