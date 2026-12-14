@@ -95,17 +95,17 @@ export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }
   if (state === "loading") return <p role="status">{t("common:status.loading")}</p>;
   if (state === "error") {
     return (
-      <p className="error" role="alert">
+      <p className="cm-error" role="alert">
         {t("loadFailed")}
       </p>
     );
   }
 
   return (
-    <section className="card" aria-labelledby="institution-title">
+    <section className="cm-section" aria-labelledby="institution-title">
       <h2 id="institution-title">{t("sections.institution")}</h2>
-      {!profile && <p className="muted">{t("institution.notConfigured")}</p>}
-      <form className="inline-form" onSubmit={(event) => void save(event)}>
+      {!profile && <p className="cm-muted">{t("institution.notConfigured")}</p>}
+      <form className="cm-form" onSubmit={(event) => void save(event)}>
         {TEXT_FIELDS.map((name) => (
           <TextInput
             key={name}
@@ -119,7 +119,7 @@ export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }
           />
         ))}
         {COLOR_FIELDS.map((name) => (
-          <div className="field" key={name}>
+          <div className="cm-field" key={name}>
             <label className="cds--label" htmlFor={`inst-${name}`}>
               {t(`institution.fields.${name}`)}
             </label>
@@ -131,15 +131,15 @@ export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }
             />
           </div>
         ))}
-        <div className="form-actions">
+        <div className="cm-actions">
           <Button type="submit">{t("institution.save")}</Button>
         </div>
       </form>
       {profile && (
-        <form className="inline-form" onSubmit={(event) => void uploadLogo(event)}>
+        <form className="cm-form" onSubmit={(event) => void uploadLogo(event)}>
           {profile.has_logo && (
             <img
-              className="logo-preview"
+              className="cm-logo-preview"
               src={`${LOGO_ENDPOINT}?v=${String(logoVersion)}`}
               alt={t("institution.logoAlt")}
             />
@@ -152,14 +152,14 @@ export function InstitutionProfileForm({ onChanged }: { onChanged?: () => void }
             accept="image/png,image/jpeg"
             required
           />
-          <div className="form-actions">
+          <div className="cm-actions">
             <Button type="submit">{t("institution.uploadLogo")}</Button>
           </div>
         </form>
       )}
       {message && <p role="status">{message}</p>}
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}

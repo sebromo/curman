@@ -55,20 +55,20 @@ export default function ReviewPanel({ versionId, label, canVerify, onDone, onClo
   }
 
   return (
-    <section className="card" aria-labelledby="evidence-review-title">
-      <div className="card-header">
+    <section className="cm-section" aria-labelledby="evidence-review-title">
+      <div className="cm-section__header">
         <h2 id="evidence-review-title">{t("review.title", { label })}</h2>
         <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("review.close")}
         </Button>
       </div>
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
       {canVerify && (
-        <div className="form">
+        <div className="cm-form">
           <TextArea
             id="evidence-review-notes"
             labelText={t("review.notes")}
@@ -76,7 +76,7 @@ export default function ReviewPanel({ versionId, label, canVerify, onDone, onClo
             value={notes}
             onChange={(event) => setNotes(event.target.value)}
           />
-          <div className="actions">
+          <div className="cm-actions">
             <Button kind="tertiary" size="sm" type="button" onClick={() => void decide(true)}>
               {t("review.approve")}
             </Button>

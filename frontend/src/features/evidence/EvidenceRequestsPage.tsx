@@ -84,7 +84,7 @@ function RequestDetail({ id, onChanged }: { id: number; onChanged: () => void })
         </p>
       )}
       {canRespond && (
-        <div className="cm-inline-form">
+        <div className="cm-form">
           <h3>{t("detail.respond")}</h3>
           <p className="cm-help">{t("help.respond")}</p>
           <Select

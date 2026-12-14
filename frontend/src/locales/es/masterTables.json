@@ -5,7 +5,9 @@
   "sections": {
     "formats": "Formatos",
     "columns": "Columnas del formato",
-    "tables": "Cuadros por periodo"
+    "tables": "Cuadros por periodo",
+    "views": "Vistas",
+    "reports": "Informes y tableros"
   },
   "fields": {
     "code": "Código",
@@ -30,12 +32,15 @@
     "rows": "Filas",
     "approvedBy": "Aprobado por",
     "notes": "Notas",
-    "reviewNotes": "Observaciones"
+    "reviewNotes": "Observaciones",
+    "updated": "Actualizada",
+    "requiresApproval": "Requiere aprobación"
   },
   "help": {
     "sourceReference": "Norma, guía o decisión institucional de la que proviene el formato (queda pendiente de validación).",
     "columns": "Las columnas solo se editan mientras el formato está en borrador.",
-    "choices": "Un valor por línea."
+    "choices": "Un valor por línea.",
+    "requiresApproval": "Si está marcada, una segunda persona aprueba cada tabla. Desmárquela cuando quien diligencia la tabla pueda darla por terminada."
   },
   "actions": {
     "columns": "Columnas",
@@ -48,14 +53,16 @@
     "approve": "Aprobar",
     "return": "Devolver",
     "exportXlsx": "Exportar XLSX",
-    "exportCsv": "Exportar CSV"
+    "exportCsv": "Exportar CSV",
+    "finalize": "Finalizar"
   },
   "confirm": {
     "publish": "Publicado, el formato no podrá cambiar; la versión anterior quedará retirada.",
     "newVersion": "Se creará un borrador copiando sus columnas.",
     "deleteColumn": "¿Eliminar esta columna del borrador?",
     "submit": "El cuadro quedará bloqueado mientras se revisa.",
-    "approve": "El cuadro aprobado queda congelado como registro del periodo."
+    "approve": "El cuadro aprobado queda congelado como registro del periodo.",
+    "finalize": "¿Finalizar esta tabla? Quedará congelada y la leerán las vistas; ninguna otra persona la revisa."
   },
   "editor": {
     "title": "{{name}} · {{period}}",
@@ -123,5 +130,142 @@
     "done_many": "{{count}} filas en la tabla después de la importación.",
     "done_other": "{{count}} filas en la tabla después de la importación.",
     "failed": "No fue posible importar el archivo."
+  },
+  "views": {
+    "help": "Una vista procesa las tablas de un formato: filtros, columnas calculadas, agrupación y totales, ejecutados en la base de datos. Los gráficos, indicadores e informes se construyen a partir de vistas.",
+    "builderTitle": "Vista: {{name}}",
+    "builderHelp": "Elija qué tablas leer y cómo procesar sus filas, revise el resultado y guárdela.",
+    "statuses": "Tablas que se leen",
+    "filters": "Filtros",
+    "derived": "Columnas calculadas",
+    "groupBy": "Agrupar filas por",
+    "aggregates": "Totales",
+    "sort": "Orden",
+    "column": "Columna",
+    "condition": "Condición",
+    "value": "Valor",
+    "inHelp": "Separe los valores con comas.",
+    "remove": "Quitar",
+    "addFilter": "Agregar filtro",
+    "addDerived": "Agregar columna calculada",
+    "addAggregate": "Agregar total",
+    "name": "Nombre",
+    "code": "Código",
+    "operation": "Operación",
+    "argument": "Valor {{n}}",
+    "useNumber": "Usar un número",
+    "useColumn": "Usar una columna",
+    "function": "Función",
+    "descending": "Descendente",
+    "none": "— Ninguna —",
+    "preview": "Vista previa",
+    "save": "Guardar vista",
+    "saved": "Vista guardada.",
+    "failed": "No fue posible ejecutar la vista.",
+    "noRows": "La vista no devuelve filas.",
+    "truncated": "Se muestran las primeras {{count}} filas.",
+    "pseudo": {
+      "period": "Periodo",
+      "unit": "Unidad",
+      "unit_code": "Código de unidad"
+    },
+    "ops": {
+      "eq": "es",
+      "ne": "no es",
+      "lt": "menor que",
+      "lte": "como máximo",
+      "gt": "mayor que",
+      "gte": "como mínimo",
+      "contains": "contiene",
+      "in": "es uno de",
+      "empty": "está vacío",
+      "not_empty": "no está vacío"
+    },
+    "derivedOps": {
+      "add": "Suma (a + b)",
+      "sub": "Diferencia (a − b)",
+      "mul": "Producto (a × b)",
+      "div": "Razón (a ÷ b)",
+      "pct": "Porcentaje (a ÷ b × 100)",
+      "concat": "Unir texto",
+      "year": "Año de una fecha",
+      "month": "Mes de una fecha"
+    },
+    "fns": {
+      "sum": "Suma",
+      "avg": "Promedio",
+      "count": "Contar filas",
+      "count_distinct": "Contar distintos",
+      "min": "Mínimo",
+      "max": "Máximo"
+    }
+  },
+  "charts": {
+    "sectionTitle": "Gráficos",
+    "help": "Los gráficos muestran el resultado actual de la vista guardada. Guarde la vista para actualizarlos.",
+    "none": "Esta vista aún no tiene gráficos.",
+    "new": "Nuevo gráfico",
+    "title": "Título",
+    "kind": "Tipo",
+    "category": "Eje de categorías",
+    "series": "Dividir en series por",
+    "values": "Valores que se grafican",
+    "add": "Agregar gráfico",
+    "hide": "Quitar gráfico",
+    "failed": "No fue posible cargar o guardar los gráficos.",
+    "empty": "(vacío)",
+    "kinds": {
+      "bar": "Barras",
+      "grouped_bar": "Barras agrupadas",
+      "stacked_bar": "Barras apiladas",
+      "line": "Línea",
+      "area": "Área",
+      "donut": "Dona",
+      "pie": "Torta",
+      "scatter": "Dispersión"
+    }
+  },
+  "feeds": {
+    "sectionTitle": "Indicadores alimentados por esta vista",
+    "help": "Cada fila del resultado se registra como la observación del indicador para su periodo (y unidad). Si el valor cambió, se agrega una revisión; nunca se sobrescribe.",
+    "none": "Esta vista todavía no alimenta indicadores.",
+    "new": "Alimentar un indicador",
+    "indicator": "Indicador (versión publicada vigente)",
+    "choose": "Seleccione…",
+    "period": "Columna del periodo",
+    "unit": "Columna con el código de la unidad",
+    "value": "Columna del valor",
+    "numerator": "Columna del numerador",
+    "denominator": "Columna del denominador",
+    "add": "Agregar",
+    "push": "Enviar al indicador",
+    "pushed": "Enviado: {{created}} observaciones nuevas, {{revised}} revisiones, {{unchanged}} sin cambios.",
+    "lastPushed": "último envío {{when}}",
+    "neverPushed": "sin envíos",
+    "failed": "No fue posible procesar el envío al indicador."
+  },
+  "reports": {
+    "help": "Un informe ordena textos, tablas de vistas y gráficos. Sus cifras se leen de las vistas cada vez que se abre, para quien lo lee. Imprímalo para obtener un PDF.",
+    "title": "Título",
+    "failed": "No fue posible cargar o guardar el informe.",
+    "empty": "Este informe aún no tiene bloques.",
+    "missing": "No hay datos para mostrar.",
+    "table": "Tabla",
+    "newBlock": "Agregar un bloque",
+    "kind": "Tipo de bloque",
+    "heading": "Encabezado",
+    "view": "Vista que se muestra como tabla",
+    "chart": "Gráfico",
+    "text": "Texto",
+    "addBlock": "Agregar bloque",
+    "print": "Imprimir o guardar como PDF",
+    "up": "Subir",
+    "down": "Bajar",
+    "remove": "Quitar bloque",
+    "kinds": {
+      "text": "Texto",
+      "table": "Tabla de una vista",
+      "chart": "Gráfico"
+    }
   }
 }

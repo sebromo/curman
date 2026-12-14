@@ -82,3 +82,40 @@
   max-width: var(--cm-content-max-width);
   margin: 0 auto;
 }
+
+// Reports: text keeps its line breaks, and a block is not split across printed pages.
+.cm-report__text {
+  white-space: pre-wrap;
+}
+
+.cm-report__block {
+  display: grid;
+  gap: $spacing-04;
+  break-inside: avoid;
+}
+
+// Printing (a report's visual PDF): only the page content, without navigation or controls.
+@media print {
+  .cds--header,
+  .cds--side-nav,
+  .cds--skip-to-content,
+  .cm-no-print {
+    display: none !important;
+  }
+
+  .cm-content {
+    min-height: 0;
+    margin-left: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .cm-content__inner {
+    max-width: none;
+  }
+
+  // With a report open, the page prints only the report.
+  .cm-content__inner:has(> .cm-report) > :not(.cm-report) {
+    display: none;
+  }
+}

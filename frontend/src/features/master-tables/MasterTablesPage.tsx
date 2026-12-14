@@ -10,10 +10,13 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { Row } from "@/shared/components/ResourceList";
 import { useApiData } from "@/shared/api/useApiData";
 
+import ReportEditor from "./ReportEditor";
 import TableEditor from "./TableEditor";
+import ViewBuilder from "./ViewBuilder";
 import { useInstitutionRelations } from "@/shared/institution/relations";
 
 type Snapshot = components["schemas"]["Snapshot"];
+type TableView = components["schemas"]["TableView"];
 
 const BASE = "/api/v1/master-tables/";
 const TYPES = ["text", "integer", "decimal", "date", "boolean", "choice"] as const;
@@ -37,6 +40,22 @@ function SelectedTable({ id, onChanged }: { id: number; onChanged: () => void })
   );
 }
 
+function SelectedView({ id, onChanged }: { id: number; onChanged: () => void }) {
+  const { t } = useTranslation("masterTables");
+  const { can } = useAccess();
+  const { data, error } = useApiData<TableView>(`${BASE}views/${String(id)}/`, t("errors.load"));
+  if (error) return <Notice kind="error">{error}</Notice>;
+  if (!data) return <LoadingState />;
+  return (
+    <ViewBuilder
+      view={data}
+      onSaved={onChanged}
+      canChart={can("master_tables.add_tablechart")}
+      canFeed={can("master_tables.add_tableindicatorfeed")}
+    />
+  );
+}
+
 export default function MasterTablesPage() {
   const { t } = useTranslation("masterTables");
   const relations = useInstitutionRelations();
@@ -45,6 +64,8 @@ export default function MasterTablesPage() {
   const [refresh, setRefresh] = useState(0);
   const definitionId = Number(params.get("definition")) || null;
   const tableId = Number(params.get("table")) || null;
+  const viewId = Number(params.get("view")) || null;
+  const reportId = Number(params.get("report")) || null;
   const bump = () => setRefresh((n) => n + 1);
   const post = (path: string, body: unknown = {}) =>
     apiRequest(path, { method: "POST", body }).finally(bump);
@@ -86,6 +107,13 @@ export default function MasterTablesPage() {
             helperText: t("help.sourceReference"),
           },
           { name: "data_sources", label: t("fields.dataSources"), type: "textarea" },
+          {
+            name: "requires_approval",
+            label: t("fields.requiresApproval"),
+            type: "checkbox",
+            checkedByDefault: true,
+            helperText: t("help.requiresApproval"),
+          },
           relations.unit({ name: "responsible_unit", label: t("fields.unit"), required: true }),
         ]}
         rowActions={[
@@ -207,8 +235,19 @@ export default function MasterTablesPage() {
           {
             label: t("actions.submit"),
             visible: (row) =>
-              row.status === "draft" && can("master_tables.change_mastertablesnapshot"),
+              row.status === "draft" &&
+              row.requires_approval !== false &&
+              can("master_tables.change_mastertablesnapshot"),
             confirm: () => t("confirm.submit"),
+            run: (row) => post(`${BASE}tables/${display(row.id)}/submit/`),
+          },
+          {
+            label: t("actions.finalize"),
+            visible: (row) =>
+              row.status === "draft" &&
+              row.requires_approval === false &&
+              can("master_tables.change_mastertablesnapshot"),
+            confirm: () => t("confirm.finalize"),
             run: (row) => post(`${BASE}tables/${display(row.id)}/submit/`),
           },
           {
@@ -230,6 +269,58 @@ export default function MasterTablesPage() {
         ]}
       />
       {tableId !== null && <SelectedTable key={tableId} id={tableId} onChanged={bump} />}
+      <ResourceList
+        title={t("sections.views")}
+        description={t("views.help")}
+        endpoint={`${BASE}views/`}
+        createPermission="master_tables.add_tableview"
+        refreshKey={refresh}
+        searchable
+        columns={[
+          { key: "name", label: t("fields.name") },
+          { key: "definition_label", label: t("fields.format") },
+          { key: "updated_at", label: t("fields.updated") },
+        ]}
+        fields={[
+          {
+            name: "definition",
+            label: t("fields.format"),
+            type: "relation",
+            endpoint: `${BASE}definitions/?status=published`,
+            required: true,
+          },
+          { name: "name", label: t("fields.name"), type: "text", required: true },
+          { name: "description", label: t("fields.purpose"), type: "textarea" },
+        ]}
+        rowActions={[{ label: t("actions.open"), run: openWith("view") }]}
+      />
+      {viewId !== null && <SelectedView key={viewId} id={viewId} onChanged={bump} />}
+      <ResourceList
+        title={t("sections.reports")}
+        description={t("reports.help")}
+        endpoint={`${BASE}reports/?is_active=true`}
+        createPermission="master_tables.add_datasetreport"
+        refreshKey={refresh}
+        searchable
+        columns={[
+          { key: "title", label: t("reports.title") },
+          { key: "responsible_unit_label", label: t("fields.unit") },
+          { key: "updated_at", label: t("fields.updated") },
+        ]}
+        fields={[
+          { name: "title", label: t("reports.title"), type: "text", required: true },
+          { name: "description", label: t("fields.purpose"), type: "textarea" },
+          relations.unit({ name: "responsible_unit", label: t("fields.unit"), required: true }),
+        ]}
+        rowActions={[{ label: t("actions.open"), run: openWith("report") }]}
+      />
+      {reportId !== null && (
+        <ReportEditor
+          key={reportId}
+          reportId={reportId}
+          canEdit={can("master_tables.change_datasetreport")}
+        />
+      )}
     </>
   );
 }

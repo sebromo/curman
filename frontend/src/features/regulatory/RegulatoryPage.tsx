@@ -83,7 +83,7 @@ export default function RegulatoryPage() {
   return (
     <>
       <PageHeader title={t("title")} />
-      <p className="warning" role="note">
+      <p className="cm-warning" role="note">
         {t("disclaimer")}
       </p>
 
@@ -215,7 +215,7 @@ export default function RegulatoryPage() {
               return blockers.length === 0 ? (
                 t("columns.ready")
               ) : (
-                <ul className="blockers">
+                <ul className="cm-blockers">
                   {blockers.map((blocker) => (
                     <li key={blocker}>{blocker}</li>
                   ))}

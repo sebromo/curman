@@ -7,7 +7,7 @@ from django.db.models import Count
 from django.http import HttpResponse
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_field
 from rest_framework import mixins, serializers
 from rest_framework.decorators import action
 from rest_framework.parsers import MultiPartParser
@@ -18,12 +18,19 @@ from apps.access_control.drf import ScopedViewSet, convert_errors
 from apps.audit import services as audit
 from common import exports
 
-from . import imports, services
+from . import analysis, feeds, imports, reports, services
 from .models import (
+    BlockKind,
+    ChartKind,
+    DatasetReport,
     DefinitionStatus,
     MasterTableColumn,
     MasterTableDefinition,
     MasterTableSnapshot,
+    ReportBlock,
+    TableChart,
+    TableIndicatorFeed,
+    TableView,
 )
 
 MODULE = "master_tables"
@@ -76,6 +83,7 @@ class DefinitionSerializer(serializers.ModelSerializer[MasterTableDefinition]):
             "purpose",
             "source_reference",
             "data_sources",
+            "requires_approval",
             "responsible_unit",
             "responsible_unit_label",
             "status",
@@ -88,6 +96,9 @@ class DefinitionSerializer(serializers.ModelSerializer[MasterTableDefinition]):
 
 class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
     definition_label = serializers.CharField(source="definition.__str__", read_only=True)
+    requires_approval = serializers.BooleanField(
+        source="definition.requires_approval", read_only=True
+    )
     unit_label = serializers.CharField(source="unit.__str__", read_only=True)
     approved_by_username = serializers.CharField(
         source="approved_by.username", read_only=True, default=None, allow_null=True
@@ -100,6 +111,7 @@ class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
             "id",
             "definition",
             "definition_label",
+            "requires_approval",
             "period",
             "unit",
             "unit_label",
@@ -368,3 +380,429 @@ class SnapshotViewSet(ScopedViewSet):
         if request.query_params.get("as") == "xlsx":
             return exports.file_response(exports.xlsx_bytes([table]), exports.XLSX, f"{name}.xlsx")
         return exports.file_response(exports.csv_bytes(table), exports.CSV, f"{name}.csv")
+
+
+class ViewArgSerializer(serializers.Serializer[None]):
+    column = serializers.CharField(required=False)
+    value = serializers.JSONField(required=False)
+
+
+class ViewDerivedSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    op = serializers.ChoiceField(choices=sorted(analysis.DERIVED_OPS))
+    args = ViewArgSerializer(many=True)
+
+    def get_fields(self) -> dict[str, serializers.Field[Any, Any, Any, Any]]:
+        return {**super().get_fields(), "label": serializers.CharField(required=False)}
+
+
+class ViewFilterSerializer(serializers.Serializer[None]):
+    column = serializers.CharField()
+    op = serializers.ChoiceField(choices=sorted(analysis.FILTER_OPS))
+    value = serializers.JSONField(required=False)
+
+
+class ViewAggregateSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    fn = serializers.ChoiceField(choices=sorted(analysis.AGGREGATES))
+    column = serializers.CharField(required=False)
+
+    def get_fields(self) -> dict[str, serializers.Field[Any, Any, Any, Any]]:
+        return {**super().get_fields(), "label": serializers.CharField(required=False)}
+
+
+class ViewSortSerializer(serializers.Serializer[None]):
+    column = serializers.CharField()
+    desc = serializers.BooleanField(required=False)
+
+
+class ViewSpecSerializer(serializers.Serializer[None]):
+    """Documents a view's spec for the schema; `analysis.py` validates it."""
+
+    statuses = serializers.ListField(
+        child=serializers.ChoiceField(choices=["draft", "submitted", "approved"]), required=False
+    )
+    derived = ViewDerivedSerializer(many=True, required=False)
+    filters = ViewFilterSerializer(many=True, required=False)
+    group_by = serializers.ListField(child=serializers.CharField(), required=False)
+    aggregates = ViewAggregateSerializer(many=True, required=False)
+    select = serializers.ListField(child=serializers.CharField(), required=False)
+    sort = ViewSortSerializer(many=True, required=False)
+    limit = serializers.IntegerField(required=False, min_value=1, max_value=analysis.MAX_LIMIT)
+
+
+@extend_schema_field(ViewSpecSerializer)
+class SpecField(serializers.JSONField):
+    pass
+
+
+class TableViewSerializer(serializers.ModelSerializer[TableView]):
+    definition_label = serializers.CharField(source="definition.__str__", read_only=True)
+    spec = SpecField(
+        required=False,
+        help_text="Filters, derived columns, grouping, aggregates, select, sort and limit "
+        "(see master_tables/analysis.py).",
+    )
+
+    class Meta:
+        model = TableView
+        fields = [
+            "id",
+            "definition",
+            "definition_label",
+            "name",
+            "description",
+            "spec",
+            "is_active",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = ["created_at", "updated_at"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instance = self.instance
+        definition = attrs.get("definition", getattr(instance, "definition", None))
+        if instance is not None and definition != instance.definition:
+            raise serializers.ValidationError(
+                {"definition": _("A view cannot move to another format; create a new view.")}
+            )
+        spec = attrs.get("spec", getattr(instance, "spec", {}))
+        # Running the view checks every part of the spec against the format's columns.
+        _domain(
+            lambda: analysis.run(
+                TableView(definition=definition, spec=spec), self.context["request"].user
+            )
+        )
+        return attrs
+
+
+class ViewColumnSerializer(serializers.Serializer[None]):
+    # Declared in get_fields: "label" would shadow the serializer's own attribute.
+    def get_fields(self) -> dict[str, serializers.Field[Any, Any, Any, Any]]:
+        return {
+            "code": serializers.CharField(),
+            "label": serializers.CharField(),
+            "type": serializers.ChoiceField(choices=["text", "number", "date", "boolean"]),
+        }
+
+
+class ViewResultSerializer(serializers.Serializer[None]):
+    columns = ViewColumnSerializer(many=True)
+    rows = serializers.ListField(child=serializers.DictField())
+    truncated = serializers.BooleanField()
+
+
+class ViewPreviewSerializer(serializers.Serializer[None]):
+    definition = serializers.PrimaryKeyRelatedField(queryset=MasterTableDefinition.objects.all())
+    spec = SpecField()
+
+
+class TableViewViewSet(ScopedViewSet):
+    """Saved dataset views and their results. Results only include rows of tables the reader
+    may see, whoever saved the view."""
+
+    module_code = MODULE
+    queryset = TableView.objects.select_related("definition")
+    serializer_class = TableViewSerializer
+    unit_field = "definition__responsible_unit"
+    filter_fields = ("definition", "is_active")
+    search_fields = ("name", "description", "definition__code", "definition__name")
+    action_permissions = {
+        "results": "master_tables.view_tableview",
+        "preview": "master_tables.view_tableview",
+    }
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.validated_data["created_by"] = self.actor
+        super().perform_create(serializer)
+
+    @extend_schema(responses=ViewResultSerializer)
+    @action(detail=True, methods=["get"])
+    def results(self, request: Request, pk: str | None = None) -> Response:
+        return Response(_domain(lambda: analysis.run(self.get_object(), self.actor)))
+
+    @extend_schema(request=ViewPreviewSerializer, responses=ViewResultSerializer)
+    @action(detail=False, methods=["post"])
+    def preview(self, request: Request) -> Response:
+        """Run an unsaved spec, to try a view while building it."""
+        body = ViewPreviewSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        definition = body.validated_data["definition"]
+        self.check_scope_for_data({"definition": definition})
+        view = TableView(definition=definition, spec=body.validated_data["spec"])
+        return Response(_domain(lambda: analysis.run(view, self.actor)))
+
+
+class TableChartSerializer(serializers.ModelSerializer[TableChart]):
+    view_name = serializers.CharField(source="view.name", read_only=True)
+    values = serializers.ListField(child=serializers.CharField(), min_length=1, max_length=10)
+
+    class Meta:
+        model = TableChart
+        fields = [
+            "id",
+            "view",
+            "view_name",
+            "title",
+            "kind",
+            "category",
+            "values",
+            "series",
+            "position",
+            "is_active",
+            "created_at",
+        ]
+        read_only_fields = ["created_at"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instance = self.instance
+
+        def current(name: str, default: Any = None) -> Any:
+            return attrs.get(name, getattr(instance, name, default))
+
+        view = current("view")
+        if instance is not None and view != instance.view:
+            raise serializers.ValidationError(
+                {"view": _("A chart cannot move to another view; create a new chart.")}
+            )
+        _domain(
+            lambda: analysis.check_chart(
+                view,
+                self.context["request"].user,
+                kind=current("kind", "bar"),
+                category=current("category", ""),
+                values=current("values", []),
+                series=current("series", ""),
+            )
+        )
+        return attrs
+
+
+class TableChartViewSet(ScopedViewSet):
+    """Charts of dataset views. Their data is the view's result for the reader."""
+
+    module_code = MODULE
+    queryset = TableChart.objects.select_related("view__definition")
+    serializer_class = TableChartSerializer
+    unit_field = "view__definition__responsible_unit"
+    filter_fields = ("view", "kind", "is_active")
+    search_fields = ("title", "view__name")
+    action_permissions = {"data": "master_tables.view_tablechart"}
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.validated_data["created_by"] = self.actor
+        super().perform_create(serializer)
+
+    @extend_schema(responses=ViewResultSerializer)
+    @action(detail=True, methods=["get"])
+    def data(self, request: Request, pk: str | None = None) -> Response:
+        chart = self.get_object()
+        return Response(_domain(lambda: analysis.run(chart.view, self.actor)))
+
+
+class TableIndicatorFeedSerializer(serializers.ModelSerializer[TableIndicatorFeed]):
+    view_name = serializers.CharField(source="view.name", read_only=True)
+
+    class Meta:
+        model = TableIndicatorFeed
+        fields = [
+            "id",
+            "view",
+            "view_name",
+            "indicator_code",
+            "period_column",
+            "unit_column",
+            "value_column",
+            "numerator_column",
+            "denominator_column",
+            "is_active",
+            "last_pushed_at",
+            "created_at",
+        ]
+        read_only_fields = ["last_pushed_at", "created_at"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instance = self.instance
+        fields = {
+            name: attrs.get(name, getattr(instance, name, ""))
+            for name in (
+                "view",
+                "indicator_code",
+                "period_column",
+                "unit_column",
+                "value_column",
+                "numerator_column",
+                "denominator_column",
+            )
+        }
+        if instance is not None and fields["view"] != instance.view:
+            raise serializers.ValidationError(
+                {"view": _("A feed cannot move to another view; create a new feed.")}
+            )
+        if not fields["period_column"]:
+            fields["period_column"] = "period"
+        _domain(lambda: feeds.check_feed(fields["view"], self.context["request"].user, fields))
+        return attrs
+
+
+class FeedPushResultSerializer(serializers.Serializer[None]):
+    created = serializers.IntegerField()
+    revised = serializers.IntegerField()
+    unchanged = serializers.IntegerField()
+
+
+class TableIndicatorFeedViewSet(ScopedViewSet):
+    """Feeds of indicators from dataset views. Pushing also needs permission to record the
+    indicator's observations, which the indicators module checks for every row."""
+
+    module_code = MODULE
+    queryset = TableIndicatorFeed.objects.select_related("view__definition")
+    serializer_class = TableIndicatorFeedSerializer
+    unit_field = "view__definition__responsible_unit"
+    filter_fields = ("view", "indicator_code", "is_active")
+    search_fields = ("indicator_code", "view__name")
+    action_permissions = {"push": "master_tables.change_tableindicatorfeed"}
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.validated_data["created_by"] = self.actor
+        super().perform_create(serializer)
+
+    @extend_schema(request=None, responses=FeedPushResultSerializer)
+    @action(detail=True, methods=["post"])
+    def push(self, request: Request, pk: str | None = None) -> Response:
+        feed = self.get_object()
+        return Response(_domain(lambda: feeds.push(feed_id=feed.pk, actor=self.actor)))
+
+
+class DatasetReportSerializer(serializers.ModelSerializer[DatasetReport]):
+    responsible_unit_label = serializers.CharField(source="responsible_unit.name", read_only=True)
+
+    class Meta:
+        model = DatasetReport
+        fields = [
+            "id",
+            "title",
+            "description",
+            "responsible_unit",
+            "responsible_unit_label",
+            "is_active",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = ["created_at", "updated_at"]
+
+
+class ReportChartSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    view = serializers.IntegerField()
+    title = serializers.CharField()
+    kind = serializers.ChoiceField(choices=ChartKind.choices)
+    category = serializers.CharField()
+    values = serializers.ListField(child=serializers.CharField())
+    series = serializers.CharField(allow_blank=True)
+
+
+class RenderedBlockSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    position = serializers.IntegerField()
+    kind = serializers.ChoiceField(choices=BlockKind.choices)
+    heading = serializers.CharField(allow_blank=True)
+    text = serializers.CharField(allow_blank=True)
+    view = serializers.IntegerField(allow_null=True)
+    chart = ReportChartSerializer(allow_null=True)
+    result = ViewResultSerializer(allow_null=True)
+    error = serializers.CharField(allow_blank=True)
+
+
+class RenderedReportSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    title = serializers.CharField()
+    description = serializers.CharField(allow_blank=True)
+    blocks = RenderedBlockSerializer(many=True)
+
+
+class DatasetReportViewSet(ScopedViewSet):
+    """Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+    the reader when opened."""
+
+    module_code = MODULE
+    queryset = DatasetReport.objects.select_related("responsible_unit")
+    serializer_class = DatasetReportSerializer
+    unit_field = "responsible_unit"
+    filter_fields = ("responsible_unit", "is_active")
+    search_fields = ("title", "description")
+    action_permissions = {
+        "render": "master_tables.view_datasetreport",
+        "export": "master_tables.view_datasetreport",
+    }
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.validated_data["created_by"] = self.actor
+        super().perform_create(serializer)
+
+    @extend_schema(responses=RenderedReportSerializer)
+    @action(detail=True, methods=["get"], pagination_class=None)
+    def render(self, request: Request, pk: str | None = None) -> Response:
+        return Response(reports.render(self.get_object(), self.actor))
+
+    @extend_schema(
+        parameters=[OpenApiParameter("as", str, enum=["xlsx"], required=False)],
+        responses={(200, "application/octet-stream"): OpenApiTypes.BINARY},
+    )
+    @action(detail=True, methods=["get"])
+    def export(self, request: Request, pk: str | None = None) -> HttpResponse:
+        report = self.get_object()
+        tables = reports.export_tables(report, self.actor)
+        if not tables:
+            raise serializers.ValidationError(_("The report has no tables or charts to export."))
+        audit.record(actor=self.actor, action="master_tables.report_export", entity=report)
+        name = f"report-{report.pk}"
+        return exports.file_response(exports.xlsx_bytes(tables), exports.XLSX, f"{name}.xlsx")
+
+
+class ReportBlockSerializer(serializers.ModelSerializer[ReportBlock]):
+    class Meta:
+        model = ReportBlock
+        fields = ["id", "report", "position", "kind", "heading", "text", "view", "chart"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instance = self.instance
+
+        def current(name: str) -> Any:
+            return attrs.get(name, getattr(instance, name, None))
+
+        if instance is not None and current("report") != instance.report:
+            raise serializers.ValidationError(
+                {"report": _("A block cannot move to another report.")}
+            )
+        kind, view, chart = current("kind"), current("view"), current("chart")
+        text = (current("text") or "").strip()
+        if kind == BlockKind.TEXT and (not text or view or chart):
+            raise serializers.ValidationError({"text": _("A text block needs text only.")})
+        if kind == BlockKind.TABLE and (view is None or chart):
+            raise serializers.ValidationError({"view": _("Choose the view to show as a table.")})
+        if kind == BlockKind.CHART and (chart is None or view):
+            raise serializers.ValidationError({"chart": _("Choose the chart to show.")})
+        _domain(lambda: reports.check_block(self.context["request"].user, kind, view, chart))
+        return attrs
+
+
+class ReportBlockViewSet(mixins.DestroyModelMixin, ScopedViewSet):
+    """Blocks of a report. They are presentation, not records, so they can be removed."""
+
+    module_code = MODULE
+    queryset = ReportBlock.objects.select_related("report")
+    serializer_class = ReportBlockSerializer
+    unit_field = "report__responsible_unit"
+    filter_fields = ("report", "kind")
+    http_method_names = ["get", "post", "patch", "delete", "head", "options"]
+
+    def required_permission(self) -> str | None:
+        # Blocks are part of their report: reading or editing them uses the report's permissions.
+        if self.action in ("list", "retrieve"):
+            return "master_tables.view_datasetreport"
+        return "master_tables.change_datasetreport"
+
+    def perform_destroy(self, instance: ReportBlock) -> None:
+        instance.delete()
+        audit.record(actor=self.actor, action="update", entity=instance.report)

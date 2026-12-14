@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:47+0000\n"
+"POT-Creation-Date: 2026-12-14 17:51+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -172,8 +172,7 @@ msgstr "Activación de la cuenta"
 msgid "E-mail verification"
 msgstr "Verificación del correo electrónico"
 
-#: apps/access_control/models.py:93 apps/notifications/models.py:26
-#: apps/surveys/models.py:207
+#: apps/access_control/models.py:93 apps/notifications/models.py:25
 msgid "Sent"
 msgstr "Enviado"
 
@@ -307,10 +306,9 @@ msgstr "A distancia"
 #: apps/curriculum/models.py:49 apps/evaluation_engine/models.py:13
 #: apps/governance/models.py:24 apps/improvement_plans/models.py:20
 #: apps/improvement_plans/models.py:212 apps/indicators/models.py:36
-#: apps/master_tables/models.py:17 apps/master_tables/models.py:110
+#: apps/master_tables/models.py:17 apps/master_tables/models.py:117
 #: apps/quality_processes/models.py:28 apps/quality_processes/models.py:530
 #: apps/quality_processes/models.py:711 apps/regulatory_framework/models.py:62
-#: apps/surveys/models.py:47
 msgid "Draft"
 msgstr "Borrador"
 
@@ -340,7 +338,7 @@ msgstr "Abierta"
 
 #: apps/curriculum/models.py:153 apps/evaluation_engine/models.py:205
 #: apps/improvement_plans/models.py:22 apps/quality_processes/models.py:37
-#: apps/quality_processes/models.py:619 apps/surveys/models.py:49
+#: apps/quality_processes/models.py:619
 msgid "Closed"
 msgstr "Cerrado"
 
@@ -556,7 +554,7 @@ msgstr "Los registros históricos no pueden eliminarse."
 msgid "Requested"
 msgstr "Solicitada"
 
-#: apps/evidence/models.py:181 apps/master_tables/models.py:111
+#: apps/evidence/models.py:181 apps/master_tables/models.py:118
 msgid "Submitted for review"
 msgstr "Enviado a revisión"
 
@@ -725,7 +723,7 @@ msgid "Not started"
 msgstr "Sin iniciar"
 
 #: apps/governance/models.py:25 apps/improvement_plans/models.py:212
-#: apps/master_tables/models.py:112 apps/quality_processes/models.py:35
+#: apps/master_tables/models.py:119 apps/quality_processes/models.py:35
 #: apps/quality_processes/models.py:713
 msgid "Approved"
 msgstr "Aprobado"
@@ -883,7 +881,7 @@ msgid "Preferences"
 msgstr "Preferencias"
 
 #: apps/identity/models.py:17 apps/improvement_plans/models.py:27
-#: apps/improvement_plans/models.py:247 apps/notifications/models.py:25
+#: apps/improvement_plans/models.py:247 apps/notifications/models.py:24
 #: apps/quality_processes/models.py:814
 msgid "Pending"
 msgstr "Pendiente"
@@ -909,7 +907,7 @@ msgstr "idioma preferido"
 msgid "account status"
 msgstr "estado de la cuenta"
 
-#: apps/identity/models.py:95 apps/surveys/models.py:209
+#: apps/identity/models.py:95
 msgid "Revoked"
 msgstr "Revocada"
 
@@ -1197,7 +1195,7 @@ msgstr "Faltan columnas: %(columns)s."
 msgid "The file has too many rows."
 msgstr "El archivo tiene demasiadas filas."
 
-#: apps/indicators/analytics.py:198
+#: apps/indicators/analytics.py:198 apps/master_tables/feeds.py:141
 msgid "The period is empty."
 msgstr "El periodo está vacío."
 
@@ -1518,6 +1516,162 @@ msgstr "La versión de destino ya tiene resultados."
 msgid "This parameter is required."
 msgstr "Este parámetro es obligatorio."
 
+#: apps/master_tables/analysis.py:114
+#, python-format
+msgid "%(key)s must be a list of at most %(n)s items."
+msgstr "%(key)s debe ser una lista de máximo %(n)s elementos."
+
+#: apps/master_tables/analysis.py:120
+msgid "Every column reference needs a column code."
+msgstr "Cada referencia a una columna necesita su código."
+
+#: apps/master_tables/analysis.py:129
+msgid "The view specification must be an object."
+msgstr "La especificación de la vista debe ser un objeto."
+
+#: apps/master_tables/analysis.py:171 apps/master_tables/analysis.py:362
+#, python-format
+msgid "Unknown column: %(code)s."
+msgstr "Columna desconocida: %(code)s."
+
+#: apps/master_tables/analysis.py:185 apps/master_tables/analysis.py:240
+#, python-format
+msgid "%(value)s is not a number."
+msgstr "%(value)s no es un número."
+
+#: apps/master_tables/analysis.py:190
+msgid "Each argument is {\"column\": code} or {\"value\": constant}."
+msgstr "Cada argumento es {\"column\": código} o {\"value\": constante}."
+
+#: apps/master_tables/analysis.py:192
+msgid "An argument has the wrong type for this operation."
+msgstr "Un argumento tiene un tipo inválido para esta operación."
+
+#: apps/master_tables/analysis.py:198
+msgid "Each derived column is an object."
+msgstr "Cada columna calculada es un objeto."
+
+#: apps/master_tables/analysis.py:201 apps/master_tables/analysis.py:328
+#, python-format
+msgid "The column code %(code)s is already used."
+msgstr "El código de columna %(code)s ya está en uso."
+
+#: apps/master_tables/analysis.py:204
+#, python-format
+msgid "Unknown operation: %(op)s."
+msgstr "Operación desconocida: %(op)s."
+
+#: apps/master_tables/analysis.py:208
+#, python-format
+msgid "%(op)s takes %(n)s arguments."
+msgstr "%(op)s recibe %(n)s argumentos."
+
+#: apps/master_tables/analysis.py:244
+#, python-format
+msgid "%(value)s is not a date (YYYY-MM-DD)."
+msgstr "%(value)s no es una fecha (AAAA-MM-DD)."
+
+#: apps/master_tables/analysis.py:254
+msgid "Each filter is an object."
+msgstr "Cada filtro es un objeto."
+
+#: apps/master_tables/analysis.py:258
+#, python-format
+msgid "Unknown filter: %(op)s."
+msgstr "Filtro desconocido: %(op)s."
+
+#: apps/master_tables/analysis.py:270
+msgid "The in filter needs a list of values."
+msgstr "El filtro «in» necesita una lista de valores."
+
+#: apps/master_tables/analysis.py:285
+msgid "statuses must list draft, submitted and/or approved."
+msgstr "statuses debe listar draft, submitted y/o approved."
+
+#: apps/master_tables/analysis.py:324
+msgid "Each aggregate needs fn: count, count_distinct, sum, avg, min or max."
+msgstr "Cada agregado necesita fn: count, count_distinct, sum, avg, min o max."
+
+#: apps/master_tables/analysis.py:334
+msgid "Sum and average need a number column."
+msgstr "La suma y el promedio necesitan una columna numérica."
+
+#: apps/master_tables/analysis.py:371
+msgid "Each sort entry is an object."
+msgstr "Cada criterio de orden es un objeto."
+
+#: apps/master_tables/analysis.py:374
+msgid "Sort only by an output column."
+msgstr "Ordene solo por una columna del resultado."
+
+#: apps/master_tables/analysis.py:389
+#, python-format
+msgid "limit must be between 1 and %(max)s."
+msgstr "limit debe estar entre 1 y %(max)s."
+
+#: apps/master_tables/analysis.py:410 apps/master_tables/analysis.py:419
+#: apps/master_tables/feeds.py:48
+msgid "Choose a column of the view's result."
+msgstr "Elija una columna del resultado de la vista."
+
+#: apps/master_tables/analysis.py:412
+msgid "Choose at least one column to plot."
+msgstr "Elija al menos una columna para graficar."
+
+#: apps/master_tables/analysis.py:416 apps/master_tables/feeds.py:55
+#, python-format
+msgid "%(code)s is not a number column of the view."
+msgstr "%(code)s no es una columna numérica de la vista."
+
+#: apps/master_tables/analysis.py:421
+msgid "Pie and donut charts plot exactly one column."
+msgstr "Los gráficos de torta y de dona grafican exactamente una columna."
+
+#: apps/master_tables/analysis.py:423
+msgid "Split into series only when plotting one column."
+msgstr "Divida en series solo cuando grafique una columna."
+
+#: apps/master_tables/feeds.py:34
+#, python-format
+msgid "%(code)s has no current published version."
+msgstr "%(code)s no tiene una versión publicada vigente."
+
+#: apps/master_tables/feeds.py:51
+#, python-format
+msgid "%(code)s is not in the view's result."
+msgstr "%(code)s no está en el resultado de la vista."
+
+#: apps/master_tables/feeds.py:81
+#, python-format
+msgid "Dataset view “%(view)s” (#%(id)s)"
+msgstr "Vista de datos «%(view)s» (#%(id)s)"
+
+#: apps/master_tables/feeds.py:107
+msgid "This feed is inactive."
+msgstr "Esta alimentación está inactiva."
+
+#: apps/master_tables/feeds.py:124
+#, python-format
+msgid ""
+"The view returns more than %(max)s rows; group it by period and unit first."
+msgstr ""
+"La vista devuelve más de %(max)s filas; agrúpela primero por periodo y "
+"unidad."
+
+#: apps/master_tables/feeds.py:128
+msgid "The view returns no rows for your units."
+msgstr "La vista no devuelve filas para sus unidades."
+
+#: apps/master_tables/feeds.py:145
+#, python-format
+msgid "Unknown unit code %(code)s."
+msgstr "Código de unidad desconocido: %(code)s."
+
+#: apps/master_tables/feeds.py:157
+#, python-format
+msgid "Row %(row)s (%(period)s): %(error)s"
+msgstr "Fila %(row)s (%(period)s): %(error)s"
+
 #: apps/master_tables/imports.py:43
 #, python-format
 msgid "The file has more than %(max)s rows."
@@ -1543,7 +1697,8 @@ msgstr "El archivo no es JSON válido."
 #: apps/master_tables/imports.py:115
 msgid ""
 "Use a JSON list of objects, or an object with a \"rows\" list of objects."
-msgstr "Use una lista JSON de objetos, o un objeto con una lista \"rows\" de objetos."
+msgstr ""
+"Use una lista JSON de objetos, o un objeto con una lista \"rows\" de objetos."
 
 #: apps/master_tables/imports.py:129
 msgid "JSON values must be text, numbers, booleans or null."
@@ -1562,7 +1717,7 @@ msgstr "El archivo supera los %(max)s MB."
 msgid "Use a CSV, TXT, JSON or XLSX file."
 msgstr "Use un archivo CSV, TXT, JSON o XLSX."
 
-#: apps/master_tables/imports.py:203 apps/master_tables/services.py:149
+#: apps/master_tables/imports.py:203 apps/master_tables/services.py:150
 #, python-format
 msgid "Unknown columns: %(cols)s."
 msgstr "Columnas desconocidas: %(cols)s."
@@ -1577,42 +1732,119 @@ msgid "Regulatory or institutional source of the format (pending validation)."
 msgstr ""
 "Fuente normativa o institucional del formato (pendiente de validación)."
 
-#: apps/master_tables/models.py:62 apps/master_tables/views.py:197
+#: apps/master_tables/models.py:35
+msgid ""
+"When on, a second person approves each table. When off, submitting a "
+"complete table finalizes it."
+msgstr "Si está activa, una segunda persona aprueba cada tabla. Si no, enviar una tabla completa la da por terminada."
+
+#: apps/master_tables/models.py:69 apps/master_tables/views.py:209
 msgid "A published format cannot change; create a new version."
 msgstr "Un formato publicado no puede cambiar; cree una nueva versión."
 
-#: apps/master_tables/models.py:66
+#: apps/master_tables/models.py:73 apps/master_tables/models.py:326
 msgid "Text"
 msgstr "Texto"
 
-#: apps/master_tables/models.py:67
+#: apps/master_tables/models.py:74
 msgid "Integer"
 msgstr "Entero"
 
-#: apps/master_tables/models.py:68
+#: apps/master_tables/models.py:75
 msgid "Decimal"
 msgstr "Decimal"
 
-#: apps/master_tables/models.py:69 apps/surveys/models.py:137
+#: apps/master_tables/models.py:76
 msgid "Date"
 msgstr "Fecha"
 
-#: apps/master_tables/models.py:70
+#: apps/master_tables/models.py:77
 msgid "Yes/No"
 msgstr "Sí/No"
 
-#: apps/master_tables/models.py:71
+#: apps/master_tables/models.py:78
 msgid "Choice"
 msgstr "Lista de opciones"
 
-#: apps/master_tables/models.py:84
+#: apps/master_tables/models.py:91
 msgid "Key columns identify a row; their combination is unique."
 msgstr "Las columnas clave identifican una fila; su combinación es única."
 
-#: apps/master_tables/models.py:167 apps/master_tables/services.py:186
-#: apps/master_tables/services.py:285 apps/master_tables/views.py:277
+#: apps/master_tables/models.py:174 apps/master_tables/services.py:187
+#: apps/master_tables/services.py:297 apps/master_tables/views.py:289
 msgid "Only draft tables can change."
 msgstr "Solo los cuadros en borrador pueden cambiar."
+
+#: apps/master_tables/models.py:224
+msgid "Bars"
+msgstr "Barras"
+
+#: apps/master_tables/models.py:225
+msgid "Grouped bars"
+msgstr "Barras agrupadas"
+
+#: apps/master_tables/models.py:226
+msgid "Stacked bars"
+msgstr "Barras apiladas"
+
+#: apps/master_tables/models.py:227
+msgid "Line"
+msgstr "Línea"
+
+#: apps/master_tables/models.py:228
+msgid "Area"
+msgstr "Área"
+
+#: apps/master_tables/models.py:229
+msgid "Donut"
+msgstr "Dona"
+
+#: apps/master_tables/models.py:230
+msgid "Pie"
+msgstr "Torta"
+
+#: apps/master_tables/models.py:231
+msgid "Scatter"
+msgstr "Dispersión"
+
+#: apps/master_tables/models.py:243
+msgid "Output column on the category axis (or pie slices)."
+msgstr ""
+"Columna del resultado en el eje de categorías (o porciones de la torta)."
+
+#: apps/master_tables/models.py:246
+msgid "Numeric output columns to plot; each is a series."
+msgstr ""
+"Columnas numéricas del resultado que se grafican; cada una es una serie."
+
+#: apps/master_tables/models.py:251
+msgid "Optional output column whose values split the data into series."
+msgstr ""
+"Columna opcional del resultado cuyos valores dividen los datos en series."
+
+#: apps/master_tables/models.py:274
+msgid "Code of the indicator; its current published version is fed."
+msgstr "Código del indicador; se alimenta su versión publicada vigente."
+
+#: apps/master_tables/models.py:281
+msgid ""
+"Optional output column with unit codes; without it, every row is for the "
+"indicator's own unit."
+msgstr ""
+"Columna opcional del resultado con códigos de unidad; sin ella, cada fila "
+"corresponde a la unidad del indicador."
+
+#: apps/master_tables/models.py:327
+msgid "Table of a view"
+msgstr "Tabla de una vista"
+
+#: apps/master_tables/models.py:328
+msgid "Chart"
+msgstr "Gráfico"
+
+#: apps/master_tables/reports.py:36
+msgid "Choose a view you can read."
+msgstr "Elija una vista que pueda consultar."
 
 #: apps/master_tables/services.py:40
 msgid "Only draft formats can be published."
@@ -1627,97 +1859,130 @@ msgstr "Defina al menos una columna."
 msgid "%(col)s needs its list of choices."
 msgstr "%(col)s necesita su lista de opciones."
 
-#: apps/master_tables/services.py:64 apps/surveys/services.py:82
+#: apps/master_tables/services.py:64
 msgid "A draft version already exists."
 msgstr "Ya existe una versión en borrador."
 
-#: apps/master_tables/services.py:96
+#: apps/master_tables/services.py:97
 msgid "Required."
 msgstr "Obligatorio."
 
-#: apps/master_tables/services.py:108
+#: apps/master_tables/services.py:109
 msgid "Not a valid date (YYYY-MM-DD)."
 msgstr "No es una fecha válida (AAAA-MM-DD)."
 
-#: apps/master_tables/services.py:115
+#: apps/master_tables/services.py:116
 msgid "Use yes or no."
 msgstr "Use sí o no."
 
-#: apps/master_tables/services.py:118
+#: apps/master_tables/services.py:119
 msgid "Not one of the allowed values."
 msgstr "No es uno de los valores permitidos."
 
-#: apps/master_tables/services.py:123
+#: apps/master_tables/services.py:124
 msgid "Not a valid number."
 msgstr "No es un número válido."
 
-#: apps/master_tables/services.py:125
+#: apps/master_tables/services.py:126
 msgid "Below the minimum allowed."
 msgstr "Por debajo del mínimo permitido."
 
-#: apps/master_tables/services.py:127
+#: apps/master_tables/services.py:128
 msgid "Above the maximum allowed."
 msgstr "Por encima del máximo permitido."
 
-#: apps/master_tables/services.py:153
+#: apps/master_tables/services.py:154
 #, python-format
 msgid "Duplicates row %(row)s."
 msgstr "Duplica la fila %(row)s."
 
-#: apps/master_tables/services.py:167
+#: apps/master_tables/services.py:168
 msgid "Use a published format."
 msgstr "Use un formato publicado."
 
-#: apps/master_tables/services.py:169
+#: apps/master_tables/services.py:170
 msgid "The unit is outside the format's scope."
 msgstr "La unidad está fuera del alcance del formato."
 
-#: apps/master_tables/services.py:232
+#: apps/master_tables/services.py:236
 msgid "Only drafts can be submitted."
 msgstr "Solo se pueden enviar borradores."
 
-#: apps/master_tables/services.py:235
+#: apps/master_tables/services.py:239
 msgid "The table has no rows."
 msgstr "El cuadro no tiene filas."
 
-#: apps/master_tables/services.py:238
+#: apps/master_tables/services.py:242
 #, python-format
 msgid "%(count)s rows have problems; fix them first."
 msgstr "%(count)s filas tienen problemas; corríjalas primero."
 
-#: apps/master_tables/services.py:254
+#: apps/master_tables/services.py:266
 msgid "Only submitted tables can be reviewed."
 msgstr "Solo se pueden revisar cuadros enviados."
 
-#: apps/master_tables/services.py:256
+#: apps/master_tables/services.py:268
 msgid "The table cannot be approved by whoever submitted it."
 msgstr "El cuadro no puede ser aprobado por quien lo envió."
 
-#: apps/master_tables/services.py:258
+#: apps/master_tables/services.py:270
 #: apps/quality_processes/judgment_services.py:622
 msgid "Explain what must change."
 msgstr "Explique qué debe cambiar."
 
-#: apps/master_tables/services.py:333
+#: apps/master_tables/services.py:345
 msgid "Map at least one column of the file."
 msgstr "Asocie al menos una columna del archivo."
 
-#: apps/master_tables/services.py:338
+#: apps/master_tables/services.py:350
 #, python-format
 msgid "The table would have more than %(max)s rows."
 msgstr "La tabla tendría más de %(max)s filas."
 
-#: apps/master_tables/views.py:59
+#: apps/master_tables/views.py:66
 msgid "Expected a list of texts."
 msgstr "Se esperaba una lista de textos."
 
-#: apps/master_tables/views.py:154
+#: apps/master_tables/views.py:166
 msgid "Use an object of column codes to file headers."
-msgstr "Use un objeto que asocie códigos de columna con encabezados del archivo."
+msgstr ""
+"Use un objeto que asocie códigos de columna con encabezados del archivo."
 
-#: apps/master_tables/views.py:275
+#: apps/master_tables/views.py:287
 msgid "Only the notes can be edited."
 msgstr "Solo se pueden editar las notas."
+
+#: apps/master_tables/views.py:467
+msgid "A view cannot move to another format; create a new view."
+msgstr "Una vista no puede pasar a otro formato; cree una vista nueva."
+
+#: apps/master_tables/views.py:566
+msgid "A chart cannot move to another view; create a new chart."
+msgstr "Un gráfico no puede pasar a otra vista; cree un gráfico nuevo."
+
+#: apps/master_tables/views.py:640
+msgid "A feed cannot move to another view; create a new feed."
+msgstr "Una alimentación no puede pasar a otra vista; cree una nueva."
+
+#: apps/master_tables/views.py:757
+msgid "The report has no tables or charts to export."
+msgstr "El informe no tiene tablas ni gráficos para exportar."
+
+#: apps/master_tables/views.py:776
+msgid "A block cannot move to another report."
+msgstr "Un bloque no puede pasar a otro informe."
+
+#: apps/master_tables/views.py:781
+msgid "A text block needs text only."
+msgstr "Un bloque de texto solo lleva texto."
+
+#: apps/master_tables/views.py:783
+msgid "Choose the view to show as a table."
+msgstr "Elija la vista que se muestra como tabla."
+
+#: apps/master_tables/views.py:785
+msgid "Choose the chart to show."
+msgstr "Elija el gráfico que se muestra."
 
 #: apps/module_registry/services.py:28 apps/module_registry/services.py:45
 msgid "Unknown module."
@@ -1777,19 +2042,15 @@ msgstr "Seguimiento de mejoramiento"
 msgid "Process transition"
 msgstr "Cambio de etapa del proceso"
 
-#: apps/notifications/models.py:20
-msgid "Survey"
-msgstr "Encuesta"
-
-#: apps/notifications/models.py:24
+#: apps/notifications/models.py:23
 msgid "Not requested"
 msgstr "No solicitado"
 
-#: apps/notifications/models.py:27
+#: apps/notifications/models.py:26
 msgid "Failed"
 msgstr "Fallido"
 
-#: apps/notifications/models.py:37
+#: apps/notifications/models.py:36
 msgid "Application path."
 msgstr "Ruta en la aplicación."
 
@@ -3320,165 +3581,6 @@ msgstr ""
 "El archivo almacenado ya no coincide con su suma de verificación registrada; "
 "no puede verificarse."
 
-#: apps/surveys/models.py:48
-msgid "Published (collecting)"
-msgstr "Publicada (recolectando)"
-
-#: apps/surveys/models.py:64
-msgid "Purpose and legal basis shown to respondents (data-protection notice)."
-msgstr ""
-"Finalidad y base legal mostradas a quienes responden (aviso de protección de "
-"datos)."
-
-#: apps/surveys/models.py:69
-msgid "Groups with fewer responses are not reported."
-msgstr "Los grupos con menos respuestas no se reportan."
-
-#: apps/surveys/models.py:110
-msgid "A published survey cannot change; create a new version."
-msgstr "Una encuesta publicada no puede cambiar; cree una nueva versión."
-
-#: apps/surveys/models.py:132
-msgid "Single choice"
-msgstr "Selección única"
-
-#: apps/surveys/models.py:133
-msgid "Multiple choice"
-msgstr "Selección múltiple"
-
-#: apps/surveys/models.py:134
-msgid "Rating scale"
-msgstr "Escala de valoración"
-
-#: apps/surveys/models.py:135
-msgid "Number"
-msgstr "Número"
-
-#: apps/surveys/models.py:136
-msgid "Open text"
-msgstr "Texto abierto"
-
-#: apps/surveys/models.py:206
-msgid "Not sent"
-msgstr "No enviada"
-
-#: apps/surveys/models.py:208
-msgid "Answered"
-msgstr "Respondida"
-
-#: apps/surveys/models.py:221
-msgid "Population group used for comparisons."
-msgstr "Grupo poblacional usado para comparar."
-
-#: apps/surveys/models.py:262
-msgid "Responses cannot be modified."
-msgstr "Las respuestas no se pueden modificar."
-
-#: apps/surveys/models.py:266
-msgid "Responses cannot be deleted."
-msgstr "Las respuestas no se pueden eliminar."
-
-#: apps/surveys/services.py:137
-msgid "Add at least one question."
-msgstr "Agregue al menos una pregunta."
-
-#: apps/surveys/services.py:139
-msgid "Write the data-protection notice shown to respondents."
-msgstr "Escriba el aviso de protección de datos que verán quienes respondan."
-
-#: apps/surveys/services.py:144
-#, python-format
-msgid "%(code)s needs at least two options."
-msgstr "%(code)s necesita al menos dos opciones."
-
-#: apps/surveys/services.py:149
-#, python-format
-msgid ""
-"%(code)s: a rating scale needs at least two options with numeric values."
-msgstr ""
-"%(code)s: una escala de valoración necesita al menos dos opciones con "
-"valores numéricos."
-
-#: apps/surveys/services.py:156
-#, python-format
-msgid "%(code)s depends on a question that is not a choice question."
-msgstr "%(code)s depende de una pregunta que no es de selección."
-
-#: apps/surveys/services.py:161
-#, python-format
-msgid "%(code)s must come after the question it depends on."
-msgstr "%(code)s debe ir después de la pregunta de la que depende."
-
-#: apps/surveys/services.py:167
-#, python-format
-msgid "%(code)s: the condition uses values that are not options."
-msgstr "%(code)s: la condición usa valores que no son opciones."
-
-#: apps/surveys/services.py:182
-msgid "Only drafts can be published."
-msgstr "Solo se pueden publicar borradores."
-
-#: apps/surveys/services.py:203
-msgid "Only published surveys can be closed."
-msgstr "Solo se pueden cerrar encuestas publicadas."
-
-#: apps/surveys/services.py:226
-msgid "The survey is closed."
-msgstr "La encuesta está cerrada."
-
-#: apps/surveys/services.py:262
-msgid "Publish the survey before sending invitations."
-msgstr "Publique la encuesta antes de enviar invitaciones."
-
-#: apps/surveys/services.py:279
-#, python-format
-msgid "Survey: %(title)s"
-msgstr "Encuesta: %(title)s"
-
-#: apps/surveys/services.py:315 apps/surveys/services.py:375
-msgid "The link is not valid or was already used."
-msgstr "El enlace no es válido o ya fue usado."
-
-#: apps/surveys/services.py:322
-msgid "The survey is not open."
-msgstr "La encuesta no está abierta."
-
-#: apps/surveys/services.py:341
-msgid "Choose one of the options."
-msgstr "Elija una de las opciones."
-
-#: apps/surveys/services.py:343
-msgid "Choose only one option."
-msgstr "Elija solo una opción."
-
-#: apps/surveys/services.py:349
-msgid "Enter a number."
-msgstr "Ingrese un número."
-
-#: apps/surveys/services.py:353
-msgid "The number is out of range."
-msgstr "El número está fuera del rango."
-
-#: apps/surveys/services.py:358
-msgid "Enter a valid date."
-msgstr "Ingrese una fecha válida."
-
-#: apps/surveys/services.py:362
-msgid "The answer is too long."
-msgstr "La respuesta es demasiado larga."
-
-#: apps/surveys/services.py:388
-msgid "This question is required."
-msgstr "Esta pregunta es obligatoria."
-
-#: apps/surveys/views.py:367
-msgid "Choose the version to compare with."
-msgstr "Elija la versión con la que desea comparar."
-
-#: apps/surveys/views.py:496
-msgid "Answer the survey."
-msgstr "Responda la encuesta."
-
 #: apps/workspace/reminders.py:41
 #, python-format
 msgid "Overdue: %(title)s"
@@ -3529,15 +3631,3 @@ msgstr "Este tipo de archivo no está permitido."
 #: common/uploads.py:61
 msgid "The file is empty or exceeds the size limit."
 msgstr "El archivo está vacío o excede el tamaño máximo."
-
-#~ msgid "Unit"
-#~ msgstr "Unidad"
-
-#~ msgid "Subject"
-#~ msgstr "Objeto"
-
-#~ msgid "Framework version"
-#~ msgstr "Versión del marco"
-
-#~ msgid "provisional"
-#~ msgstr "provisional"

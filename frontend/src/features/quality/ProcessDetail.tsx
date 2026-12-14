@@ -75,7 +75,7 @@ function RequirementStatusSelect({ row, onDone }: { row: Row; onDone: () => void
       </Select>
       {askReason && (
         <form
-          className="inline-form compact"
+          className="cm-form cm-form--compact"
           onSubmit={(event) => {
             event.preventDefault();
             const reason = text(new FormData(event.currentTarget), "reason");
@@ -98,7 +98,7 @@ function RequirementStatusSelect({ row, onDone }: { row: Row; onDone: () => void
         </form>
       )}
       {error && (
-        <span className="error" role="alert">
+        <span className="cm-error" role="alert">
           {error}
         </span>
       )}
@@ -256,7 +256,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
 
   if (loadError) {
     return (
-      <p className="error" role="alert">
+      <p className="cm-error" role="alert">
         {t("errors.load")}
       </p>
     );
@@ -281,14 +281,14 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
   );
 
   return (
-    <section className="card detail" aria-labelledby="process-title">
-      <div className="card-header">
+    <section className="cm-section" aria-labelledby="process-title">
+      <div className="cm-section__header">
         <h2 id="process-title">{process.name}</h2>
         <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("actions.close")}
         </Button>
       </div>
-      <dl className="facts">
+      <dl className="cm-facts">
         <dt>{t("columns.kind")}</dt>
         <dd>{t(`kind.${process.kind}`)}</dd>
         <dt>{t("columns.subject")}</dt>
@@ -322,8 +322,10 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         <dt>{t("columns.version")}</dt>
         <dd>
           {process.framework_version_label ?? t("version.none")}
-          {process.pin_provisional && <span className="warning"> {t("version.provisional")}</span>}
-          {process.pin_reason && <p className="muted">{process.pin_reason}</p>}
+          {process.pin_provisional && (
+            <span className="cm-warning"> {t("version.provisional")}</span>
+          )}
+          {process.pin_reason && <p className="cm-muted">{process.pin_reason}</p>}
         </dd>
         {process.evaluation_model_label && (
           <>
@@ -344,12 +346,12 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
       {canChange && !locked && (
         <form
           key={refresh}
-          className="inline-form"
+          className="cm-form"
           aria-label={t("wizard.timeframe")}
           onSubmit={(event) => void saveTimeframe(event)}
         >
           <h3>{t("schedule.title")}</h3>
-          <p className="muted">{t("schedule.help")}</p>
+          <p className="cm-muted">{t("schedule.help")}</p>
           <TextInput
             id="edit-planned-start"
             labelText={t("wizard.plannedStart")}
@@ -380,20 +382,20 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
             min={process.observation_start ?? undefined}
             defaultValue={process.observation_end ?? ""}
           />
-          <div className="form-actions">
+          <div className="cm-actions">
             <Button type="submit">{t("actions.save")}</Button>
           </div>
         </form>
       )}
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
 
       {canChange && pinEditable && (
         <form
-          className="inline-form"
+          className="cm-form"
           aria-label={t("version.title")}
           onSubmit={(event) => {
             event.preventDefault();
@@ -407,7 +409,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
           }}
         >
           <h3>{t("version.title")}</h3>
-          <p className="muted">{t("version.help")}</p>
+          <p className="cm-muted">{t("version.help")}</p>
           <TextInput
             id="pin-version"
             labelText={t("version.manual")}
@@ -421,7 +423,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
             labelText={t("version.includeUnvalidated")}
             name="include_unvalidated"
           />
-          <div className="form-actions">
+          <div className="cm-actions">
             <Button type="submit">{t("version.pin")}</Button>
           </div>
         </form>
@@ -435,12 +437,12 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         })}
       </p>
       {readiness.without_evidence.length > 0 && (
-        <p className="warning">
+        <p className="cm-warning">
           {t("readiness.withoutEvidence", { count: readiness.without_evidence.length })}
         </p>
       )}
       {readiness.with_unverified_evidence.length > 0 && (
-        <p className="warning">
+        <p className="cm-warning">
           {t("readiness.unverifiedEvidence", {
             count: readiness.with_unverified_evidence.length,
           })}
@@ -448,12 +450,12 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
       )}
 
       {can("quality_processes.transition_qualityprocess") && (
-        <div className="transitions">
+        <div className="cm-actions">
           <h3>{t("transitions.title")}</h3>
           {readiness.transitions.map(({ to, blockers }) => (
             <form
               key={to}
-              className="inline-form compact"
+              className="cm-form cm-form--compact"
               onSubmit={(event) => onTransition(event, to)}
             >
               {(to === "cancelled" ||
@@ -490,7 +492,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
                 {t("transitions.to", { status: t(`status.${to}`) })}
               </Button>
               {blockers.length > 0 && (
-                <ul className="blockers">
+                <ul className="cm-blockers">
                   {blockers.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
@@ -498,7 +500,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
               )}
             </form>
           ))}
-          {external && <p className="muted">{t("transitions.noExternalFiling")}</p>}
+          {external && <p className="cm-muted">{t("transitions.noExternalFiling")}</p>}
         </div>
       )}
 
@@ -561,12 +563,12 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
           </ul>
         )}
         {previousLoadError && (
-          <p className="error" role="alert">
+          <p className="cm-error" role="alert">
             {previousLoadError}
           </p>
         )}
         {canChange && !locked && availablePreviousProcesses.length > 0 && (
-          <form className="inline-form" onSubmit={(event) => void linkPreviousProcesses(event)}>
+          <form className="cm-form" onSubmit={(event) => void linkPreviousProcesses(event)}>
             <h4>{t("history.linkPreviousProcesses")}</h4>
             <Select
               id="detail-previous-relation"
@@ -596,7 +598,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
                 }}
               />
             ))}
-            <div className="form-actions">
+            <div className="cm-actions">
               <Button type="submit" disabled={selectedPreviousIds.length === 0}>
                 {t("history.link")}
               </Button>
@@ -683,16 +685,16 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
       />
 
       {canChange && planEligibleFindings.length === 0 && (
-        <p className="muted">{t("plan.noSelectableFindings")}</p>
+        <p className="cm-muted">{t("plan.noSelectableFindings")}</p>
       )}
       {canChange && planEligibleFindings.length > 0 && (
         <form
-          className="inline-form"
+          className="cm-form"
           aria-label={t("plan.title")}
           onSubmit={(event) => void createImprovementPlan(event)}
         >
           <h3>{t("plan.title")}</h3>
-          <p className="muted">{t("plan.help")}</p>
+          <p className="cm-muted">{t("plan.help")}</p>
           <fieldset>
             <legend>{t("plan.findings")}</legend>
             {planEligibleFindings.map((finding) => (
@@ -725,7 +727,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
             required
           />
           <TextInput id="plan-end" labelText={t("plan.end")} name="end_date" type="date" required />
-          <div className="form-actions">
+          <div className="cm-actions">
             <Button type="submit" disabled={selectedFindingIds.length === 0}>
               {t("plan.create")}
             </Button>
@@ -738,7 +740,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
         !process.decision &&
         can("quality_processes.add_externaldecision") && (
           <form
-            className="inline-form"
+            className="cm-form"
             aria-label={t("decision.title")}
             onSubmit={(event) => {
               event.preventDefault();
@@ -790,7 +792,7 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
               name="recommendations"
             />
             <TextArea id="d-notes" labelText={t("decision.notes")} name="notes" />
-            <div className="form-actions">
+            <div className="cm-actions">
               <Button type="submit">{t("decision.save")}</Button>
             </div>
           </form>
@@ -809,12 +811,12 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
       {history.length === 0 ? (
         <p>{t("history.empty")}</p>
       ) : (
-        <ol className="history">
+        <ol className="cm-history">
           {history.map((h) => (
             <li key={h.id}>
               {format.dateTime(h.occurred_at)} — {h.actor_username}: {t(`status.${h.from_status}`)}{" "}
               → {t(`status.${h.to_status}`)}
-              {h.notes && <span className="muted"> ({h.notes})</span>}
+              {h.notes && <span className="cm-muted"> ({h.notes})</span>}
             </li>
           ))}
         </ol>

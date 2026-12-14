@@ -26,10 +26,9 @@ systems: no connectors, sync jobs, webhooks or API clients for them. People gath
 themselves and bring it in through the UI as a file or by hand. Do not propose or build
 integrations.
 
-**Surveys are imported, not run.** curman does not deploy survey forms. People run a survey with
-any outside tool, then authorised roles import its questions and its responses (or a summary of
-them) into the `surveys` module, where the results are analysed. The current invitation and
-public-answer features are under review; build nothing new on them.
+**No survey engine.** CurMan does not design, send or collect surveys; the former `surveys`
+module was removed. People run surveys with any outside tool. Their results will be entered in
+the module their subject belongs to (for example research or alumni), not in a survey module.
 
 Archived plans in `docs/archive/` are history, not instructions.
 
@@ -124,6 +123,11 @@ under `backend/apps/<module>/` and feature folders under `frontend/src/features/
 - Feature-based structure: `app/` (routing, layout, providers), `shared/` (reusable pieces, API
   client, i18n), `features/<module>/`. Lazy-load feature routes.
 - Strict TypeScript. No `any`, no unchecked assertions, no `@ts-ignore`. Use the generated API types.
+- Call the API through the typed client (`api` and `unwrap` in `shared/api/typed.ts`,
+  `openapi-fetch` over `schema.d.ts`), so paths, parameters and bodies are compiler-checked.
+  `apiRequest` remains only for paths chosen at run time (the generic `ResourceList`, dynamic
+  actions); move other calls to `api` when you touch them. Detail actions that return a plain
+  list set `pagination_class=None` so the schema matches the response.
 - Use Carbon components for every control, table, tag and tile; do not add native `<button>`,
   `<input>`, `<select>`, `<textarea>` or `<table>` elements or new custom class aliases in SCSS.
   Convert older screens to Carbon when you next change them. See `docs/DESIGN-SYSTEM.md`.

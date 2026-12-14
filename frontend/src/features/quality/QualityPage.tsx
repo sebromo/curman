@@ -37,7 +37,7 @@ export default function QualityPage() {
         </TabList>
       </Tabs>
       {can("quality_processes.add_qualityprocess") && (
-        <div className="form-actions">
+        <div className="cm-actions">
           <Button
             kind="tertiary"
             size="sm"

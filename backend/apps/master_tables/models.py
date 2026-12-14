@@ -29,6 +29,13 @@ class MasterTableDefinition(models.Model):
         help_text=_("Regulatory or institutional source of the format (pending validation)."),
     )
     data_sources = models.TextField(blank=True)
+    requires_approval = models.BooleanField(
+        default=True,
+        help_text=_(
+            "When on, a second person approves each table. When off, submitting a complete "
+            "table finalizes it."
+        ),
+    )
     responsible_unit = models.ForeignKey(
         "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="+"
     )
@@ -183,3 +190,172 @@ class MasterTableRow(models.Model):
     def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
         ensure_snapshot_draft(self.snapshot_id)
         return super().delete(*args, **kwargs)
+
+
+class TableView(models.Model):
+    """A saved way of processing a format's rows: filters, derived columns, grouping,
+    aggregates and sorting, run in PostgreSQL (see `analysis.py`). Charts, indicators and
+    reports read from views, so every number has one definition.
+
+    The view reads the tables of one format version across periods and units; each reader only
+    sees rows from tables in their own scope."""
+
+    definition = models.ForeignKey(
+        MasterTableDefinition, on_delete=models.PROTECT, related_name="views"
+    )
+    name = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    spec = models.JSONField(default=dict, blank=True)
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["definition", "name", "id"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class ChartKind(models.TextChoices):
+    BAR = "bar", _("Bars")
+    GROUPED_BAR = "grouped_bar", _("Grouped bars")
+    STACKED_BAR = "stacked_bar", _("Stacked bars")
+    LINE = "line", _("Line")
+    AREA = "area", _("Area")
+    DONUT = "donut", _("Donut")
+    PIE = "pie", _("Pie")
+    SCATTER = "scatter", _("Scatter")
+
+
+class TableChart(models.Model):
+    """A chart of a view's output: which column goes on the category axis, which numeric
+    columns are plotted and, optionally, which column splits the series. Drawn with Carbon
+    Charts in the browser; the numbers always come from the view."""
+
+    view = models.ForeignKey(TableView, on_delete=models.PROTECT, related_name="charts")
+    title = models.CharField(max_length=200)
+    kind = models.CharField(max_length=12, choices=ChartKind.choices, default=ChartKind.BAR)
+    category = models.CharField(
+        max_length=60, help_text=_("Output column on the category axis (or pie slices).")
+    )
+    values = models.JSONField(
+        default=list, help_text=_("Numeric output columns to plot; each is a series.")
+    )
+    series = models.CharField(
+        max_length=60,
+        blank=True,
+        help_text=_("Optional output column whose values split the data into series."),
+    )
+    position = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["view", "position", "id"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class TableIndicatorFeed(models.Model):
+    """Feeds an indicator from a view: each result row becomes the indicator's observation for
+    one period (and unit). Pushing records new observations, or revisions when the value
+    changed, through the indicators module; the indicator keeps its own history."""
+
+    view = models.ForeignKey(TableView, on_delete=models.PROTECT, related_name="feeds")
+    indicator_code = models.SlugField(
+        max_length=60, help_text=_("Code of the indicator; its current published version is fed.")
+    )
+    period_column = models.CharField(max_length=60, default="period")
+    unit_column = models.CharField(
+        max_length=60,
+        blank=True,
+        help_text=_(
+            "Optional output column with unit codes; without it, every row is for the "
+            "indicator's own unit."
+        ),
+    )
+    value_column = models.CharField(max_length=60, blank=True)
+    numerator_column = models.CharField(max_length=60, blank=True)
+    denominator_column = models.CharField(max_length=60, blank=True)
+    is_active = models.BooleanField(default=True)
+    last_pushed_at = models.DateTimeField(null=True, blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["view", "indicator_code", "id"]
+
+    def __str__(self) -> str:
+        return f"{self.view} → {self.indicator_code}"
+
+
+class DatasetReport(models.Model):
+    """A report (or on-screen dashboard): an ordered list of text, tables and charts, each table
+    or chart read from a dataset view when the report is opened, for the person reading it."""
+
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    responsible_unit = models.ForeignKey(
+        "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="+"
+    )
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["title", "id"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class BlockKind(models.TextChoices):
+    TEXT = "text", _("Text")
+    TABLE = "table", _("Table of a view")
+    CHART = "chart", _("Chart")
+
+
+class ReportBlock(models.Model):
+    """One part of a report: a paragraph, a view's result as a table, or a saved chart."""
+
+    report = models.ForeignKey(DatasetReport, on_delete=models.PROTECT, related_name="blocks")
+    position = models.PositiveIntegerField(default=0)
+    kind = models.CharField(max_length=8, choices=BlockKind.choices)
+    heading = models.CharField(max_length=200, blank=True)
+    text = models.TextField(blank=True)
+    view = models.ForeignKey(
+        TableView, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    chart = models.ForeignKey(
+        TableChart, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+
+    class Meta:
+        ordering = ["report", "position", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(kind="text", view__isnull=True, chart__isnull=True)
+                    & ~models.Q(text="")
+                )
+                | models.Q(kind="table", view__isnull=False, chart__isnull=True)
+                | models.Q(kind="chart", chart__isnull=False, view__isnull=True),
+                name="report_block_matches_kind",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.report} #{self.position} {self.kind}"

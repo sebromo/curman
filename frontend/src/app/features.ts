@@ -2,7 +2,6 @@ import {
   Catalog,
   Certificate,
   ChartLineData,
-  Chat,
   DataTable,
   DocumentMultiple_01,
   DocumentTasks,
@@ -141,15 +140,6 @@ export const FEATURES: FeatureDefinition[] = [
     group: "quality",
     icon: DocumentTasks,
     Component: lazy(() => import("@/features/evidence/EvidenceRequestsPage")),
-  },
-  {
-    moduleCode: "surveys",
-    path: "surveys",
-    labelKey: "nav.surveys",
-    permission: "surveys.view_survey",
-    group: "quality",
-    icon: Chat,
-    Component: lazy(() => import("@/features/surveys/SurveysPage")),
   },
   {
     moduleCode: "master_tables",

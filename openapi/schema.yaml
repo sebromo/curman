@@ -6873,6 +6873,206 @@ paths:
                 items:
                   $ref: '#/components/schemas/TraceRow'
           description: ''
+  /api/v1/master-tables/charts/:
+    get:
+      operationId: v1_master_tables_charts_list
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - category
+          - created_at
+          - id
+          - is_active
+          - kind
+          - position
+          - series
+          - title
+          - view_name
+          - -category
+          - -created_at
+          - -id
+          - -is_active
+          - -kind
+          - -position
+          - -series
+          - -title
+          - -view_name
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: view
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTableChartList'
+          description: ''
+    post:
+      operationId: v1_master_tables_charts_create
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableChartRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableChart'
+          description: ''
+  /api/v1/master-tables/charts/{id}/:
+    get:
+      operationId: v1_master_tables_charts_retrieve
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table chart.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableChart'
+          description: ''
+    put:
+      operationId: v1_master_tables_charts_update
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table chart.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableChartRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableChart'
+          description: ''
+    patch:
+      operationId: v1_master_tables_charts_partial_update
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table chart.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTableChartRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableChart'
+          description: ''
+  /api/v1/master-tables/charts/{id}/data/:
+    get:
+      operationId: v1_master_tables_charts_data_retrieve
+      description: Charts of dataset views. Their data is the view's result for the
+        reader.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table chart.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ViewResult'
+          description: ''
   /api/v1/master-tables/columns/:
     get:
       operationId: v1_master_tables_columns_list
@@ -7058,6 +7258,7 @@ paths:
           - name
           - published_at
           - purpose
+          - requires_approval
           - source_reference
           - status
           - version
@@ -7068,6 +7269,7 @@ paths:
           - -name
           - -published_at
           - -purpose
+          - -requires_approval
           - -source_reference
           - -status
           - -version
@@ -7217,6 +7419,600 @@ paths:
               schema:
                 $ref: '#/components/schemas/Definition'
           description: ''
+  /api/v1/master-tables/feeds/:
+    get:
+      operationId: v1_master_tables_feeds_list
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - name: indicator_code
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - denominator_column
+          - id
+          - indicator_code
+          - is_active
+          - last_pushed_at
+          - numerator_column
+          - period_column
+          - unit_column
+          - value_column
+          - view_name
+          - -created_at
+          - -denominator_column
+          - -id
+          - -indicator_code
+          - -is_active
+          - -last_pushed_at
+          - -numerator_column
+          - -period_column
+          - -unit_column
+          - -value_column
+          - -view_name
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - name: view
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTableIndicatorFeedList'
+          description: ''
+    post:
+      operationId: v1_master_tables_feeds_create
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableIndicatorFeedRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableIndicatorFeed'
+          description: ''
+  /api/v1/master-tables/feeds/{id}/:
+    get:
+      operationId: v1_master_tables_feeds_retrieve
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table indicator
+          feed.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableIndicatorFeed'
+          description: ''
+    put:
+      operationId: v1_master_tables_feeds_update
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table indicator
+          feed.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableIndicatorFeedRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableIndicatorFeed'
+          description: ''
+    patch:
+      operationId: v1_master_tables_feeds_partial_update
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table indicator
+          feed.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTableIndicatorFeedRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableIndicatorFeed'
+          description: ''
+  /api/v1/master-tables/feeds/{id}/push/:
+    post:
+      operationId: v1_master_tables_feeds_push_create
+      description: |-
+        Feeds of indicators from dataset views. Pushing also needs permission to record the
+        indicator's observations, which the indicators module checks for every row.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table indicator
+          feed.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedPushResult'
+          description: ''
+  /api/v1/master-tables/report-blocks/:
+    get:
+      operationId: v1_master_tables_report_blocks_list
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      parameters:
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - heading
+          - id
+          - kind
+          - position
+          - text
+          - -heading
+          - -id
+          - -kind
+          - -position
+          - -text
+      - name: report
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReportBlockList'
+          description: ''
+    post:
+      operationId: v1_master_tables_report_blocks_create
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportBlockRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportBlock'
+          description: ''
+  /api/v1/master-tables/report-blocks/{id}/:
+    get:
+      operationId: v1_master_tables_report_blocks_retrieve
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este report block.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportBlock'
+          description: ''
+    patch:
+      operationId: v1_master_tables_report_blocks_partial_update
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este report block.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReportBlockRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportBlock'
+          description: ''
+    delete:
+      operationId: v1_master_tables_report_blocks_destroy
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este report block.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/master-tables/reports/:
+    get:
+      operationId: v1_master_tables_reports_list
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - description
+          - id
+          - is_active
+          - responsible_unit_label
+          - title
+          - updated_at
+          - -created_at
+          - -description
+          - -id
+          - -is_active
+          - -responsible_unit_label
+          - -title
+          - -updated_at
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDatasetReportList'
+          description: ''
+    post:
+      operationId: v1_master_tables_reports_create
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DatasetReportRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetReport'
+          description: ''
+  /api/v1/master-tables/reports/{id}/:
+    get:
+      operationId: v1_master_tables_reports_retrieve
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetReport'
+          description: ''
+    put:
+      operationId: v1_master_tables_reports_update
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DatasetReportRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetReport'
+          description: ''
+    patch:
+      operationId: v1_master_tables_reports_partial_update
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDatasetReportRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetReport'
+          description: ''
+  /api/v1/master-tables/reports/{id}/export/:
+    get:
+      operationId: v1_master_tables_reports_export_retrieve
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: query
+        name: as
+        schema:
+          type: string
+          enum:
+          - xlsx
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/master-tables/reports/{id}/render/:
+    get:
+      operationId: v1_master_tables_reports_render_retrieve
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RenderedReport'
+          description: ''
   /api/v1/master-tables/tables/:
     get:
       operationId: v1_master_tables_tables_list
@@ -7254,6 +8050,7 @@ paths:
           - id
           - notes
           - period
+          - requires_approval
           - review_notes
           - status
           - -approved_at
@@ -7262,6 +8059,7 @@ paths:
           - -id
           - -notes
           - -period
+          - -requires_approval
           - -review_notes
           - -status
       - name: period
@@ -7595,6 +8393,221 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Snapshot'
+          description: ''
+  /api/v1/master-tables/views/:
+    get:
+      operationId: v1_master_tables_views_list
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - name: definition
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - description
+          - id
+          - is_active
+          - name
+          - updated_at
+          - -created_at
+          - -description
+          - -id
+          - -is_active
+          - -name
+          - -updated_at
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTableViewList'
+          description: ''
+    post:
+      operationId: v1_master_tables_views_create
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableViewRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+  /api/v1/master-tables/views/{id}/:
+    get:
+      operationId: v1_master_tables_views_retrieve
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+    put:
+      operationId: v1_master_tables_views_update
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableViewRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+    patch:
+      operationId: v1_master_tables_views_partial_update
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTableViewRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+  /api/v1/master-tables/views/{id}/results/:
+    get:
+      operationId: v1_master_tables_views_results_retrieve
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ViewResult'
+          description: ''
+  /api/v1/master-tables/views/preview/:
+    post:
+      operationId: v1_master_tables_views_preview_create
+      description: Run an unsaved spec, to try a view while building it.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViewPreviewRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ViewResult'
           description: ''
   /api/v1/modules/:
     get:
@@ -14089,998 +15102,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/Role'
           description: ''
-  /api/v1/surveys/questions/:
-    get:
-      operationId: v1_surveys_questions_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      - name: ordering
-        required: false
-        in: query
-        description: Sort by one of these fields; prefix with '-' for descending order.
-        schema:
-          type: string
-          enum:
-          - code
-          - help_text
-          - id
-          - kind
-          - max_length
-          - max_value
-          - min_value
-          - position
-          - required
-          - text
-          - -code
-          - -help_text
-          - -id
-          - -kind
-          - -max_length
-          - -max_value
-          - -min_value
-          - -position
-          - -required
-          - -text
-      - name: search
-        required: false
-        in: query
-        description: Un término de búsqueda.
-        schema:
-          type: string
-      - name: section
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      - name: version
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedQuestionList'
-          description: ''
-    post:
-      operationId: v1_surveys_questions_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/QuestionRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Question'
-          description: ''
-  /api/v1/surveys/questions/{id}/:
-    get:
-      operationId: v1_surveys_questions_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este question.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Question'
-          description: ''
-    put:
-      operationId: v1_surveys_questions_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este question.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/QuestionRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Question'
-          description: ''
-    patch:
-      operationId: v1_surveys_questions_partial_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este question.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedQuestionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Question'
-          description: ''
-    delete:
-      operationId: v1_surveys_questions_destroy
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este question.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '204':
-          description: No response body
-  /api/v1/surveys/respond/{token}/:
-    get:
-      operationId: v1_surveys_respond_retrieve
-      description: 'Public answering endpoint: the invitation token is the only credential.'
-      parameters:
-      - in: path
-        name: token
-        schema:
-          type: string
-        required: true
-      tags:
-      - v1
-      security:
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PublicSurvey'
-          description: ''
-    post:
-      operationId: v1_surveys_respond_create
-      description: 'Public answering endpoint: the invitation token is the only credential.'
-      parameters:
-      - in: path
-        name: token
-        schema:
-          type: string
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PublicAnswersRequest'
-        required: true
-      security:
-      - {}
-      responses:
-        '204':
-          description: No response body
-  /api/v1/surveys/sections/:
-    get:
-      operationId: v1_surveys_sections_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      - name: ordering
-        required: false
-        in: query
-        description: Sort by one of these fields; prefix with '-' for descending order.
-        schema:
-          type: string
-          enum:
-          - description
-          - id
-          - position
-          - title
-          - -description
-          - -id
-          - -position
-          - -title
-      - name: search
-        required: false
-        in: query
-        description: Un término de búsqueda.
-        schema:
-          type: string
-      - name: version
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedSectionList'
-          description: ''
-    post:
-      operationId: v1_surveys_sections_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SectionRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Section'
-          description: ''
-  /api/v1/surveys/sections/{id}/:
-    get:
-      operationId: v1_surveys_sections_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este section.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Section'
-          description: ''
-    put:
-      operationId: v1_surveys_sections_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este section.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SectionRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Section'
-          description: ''
-    patch:
-      operationId: v1_surveys_sections_partial_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este section.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedSectionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Section'
-          description: ''
-  /api/v1/surveys/surveys/:
-    get:
-      operationId: v1_surveys_surveys_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      - name: ordering
-        required: false
-        in: query
-        description: Sort by one of these fields; prefix with '-' for descending order.
-        schema:
-          type: string
-          enum:
-          - code
-          - created_at
-          - description
-          - id
-          - purpose
-          - title
-          - -code
-          - -created_at
-          - -description
-          - -id
-          - -purpose
-          - -title
-      - name: process
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      - name: responsible_unit
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      - name: search
-        required: false
-        in: query
-        description: Un término de búsqueda.
-        schema:
-          type: string
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedSurveyList'
-          description: ''
-    post:
-      operationId: v1_surveys_surveys_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SurveyRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Survey'
-          description: ''
-  /api/v1/surveys/surveys/{id}/:
-    get:
-      operationId: v1_surveys_surveys_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Survey'
-          description: ''
-    put:
-      operationId: v1_surveys_surveys_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SurveyRequest'
-        required: true
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Survey'
-          description: ''
-    patch:
-      operationId: v1_surveys_surveys_partial_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedSurveyRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Survey'
-          description: ''
-  /api/v1/surveys/surveys/{id}/new-version/:
-    post:
-      operationId: v1_surveys_surveys_new_version_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/:
-    get:
-      operationId: v1_surveys_versions_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      - name: ordering
-        required: false
-        in: query
-        description: Sort by one of these fields; prefix with '-' for descending order.
-        schema:
-          type: string
-          enum:
-          - anonymous
-          - closed_at
-          - closes_on
-          - id
-          - introduction
-          - min_group_size
-          - number
-          - opens_on
-          - privacy_notice
-          - published_at
-          - sampling_notes
-          - status
-          - survey_title
-          - target_population
-          - -anonymous
-          - -closed_at
-          - -closes_on
-          - -id
-          - -introduction
-          - -min_group_size
-          - -number
-          - -opens_on
-          - -privacy_notice
-          - -published_at
-          - -sampling_notes
-          - -status
-          - -survey_title
-          - -target_population
-      - name: search
-        required: false
-        in: query
-        description: Un término de búsqueda.
-        schema:
-          type: string
-      - name: status
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      - name: survey
-        required: false
-        in: query
-        description: Exact match
-        schema:
-          type: string
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PaginatedSurveyVersionList'
-          description: ''
-    post:
-      operationId: v1_surveys_versions_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SurveyVersionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/{id}/:
-    get:
-      operationId: v1_surveys_versions_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-    put:
-      operationId: v1_surveys_versions_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SurveyVersionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-    patch:
-      operationId: v1_surveys_versions_partial_update
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedSurveyVersionRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/{id}/close/:
-    post:
-      operationId: v1_surveys_versions_close_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/{id}/compare/:
-    get:
-      operationId: v1_surveys_versions_compare_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      - in: query
-        name: other
-        schema:
-          type: integer
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyComparison'
-          description: ''
-  /api/v1/surveys/versions/{id}/export/:
-    get:
-      operationId: v1_surveys_versions_export_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            text/csv:
-              schema:
-                type: string
-          description: ''
-  /api/v1/surveys/versions/{id}/invite/:
-    post:
-      operationId: v1_surveys_versions_invite_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/InviteRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Created'
-          description: ''
-  /api/v1/surveys/versions/{id}/problems/:
-    get:
-      operationId: v1_surveys_versions_problems_list
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                type: object
-                required:
-                - count
-                - results
-                properties:
-                  count:
-                    type: integer
-                    example: 123
-                  next:
-                    type: string
-                    nullable: true
-                    format: uri
-                    example: http://api.example.org/accounts/?offset=400&limit=100
-                  previous:
-                    type: string
-                    nullable: true
-                    format: uri
-                    example: http://api.example.org/accounts/?offset=200&limit=100
-                  results:
-                    type: array
-                    items:
-                      type: string
-          description: ''
-  /api/v1/surveys/versions/{id}/publish/:
-    post:
-      operationId: v1_surveys_versions_publish_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyVersion'
-          description: ''
-  /api/v1/surveys/versions/{id}/results/:
-    get:
-      operationId: v1_surveys_versions_results_retrieve
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: query
-        name: group
-        schema:
-          type: string
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SurveyResults'
-          description: ''
-  /api/v1/surveys/versions/{id}/send/:
-    post:
-      operationId: v1_surveys_versions_send_create
-      description: 'Create/read/update with audit. Deletion is not exposed: records
-        are deactivated.'
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: Un valor de entero único que identifique este survey version.
-        required: true
-      tags:
-      - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/SendRequest'
-      security:
-      - cookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Counts'
-          description: ''
   /api/v1/users/:
     get:
       operationId: v1_users_list
@@ -17242,45 +17263,6 @@ components:
         * `working_group` - Grupo de trabajo
         * `special_commission` - Comisión especial
         * `other` - Otro
-    ComparedQuestion:
-      type: object
-      properties:
-        code:
-          type: string
-        comparable:
-          type: boolean
-        reason:
-          type: string
-        a:
-          allOf:
-          - $ref: '#/components/schemas/ResultQuestion'
-          nullable: true
-        b:
-          allOf:
-          - $ref: '#/components/schemas/ResultQuestion'
-          nullable: true
-      required:
-      - a
-      - b
-      - code
-      - comparable
-      - reason
-    ComparedVersion:
-      type: object
-      properties:
-        version:
-          type: integer
-        version_label:
-          type: string
-        responses:
-          type: integer
-        suppressed:
-          type: boolean
-      required:
-      - responses
-      - suppressed
-      - version
-      - version_label
     ComparisonRow:
       type: object
       properties:
@@ -17398,16 +17380,6 @@ components:
           type: integer
       required:
       - count
-    Counts:
-      type: object
-      properties:
-        sent:
-          type: integer
-        failed:
-          type: integer
-      required:
-      - failed
-      - sent
     Course:
       type: object
       properties:
@@ -17540,13 +17512,6 @@ components:
       - mappings
       - raas
       - raps
-    Created:
-      type: object
-      properties:
-        created:
-          type: integer
-      required:
-      - created
     CreatedId:
       type: object
       properties:
@@ -17644,6 +17609,55 @@ components:
       description: |-
         * `validated` - Validado
         * `rejected` - Rechazado (requiere corrección)
+    DatasetReport:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        responsible_unit:
+          type: integer
+        responsible_unit_label:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - responsible_unit
+      - responsible_unit_label
+      - title
+      - updated_at
+    DatasetReportRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        responsible_unit:
+          type: integer
+        is_active:
+          type: boolean
+      required:
+      - responsible_unit
+      - title
     DateBasisEnum:
       enum:
       - filing_date
@@ -17791,6 +17805,10 @@ components:
             validación).
         data_sources:
           type: string
+        requires_approval:
+          type: boolean
+          description: Si está activa, una segunda persona aprueba cada tabla. Si
+            no, enviar una tabla completa la da por terminada.
         responsible_unit:
           type: integer
         responsible_unit_label:
@@ -17845,6 +17863,10 @@ components:
             validación).
         data_sources:
           type: string
+        requires_approval:
+          type: boolean
+          description: Si está activa, una segunda persona aprueba cada tabla. Si
+            no, enviar una tabla completa la da por terminada.
         responsible_unit:
           type: integer
       required:
@@ -19045,6 +19067,19 @@ components:
       description: |-
         * `active` - Activo
         * `revoked` - Revocada
+    FeedPushResult:
+      type: object
+      properties:
+        created:
+          type: integer
+        revised:
+          type: integer
+        unchanged:
+          type: integer
+      required:
+      - created
+      - revised
+      - unchanged
     Finding:
       type: object
       properties:
@@ -20617,23 +20652,6 @@ components:
       required:
       - access_kind
       - url
-    InviteRequest:
-      type: object
-      properties:
-        persons:
-          type: array
-          items:
-            type: integer
-        emails:
-          type: array
-          items:
-            type: string
-            format: email
-            minLength: 1
-        group:
-          type: string
-          default: ''
-          maxLength: 100
     JudgmentStatusEnum:
       enum:
       - draft
@@ -21224,7 +21242,6 @@ components:
       - meeting
       - improvement
       - process
-      - survey
       type: string
       description: |-
         * `assignment` - Asignación
@@ -21237,7 +21254,6 @@ components:
         * `meeting` - Reunión
         * `improvement` - Seguimiento de mejoramiento
         * `process` - Cambio de etapa del proceso
-        * `survey` - Encuesta
     OIDCProvider:
       type: object
       properties:
@@ -21508,54 +21524,6 @@ components:
       description: |-
         * `open` - Abierta
         * `closed` - Cerrado
-    Option:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        value:
-          type: string
-          maxLength: 60
-        label:
-          type: string
-          maxLength: 300
-        numeric_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
-          nullable: true
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-      required:
-      - id
-      - label
-      - value
-    OptionRequest:
-      type: object
-      properties:
-        value:
-          type: string
-          minLength: 1
-          maxLength: 60
-        label:
-          type: string
-          minLength: 1
-          maxLength: 300
-        numeric_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
-          nullable: true
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-      required:
-      - label
-      - value
     OrganizationalUnit:
       type: object
       properties:
@@ -22140,6 +22108,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Criterion'
+    PaginatedDatasetReportList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DatasetReport'
     PaginatedDefinitionList:
       type: object
       required:
@@ -23037,29 +23028,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/QualityProcessRelation'
-    PaginatedQuestionList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Question'
     PaginatedRegulatoryFrameworkList:
       type: object
       required:
@@ -23106,6 +23074,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/RegulatoryInstrument'
+    PaginatedReportBlockList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportBlock'
     PaginatedRequirementList:
       type: object
       required:
@@ -23313,29 +23304,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Score'
-    PaginatedSectionList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Section'
     PaginatedSnapshotList:
       type: object
       required:
@@ -23359,7 +23327,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Snapshot'
-    PaginatedSurveyList:
+    PaginatedTableChartList:
       type: object
       required:
       - count
@@ -23381,8 +23349,8 @@ components:
         results:
           type: array
           items:
-            $ref: '#/components/schemas/Survey'
-    PaginatedSurveyVersionList:
+            $ref: '#/components/schemas/TableChart'
+    PaginatedTableIndicatorFeedList:
       type: object
       required:
       - count
@@ -23404,7 +23372,30 @@ components:
         results:
           type: array
           items:
-            $ref: '#/components/schemas/SurveyVersion'
+            $ref: '#/components/schemas/TableIndicatorFeed'
+    PaginatedTableViewList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TableView'
     PaginatedUnitReorganizationList:
       type: object
       required:
@@ -23992,6 +23983,19 @@ components:
         framework_node:
           type: integer
           nullable: true
+    PatchedDatasetReportRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        responsible_unit:
+          type: integer
+        is_active:
+          type: boolean
     PatchedDefinitionRequest:
       type: object
       properties:
@@ -24012,6 +24016,10 @@ components:
             validación).
         data_sources:
           type: string
+        requires_approval:
+          type: boolean
+          description: Si está activa, una segunda persona aprueba cada tabla. Si
+            no, enviar una tabla completa la da por terminada.
         responsible_unit:
           type: integer
     PatchedEvaluationModelRequest:
@@ -24805,55 +24813,6 @@ components:
           allOf:
           - $ref: '#/components/schemas/PreviousProcessRelationEnum'
           writeOnly: true
-    PatchedQuestionRequest:
-      type: object
-      properties:
-        version:
-          type: integer
-        section:
-          type: integer
-          nullable: true
-        code:
-          type: string
-          minLength: 1
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        text:
-          type: string
-          minLength: 1
-        help_text:
-          type: string
-        kind:
-          $ref: '#/components/schemas/QuestionKindEnum'
-        required:
-          type: boolean
-        min_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_length:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-          nullable: true
-        show_if_question:
-          type: integer
-          nullable: true
-        show_if_values: {}
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/OptionRequest'
     PatchedRegulatoryFrameworkRequest:
       type: object
       properties:
@@ -24964,6 +24923,28 @@ components:
           type: string
           title: Notas de procedencia
           description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
+    PatchedReportBlockRequest:
+      type: object
+      properties:
+        report:
+          type: integer
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        kind:
+          $ref: '#/components/schemas/ReportBlockKindEnum'
+        heading:
+          type: string
+          maxLength: 200
+        text:
+          type: string
+        view:
+          type: integer
+          nullable: true
+        chart:
+          type: integer
+          nullable: true
     PatchedRequirementRequest:
       type: object
       properties:
@@ -25072,21 +25053,6 @@ components:
           maxLength: 200
         description:
           type: string
-    PatchedSectionRequest:
-      type: object
-      properties:
-        version:
-          type: integer
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
-        description:
-          type: string
     PatchedSnapshotRequest:
       type: object
       properties:
@@ -25103,63 +25069,90 @@ components:
           nullable: true
         notes:
           type: string
-    PatchedSurveyRequest:
+    PatchedTableChartRequest:
       type: object
       properties:
-        code:
-          type: string
-          minLength: 1
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
+        view:
+          type: integer
         title:
           type: string
           minLength: 1
-          maxLength: 300
-        description:
+          maxLength: 200
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
           type: string
-        purpose:
+          minLength: 1
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
+          maxLength: 60
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+          maxItems: 10
+          minItems: 1
+        series:
           type: string
-        responsible_unit:
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
+          maxLength: 60
+        position:
           type: integer
-        process:
-          type: integer
-          nullable: true
-    PatchedSurveyVersionRequest:
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
+    PatchedTableIndicatorFeedRequest:
       type: object
       properties:
-        anonymous:
-          type: boolean
-        target_population:
-          type: string
-        sampling_notes:
-          type: string
-        introduction:
-          type: string
-        privacy_notice:
-          type: string
-          description: Finalidad y base legal mostradas a quienes responden (aviso
-            de protección de datos).
-        opens_on:
-          type: string
-          format: date
-          nullable: true
-        closes_on:
-          type: string
-          format: date
-          nullable: true
-        min_group_size:
+        view:
           type: integer
-          maximum: 32767
-          minimum: 0
-          description: Los grupos con menos respuestas no se reportan.
-        requirements:
-          type: array
-          items:
-            type: integer
-        indicators:
-          type: array
-          items:
-            type: integer
+        indicator_code:
+          type: string
+          minLength: 1
+          description: Código del indicador; se alimenta su versión publicada vigente.
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        period_column:
+          type: string
+          minLength: 1
+          maxLength: 60
+        unit_column:
+          type: string
+          description: Columna opcional del resultado con códigos de unidad; sin ella,
+            cada fila corresponde a la unidad del indicador.
+          maxLength: 60
+        value_column:
+          type: string
+          maxLength: 60
+        numerator_column:
+          type: string
+          maxLength: 60
+        denominator_column:
+          type: string
+          maxLength: 60
+        is_active:
+          type: boolean
+    PatchedTableViewRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        spec:
+          allOf:
+          - $ref: '#/components/schemas/ViewSpecRequest'
+          description: Filters, derived columns, grouping, aggregates, select, sort
+            and limit (see master_tables/analysis.py).
+        is_active:
+          type: boolean
     PatchedUnitTypeRequest:
       type: object
       properties:
@@ -25999,87 +25992,6 @@ components:
           default: ''
       required:
       - progress
-    PublicAnswersRequest:
-      type: object
-      description: |-
-        Answers keyed by question code: a choice value, a list of values, a number, a date or
-        text, depending on the question.
-      properties:
-        answers:
-          type: object
-          additionalProperties: {}
-      required:
-      - answers
-    PublicQuestion:
-      type: object
-      properties:
-        code:
-          type: string
-        text:
-          type: string
-        hint:
-          type: string
-        kind:
-          type: string
-        is_required:
-          type: boolean
-        section:
-          type: string
-          nullable: true
-        min_value:
-          type: string
-          nullable: true
-        max_value:
-          type: string
-          nullable: true
-        max_length:
-          type: integer
-          nullable: true
-        show_if_question:
-          type: string
-          nullable: true
-        show_if_values:
-          type: array
-          items:
-            type: string
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/Option'
-      required:
-      - code
-      - hint
-      - is_required
-      - kind
-      - max_length
-      - max_value
-      - min_value
-      - options
-      - section
-      - show_if_question
-      - show_if_values
-      - text
-    PublicSurvey:
-      type: object
-      properties:
-        title:
-          type: string
-        introduction:
-          type: string
-        privacy_notice:
-          type: string
-        anonymous:
-          type: boolean
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/PublicQuestion'
-      required:
-      - anonymous
-      - introduction
-      - privacy_notice
-      - questions
-      - title
     Quality:
       type: object
       properties:
@@ -26440,132 +26352,6 @@ components:
       description: |-
         * `program` - Programa académico
         * `institution` - Institución
-    Question:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        version:
-          type: integer
-        section:
-          type: integer
-          nullable: true
-        code:
-          type: string
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        text:
-          type: string
-        help_text:
-          type: string
-        kind:
-          $ref: '#/components/schemas/QuestionKindEnum'
-        required:
-          type: boolean
-        min_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_length:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-          nullable: true
-        show_if_question:
-          type: integer
-          nullable: true
-        show_if_values: {}
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/Option'
-      required:
-      - code
-      - id
-      - kind
-      - text
-      - version
-    QuestionKindEnum:
-      enum:
-      - single_choice
-      - multiple_choice
-      - scale
-      - number
-      - text
-      - date
-      type: string
-      description: |-
-        * `single_choice` - Selección única
-        * `multiple_choice` - Selección múltiple
-        * `scale` - Escala de valoración
-        * `number` - Número
-        * `text` - Texto abierto
-        * `date` - Fecha
-    QuestionRequest:
-      type: object
-      properties:
-        version:
-          type: integer
-        section:
-          type: integer
-          nullable: true
-        code:
-          type: string
-          minLength: 1
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        text:
-          type: string
-          minLength: 1
-        help_text:
-          type: string
-        kind:
-          $ref: '#/components/schemas/QuestionKindEnum'
-        required:
-          type: boolean
-        min_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_value:
-          type: string
-          format: decimal
-          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
-          nullable: true
-        max_length:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-          nullable: true
-        show_if_question:
-          type: integer
-          nullable: true
-        show_if_values: {}
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/OptionRequest'
-      required:
-      - code
-      - kind
-      - text
-      - version
     Readiness:
       type: object
       properties:
@@ -26999,6 +26785,151 @@ components:
         * `implements` - Implementa
         * `develops` - Desarrolla
         * `references` - Referencia
+    RenderedBlock:
+      type: object
+      properties:
+        id:
+          type: integer
+        position:
+          type: integer
+        kind:
+          $ref: '#/components/schemas/ReportBlockKindEnum'
+        heading:
+          type: string
+        text:
+          type: string
+        view:
+          type: integer
+          nullable: true
+        chart:
+          allOf:
+          - $ref: '#/components/schemas/ReportChart'
+          nullable: true
+        result:
+          allOf:
+          - $ref: '#/components/schemas/ViewResult'
+          nullable: true
+        error:
+          type: string
+      required:
+      - chart
+      - error
+      - heading
+      - id
+      - kind
+      - position
+      - result
+      - text
+      - view
+    RenderedReport:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        blocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/RenderedBlock'
+      required:
+      - blocks
+      - description
+      - id
+      - title
+    ReportBlock:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        report:
+          type: integer
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        kind:
+          $ref: '#/components/schemas/ReportBlockKindEnum'
+        heading:
+          type: string
+          maxLength: 200
+        text:
+          type: string
+        view:
+          type: integer
+          nullable: true
+        chart:
+          type: integer
+          nullable: true
+      required:
+      - id
+      - kind
+      - report
+    ReportBlockKindEnum:
+      enum:
+      - text
+      - table
+      - chart
+      type: string
+      description: |-
+        * `text` - Texto
+        * `table` - Tabla de una vista
+        * `chart` - Gráfico
+    ReportBlockRequest:
+      type: object
+      properties:
+        report:
+          type: integer
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        kind:
+          $ref: '#/components/schemas/ReportBlockKindEnum'
+        heading:
+          type: string
+          maxLength: 200
+        text:
+          type: string
+        view:
+          type: integer
+          nullable: true
+        chart:
+          type: integer
+          nullable: true
+      required:
+      - kind
+      - report
+    ReportChart:
+      type: object
+      properties:
+        id:
+          type: integer
+        view:
+          type: integer
+        title:
+          type: string
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
+          type: string
+        values:
+          type: array
+          items:
+            type: string
+        series:
+          type: string
+      required:
+      - category
+      - id
+      - kind
+      - series
+      - title
+      - values
+      - view
     RequestCancelRequest:
       type: object
       properties:
@@ -27303,65 +27234,6 @@ components:
       - max_value
       - min_value
       - model
-    ResultGroup:
-      type: object
-      properties:
-        group:
-          type: string
-        responses:
-          type: integer
-          nullable: true
-        suppressed:
-          type: boolean
-      required:
-      - group
-      - responses
-      - suppressed
-    ResultOption:
-      type: object
-      properties:
-        value:
-          type: string
-        option_label:
-          type: string
-        count:
-          type: integer
-      required:
-      - count
-      - option_label
-      - value
-    ResultQuestion:
-      type: object
-      properties:
-        code:
-          type: string
-        text:
-          type: string
-        kind:
-          type: string
-        answered:
-          type: integer
-        options:
-          type: array
-          items:
-            $ref: '#/components/schemas/ResultOption'
-        mean:
-          type: string
-        median:
-          type: string
-        min:
-          type: string
-        max:
-          type: string
-        texts:
-          type: array
-          items:
-            type: string
-      required:
-      - answered
-      - code
-      - kind
-      - text
     Review:
       type: object
       properties:
@@ -27700,51 +27572,6 @@ components:
           default: ''
       required:
       - criterion
-    Section:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        version:
-          type: integer
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        title:
-          type: string
-          maxLength: 300
-        description:
-          type: string
-      required:
-      - id
-      - title
-      - version
-    SectionRequest:
-      type: object
-      properties:
-        version:
-          type: integer
-        position:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        title:
-          type: string
-          minLength: 1
-          maxLength: 300
-        description:
-          type: string
-      required:
-      - title
-      - version
-    SendRequest:
-      type: object
-      properties:
-        reminder:
-          type: boolean
-          default: false
     Session:
       type: object
       properties:
@@ -27814,6 +27641,9 @@ components:
         definition_label:
           type: string
           readOnly: true
+        requires_approval:
+          type: boolean
+          readOnly: true
         period:
           type: string
           maxLength: 40
@@ -27858,6 +27688,7 @@ components:
       - definition_label
       - id
       - period
+      - requires_approval
       - review_notes
       - row_count
       - status
@@ -27935,269 +27766,116 @@ components:
           type: string
           default: ''
           maxLength: 500
-    Survey:
+    TableChart:
       type: object
       properties:
         id:
           type: integer
           readOnly: true
-        code:
+        view:
+          type: integer
+        view_name:
           type: string
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
+          readOnly: true
         title:
           type: string
-          maxLength: 300
-        description:
+          maxLength: 200
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
           type: string
-        purpose:
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
+          maxLength: 60
+        values:
+          type: array
+          items:
+            type: string
+          maxItems: 10
+          minItems: 1
+        series:
           type: string
-        responsible_unit:
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
+          maxLength: 60
+        position:
           type: integer
-        unit_label:
-          type: string
-          readOnly: true
-        process:
-          type: integer
-          nullable: true
-        latest_version:
-          type: integer
-          nullable: true
-          readOnly: true
-        latest_status:
-          type: string
-          nullable: true
-          readOnly: true
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
         created_at:
           type: string
           format: date-time
           readOnly: true
       required:
-      - code
+      - category
       - created_at
       - id
-      - latest_status
-      - latest_version
-      - responsible_unit
       - title
-      - unit_label
-    SurveyComparison:
+      - values
+      - view
+      - view_name
+    TableChartKindEnum:
+      enum:
+      - bar
+      - grouped_bar
+      - stacked_bar
+      - line
+      - area
+      - donut
+      - pie
+      - scatter
+      type: string
+      description: |-
+        * `bar` - Barras
+        * `grouped_bar` - Barras agrupadas
+        * `stacked_bar` - Barras apiladas
+        * `line` - Línea
+        * `area` - Área
+        * `donut` - Dona
+        * `pie` - Torta
+        * `scatter` - Dispersión
+    TableChartRequest:
       type: object
       properties:
-        a:
-          $ref: '#/components/schemas/ComparedVersion'
-        b:
-          $ref: '#/components/schemas/ComparedVersion'
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/ComparedQuestion'
-      required:
-      - a
-      - b
-      - questions
-    SurveyRequest:
-      type: object
-      properties:
-        code:
-          type: string
-          minLength: 1
-          maxLength: 60
-          pattern: ^[-a-zA-Z0-9_]+$
+        view:
+          type: integer
         title:
           type: string
           minLength: 1
-          maxLength: 300
-        description:
+          maxLength: 200
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
           type: string
-        purpose:
+          minLength: 1
+          description: Columna del resultado en el eje de categorías (o porciones
+            de la torta).
+          maxLength: 60
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+          maxItems: 10
+          minItems: 1
+        series:
           type: string
-        responsible_unit:
+          description: Columna opcional del resultado cuyos valores dividen los datos
+            en series.
+          maxLength: 60
+        position:
           type: integer
-        process:
-          type: integer
-          nullable: true
+          maximum: 2147483647
+          minimum: 0
+        is_active:
+          type: boolean
       required:
-      - code
-      - responsible_unit
+      - category
       - title
-    SurveyResults:
-      type: object
-      properties:
-        version:
-          type: integer
-        anonymous:
-          type: boolean
-        group:
-          type: string
-        responses:
-          type: integer
-        invited:
-          type: integer
-        response_rate:
-          type: number
-          format: double
-          nullable: true
-        min_group_size:
-          type: integer
-        groups:
-          type: array
-          items:
-            $ref: '#/components/schemas/ResultGroup'
-        suppressed:
-          type: boolean
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/ResultQuestion'
-      required:
-      - anonymous
-      - group
-      - groups
-      - invited
-      - min_group_size
-      - questions
-      - response_rate
-      - responses
-      - suppressed
-      - version
-    SurveyVersion:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        survey:
-          type: integer
-          readOnly: true
-        survey_title:
-          type: string
-          readOnly: true
-        number:
-          type: integer
-          readOnly: true
-          default: 1
-        status:
-          allOf:
-          - $ref: '#/components/schemas/SurveyVersionStatusEnum'
-          readOnly: true
-        anonymous:
-          type: boolean
-        target_population:
-          type: string
-        sampling_notes:
-          type: string
-        introduction:
-          type: string
-        privacy_notice:
-          type: string
-          description: Finalidad y base legal mostradas a quienes responden (aviso
-            de protección de datos).
-        opens_on:
-          type: string
-          format: date
-          nullable: true
-        closes_on:
-          type: string
-          format: date
-          nullable: true
-        min_group_size:
-          type: integer
-          maximum: 32767
-          minimum: 0
-          description: Los grupos con menos respuestas no se reportan.
-        requirements:
-          type: array
-          items:
-            type: integer
-        indicators:
-          type: array
-          items:
-            type: integer
-        published_at:
-          type: string
-          format: date-time
-          readOnly: true
-          nullable: true
-        closed_at:
-          type: string
-          format: date-time
-          readOnly: true
-          nullable: true
-        response_count:
-          type: integer
-          readOnly: true
-        invitation_count:
-          type: integer
-          readOnly: true
-        sections:
-          type: array
-          items:
-            $ref: '#/components/schemas/Section'
-          readOnly: true
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/Question'
-          readOnly: true
-      required:
-      - closed_at
-      - id
-      - invitation_count
-      - number
-      - published_at
-      - questions
-      - response_count
-      - sections
-      - status
-      - survey
-      - survey_title
-    SurveyVersionRequest:
-      type: object
-      properties:
-        anonymous:
-          type: boolean
-        target_population:
-          type: string
-        sampling_notes:
-          type: string
-        introduction:
-          type: string
-        privacy_notice:
-          type: string
-          description: Finalidad y base legal mostradas a quienes responden (aviso
-            de protección de datos).
-        opens_on:
-          type: string
-          format: date
-          nullable: true
-        closes_on:
-          type: string
-          format: date
-          nullable: true
-        min_group_size:
-          type: integer
-          maximum: 32767
-          minimum: 0
-          description: Los grupos con menos respuestas no se reportan.
-        requirements:
-          type: array
-          items:
-            type: integer
-        indicators:
-          type: array
-          items:
-            type: integer
-    SurveyVersionStatusEnum:
-      enum:
-      - draft
-      - published
-      - closed
-      type: string
-      description: |-
-        * `draft` - Borrador
-        * `published` - Publicada (recolectando)
-        * `closed` - Cerrado
+      - values
+      - view
     TableImportPreview:
       type: object
       properties:
@@ -28262,6 +27940,150 @@ components:
           default: replace
       required:
       - file
+    TableIndicatorFeed:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        view:
+          type: integer
+        view_name:
+          type: string
+          readOnly: true
+        indicator_code:
+          type: string
+          description: Código del indicador; se alimenta su versión publicada vigente.
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        period_column:
+          type: string
+          maxLength: 60
+        unit_column:
+          type: string
+          description: Columna opcional del resultado con códigos de unidad; sin ella,
+            cada fila corresponde a la unidad del indicador.
+          maxLength: 60
+        value_column:
+          type: string
+          maxLength: 60
+        numerator_column:
+          type: string
+          maxLength: 60
+        denominator_column:
+          type: string
+          maxLength: 60
+        is_active:
+          type: boolean
+        last_pushed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - indicator_code
+      - last_pushed_at
+      - view
+      - view_name
+    TableIndicatorFeedRequest:
+      type: object
+      properties:
+        view:
+          type: integer
+        indicator_code:
+          type: string
+          minLength: 1
+          description: Código del indicador; se alimenta su versión publicada vigente.
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        period_column:
+          type: string
+          minLength: 1
+          maxLength: 60
+        unit_column:
+          type: string
+          description: Columna opcional del resultado con códigos de unidad; sin ella,
+            cada fila corresponde a la unidad del indicador.
+          maxLength: 60
+        value_column:
+          type: string
+          maxLength: 60
+        numerator_column:
+          type: string
+          maxLength: 60
+        denominator_column:
+          type: string
+          maxLength: 60
+        is_active:
+          type: boolean
+      required:
+      - indicator_code
+      - view
+    TableView:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        definition:
+          type: integer
+        definition_label:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        spec:
+          allOf:
+          - $ref: '#/components/schemas/ViewSpec'
+          description: Filters, derived columns, grouping, aggregates, select, sort
+            and limit (see master_tables/analysis.py).
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - definition
+      - definition_label
+      - id
+      - name
+      - updated_at
+    TableViewRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        spec:
+          allOf:
+          - $ref: '#/components/schemas/ViewSpecRequest'
+          description: Filters, derived columns, grouping, aggregates, select, sort
+            and limit (see master_tables/analysis.py).
+        is_active:
+          type: boolean
+      required:
+      - definition
+      - name
     TokenPasswordRequest:
       type: object
       properties:
@@ -28860,6 +28682,327 @@ components:
           default: ''
       required:
       - approve
+    ViewAggregate:
+      type: object
+      properties:
+        code:
+          type: string
+        fn:
+          $ref: '#/components/schemas/ViewAggregateFnEnum'
+        column:
+          type: string
+        label:
+          type: string
+      required:
+      - code
+      - fn
+    ViewAggregateFnEnum:
+      enum:
+      - avg
+      - count
+      - count_distinct
+      - max
+      - min
+      - sum
+      type: string
+      description: |-
+        * `avg` - avg
+        * `count` - count
+        * `count_distinct` - count_distinct
+        * `max` - max
+        * `min` - min
+        * `sum` - sum
+    ViewAggregateRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+        fn:
+          $ref: '#/components/schemas/ViewAggregateFnEnum'
+        column:
+          type: string
+          minLength: 1
+        label:
+          type: string
+          minLength: 1
+      required:
+      - code
+      - fn
+    ViewArg:
+      type: object
+      properties:
+        column:
+          type: string
+        value: {}
+    ViewArgRequest:
+      type: object
+      properties:
+        column:
+          type: string
+          minLength: 1
+        value: {}
+    ViewColumn:
+      type: object
+      properties:
+        code:
+          type: string
+        label:
+          type: string
+        type:
+          $ref: '#/components/schemas/ViewColumnTypeEnum'
+      required:
+      - code
+      - label
+      - type
+    ViewColumnTypeEnum:
+      enum:
+      - text
+      - number
+      - date
+      - boolean
+      type: string
+      description: |-
+        * `text` - text
+        * `number` - number
+        * `date` - date
+        * `boolean` - boolean
+    ViewDerived:
+      type: object
+      properties:
+        code:
+          type: string
+        op:
+          $ref: '#/components/schemas/ViewDerivedOpEnum'
+        args:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewArg'
+        label:
+          type: string
+      required:
+      - args
+      - code
+      - op
+    ViewDerivedOpEnum:
+      enum:
+      - add
+      - concat
+      - div
+      - month
+      - mul
+      - pct
+      - sub
+      - year
+      type: string
+      description: |-
+        * `add` - add
+        * `concat` - concat
+        * `div` - div
+        * `month` - month
+        * `mul` - mul
+        * `pct` - pct
+        * `sub` - sub
+        * `year` - year
+    ViewDerivedRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+        op:
+          $ref: '#/components/schemas/ViewDerivedOpEnum'
+        args:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewArgRequest'
+        label:
+          type: string
+          minLength: 1
+      required:
+      - args
+      - code
+      - op
+    ViewFilter:
+      type: object
+      properties:
+        column:
+          type: string
+        op:
+          $ref: '#/components/schemas/ViewFilterOpEnum'
+        value: {}
+      required:
+      - column
+      - op
+    ViewFilterOpEnum:
+      enum:
+      - contains
+      - empty
+      - eq
+      - gt
+      - gte
+      - in
+      - lt
+      - lte
+      - ne
+      - not_empty
+      type: string
+      description: |-
+        * `contains` - contains
+        * `empty` - empty
+        * `eq` - eq
+        * `gt` - gt
+        * `gte` - gte
+        * `in` - in
+        * `lt` - lt
+        * `lte` - lte
+        * `ne` - ne
+        * `not_empty` - not_empty
+    ViewFilterRequest:
+      type: object
+      properties:
+        column:
+          type: string
+          minLength: 1
+        op:
+          $ref: '#/components/schemas/ViewFilterOpEnum'
+        value: {}
+      required:
+      - column
+      - op
+    ViewPreviewRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
+        spec:
+          $ref: '#/components/schemas/ViewSpecRequest'
+      required:
+      - definition
+      - spec
+    ViewResult:
+      type: object
+      properties:
+        columns:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewColumn'
+        rows:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        truncated:
+          type: boolean
+      required:
+      - columns
+      - rows
+      - truncated
+    ViewSort:
+      type: object
+      properties:
+        column:
+          type: string
+        desc:
+          type: boolean
+      required:
+      - column
+    ViewSortRequest:
+      type: object
+      properties:
+        column:
+          type: string
+          minLength: 1
+        desc:
+          type: boolean
+      required:
+      - column
+    ViewSpec:
+      type: object
+      description: Documents a view's spec for the schema; `analysis.py` validates
+        it.
+      properties:
+        statuses:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewTableStatusEnum'
+        derived:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewDerived'
+        filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewFilter'
+        group_by:
+          type: array
+          items:
+            type: string
+        aggregates:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewAggregate'
+        select:
+          type: array
+          items:
+            type: string
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewSort'
+        limit:
+          type: integer
+          maximum: 5000
+          minimum: 1
+    ViewSpecRequest:
+      type: object
+      description: Documents a view's spec for the schema; `analysis.py` validates
+        it.
+      properties:
+        statuses:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewTableStatusEnum'
+        derived:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewDerivedRequest'
+        filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewFilterRequest'
+        group_by:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        aggregates:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewAggregateRequest'
+        select:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewSortRequest'
+        limit:
+          type: integer
+          maximum: 5000
+          minimum: 1
+    ViewTableStatusEnum:
+      enum:
+      - draft
+      - submitted
+      - approved
+      type: string
+      description: |-
+        * `draft` - draft
+        * `submitted` - submitted
+        * `approved` - approved
     WorkCounts:
       type: object
       properties:

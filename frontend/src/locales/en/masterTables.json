@@ -5,7 +5,9 @@
   "sections": {
     "formats": "Formats",
     "columns": "Format columns",
-    "tables": "Tables per period"
+    "tables": "Tables per period",
+    "views": "Views",
+    "reports": "Reports and dashboards"
   },
   "fields": {
     "code": "Code",
@@ -30,12 +32,15 @@
     "rows": "Rows",
     "approvedBy": "Approved by",
     "notes": "Notes",
-    "reviewNotes": "Review notes"
+    "reviewNotes": "Review notes",
+    "updated": "Updated",
+    "requiresApproval": "Requires approval"
   },
   "help": {
     "sourceReference": "Regulation, guide or institutional decision the format comes from (pending validation).",
     "columns": "Columns can only be edited while the format is a draft.",
-    "choices": "One value per line."
+    "choices": "One value per line.",
+    "requiresApproval": "When ticked, a second person approves each table. Untick it when whoever fills the table can finalize it."
   },
   "actions": {
     "columns": "Columns",
@@ -48,14 +53,16 @@
     "approve": "Approve",
     "return": "Return",
     "exportXlsx": "Export XLSX",
-    "exportCsv": "Export CSV"
+    "exportCsv": "Export CSV",
+    "finalize": "Finalize"
   },
   "confirm": {
     "publish": "Once published the format cannot change; the previous version will be retired.",
     "newVersion": "A draft copying its columns will be created.",
     "deleteColumn": "Delete this column from the draft?",
     "submit": "The table will be locked while under review.",
-    "approve": "An approved table is frozen as the record for the period."
+    "approve": "An approved table is frozen as the record for the period.",
+    "finalize": "Finalize this table? It will be frozen and read by views; no second person reviews it."
   },
   "editor": {
     "title": "{{name}} · {{period}}",
@@ -119,5 +126,142 @@
     "done_one": "{{count}} row in the table after the import.",
     "done_other": "{{count}} rows in the table after the import.",
     "failed": "The file could not be imported."
+  },
+  "views": {
+    "help": "A view processes the tables of one format: filters, calculated columns, grouping and totals, run in the database. Charts, indicators and reports are built from views.",
+    "builderTitle": "View: {{name}}",
+    "builderHelp": "Choose which tables to read and how to process their rows, preview the result, then save.",
+    "statuses": "Tables to read",
+    "filters": "Filters",
+    "derived": "Calculated columns",
+    "groupBy": "Group rows by",
+    "aggregates": "Totals",
+    "sort": "Sort",
+    "column": "Column",
+    "condition": "Condition",
+    "value": "Value",
+    "inHelp": "Separate values with commas.",
+    "remove": "Remove",
+    "addFilter": "Add filter",
+    "addDerived": "Add calculated column",
+    "addAggregate": "Add total",
+    "name": "Name",
+    "code": "Code",
+    "operation": "Operation",
+    "argument": "Value {{n}}",
+    "useNumber": "Use a number",
+    "useColumn": "Use a column",
+    "function": "Function",
+    "descending": "Descending",
+    "none": "— None —",
+    "preview": "Preview",
+    "save": "Save view",
+    "saved": "View saved.",
+    "failed": "The view could not be run.",
+    "noRows": "The view returns no rows.",
+    "truncated": "Showing the first {{count}} rows.",
+    "pseudo": {
+      "period": "Period",
+      "unit": "Unit",
+      "unit_code": "Unit code"
+    },
+    "ops": {
+      "eq": "is",
+      "ne": "is not",
+      "lt": "less than",
+      "lte": "at most",
+      "gt": "greater than",
+      "gte": "at least",
+      "contains": "contains",
+      "in": "is one of",
+      "empty": "is empty",
+      "not_empty": "is not empty"
+    },
+    "derivedOps": {
+      "add": "Sum (a + b)",
+      "sub": "Difference (a − b)",
+      "mul": "Product (a × b)",
+      "div": "Ratio (a ÷ b)",
+      "pct": "Percentage (a ÷ b × 100)",
+      "concat": "Join text",
+      "year": "Year of a date",
+      "month": "Month of a date"
+    },
+    "fns": {
+      "sum": "Sum",
+      "avg": "Average",
+      "count": "Count rows",
+      "count_distinct": "Count distinct",
+      "min": "Minimum",
+      "max": "Maximum"
+    }
+  },
+  "charts": {
+    "sectionTitle": "Charts",
+    "help": "Charts draw the saved view's current result. Save the view to update them.",
+    "none": "This view has no charts yet.",
+    "new": "New chart",
+    "title": "Title",
+    "kind": "Type",
+    "category": "Category axis",
+    "series": "Split into series by",
+    "values": "Values to plot",
+    "add": "Add chart",
+    "hide": "Remove chart",
+    "failed": "The charts could not be loaded or saved.",
+    "empty": "(empty)",
+    "kinds": {
+      "bar": "Bars",
+      "grouped_bar": "Grouped bars",
+      "stacked_bar": "Stacked bars",
+      "line": "Line",
+      "area": "Area",
+      "donut": "Donut",
+      "pie": "Pie",
+      "scatter": "Scatter"
+    }
+  },
+  "feeds": {
+    "sectionTitle": "Indicators fed by this view",
+    "help": "Each result row is recorded as the indicator's observation for its period (and unit). If the value changed, a revision is added; nothing is overwritten.",
+    "none": "This view does not feed any indicator yet.",
+    "new": "Feed an indicator",
+    "indicator": "Indicator (current published version)",
+    "choose": "Choose…",
+    "period": "Period column",
+    "unit": "Unit code column",
+    "value": "Value column",
+    "numerator": "Numerator column",
+    "denominator": "Denominator column",
+    "add": "Add",
+    "push": "Push to indicator",
+    "pushed": "Pushed: {{created}} new observations, {{revised}} revisions, {{unchanged}} unchanged.",
+    "lastPushed": "last pushed {{when}}",
+    "neverPushed": "never pushed",
+    "failed": "The indicator feed could not be processed."
+  },
+  "reports": {
+    "help": "A report puts text, view tables and charts in order. Its numbers are read from the views each time it opens, for the person reading it. Print it for a PDF.",
+    "title": "Title",
+    "failed": "The report could not be loaded or saved.",
+    "empty": "This report has no blocks yet.",
+    "missing": "No data to show.",
+    "table": "Table",
+    "newBlock": "Add a block",
+    "kind": "Block type",
+    "heading": "Heading",
+    "view": "View to show as a table",
+    "chart": "Chart",
+    "text": "Text",
+    "addBlock": "Add block",
+    "print": "Print or save as PDF",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove block",
+    "kinds": {
+      "text": "Text",
+      "table": "Table from a view",
+      "chart": "Chart"
+    }
   }
 }

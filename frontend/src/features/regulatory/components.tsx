@@ -87,9 +87,9 @@ export function DecisionForm({
   }
 
   return (
-    <section className="card" aria-labelledby="decision-title">
+    <section className="cm-section" aria-labelledby="decision-title">
       <h2 id="decision-title">{title}</h2>
-      <form className="inline-form" onSubmit={(event) => void handle(event)}>
+      <form className="cm-form" onSubmit={(event) => void handle(event)}>
         {withStatus && (
           <Select
             id="decision-status"
@@ -106,11 +106,11 @@ export function DecisionForm({
         )}
         <TextArea id="decision-notes" labelText={t("decision.notes")} name="notes" required />
         {error && (
-          <p className="error" role="alert">
+          <p className="cm-error" role="alert">
             {error}
           </p>
         )}
-        <div className="form-actions">
+        <div className="cm-actions">
           <Button type="submit">{submitLabel}</Button>
           <Button kind="secondary" type="button" onClick={onClose}>
             {tc("table.cancel")}
@@ -140,8 +140,8 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
   const day = (value: string | null | undefined) => (value ? format.day(value) : t("detail.none"));
 
   return (
-    <section className="card" aria-labelledby="instrument-detail-title">
-      <div className="card-header">
+    <section className="cm-section" aria-labelledby="instrument-detail-title">
+      <div className="cm-section__header">
         <h2 id="instrument-detail-title">{data?.citation ?? t("detail.title")}</h2>
         <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("detail.close")}
@@ -149,7 +149,7 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
       </div>
       {!data && !error && <p role="status">{tc("status.loading")}</p>}
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
@@ -159,9 +159,9 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
             <strong>{data.official_name}</strong>
           </p>
           {i18n.language.startsWith("en") && data.official_name_en && (
-            <p className="muted">{t("detail.translation", { text: data.official_name_en })}</p>
+            <p className="cm-muted">{t("detail.translation", { text: data.official_name_en })}</p>
           )}
-          <dl className="facts">
+          <dl className="cm-facts">
             <dt>{t("columns.authority")}</dt>
             <dd>{data.issuing_authority}</dd>
             <dt>{t("columns.sourceKind")}</dt>
@@ -193,7 +193,7 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
           </dl>
           {data.summary && <p lang="es">{data.summary}</p>}
           {i18n.language.startsWith("en") && data.summary_en && (
-            <p className="muted">{t("detail.translation", { text: data.summary_en })}</p>
+            <p className="cm-muted">{t("detail.translation", { text: data.summary_en })}</p>
           )}
           {data.provenance_notes && (
             <>
@@ -212,12 +212,12 @@ export function InstrumentDetail({ id, onClose }: { id: number; onClose: () => v
                   {t(`enums.accessKind.${source.access_kind}`)}
                 </Tag>
                 {source.accessed_on && (
-                  <span className="muted">
+                  <span className="cm-muted">
                     {" "}
                     {t("detail.accessedOn", { date: format.day(source.accessed_on) })}
                   </span>
                 )}
-                {source.notes && <span className="muted"> {source.notes}</span>}
+                {source.notes && <span className="cm-muted"> {source.notes}</span>}
               </li>
             ))}
           </ul>
@@ -273,8 +273,8 @@ export function VersionStructure({
     loadTree,
   );
   return (
-    <section className="card" aria-labelledby="structure-title">
-      <div className="card-header">
+    <section className="cm-section" aria-labelledby="structure-title">
+      <div className="cm-section__header">
         <h2 id="structure-title">{t("structure.title", { version: title })}</h2>
         <Button kind="ghost" size="sm" type="button" onClick={onClose}>
           {t("detail.close")}
@@ -282,17 +282,17 @@ export function VersionStructure({
       </div>
       {!data && !error && <p role="status">{tc("status.loading")}</p>}
       {error && (
-        <p className="error" role="alert">
+        <p className="cm-error" role="alert">
           {error}
         </p>
       )}
       {data?.length === 0 && <p>{t("structure.empty")}</p>}
       {data && data.length > 0 && (
-        <ul className="tree">
+        <ul className="cm-tree">
           {data.map((node) => (
             <li key={node.id} style={{ marginInlineStart: `${String(node.depth * 1.5)}rem` }}>
               <strong>{node.code}</strong> <span lang="es">{node.name}</span>{" "}
-              <span className="muted">{node.source_reference}</span>{" "}
+              <span className="cm-muted">{node.source_reference}</span>{" "}
               <VerificationBadge status={node.verification_status} />{" "}
               {editable && (
                 <Button kind="tertiary" size="sm" type="button" onClick={() => onValidate(node)}>

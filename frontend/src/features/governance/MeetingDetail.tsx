@@ -115,7 +115,7 @@ export default function MeetingDetail({ id, onChanged }: { id: number; onChanged
       )}
       {editable && (
         <form
-          className="cm-inline-form"
+          className="cm-form"
           onSubmit={(event) =>
             void submitForm(event, "agenda", (form) => ({
               title: text(form, "title"),
@@ -250,7 +250,7 @@ export default function MeetingDetail({ id, onChanged }: { id: number; onChanged
       )}
       {editable && held && (
         <form
-          className="cm-inline-form"
+          className="cm-form"
           onSubmit={(event) =>
             void submitForm(event, "decision", (form) => {
               const body: Record<string, unknown> = {
@@ -324,7 +324,7 @@ export default function MeetingDetail({ id, onChanged }: { id: number; onChanged
       )}
       {editable && held && (
         <form
-          className="cm-inline-form"
+          className="cm-form"
           onSubmit={(event) =>
             void submitForm(event, "commitment", (form) => ({
               description: text(form, "description"),

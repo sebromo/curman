@@ -85,9 +85,9 @@ export default function IndicatorEditor({
 
   if (!definition) {
     return (
-      <section className="card">
+      <section className="cm-section">
         {error ? (
-          <p className="error" role="alert">
+          <p className="cm-error" role="alert">
             {error}
           </p>
         ) : (
@@ -98,9 +98,9 @@ export default function IndicatorEditor({
   }
 
   return (
-    <section className="card">
+    <section className="cm-section">
       <h2>{t("editor.title", { code: definition.code, version: definition.version })}</h2>
-      <form className="inline-form" onSubmit={(event) => void save(event)}>
+      <form className="cm-form" onSubmit={(event) => void save(event)}>
         <TextInput
           id="indicator-name"
           labelText={t("fields.name")}
@@ -200,11 +200,11 @@ export default function IndicatorEditor({
           defaultValue={definition.effective_until?.slice(0, 10) ?? ""}
         />
         {error && (
-          <p className="error" role="alert">
+          <p className="cm-error" role="alert">
             {error}
           </p>
         )}
-        <div className="form-actions">
+        <div className="cm-actions">
           <Button type="submit" disabled={busy}>
             {t("actions.save")}
           </Button>

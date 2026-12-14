@@ -25,7 +25,7 @@ export default function FeatureGuard({
     (feature.permission !== undefined && !access.can(feature.permission))
   ) {
     return (
-      <section className="card" role="alert">
+      <section className="cm-section" role="alert">
         <h1>{t("access.forbiddenTitle")}</h1>
         <p>{t("access.forbiddenText")}</p>
       </section>

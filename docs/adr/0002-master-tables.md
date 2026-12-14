@@ -22,6 +22,10 @@ project rules forbid, and nobody has validated which official formats apply.
   duplicate keys, unknown columns).
 - Workflow: draft → submitted → approved (or returned to draft with notes). The submitter cannot
   approve. Approved tables are immutable records of the period.
+- The approval step is a choice of each format (`requires_approval`, on by default, fixed once
+  the format is published and carried into new versions). Without it, submitting a complete
+  table with no problems finalizes it: it becomes approved, recorded as approved by whoever
+  submitted it, and audited as `master_tables.finalize`.
 - Row values live in a JSON column rather than an EAV schema: the definition is the schema, the
   row is validated against it, and the whole table is read and written as a unit.
 - CurMan ships **no** official formats. A definition records its `source_reference`; whether it
