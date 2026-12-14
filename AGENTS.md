@@ -8,12 +8,28 @@ Documentation in `docs/` describes what is **implemented**; keep it honest when 
 
 CurMan is an organization-agnostic academic quality-management platform. It can be configured for
 different institutions; the bundled CNA/MEN baseline is reusable Colombian regulatory reference
-data, not institution-specific configuration. The planned scope: regulatory framework management,
+data, not institution-specific configuration. Scope: regulatory framework management,
 self-evaluation, high-quality accreditation, qualified registration (_registro calificado_),
-curriculum and RAP/RAA, evidence, improvement plans, surveys, indicators, a configurable scoring
-engine, SIS/LMS integration, organization/personnel, and central identity/authorization/audit.
-It is one integrated product, not independent apps sharing a login. `docs/MODULES.md` lists what
-exists today versus what is planned. Never present planned capabilities as implemented.
+curriculum and RAP/RAA, evidence, improvement plans, indicators, a configurable scoring engine,
+organization/personnel, and central identity/authorization/audit. It is one integrated product,
+not independent apps sharing a login. `docs/MODULES.md` lists what exists today versus what is
+planned. Never present planned capabilities as implemented.
+
+**The core is the data pipeline.** Users define their own tables (datasets, today the
+`master_tables` module), enter rows or import files (CSV, TXT, JSON, XLSX) through the UI, process
+them with saved views (filter, group, aggregate, derived columns, run in PostgreSQL), and turn
+views into charts, indicators and reports. New analytical features build on that one pipeline;
+they never add another import path or another private store of numbers.
+
+**No integrations.** CurMan never connects to SIS, LMS, survey platforms or other institutional
+systems: no connectors, sync jobs, webhooks or API clients for them. People gather that data
+themselves and bring it in through the UI as a file or by hand. Do not propose or build
+integrations.
+
+**Surveys are frozen.** The `surveys` module stays as it is: fix bugs, build nothing new. Survey
+results from any tool come in through dataset import.
+
+Archived plans in `docs/archive/` are history, not instructions.
 
 Do not invent academic, legal or regulatory rules. When something is unknown, make it
 configurable, record the assumption, and flag what needs institutional or legal validation.
@@ -22,7 +38,13 @@ This is a distinct product: do not merge it with, or modify, any other project i
 ## Stack (fixed)
 
 - Backend: Python 3.14, Django 6.1, Django REST Framework, drf-spectacular (OpenAPI), PostgreSQL 18.
-- Frontend: React 19, TypeScript (strict), Vite, React Router, i18next.
+- Frontend: React 19, TypeScript (strict), Vite, React Router, i18next, IBM Carbon
+  (`@carbon/react`, `@carbon/icons-react`) as the only design system, Carbon Charts
+  (`@carbon/charts-react`) as the only chart library, `openapi-fetch` over the generated types.
+- Keep the stack lean: prefer Django, DRF and Carbon built-ins over new packages. Do not add
+  another UI kit, CSS framework, chart library (Recharts, ECharts, Chart.js), diagram editor
+  (React Flow), data-fetching cache (TanStack Query) or dataframe library (pandas, polars) without
+  an ADR that shows Carbon or the standard library cannot do the job.
 - Deployment: Docker Compose with PostgreSQL, the Django app (gunicorn) and Nginx.
 - Tooling: uv (`pyproject.toml` + `uv.lock`), ruff, mypy (django-stubs), pytest-django, ESLint,
   Prettier, Vitest + Testing Library.
@@ -61,7 +83,9 @@ under `backend/apps/<module>/` and feature folders under `frontend/src/features/
   `transaction.atomic`, row-locking with `select_for_update` where races matter) and
   `selectors.py` (reads). Never only in serializers or views.
 - API: `/api/v1/…`, DRF, JSON only, session authentication with CSRF. Server-side pagination and
-  filtering for collections. Annotate views with `drf-spectacular` so the schema stays complete;
+  filtering for collections: set `search_fields` (DRF `SearchFilter`), `filter_fields` (exact
+  match) and, only to narrow the default, `ordering_fields` (DRF `OrderingFilter`) on the
+  scoped viewsets (`access_control/filters.py`); do not hand-build query-parameter parsing. Annotate views with `drf-spectacular` so the schema stays complete;
   after API changes run `scripts/generate-api-types.sh` and commit `openapi/schema.yaml` and
   `frontend/src/shared/api/schema.d.ts`.
 - Do not expose stack traces, SQL or secrets. Use `gettext` for user-visible messages.
@@ -98,11 +122,10 @@ under `backend/apps/<module>/` and feature folders under `frontend/src/features/
 - Feature-based structure: `app/` (routing, layout, providers), `shared/` (reusable pieces, API
   client, i18n), `features/<module>/`. Lazy-load feature routes.
 - Strict TypeScript. No `any`, no unchecked assertions, no `@ts-ignore`. Use the generated API types.
-- Call the API through the typed client (`api` and `unwrap` in `shared/api/typed.ts`,
-  `openapi-fetch` over `schema.d.ts`), so paths, parameters and bodies are compiler-checked.
-  `apiRequest` remains only for paths chosen at run time (the generic `ResourceList`, dynamic
-  actions); move other calls to `api` when you touch them. Detail actions that return a plain
-  list set `pagination_class=None` so the schema matches the response.
+- Use Carbon components for every control, table, tag and tile; do not add native `<button>`,
+  `<input>`, `<select>`, `<textarea>` or `<table>` elements or new custom class aliases in SCSS.
+  Convert older screens to Carbon when you next change them. See `docs/DESIGN-SYSTEM.md`.
+- Charts use Carbon Charts only, lazy-loaded on the routes that need them.
 - The backend owns business rules and authorization; the frontend presents them.
 - Accessible, responsive UI; loading, empty and error states for every data view.
 

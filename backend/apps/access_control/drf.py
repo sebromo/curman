@@ -3,7 +3,7 @@
 from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.db.models import Q, QuerySet
+from django.db.models import QuerySet
 from rest_framework import mixins, serializers, viewsets
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import BasePermission
@@ -14,6 +14,7 @@ from apps.identity.models import User
 from apps.module_registry.selectors import is_enabled
 from apps.organization.models import OrganizationalUnit
 
+from .filters import FieldFilter, ListOrderingFilter, ListSearchFilter
 from .services import has_permission, scope_q
 
 _ACTION_SUFFIX = {
@@ -61,9 +62,13 @@ class ScopedBase(viewsets.GenericViewSet[Any]):
     `unit_field`: path (with "__") from a row to its organizational unit; "self" when the model is
     the unit itself; None for unscoped resources. `action_permissions` maps custom actions to
     full permission codenames.
+
+    Lists accept `?search=` over `search_fields`, `?ordering=` over the readable model columns
+    (or `ordering_fields`), and exact matches on `filter_fields` (see `filters.py`).
     """
 
     permission_classes = [ModuleScopedPermission]
+    filter_backends = [FieldFilter, ListSearchFilter, ListOrderingFilter]
     module_code: str = ""
     unit_field: str | None = None
     search_fields: tuple[str, ...] = ()
@@ -112,27 +117,6 @@ class ScopedBase(viewsets.GenericViewSet[Any]):
             q = scope_q(self.request.user, needed, lookup)
             if q is not None:
                 qs = qs.filter(q)
-        return self.apply_filters(qs)
-
-    def apply_filters(self, qs: QuerySet[Any]) -> QuerySet[Any]:
-        params = self.request.query_params
-        if self.action != "list":
-            return qs
-        try:
-            for name in self.filter_fields:
-                if name in params and params[name] != "":
-                    value: Any = params[name]
-                    if value in ("true", "false"):
-                        value = value == "true"
-                    qs = qs.filter(**{name: value})
-            term = params.get("search", "").strip()
-            if term and self.search_fields:
-                q = Q()
-                for field in self.search_fields:
-                    q |= Q(**{f"{field}__icontains": term})
-                qs = qs.filter(q)
-        except ValueError, DjangoValidationError:
-            return qs.none()
         return qs
 
 

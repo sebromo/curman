@@ -66,10 +66,10 @@ Statuses:
 | 8–9 | Committees, meetings, minutes, decisions, commitments; activities | Done | `governance` tests; process activities |
 | 10.1–10.3 | Improvement plans with three independent dimensions and effectiveness evaluation | Done | `test_effectiveness.py` |
 | 11 | Surveys with integrity and privacy | Partial | Done, except that turning results into process findings is manual. The privacy-notice text needs legal validation |
-| 12.1–12.4 | Indicators: definitions, data, trends, imports, relationships | Partial | Done, except that threshold alerts are not raised and no SIS/LMS feeds exist |
+| 12.1–12.4 | Indicators: definitions, data, trends, imports, relationships | Partial | Done, except that threshold alerts are not raised. Data from institutional systems comes in by file import, never by integration |
 | 13 | Learning outcomes and curriculum | Done | `curriculum`, `learning_outcomes` tests |
 | 14 | Master tables | Done | `master_tables`; ADR 0002; no official formats bundled (by design) |
-| 15 | SIS/LMS integration | Open | Not implemented (MODULES.md "Planned") |
+| 15 | SIS/LMS integration | Out of scope | By design CurMan never integrates with institutional systems; users import the data (AGENTS.md) |
 | 16.1–16.4 | Reports, typed schemas, exports (PDF/XLSX/CSV), historical comparison | Partial | Per-process reports and comparison done. Institution-wide report catalogue and official templates not implemented |
 | 17 | Notifications | Done | in-app and e-mail, preferences, scheduled commands |
 | 18.1–18.3 | Structure, users and roles, authorization | Done | `organization`, `access_control` tests; scope sweep in `tests_e2e` |
@@ -92,7 +92,7 @@ Statuses:
 
 | Gate | Result | Reason |
 | --- | --- | --- |
-| A Functional completeness | **Not passed** | SIS/LMS integration (§15) and retention/archival (§19.4) not implemented; survey→finding and threshold alerts partial |
+| A Functional completeness | **Not passed** | Retention/archival (§19.4) not implemented; survey→finding and threshold alerts partial |
 | B Academic and regulatory correctness | **Not passed** | Mechanisms correct and tested. Regulatory content is pending institutional and legal validation, and recent CNA guidelines are not loaded |
 | C Data integrity | Passed | DB constraints, `PROTECT`, append-only records with tests; improvement effectiveness separate from execution |
 | D Security and privacy | **Not passed (pending)** | No open critical or high finding is known. Python dependency audit passed (2026-12-13). Still pending: independent security review, legal validation of data-protection notices; no MFA or antivirus by design |
@@ -114,5 +114,5 @@ Statuses:
 4. Load-test the main list and report endpoints with representative data volumes.
 5. Manual accessibility audit (keyboard, NVDA/VoiceOver) and usability sessions with coordinators,
    evaluators and committee members (scenario 16).
-6. Decide whether SIS/LMS integration and retention policies are in the first production scope.
-   If not, record them as deferred.
+6. Decide whether retention policies are in the first production scope. If not, record them as
+   deferred.
