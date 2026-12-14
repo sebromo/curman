@@ -141,6 +141,7 @@ class SnapshotSerializer(serializers.ModelSerializer[MasterTableSnapshot]):
             and obj.approved_by_id != obj.submitted_by_id
         )
 
+
 class RowsSerializer(serializers.Serializer[None]):
     rows = serializers.ListField(child=serializers.DictField())
 

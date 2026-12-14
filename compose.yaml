@@ -10,6 +10,8 @@ x-app-environment: &app-environment
   CURMAN_DB_PORT: "5432"
   CURMAN_ALLOW_INSECURE_HTTP: ${CURMAN_ALLOW_INSECURE_HTTP:-false}
   CURMAN_NUM_PROXIES: ${CURMAN_NUM_PROXIES:-1}
+  WEB_CONCURRENCY: ${WEB_CONCURRENCY:-3}
+  CURMAN_DB_STATEMENT_TIMEOUT_MS: ${CURMAN_DB_STATEMENT_TIMEOUT_MS:-30000}
   CURMAN_PRIVATE_STORAGE_ROOT: /app/private
   CURMAN_REGULATORY_MIN_VERIFICATION: ${CURMAN_REGULATORY_MIN_VERIFICATION:-institutionally_validated}
   CURMAN_REGULATORY_SEPARATE_SOURCE_VERIFIER: ${CURMAN_REGULATORY_SEPARATE_SOURCE_VERIFIER:-true}
@@ -66,7 +68,10 @@ services:
       dockerfile: backend/Dockerfile
     image: curman-app:local
     command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed_roles"]
-    environment: *app-environment
+    environment:
+      <<: *app-environment
+      # Migrations may run long on big tables; only requests get the statement timeout.
+      CURMAN_DB_STATEMENT_TIMEOUT_MS: "0"
     depends_on:
       db-init:
         condition: service_completed_successfully

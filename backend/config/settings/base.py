@@ -77,6 +77,7 @@ TEMPLATES = [
     },
 ]
 
+STATEMENT_TIMEOUT_MS = env.int("CURMAN_DB_STATEMENT_TIMEOUT_MS", default=0)
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -88,6 +89,9 @@ DATABASES = {
         "CONN_MAX_AGE": 60,
         "CONN_HEALTH_CHECKS": True,
         "ATOMIC_REQUESTS": True,
+        # A ceiling on any one query (0 = none), so a heavy dataset view or report cannot hold
+        # a gunicorn worker indefinitely. Compose sets 30 s for the app, none for migrations.
+        "OPTIONS": {"options": f"-c statement_timeout={STATEMENT_TIMEOUT_MS}"},
     }
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

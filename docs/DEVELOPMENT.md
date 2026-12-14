@@ -159,6 +159,10 @@ Throttles identify clients by the address the nearest trusted proxy appended to
 `X-Forwarded-For`. `CURMAN_NUM_PROXIES` (default `1`, the bundled Nginx) counts the proxies that
 append to that header; add one for each institutional proxy or load balancer in front of Nginx.
 
+`WEB_CONCURRENCY` (default 3) sets the gunicorn workers. `CURMAN_DB_STATEMENT_TIMEOUT_MS`
+(default 30000 in Compose) stops any single query of a request after that long, so a heavy
+dataset view or report cannot hold a worker; the `migrate` service runs without the limit.
+
 ## Scheduled jobs
 
 Background work is plain management commands; schedule them with the host's cron or a systemd

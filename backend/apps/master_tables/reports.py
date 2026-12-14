@@ -46,6 +46,8 @@ def render(report: DatasetReport, actor: User) -> dict[str, Any]:
     """The report with each block's data, run now for `actor`. A block whose view fails (for
     example after its format changed) carries an error instead of breaking the report."""
     blocks: list[dict[str, Any]] = []
+    # Blocks that show the same view (a table and its chart) run it once.
+    runs: dict[int, tuple[dict[str, Any] | None, str]] = {}
     for block in _blocks(report):
         item: dict[str, Any] = {
             "id": block.pk,
@@ -72,10 +74,12 @@ def render(report: DatasetReport, actor: User) -> dict[str, Any]:
                 "series": chart.series,
             }
         if view is not None:
-            try:
-                item["result"] = analysis.run(view, actor)
-            except ValidationError as error:
-                item["error"] = " ".join(error.messages)
+            if view.pk not in runs:
+                try:
+                    runs[view.pk] = (analysis.run(view, actor), "")
+                except ValidationError as error:
+                    runs[view.pk] = (None, " ".join(error.messages))
+            item["result"], item["error"] = runs[view.pk]
         blocks.append(item)
     return {
         "id": report.pk,
