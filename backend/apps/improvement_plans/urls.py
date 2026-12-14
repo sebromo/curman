@@ -441,7 +441,7 @@ class ActionViewSet(ScopedViewSet):
         return Response(self.get_serializer(done).data)
 
     @extend_schema(request=None, responses=HistorySerializer(many=True))
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get"], pagination_class=None)
     def history(self, request: Request, pk: str | None = None) -> Response:
         records = self.get_object().history.all()
         return Response(HistorySerializer(records, many=True).data)

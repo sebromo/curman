@@ -98,6 +98,11 @@ under `backend/apps/<module>/` and feature folders under `frontend/src/features/
 - Feature-based structure: `app/` (routing, layout, providers), `shared/` (reusable pieces, API
   client, i18n), `features/<module>/`. Lazy-load feature routes.
 - Strict TypeScript. No `any`, no unchecked assertions, no `@ts-ignore`. Use the generated API types.
+- Call the API through the typed client (`api` and `unwrap` in `shared/api/typed.ts`,
+  `openapi-fetch` over `schema.d.ts`), so paths, parameters and bodies are compiler-checked.
+  `apiRequest` remains only for paths chosen at run time (the generic `ResourceList`, dynamic
+  actions); move other calls to `api` when you touch them. Detail actions that return a plain
+  list set `pagination_class=None` so the schema matches the response.
 - The backend owns business rules and authorization; the frontend presents them.
 - Accessible, responsive UI; loading, empty and error states for every data view.
 
