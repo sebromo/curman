@@ -5,7 +5,8 @@
   "sections": {
     "formats": "Formats",
     "columns": "Format columns",
-    "tables": "Tables per period"
+    "tables": "Tables per period",
+    "views": "Views"
   },
   "fields": {
     "code": "Code",
@@ -30,7 +31,8 @@
     "rows": "Rows",
     "approvedBy": "Approved by",
     "notes": "Notes",
-    "reviewNotes": "Review notes"
+    "reviewNotes": "Review notes",
+    "updated": "Updated"
   },
   "help": {
     "sourceReference": "Regulation, guide or institutional decision the format comes from (pending validation).",
@@ -119,5 +121,74 @@
     "done_one": "{{count}} row in the table after the import.",
     "done_other": "{{count}} rows in the table after the import.",
     "failed": "The file could not be imported."
+  },
+  "views": {
+    "help": "A view processes the tables of one format: filters, calculated columns, grouping and totals, run in the database. Charts, indicators and reports are built from views.",
+    "builderTitle": "View: {{name}}",
+    "builderHelp": "Choose which tables to read and how to process their rows, preview the result, then save.",
+    "statuses": "Tables to read",
+    "filters": "Filters",
+    "derived": "Calculated columns",
+    "groupBy": "Group rows by",
+    "aggregates": "Totals",
+    "sort": "Sort",
+    "column": "Column",
+    "condition": "Condition",
+    "value": "Value",
+    "inHelp": "Separate values with commas.",
+    "remove": "Remove",
+    "addFilter": "Add filter",
+    "addDerived": "Add calculated column",
+    "addAggregate": "Add total",
+    "name": "Name",
+    "code": "Code",
+    "operation": "Operation",
+    "argument": "Value {{n}}",
+    "useNumber": "Use a number",
+    "useColumn": "Use a column",
+    "function": "Function",
+    "descending": "Descending",
+    "none": "— None —",
+    "preview": "Preview",
+    "save": "Save view",
+    "saved": "View saved.",
+    "failed": "The view could not be run.",
+    "noRows": "The view returns no rows.",
+    "truncated": "Showing the first {{count}} rows.",
+    "pseudo": {
+      "period": "Period",
+      "unit": "Unit",
+      "unit_code": "Unit code"
+    },
+    "ops": {
+      "eq": "is",
+      "ne": "is not",
+      "lt": "less than",
+      "lte": "at most",
+      "gt": "greater than",
+      "gte": "at least",
+      "contains": "contains",
+      "in": "is one of",
+      "empty": "is empty",
+      "not_empty": "is not empty"
+    },
+    "derivedOps": {
+      "add": "Sum (a + b)",
+      "sub": "Difference (a − b)",
+      "mul": "Product (a × b)",
+      "div": "Ratio (a ÷ b)",
+      "pct": "Percentage (a ÷ b × 100)",
+      "concat": "Join text",
+      "year": "Year of a date",
+      "month": "Month of a date"
+    },
+    "fns": {
+      "sum": "Sum",
+      "avg": "Average",
+      "count": "Count rows",
+      "count_distinct": "Count distinct",
+      "min": "Minimum",
+      "max": "Maximum"
+    }
   }
 }

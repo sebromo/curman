@@ -7,7 +7,7 @@ from django.db.models import Count
 from django.http import HttpResponse
 from django.utils.translation import gettext as _
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_field
 from rest_framework import mixins, serializers
 from rest_framework.decorators import action
 from rest_framework.parsers import MultiPartParser
@@ -18,12 +18,13 @@ from apps.access_control.drf import ScopedViewSet, convert_errors
 from apps.audit import services as audit
 from common import exports
 
-from . import imports, services
+from . import analysis, imports, services
 from .models import (
     DefinitionStatus,
     MasterTableColumn,
     MasterTableDefinition,
     MasterTableSnapshot,
+    TableView,
 )
 
 MODULE = "master_tables"
@@ -368,3 +369,154 @@ class SnapshotViewSet(ScopedViewSet):
         if request.query_params.get("as") == "xlsx":
             return exports.file_response(exports.xlsx_bytes([table]), exports.XLSX, f"{name}.xlsx")
         return exports.file_response(exports.csv_bytes(table), exports.CSV, f"{name}.csv")
+
+
+class ViewArgSerializer(serializers.Serializer[None]):
+    column = serializers.CharField(required=False)
+    value = serializers.JSONField(required=False)
+
+
+class ViewDerivedSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    op = serializers.ChoiceField(choices=sorted(analysis.DERIVED_OPS))
+    args = ViewArgSerializer(many=True)
+
+    def get_fields(self) -> dict[str, serializers.Field[Any, Any, Any, Any]]:
+        return {**super().get_fields(), "label": serializers.CharField(required=False)}
+
+
+class ViewFilterSerializer(serializers.Serializer[None]):
+    column = serializers.CharField()
+    op = serializers.ChoiceField(choices=sorted(analysis.FILTER_OPS))
+    value = serializers.JSONField(required=False)
+
+
+class ViewAggregateSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    fn = serializers.ChoiceField(choices=sorted(analysis.AGGREGATES))
+    column = serializers.CharField(required=False)
+
+    def get_fields(self) -> dict[str, serializers.Field[Any, Any, Any, Any]]:
+        return {**super().get_fields(), "label": serializers.CharField(required=False)}
+
+
+class ViewSortSerializer(serializers.Serializer[None]):
+    column = serializers.CharField()
+    desc = serializers.BooleanField(required=False)
+
+
+class ViewSpecSerializer(serializers.Serializer[None]):
+    """Documents a view's spec for the schema; `analysis.py` validates it."""
+
+    statuses = serializers.ListField(
+        child=serializers.ChoiceField(choices=["draft", "submitted", "approved"]), required=False
+    )
+    derived = ViewDerivedSerializer(many=True, required=False)
+    filters = ViewFilterSerializer(many=True, required=False)
+    group_by = serializers.ListField(child=serializers.CharField(), required=False)
+    aggregates = ViewAggregateSerializer(many=True, required=False)
+    select = serializers.ListField(child=serializers.CharField(), required=False)
+    sort = ViewSortSerializer(many=True, required=False)
+    limit = serializers.IntegerField(required=False, min_value=1, max_value=analysis.MAX_LIMIT)
+
+
+@extend_schema_field(ViewSpecSerializer)
+class SpecField(serializers.JSONField):
+    pass
+
+
+class TableViewSerializer(serializers.ModelSerializer[TableView]):
+    definition_label = serializers.CharField(source="definition.__str__", read_only=True)
+    spec = SpecField(
+        required=False,
+        help_text="Filters, derived columns, grouping, aggregates, select, sort and limit "
+        "(see master_tables/analysis.py).",
+    )
+
+    class Meta:
+        model = TableView
+        fields = [
+            "id",
+            "definition",
+            "definition_label",
+            "name",
+            "description",
+            "spec",
+            "is_active",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = ["created_at", "updated_at"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instance = self.instance
+        definition = attrs.get("definition", getattr(instance, "definition", None))
+        if instance is not None and definition != instance.definition:
+            raise serializers.ValidationError(
+                {"definition": _("A view cannot move to another format; create a new view.")}
+            )
+        spec = attrs.get("spec", getattr(instance, "spec", {}))
+        # Running the view checks every part of the spec against the format's columns.
+        _domain(
+            lambda: analysis.run(
+                TableView(definition=definition, spec=spec), self.context["request"].user
+            )
+        )
+        return attrs
+
+
+class ViewColumnSerializer(serializers.Serializer[None]):
+    # Declared in get_fields: "label" would shadow the serializer's own attribute.
+    def get_fields(self) -> dict[str, serializers.Field[Any, Any, Any, Any]]:
+        return {
+            "code": serializers.CharField(),
+            "label": serializers.CharField(),
+            "type": serializers.ChoiceField(choices=["text", "number", "date", "boolean"]),
+        }
+
+
+class ViewResultSerializer(serializers.Serializer[None]):
+    columns = ViewColumnSerializer(many=True)
+    rows = serializers.ListField(child=serializers.DictField())
+    truncated = serializers.BooleanField()
+
+
+class ViewPreviewSerializer(serializers.Serializer[None]):
+    definition = serializers.PrimaryKeyRelatedField(queryset=MasterTableDefinition.objects.all())
+    spec = SpecField()
+
+
+class TableViewViewSet(ScopedViewSet):
+    """Saved dataset views and their results. Results only include rows of tables the reader
+    may see, whoever saved the view."""
+
+    module_code = MODULE
+    queryset = TableView.objects.select_related("definition")
+    serializer_class = TableViewSerializer
+    unit_field = "definition__responsible_unit"
+    filter_fields = ("definition", "is_active")
+    search_fields = ("name", "description", "definition__code", "definition__name")
+    action_permissions = {
+        "results": "master_tables.view_tableview",
+        "preview": "master_tables.view_tableview",
+    }
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.validated_data["created_by"] = self.actor
+        super().perform_create(serializer)
+
+    @extend_schema(responses=ViewResultSerializer)
+    @action(detail=True, methods=["get"])
+    def results(self, request: Request, pk: str | None = None) -> Response:
+        return Response(_domain(lambda: analysis.run(self.get_object(), self.actor)))
+
+    @extend_schema(request=ViewPreviewSerializer, responses=ViewResultSerializer)
+    @action(detail=False, methods=["post"])
+    def preview(self, request: Request) -> Response:
+        """Run an unsaved spec, to try a view while building it."""
+        body = ViewPreviewSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        definition = body.validated_data["definition"]
+        self.check_scope_for_data({"definition": definition})
+        view = TableView(definition=definition, spec=body.validated_data["spec"])
+        return Response(_domain(lambda: analysis.run(view, self.actor)))

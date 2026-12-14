@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:47+0000\n"
+"POT-Creation-Date: 2026-12-14 15:59+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1518,6 +1518,99 @@ msgstr "La versión de destino ya tiene resultados."
 msgid "This parameter is required."
 msgstr "Este parámetro es obligatorio."
 
+#: apps/master_tables/analysis.py:114
+#, python-format
+msgid "%(key)s must be a list of at most %(n)s items."
+msgstr "%(key)s debe ser una lista de máximo %(n)s elementos."
+
+#: apps/master_tables/analysis.py:120
+msgid "Every column reference needs a column code."
+msgstr "Cada referencia a una columna necesita su código."
+
+#: apps/master_tables/analysis.py:129
+msgid "The view specification must be an object."
+msgstr "La especificación de la vista debe ser un objeto."
+
+#: apps/master_tables/analysis.py:171 apps/master_tables/analysis.py:362
+#, python-format
+msgid "Unknown column: %(code)s."
+msgstr "Columna desconocida: %(code)s."
+
+#: apps/master_tables/analysis.py:185 apps/master_tables/analysis.py:240
+#, python-format
+msgid "%(value)s is not a number."
+msgstr "%(value)s no es un número."
+
+#: apps/master_tables/analysis.py:190
+msgid "Each argument is {\"column\": code} or {\"value\": constant}."
+msgstr "Cada argumento es {\"column\": código} o {\"value\": constante}."
+
+#: apps/master_tables/analysis.py:192
+msgid "An argument has the wrong type for this operation."
+msgstr "Un argumento tiene un tipo inválido para esta operación."
+
+#: apps/master_tables/analysis.py:198
+msgid "Each derived column is an object."
+msgstr "Cada columna calculada es un objeto."
+
+#: apps/master_tables/analysis.py:201 apps/master_tables/analysis.py:328
+#, python-format
+msgid "The column code %(code)s is already used."
+msgstr "El código de columna %(code)s ya está en uso."
+
+#: apps/master_tables/analysis.py:204
+#, python-format
+msgid "Unknown operation: %(op)s."
+msgstr "Operación desconocida: %(op)s."
+
+#: apps/master_tables/analysis.py:208
+#, python-format
+msgid "%(op)s takes %(n)s arguments."
+msgstr "%(op)s recibe %(n)s argumentos."
+
+#: apps/master_tables/analysis.py:244
+#, python-format
+msgid "%(value)s is not a date (YYYY-MM-DD)."
+msgstr "%(value)s no es una fecha (AAAA-MM-DD)."
+
+#: apps/master_tables/analysis.py:254
+msgid "Each filter is an object."
+msgstr "Cada filtro es un objeto."
+
+#: apps/master_tables/analysis.py:258
+#, python-format
+msgid "Unknown filter: %(op)s."
+msgstr "Filtro desconocido: %(op)s."
+
+#: apps/master_tables/analysis.py:270
+msgid "The in filter needs a list of values."
+msgstr "El filtro «in» necesita una lista de valores."
+
+#: apps/master_tables/analysis.py:285
+msgid "statuses must list draft, submitted and/or approved."
+msgstr "statuses debe listar draft, submitted y/o approved."
+
+#: apps/master_tables/analysis.py:324
+msgid "Each aggregate needs fn: count, count_distinct, sum, avg, min or max."
+msgstr "Cada agregado necesita fn: count, count_distinct, sum, avg, min o max."
+
+#: apps/master_tables/analysis.py:334
+msgid "Sum and average need a number column."
+msgstr "La suma y el promedio necesitan una columna numérica."
+
+#: apps/master_tables/analysis.py:371
+msgid "Each sort entry is an object."
+msgstr "Cada criterio de orden es un objeto."
+
+#: apps/master_tables/analysis.py:374
+msgid "Sort only by an output column."
+msgstr "Ordene solo por una columna del resultado."
+
+#: apps/master_tables/analysis.py:389
+#, python-format
+msgid "limit must be between 1 and %(max)s."
+msgstr "limit debe estar entre 1 y %(max)s."
+
 #: apps/master_tables/imports.py:43
 #, python-format
 msgid "The file has more than %(max)s rows."
@@ -1577,7 +1670,7 @@ msgid "Regulatory or institutional source of the format (pending validation)."
 msgstr ""
 "Fuente normativa o institucional del formato (pendiente de validación)."
 
-#: apps/master_tables/models.py:62 apps/master_tables/views.py:197
+#: apps/master_tables/models.py:62 apps/master_tables/views.py:198
 msgid "A published format cannot change; create a new version."
 msgstr "Un formato publicado no puede cambiar; cree una nueva versión."
 
@@ -1610,7 +1703,7 @@ msgid "Key columns identify a row; their combination is unique."
 msgstr "Las columnas clave identifican una fila; su combinación es única."
 
 #: apps/master_tables/models.py:167 apps/master_tables/services.py:186
-#: apps/master_tables/services.py:285 apps/master_tables/views.py:277
+#: apps/master_tables/services.py:285 apps/master_tables/views.py:278
 msgid "Only draft tables can change."
 msgstr "Solo los cuadros en borrador pueden cambiar."
 
@@ -1707,17 +1800,21 @@ msgstr "Asocie al menos una columna del archivo."
 msgid "The table would have more than %(max)s rows."
 msgstr "La tabla tendría más de %(max)s filas."
 
-#: apps/master_tables/views.py:59
+#: apps/master_tables/views.py:60
 msgid "Expected a list of texts."
 msgstr "Se esperaba una lista de textos."
 
-#: apps/master_tables/views.py:154
+#: apps/master_tables/views.py:155
 msgid "Use an object of column codes to file headers."
 msgstr "Use un objeto que asocie códigos de columna con encabezados del archivo."
 
-#: apps/master_tables/views.py:275
+#: apps/master_tables/views.py:276
 msgid "Only the notes can be edited."
 msgstr "Solo se pueden editar las notas."
+
+#: apps/master_tables/views.py:402
+msgid "A view cannot move to another format; create a new view."
+msgstr "Una vista no puede pasar a otro formato; cree una vista nueva."
 
 #: apps/module_registry/services.py:28 apps/module_registry/services.py:45
 msgid "Unknown module."

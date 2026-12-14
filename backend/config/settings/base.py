@@ -214,6 +214,9 @@ SPECTACULAR_SETTINGS = {
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
     "COMPONENT_SPLIT_REQUEST": True,
     "ENUM_NAME_OVERRIDES": {
+        "ViewTableStatusEnum": ["draft", "submitted", "approved"],
+        "ViewAggregateFnEnum": ["avg", "count", "count_distinct", "max", "min", "sum"],
+        "ViewColumnTypeEnum": ["text", "number", "date", "boolean"],
         "AccountStatusEnum": "apps.identity.models.AccountStatus",
         "FrameworkVersionStatusEnum": "apps.regulatory_framework.models.VersionStatus",
         "EvaluationModelStatusEnum": "apps.evaluation_engine.models.ModelStatus",

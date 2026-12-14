@@ -183,3 +183,31 @@ class MasterTableRow(models.Model):
     def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
         ensure_snapshot_draft(self.snapshot_id)
         return super().delete(*args, **kwargs)
+
+
+class TableView(models.Model):
+    """A saved way of processing a format's rows: filters, derived columns, grouping,
+    aggregates and sorting, run in PostgreSQL (see `analysis.py`). Charts, indicators and
+    reports read from views, so every number has one definition.
+
+    The view reads the tables of one format version across periods and units; each reader only
+    sees rows from tables in their own scope."""
+
+    definition = models.ForeignKey(
+        MasterTableDefinition, on_delete=models.PROTECT, related_name="views"
+    )
+    name = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    spec = models.JSONField(default=dict, blank=True)
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["definition", "name", "id"]
+
+    def __str__(self) -> str:
+        return self.name

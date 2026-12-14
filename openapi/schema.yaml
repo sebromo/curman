@@ -5842,6 +5842,184 @@ paths:
               schema:
                 $ref: '#/components/schemas/Snapshot'
           description: ''
+  /api/v1/master-tables/views/:
+    get:
+      operationId: v1_master_tables_views_list
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTableViewList'
+          description: ''
+    post:
+      operationId: v1_master_tables_views_create
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableViewRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+  /api/v1/master-tables/views/{id}/:
+    get:
+      operationId: v1_master_tables_views_retrieve
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+    put:
+      operationId: v1_master_tables_views_update
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableViewRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+    patch:
+      operationId: v1_master_tables_views_partial_update
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTableViewRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TableView'
+          description: ''
+  /api/v1/master-tables/views/{id}/results/:
+    get:
+      operationId: v1_master_tables_views_results_retrieve
+      description: |-
+        Saved dataset views and their results. Results only include rows of tables the reader
+        may see, whoever saved the view.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este table view.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ViewResult'
+          description: ''
+  /api/v1/master-tables/views/preview/:
+    post:
+      operationId: v1_master_tables_views_preview_create
+      description: Run an unsaved spec, to try a view while building it.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViewPreviewRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ViewResult'
+          description: ''
   /api/v1/modules/:
     get:
       operationId: v1_modules_list
@@ -20123,6 +20301,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/SurveyVersion'
+    PaginatedTableViewList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TableView'
     PaginatedUnitReorganizationList:
       type: object
       required:
@@ -21924,6 +22125,24 @@ components:
           type: array
           items:
             type: integer
+    PatchedTableViewRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        spec:
+          allOf:
+          - $ref: '#/components/schemas/ViewSpecRequest'
+          description: Filters, derived columns, grouping, aggregates, select, sort
+            and limit (see master_tables/analysis.py).
+        is_active:
+          type: boolean
     PatchedUnitTypeRequest:
       type: object
       properties:
@@ -25026,6 +25245,65 @@ components:
           default: replace
       required:
       - file
+    TableView:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        definition:
+          type: integer
+        definition_label:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        spec:
+          allOf:
+          - $ref: '#/components/schemas/ViewSpec'
+          description: Filters, derived columns, grouping, aggregates, select, sort
+            and limit (see master_tables/analysis.py).
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - definition
+      - definition_label
+      - id
+      - name
+      - updated_at
+    TableViewRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        spec:
+          allOf:
+          - $ref: '#/components/schemas/ViewSpecRequest'
+          description: Filters, derived columns, grouping, aggregates, select, sort
+            and limit (see master_tables/analysis.py).
+        is_active:
+          type: boolean
+      required:
+      - definition
+      - name
     TokenPasswordRequest:
       type: object
       properties:
@@ -25624,6 +25902,327 @@ components:
           default: ''
       required:
       - approve
+    ViewAggregate:
+      type: object
+      properties:
+        code:
+          type: string
+        fn:
+          $ref: '#/components/schemas/ViewAggregateFnEnum'
+        column:
+          type: string
+        label:
+          type: string
+      required:
+      - code
+      - fn
+    ViewAggregateFnEnum:
+      enum:
+      - avg
+      - count
+      - count_distinct
+      - max
+      - min
+      - sum
+      type: string
+      description: |-
+        * `avg` - avg
+        * `count` - count
+        * `count_distinct` - count_distinct
+        * `max` - max
+        * `min` - min
+        * `sum` - sum
+    ViewAggregateRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+        fn:
+          $ref: '#/components/schemas/ViewAggregateFnEnum'
+        column:
+          type: string
+          minLength: 1
+        label:
+          type: string
+          minLength: 1
+      required:
+      - code
+      - fn
+    ViewArg:
+      type: object
+      properties:
+        column:
+          type: string
+        value: {}
+    ViewArgRequest:
+      type: object
+      properties:
+        column:
+          type: string
+          minLength: 1
+        value: {}
+    ViewColumn:
+      type: object
+      properties:
+        code:
+          type: string
+        label:
+          type: string
+        type:
+          $ref: '#/components/schemas/ViewColumnTypeEnum'
+      required:
+      - code
+      - label
+      - type
+    ViewColumnTypeEnum:
+      enum:
+      - text
+      - number
+      - date
+      - boolean
+      type: string
+      description: |-
+        * `text` - text
+        * `number` - number
+        * `date` - date
+        * `boolean` - boolean
+    ViewDerived:
+      type: object
+      properties:
+        code:
+          type: string
+        op:
+          $ref: '#/components/schemas/ViewDerivedOpEnum'
+        args:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewArg'
+        label:
+          type: string
+      required:
+      - args
+      - code
+      - op
+    ViewDerivedOpEnum:
+      enum:
+      - add
+      - concat
+      - div
+      - month
+      - mul
+      - pct
+      - sub
+      - year
+      type: string
+      description: |-
+        * `add` - add
+        * `concat` - concat
+        * `div` - div
+        * `month` - month
+        * `mul` - mul
+        * `pct` - pct
+        * `sub` - sub
+        * `year` - year
+    ViewDerivedRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+        op:
+          $ref: '#/components/schemas/ViewDerivedOpEnum'
+        args:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewArgRequest'
+        label:
+          type: string
+          minLength: 1
+      required:
+      - args
+      - code
+      - op
+    ViewFilter:
+      type: object
+      properties:
+        column:
+          type: string
+        op:
+          $ref: '#/components/schemas/ViewFilterOpEnum'
+        value: {}
+      required:
+      - column
+      - op
+    ViewFilterOpEnum:
+      enum:
+      - contains
+      - empty
+      - eq
+      - gt
+      - gte
+      - in
+      - lt
+      - lte
+      - ne
+      - not_empty
+      type: string
+      description: |-
+        * `contains` - contains
+        * `empty` - empty
+        * `eq` - eq
+        * `gt` - gt
+        * `gte` - gte
+        * `in` - in
+        * `lt` - lt
+        * `lte` - lte
+        * `ne` - ne
+        * `not_empty` - not_empty
+    ViewFilterRequest:
+      type: object
+      properties:
+        column:
+          type: string
+          minLength: 1
+        op:
+          $ref: '#/components/schemas/ViewFilterOpEnum'
+        value: {}
+      required:
+      - column
+      - op
+    ViewPreviewRequest:
+      type: object
+      properties:
+        definition:
+          type: integer
+        spec:
+          $ref: '#/components/schemas/ViewSpecRequest'
+      required:
+      - definition
+      - spec
+    ViewResult:
+      type: object
+      properties:
+        columns:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewColumn'
+        rows:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        truncated:
+          type: boolean
+      required:
+      - columns
+      - rows
+      - truncated
+    ViewSort:
+      type: object
+      properties:
+        column:
+          type: string
+        desc:
+          type: boolean
+      required:
+      - column
+    ViewSortRequest:
+      type: object
+      properties:
+        column:
+          type: string
+          minLength: 1
+        desc:
+          type: boolean
+      required:
+      - column
+    ViewSpec:
+      type: object
+      description: Documents a view's spec for the schema; `analysis.py` validates
+        it.
+      properties:
+        statuses:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewTableStatusEnum'
+        derived:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewDerived'
+        filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewFilter'
+        group_by:
+          type: array
+          items:
+            type: string
+        aggregates:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewAggregate'
+        select:
+          type: array
+          items:
+            type: string
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewSort'
+        limit:
+          type: integer
+          maximum: 5000
+          minimum: 1
+    ViewSpecRequest:
+      type: object
+      description: Documents a view's spec for the schema; `analysis.py` validates
+        it.
+      properties:
+        statuses:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewTableStatusEnum'
+        derived:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewDerivedRequest'
+        filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewFilterRequest'
+        group_by:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        aggregates:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewAggregateRequest'
+        select:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/ViewSortRequest'
+        limit:
+          type: integer
+          maximum: 5000
+          minimum: 1
+    ViewTableStatusEnum:
+      enum:
+      - draft
+      - submitted
+      - approved
+      type: string
+      description: |-
+        * `draft` - draft
+        * `submitted` - submitted
+        * `approved` - approved
     WorkCounts:
       type: object
       properties:

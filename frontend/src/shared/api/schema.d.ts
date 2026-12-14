@@ -2740,6 +2740,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/views/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        get: operations["v1_master_tables_views_list"];
+        put?: never;
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        post: operations["v1_master_tables_views_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/views/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        get: operations["v1_master_tables_views_retrieve"];
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        put: operations["v1_master_tables_views_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        patch: operations["v1_master_tables_views_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/views/{id}/results/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Saved dataset views and their results. Results only include rows of tables the reader
+         *     may see, whoever saved the view.
+         */
+        get: operations["v1_master_tables_views_results_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/views/preview/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Run an unsaved spec, to try a view while building it. */
+        post: operations["v1_master_tables_views_preview_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/modules/": {
         parameters: {
             query?: never;
@@ -9175,6 +9264,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["SurveyVersion"][];
         };
+        PaginatedTableViewList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["TableView"][];
+        };
         PaginatedUnitReorganizationList: {
             /** @example 123 */
             count: number;
@@ -10017,6 +10121,14 @@ export interface components {
             min_group_size?: number;
             requirements?: number[];
             indicators?: number[];
+        };
+        PatchedTableViewRequest: {
+            definition?: number;
+            name?: string;
+            description?: string;
+            /** @description Filters, derived columns, grouping, aggregates, select, sort and limit (see master_tables/analysis.py). */
+            spec?: components["schemas"]["ViewSpecRequest"];
+            is_active?: boolean;
         };
         PatchedUnitTypeRequest: {
             code?: string;
@@ -11271,6 +11383,28 @@ export interface components {
             /** @default replace */
             mode: components["schemas"]["TableImportUploadModeEnum"];
         };
+        TableView: {
+            readonly id: number;
+            definition: number;
+            readonly definition_label: string;
+            name: string;
+            description?: string;
+            /** @description Filters, derived columns, grouping, aggregates, select, sort and limit (see master_tables/analysis.py). */
+            spec?: components["schemas"]["ViewSpec"];
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        TableViewRequest: {
+            definition: number;
+            name: string;
+            description?: string;
+            /** @description Filters, derived columns, grouping, aggregates, select, sort and limit (see master_tables/analysis.py). */
+            spec?: components["schemas"]["ViewSpecRequest"];
+            is_active?: boolean;
+        };
         TokenPasswordRequest: {
             token: string;
             new_password: string;
@@ -11485,6 +11619,145 @@ export interface components {
             /** @default  */
             notes: string;
         };
+        ViewAggregate: {
+            code: string;
+            fn: components["schemas"]["ViewAggregateFnEnum"];
+            column?: string;
+            label?: string;
+        };
+        /**
+         * @description * `avg` - avg
+         *     * `count` - count
+         *     * `count_distinct` - count_distinct
+         *     * `max` - max
+         *     * `min` - min
+         *     * `sum` - sum
+         * @enum {string}
+         */
+        ViewAggregateFnEnum: "avg" | "count" | "count_distinct" | "max" | "min" | "sum";
+        ViewAggregateRequest: {
+            code: string;
+            fn: components["schemas"]["ViewAggregateFnEnum"];
+            column?: string;
+            label?: string;
+        };
+        ViewArg: {
+            column?: string;
+            value?: unknown;
+        };
+        ViewArgRequest: {
+            column?: string;
+            value?: unknown;
+        };
+        ViewColumn: {
+            code: string;
+            label: string;
+            type: components["schemas"]["ViewColumnTypeEnum"];
+        };
+        /**
+         * @description * `text` - text
+         *     * `number` - number
+         *     * `date` - date
+         *     * `boolean` - boolean
+         * @enum {string}
+         */
+        ViewColumnTypeEnum: "text" | "number" | "date" | "boolean";
+        ViewDerived: {
+            code: string;
+            op: components["schemas"]["ViewDerivedOpEnum"];
+            args: components["schemas"]["ViewArg"][];
+            label?: string;
+        };
+        /**
+         * @description * `add` - add
+         *     * `concat` - concat
+         *     * `div` - div
+         *     * `month` - month
+         *     * `mul` - mul
+         *     * `pct` - pct
+         *     * `sub` - sub
+         *     * `year` - year
+         * @enum {string}
+         */
+        ViewDerivedOpEnum: "add" | "concat" | "div" | "month" | "mul" | "pct" | "sub" | "year";
+        ViewDerivedRequest: {
+            code: string;
+            op: components["schemas"]["ViewDerivedOpEnum"];
+            args: components["schemas"]["ViewArgRequest"][];
+            label?: string;
+        };
+        ViewFilter: {
+            column: string;
+            op: components["schemas"]["ViewFilterOpEnum"];
+            value?: unknown;
+        };
+        /**
+         * @description * `contains` - contains
+         *     * `empty` - empty
+         *     * `eq` - eq
+         *     * `gt` - gt
+         *     * `gte` - gte
+         *     * `in` - in
+         *     * `lt` - lt
+         *     * `lte` - lte
+         *     * `ne` - ne
+         *     * `not_empty` - not_empty
+         * @enum {string}
+         */
+        ViewFilterOpEnum: "contains" | "empty" | "eq" | "gt" | "gte" | "in" | "lt" | "lte" | "ne" | "not_empty";
+        ViewFilterRequest: {
+            column: string;
+            op: components["schemas"]["ViewFilterOpEnum"];
+            value?: unknown;
+        };
+        ViewPreviewRequest: {
+            definition: number;
+            spec: components["schemas"]["ViewSpecRequest"];
+        };
+        ViewResult: {
+            columns: components["schemas"]["ViewColumn"][];
+            rows: {
+                [key: string]: unknown;
+            }[];
+            truncated: boolean;
+        };
+        ViewSort: {
+            column: string;
+            desc?: boolean;
+        };
+        ViewSortRequest: {
+            column: string;
+            desc?: boolean;
+        };
+        /** @description Documents a view's spec for the schema; `analysis.py` validates it. */
+        ViewSpec: {
+            statuses?: components["schemas"]["ViewTableStatusEnum"][];
+            derived?: components["schemas"]["ViewDerived"][];
+            filters?: components["schemas"]["ViewFilter"][];
+            group_by?: string[];
+            aggregates?: components["schemas"]["ViewAggregate"][];
+            select?: string[];
+            sort?: components["schemas"]["ViewSort"][];
+            limit?: number;
+        };
+        /** @description Documents a view's spec for the schema; `analysis.py` validates it. */
+        ViewSpecRequest: {
+            statuses?: components["schemas"]["ViewTableStatusEnum"][];
+            derived?: components["schemas"]["ViewDerivedRequest"][];
+            filters?: components["schemas"]["ViewFilterRequest"][];
+            group_by?: string[];
+            aggregates?: components["schemas"]["ViewAggregateRequest"][];
+            select?: string[];
+            sort?: components["schemas"]["ViewSortRequest"][];
+            limit?: number;
+        };
+        /**
+         * @description * `draft` - draft
+         *     * `submitted` - submitted
+         *     * `approved` - approved
+         * @enum {string}
+         */
+        ViewTableStatusEnum: "draft" | "submitted" | "approved";
         WorkCounts: {
             todo: number;
             overdue: number;
@@ -17050,6 +17323,172 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTableViewList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableViewRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableViewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTableViewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableView"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_results_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este table view. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewResult"];
+                };
+            };
+        };
+    };
+    v1_master_tables_views_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ViewPreviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ViewResult"];
                 };
             };
         };

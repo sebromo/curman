@@ -5,7 +5,8 @@
   "sections": {
     "formats": "Formatos",
     "columns": "Columnas del formato",
-    "tables": "Cuadros por periodo"
+    "tables": "Cuadros por periodo",
+    "views": "Vistas"
   },
   "fields": {
     "code": "Código",
@@ -30,7 +31,8 @@
     "rows": "Filas",
     "approvedBy": "Aprobado por",
     "notes": "Notas",
-    "reviewNotes": "Observaciones"
+    "reviewNotes": "Observaciones",
+    "updated": "Actualizada"
   },
   "help": {
     "sourceReference": "Norma, guía o decisión institucional de la que proviene el formato (queda pendiente de validación).",
@@ -123,5 +125,74 @@
     "done_many": "{{count}} filas en la tabla después de la importación.",
     "done_other": "{{count}} filas en la tabla después de la importación.",
     "failed": "No fue posible importar el archivo."
+  },
+  "views": {
+    "help": "Una vista procesa las tablas de un formato: filtros, columnas calculadas, agrupación y totales, ejecutados en la base de datos. Los gráficos, indicadores e informes se construyen a partir de vistas.",
+    "builderTitle": "Vista: {{name}}",
+    "builderHelp": "Elija qué tablas leer y cómo procesar sus filas, revise el resultado y guárdela.",
+    "statuses": "Tablas que se leen",
+    "filters": "Filtros",
+    "derived": "Columnas calculadas",
+    "groupBy": "Agrupar filas por",
+    "aggregates": "Totales",
+    "sort": "Orden",
+    "column": "Columna",
+    "condition": "Condición",
+    "value": "Valor",
+    "inHelp": "Separe los valores con comas.",
+    "remove": "Quitar",
+    "addFilter": "Agregar filtro",
+    "addDerived": "Agregar columna calculada",
+    "addAggregate": "Agregar total",
+    "name": "Nombre",
+    "code": "Código",
+    "operation": "Operación",
+    "argument": "Valor {{n}}",
+    "useNumber": "Usar un número",
+    "useColumn": "Usar una columna",
+    "function": "Función",
+    "descending": "Descendente",
+    "none": "— Ninguna —",
+    "preview": "Vista previa",
+    "save": "Guardar vista",
+    "saved": "Vista guardada.",
+    "failed": "No fue posible ejecutar la vista.",
+    "noRows": "La vista no devuelve filas.",
+    "truncated": "Se muestran las primeras {{count}} filas.",
+    "pseudo": {
+      "period": "Periodo",
+      "unit": "Unidad",
+      "unit_code": "Código de unidad"
+    },
+    "ops": {
+      "eq": "es",
+      "ne": "no es",
+      "lt": "menor que",
+      "lte": "como máximo",
+      "gt": "mayor que",
+      "gte": "como mínimo",
+      "contains": "contiene",
+      "in": "es uno de",
+      "empty": "está vacío",
+      "not_empty": "no está vacío"
+    },
+    "derivedOps": {
+      "add": "Suma (a + b)",
+      "sub": "Diferencia (a − b)",
+      "mul": "Producto (a × b)",
+      "div": "Razón (a ÷ b)",
+      "pct": "Porcentaje (a ÷ b × 100)",
+      "concat": "Unir texto",
+      "year": "Año de una fecha",
+      "month": "Mes de una fecha"
+    },
+    "fns": {
+      "sum": "Suma",
+      "avg": "Promedio",
+      "count": "Contar filas",
+      "count_distinct": "Contar distintos",
+      "min": "Mínimo",
+      "max": "Máximo"
+    }
   }
 }

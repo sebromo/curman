@@ -11,9 +11,11 @@ import type { Row } from "@/shared/components/ResourceList";
 import { useApiData } from "@/shared/api/useApiData";
 
 import TableEditor from "./TableEditor";
+import ViewBuilder from "./ViewBuilder";
 import { useInstitutionRelations } from "@/shared/institution/relations";
 
 type Snapshot = components["schemas"]["Snapshot"];
+type TableView = components["schemas"]["TableView"];
 
 const BASE = "/api/v1/master-tables/";
 const TYPES = ["text", "integer", "decimal", "date", "boolean", "choice"] as const;
@@ -37,6 +39,14 @@ function SelectedTable({ id, onChanged }: { id: number; onChanged: () => void })
   );
 }
 
+function SelectedView({ id, onChanged }: { id: number; onChanged: () => void }) {
+  const { t } = useTranslation("masterTables");
+  const { data, error } = useApiData<TableView>(`${BASE}views/${String(id)}/`, t("errors.load"));
+  if (error) return <Notice kind="error">{error}</Notice>;
+  if (!data) return <LoadingState />;
+  return <ViewBuilder view={data} onSaved={onChanged} />;
+}
+
 export default function MasterTablesPage() {
   const { t } = useTranslation("masterTables");
   const relations = useInstitutionRelations();
@@ -45,6 +55,7 @@ export default function MasterTablesPage() {
   const [refresh, setRefresh] = useState(0);
   const definitionId = Number(params.get("definition")) || null;
   const tableId = Number(params.get("table")) || null;
+  const viewId = Number(params.get("view")) || null;
   const bump = () => setRefresh((n) => n + 1);
   const post = (path: string, body: unknown = {}) =>
     apiRequest(path, { method: "POST", body }).finally(bump);
@@ -230,6 +241,32 @@ export default function MasterTablesPage() {
         ]}
       />
       {tableId !== null && <SelectedTable key={tableId} id={tableId} onChanged={bump} />}
+      <ResourceList
+        title={t("sections.views")}
+        description={t("views.help")}
+        endpoint={`${BASE}views/`}
+        createPermission="master_tables.add_tableview"
+        refreshKey={refresh}
+        searchable
+        columns={[
+          { key: "name", label: t("fields.name") },
+          { key: "definition_label", label: t("fields.format") },
+          { key: "updated_at", label: t("fields.updated") },
+        ]}
+        fields={[
+          {
+            name: "definition",
+            label: t("fields.format"),
+            type: "relation",
+            endpoint: `${BASE}definitions/?status=published`,
+            required: true,
+          },
+          { name: "name", label: t("fields.name"), type: "text", required: true },
+          { name: "description", label: t("fields.purpose"), type: "textarea" },
+        ]}
+        rowActions={[{ label: t("actions.open"), run: openWith("view") }]}
+      />
+      {viewId !== null && <SelectedView key={viewId} id={viewId} onChanged={bump} />}
     </>
   );
 }
