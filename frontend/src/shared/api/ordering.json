@@ -347,6 +347,16 @@
     "value_column",
     "view_name"
   ],
+  "/api/v1/master-tables/report-blocks/": ["heading", "id", "kind", "position", "text"],
+  "/api/v1/master-tables/reports/": [
+    "created_at",
+    "description",
+    "id",
+    "is_active",
+    "responsible_unit_label",
+    "title",
+    "updated_at"
+  ],
   "/api/v1/master-tables/tables/": [
     "approved_at",
     "approved_by_username",

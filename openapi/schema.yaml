@@ -7631,6 +7631,386 @@ paths:
               schema:
                 $ref: '#/components/schemas/FeedPushResult'
           description: ''
+  /api/v1/master-tables/report-blocks/:
+    get:
+      operationId: v1_master_tables_report_blocks_list
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      parameters:
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - heading
+          - id
+          - kind
+          - position
+          - text
+          - -heading
+          - -id
+          - -kind
+          - -position
+          - -text
+      - name: report
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReportBlockList'
+          description: ''
+    post:
+      operationId: v1_master_tables_report_blocks_create
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportBlockRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportBlock'
+          description: ''
+  /api/v1/master-tables/report-blocks/{id}/:
+    get:
+      operationId: v1_master_tables_report_blocks_retrieve
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este report block.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportBlock'
+          description: ''
+    patch:
+      operationId: v1_master_tables_report_blocks_partial_update
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este report block.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedReportBlockRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportBlock'
+          description: ''
+    delete:
+      operationId: v1_master_tables_report_blocks_destroy
+      description: Blocks of a report. They are presentation, not records, so they
+        can be removed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este report block.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/master-tables/reports/:
+    get:
+      operationId: v1_master_tables_reports_list
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - name: is_active
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - created_at
+          - description
+          - id
+          - is_active
+          - responsible_unit_label
+          - title
+          - updated_at
+          - -created_at
+          - -description
+          - -id
+          - -is_active
+          - -responsible_unit_label
+          - -title
+          - -updated_at
+      - name: responsible_unit
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDatasetReportList'
+          description: ''
+    post:
+      operationId: v1_master_tables_reports_create
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DatasetReportRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetReport'
+          description: ''
+  /api/v1/master-tables/reports/{id}/:
+    get:
+      operationId: v1_master_tables_reports_retrieve
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetReport'
+          description: ''
+    put:
+      operationId: v1_master_tables_reports_update
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DatasetReportRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetReport'
+          description: ''
+    patch:
+      operationId: v1_master_tables_reports_partial_update
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDatasetReportRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetReport'
+          description: ''
+  /api/v1/master-tables/reports/{id}/export/:
+    get:
+      operationId: v1_master_tables_reports_export_retrieve
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: query
+        name: as
+        schema:
+          type: string
+          enum:
+          - xlsx
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/master-tables/reports/{id}/render/:
+    get:
+      operationId: v1_master_tables_reports_render_retrieve
+      description: |-
+        Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+        the reader when opened.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este dataset report.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RenderedReport'
+          description: ''
   /api/v1/master-tables/tables/:
     get:
       operationId: v1_master_tables_tables_list
@@ -17225,6 +17605,55 @@ components:
       description: |-
         * `validated` - Validado
         * `rejected` - Rechazado (requiere corrección)
+    DatasetReport:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        responsible_unit:
+          type: integer
+        responsible_unit_label:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - responsible_unit
+      - responsible_unit_label
+      - title
+      - updated_at
+    DatasetReportRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        responsible_unit:
+          type: integer
+        is_active:
+          type: boolean
+      required:
+      - responsible_unit
+      - title
     DateBasisEnum:
       enum:
       - filing_date
@@ -21667,6 +22096,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Criterion'
+    PaginatedDatasetReportList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DatasetReport'
     PaginatedDefinitionList:
       type: object
       required:
@@ -22610,6 +23062,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/RegulatoryInstrument'
+    PaginatedReportBlockList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportBlock'
     PaginatedRequirementList:
       type: object
       required:
@@ -23496,6 +23971,19 @@ components:
         framework_node:
           type: integer
           nullable: true
+    PatchedDatasetReportRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        responsible_unit:
+          type: integer
+        is_active:
+          type: boolean
     PatchedDefinitionRequest:
       type: object
       properties:
@@ -24419,6 +24907,28 @@ components:
           type: string
           title: Notas de procedencia
           description: Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
+    PatchedReportBlockRequest:
+      type: object
+      properties:
+        report:
+          type: integer
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        kind:
+          $ref: '#/components/schemas/ReportBlockKindEnum'
+        heading:
+          type: string
+          maxLength: 200
+        text:
+          type: string
+        view:
+          type: integer
+          nullable: true
+        chart:
+          type: integer
+          nullable: true
     PatchedRequirementRequest:
       type: object
       properties:
@@ -26259,6 +26769,151 @@ components:
         * `implements` - Implementa
         * `develops` - Desarrolla
         * `references` - Referencia
+    RenderedBlock:
+      type: object
+      properties:
+        id:
+          type: integer
+        position:
+          type: integer
+        kind:
+          $ref: '#/components/schemas/ReportBlockKindEnum'
+        heading:
+          type: string
+        text:
+          type: string
+        view:
+          type: integer
+          nullable: true
+        chart:
+          allOf:
+          - $ref: '#/components/schemas/ReportChart'
+          nullable: true
+        result:
+          allOf:
+          - $ref: '#/components/schemas/ViewResult'
+          nullable: true
+        error:
+          type: string
+      required:
+      - chart
+      - error
+      - heading
+      - id
+      - kind
+      - position
+      - result
+      - text
+      - view
+    RenderedReport:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        blocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/RenderedBlock'
+      required:
+      - blocks
+      - description
+      - id
+      - title
+    ReportBlock:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        report:
+          type: integer
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        kind:
+          $ref: '#/components/schemas/ReportBlockKindEnum'
+        heading:
+          type: string
+          maxLength: 200
+        text:
+          type: string
+        view:
+          type: integer
+          nullable: true
+        chart:
+          type: integer
+          nullable: true
+      required:
+      - id
+      - kind
+      - report
+    ReportBlockKindEnum:
+      enum:
+      - text
+      - table
+      - chart
+      type: string
+      description: |-
+        * `text` - Texto
+        * `table` - Tabla de una vista
+        * `chart` - Gráfico
+    ReportBlockRequest:
+      type: object
+      properties:
+        report:
+          type: integer
+        position:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        kind:
+          $ref: '#/components/schemas/ReportBlockKindEnum'
+        heading:
+          type: string
+          maxLength: 200
+        text:
+          type: string
+        view:
+          type: integer
+          nullable: true
+        chart:
+          type: integer
+          nullable: true
+      required:
+      - kind
+      - report
+    ReportChart:
+      type: object
+      properties:
+        id:
+          type: integer
+        view:
+          type: integer
+        title:
+          type: string
+        kind:
+          $ref: '#/components/schemas/TableChartKindEnum'
+        category:
+          type: string
+        values:
+          type: array
+          items:
+            type: string
+        series:
+          type: string
+      required:
+      - category
+      - id
+      - kind
+      - series
+      - title
+      - values
+      - view
     RequestCancelRequest:
       type: object
       properties:

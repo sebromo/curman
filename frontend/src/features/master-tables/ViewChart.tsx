@@ -20,7 +20,10 @@ import { useFormatters } from "@/shared/i18n/format";
 
 import type { ViewResult } from "./ViewResults";
 
-export type Chart = components["schemas"]["TableChart"];
+export type Chart = Pick<
+  components["schemas"]["TableChart"],
+  "title" | "kind" | "category" | "values" | "series"
+>;
 
 type Datum = ChartTabularData[number];
 

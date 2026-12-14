@@ -10,6 +10,15 @@
   records; evidence requests and meeting decisions that pointed at a survey keep their text but
   lose that target. Back up the database before applying it.
 
+### Data pipeline (ADR 0004)
+- **Import** into master tables from CSV, TXT, JSON or XLSX, with a preview before saving.
+- **Views** process a format's rows in PostgreSQL: filter, group, aggregate, derived columns.
+- **Charts** on views with Carbon Charts; the indicator trend is a Carbon line chart too.
+- **Indicator feeds** push a view's rows into an indicator as observations or revisions; the
+  indicator CSV import stays.
+- **Reports and dashboards**: ordered text, view tables and charts, run for each reader; print to
+  PDF from the browser, or export each table and chart as an XLSX sheet.
+
 ### New modules
 - **Notifications** (foundational): in-app notifications, per-type preferences, optional e-mail
   delivery (`send_notification_emails`).

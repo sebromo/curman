@@ -18,12 +18,16 @@ from apps.access_control.drf import ScopedViewSet, convert_errors
 from apps.audit import services as audit
 from common import exports
 
-from . import analysis, feeds, imports, services
+from . import analysis, feeds, imports, reports, services
 from .models import (
+    BlockKind,
+    ChartKind,
+    DatasetReport,
     DefinitionStatus,
     MasterTableColumn,
     MasterTableDefinition,
     MasterTableSnapshot,
+    ReportBlock,
     TableChart,
     TableIndicatorFeed,
     TableView,
@@ -663,3 +667,137 @@ class TableIndicatorFeedViewSet(ScopedViewSet):
     def push(self, request: Request, pk: str | None = None) -> Response:
         feed = self.get_object()
         return Response(_domain(lambda: feeds.push(feed_id=feed.pk, actor=self.actor)))
+
+
+class DatasetReportSerializer(serializers.ModelSerializer[DatasetReport]):
+    responsible_unit_label = serializers.CharField(source="responsible_unit.name", read_only=True)
+
+    class Meta:
+        model = DatasetReport
+        fields = [
+            "id",
+            "title",
+            "description",
+            "responsible_unit",
+            "responsible_unit_label",
+            "is_active",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = ["created_at", "updated_at"]
+
+
+class ReportChartSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    view = serializers.IntegerField()
+    title = serializers.CharField()
+    kind = serializers.ChoiceField(choices=ChartKind.choices)
+    category = serializers.CharField()
+    values = serializers.ListField(child=serializers.CharField())
+    series = serializers.CharField(allow_blank=True)
+
+
+class RenderedBlockSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    position = serializers.IntegerField()
+    kind = serializers.ChoiceField(choices=BlockKind.choices)
+    heading = serializers.CharField(allow_blank=True)
+    text = serializers.CharField(allow_blank=True)
+    view = serializers.IntegerField(allow_null=True)
+    chart = ReportChartSerializer(allow_null=True)
+    result = ViewResultSerializer(allow_null=True)
+    error = serializers.CharField(allow_blank=True)
+
+
+class RenderedReportSerializer(serializers.Serializer[None]):
+    id = serializers.IntegerField()
+    title = serializers.CharField()
+    description = serializers.CharField(allow_blank=True)
+    blocks = RenderedBlockSerializer(many=True)
+
+
+class DatasetReportViewSet(ScopedViewSet):
+    """Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+    the reader when opened."""
+
+    module_code = MODULE
+    queryset = DatasetReport.objects.select_related("responsible_unit")
+    serializer_class = DatasetReportSerializer
+    unit_field = "responsible_unit"
+    filter_fields = ("responsible_unit", "is_active")
+    search_fields = ("title", "description")
+    action_permissions = {
+        "render": "master_tables.view_datasetreport",
+        "export": "master_tables.view_datasetreport",
+    }
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.validated_data["created_by"] = self.actor
+        super().perform_create(serializer)
+
+    @extend_schema(responses=RenderedReportSerializer)
+    @action(detail=True, methods=["get"], pagination_class=None)
+    def render(self, request: Request, pk: str | None = None) -> Response:
+        return Response(reports.render(self.get_object(), self.actor))
+
+    @extend_schema(
+        parameters=[OpenApiParameter("as", str, enum=["xlsx"], required=False)],
+        responses={(200, "application/octet-stream"): OpenApiTypes.BINARY},
+    )
+    @action(detail=True, methods=["get"])
+    def export(self, request: Request, pk: str | None = None) -> HttpResponse:
+        report = self.get_object()
+        tables = reports.export_tables(report, self.actor)
+        if not tables:
+            raise serializers.ValidationError(_("The report has no tables or charts to export."))
+        audit.record(actor=self.actor, action="master_tables.report_export", entity=report)
+        name = f"report-{report.pk}"
+        return exports.file_response(exports.xlsx_bytes(tables), exports.XLSX, f"{name}.xlsx")
+
+
+class ReportBlockSerializer(serializers.ModelSerializer[ReportBlock]):
+    class Meta:
+        model = ReportBlock
+        fields = ["id", "report", "position", "kind", "heading", "text", "view", "chart"]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instance = self.instance
+
+        def current(name: str) -> Any:
+            return attrs.get(name, getattr(instance, name, None))
+
+        if instance is not None and current("report") != instance.report:
+            raise serializers.ValidationError(
+                {"report": _("A block cannot move to another report.")}
+            )
+        kind, view, chart = current("kind"), current("view"), current("chart")
+        text = (current("text") or "").strip()
+        if kind == BlockKind.TEXT and (not text or view or chart):
+            raise serializers.ValidationError({"text": _("A text block needs text only.")})
+        if kind == BlockKind.TABLE and (view is None or chart):
+            raise serializers.ValidationError({"view": _("Choose the view to show as a table.")})
+        if kind == BlockKind.CHART and (chart is None or view):
+            raise serializers.ValidationError({"chart": _("Choose the chart to show.")})
+        _domain(lambda: reports.check_block(self.context["request"].user, kind, view, chart))
+        return attrs
+
+
+class ReportBlockViewSet(mixins.DestroyModelMixin, ScopedViewSet):
+    """Blocks of a report. They are presentation, not records, so they can be removed."""
+
+    module_code = MODULE
+    queryset = ReportBlock.objects.select_related("report")
+    serializer_class = ReportBlockSerializer
+    unit_field = "report__responsible_unit"
+    filter_fields = ("report", "kind")
+    http_method_names = ["get", "post", "patch", "delete", "head", "options"]
+
+    def required_permission(self) -> str | None:
+        # Blocks are part of their report: reading or editing them uses the report's permissions.
+        if self.action in ("list", "retrieve"):
+            return "master_tables.view_datasetreport"
+        return "master_tables.change_datasetreport"
+
+    def perform_destroy(self, instance: ReportBlock) -> None:
+        instance.delete()
+        audit.record(actor=self.actor, action="update", entity=instance.report)

@@ -2726,6 +2726,135 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/report-blocks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Blocks of a report. They are presentation, not records, so they can be removed. */
+        get: operations["v1_master_tables_report_blocks_list"];
+        put?: never;
+        /** @description Blocks of a report. They are presentation, not records, so they can be removed. */
+        post: operations["v1_master_tables_report_blocks_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/report-blocks/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Blocks of a report. They are presentation, not records, so they can be removed. */
+        get: operations["v1_master_tables_report_blocks_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description Blocks of a report. They are presentation, not records, so they can be removed. */
+        delete: operations["v1_master_tables_report_blocks_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Blocks of a report. They are presentation, not records, so they can be removed. */
+        patch: operations["v1_master_tables_report_blocks_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/reports/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+         *     the reader when opened.
+         */
+        get: operations["v1_master_tables_reports_list"];
+        put?: never;
+        /**
+         * @description Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+         *     the reader when opened.
+         */
+        post: operations["v1_master_tables_reports_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/reports/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+         *     the reader when opened.
+         */
+        get: operations["v1_master_tables_reports_retrieve"];
+        /**
+         * @description Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+         *     the reader when opened.
+         */
+        put: operations["v1_master_tables_reports_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+         *     the reader when opened.
+         */
+        patch: operations["v1_master_tables_reports_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/master-tables/reports/{id}/export/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+         *     the reader when opened.
+         */
+        get: operations["v1_master_tables_reports_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/reports/{id}/render/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Reports and dashboards: ordered text, tables and charts read from dataset views, run for
+         *     the reader when opened.
+         */
+        get: operations["v1_master_tables_reports_render_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/master-tables/tables/": {
         parameters: {
             query?: never;
@@ -6239,6 +6368,24 @@ export interface components {
          * @enum {string}
          */
         DataValidationDecisionEnum: "validated" | "rejected";
+        DatasetReport: {
+            readonly id: number;
+            title: string;
+            description?: string;
+            responsible_unit: number;
+            readonly responsible_unit_label: string;
+            is_active?: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        DatasetReportRequest: {
+            title: string;
+            description?: string;
+            responsible_unit: number;
+            is_active?: boolean;
+        };
         /**
          * @description * `filing_date` - Fecha de radicación
          *     * `process_start_date` - Fecha de inicio del proceso
@@ -8118,6 +8265,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Criterion"][];
         };
+        PaginatedDatasetReportList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["DatasetReport"][];
+        };
         PaginatedDefinitionList: {
             /** @example 123 */
             count: number;
@@ -8733,6 +8895,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["RegulatoryInstrument"][];
         };
+        PaginatedReportBlockList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["ReportBlock"][];
+        };
         PaginatedRequirementList: {
             /** @example 123 */
             count: number;
@@ -9215,6 +9392,12 @@ export interface components {
             position?: number;
             framework_node?: number | null;
         };
+        PatchedDatasetReportRequest: {
+            title?: string;
+            description?: string;
+            responsible_unit?: number;
+            is_active?: boolean;
+        };
         PatchedDefinitionRequest: {
             code?: string;
             name?: string;
@@ -9640,6 +9823,15 @@ export interface components {
              * @description Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
              */
             provenance_notes?: string;
+        };
+        PatchedReportBlockRequest: {
+            report?: number;
+            position?: number;
+            kind?: components["schemas"]["ReportBlockKindEnum"];
+            heading?: string;
+            text?: string;
+            view?: number | null;
+            chart?: number | null;
         };
         PatchedRequirementRequest: {
             status?: components["schemas"]["RequirementStatusEnum"];
@@ -10420,6 +10612,58 @@ export interface components {
          * @enum {string}
          */
         RelationTypeEnum: "amends" | "repeals" | "replaces" | "supersedes" | "implements" | "develops" | "references";
+        RenderedBlock: {
+            id: number;
+            position: number;
+            kind: components["schemas"]["ReportBlockKindEnum"];
+            heading: string;
+            text: string;
+            view: number | null;
+            chart: components["schemas"]["ReportChart"] | null;
+            result: components["schemas"]["ViewResult"] | null;
+            error: string;
+        };
+        RenderedReport: {
+            id: number;
+            title: string;
+            description: string;
+            blocks: components["schemas"]["RenderedBlock"][];
+        };
+        ReportBlock: {
+            readonly id: number;
+            report: number;
+            position?: number;
+            kind: components["schemas"]["ReportBlockKindEnum"];
+            heading?: string;
+            text?: string;
+            view?: number | null;
+            chart?: number | null;
+        };
+        /**
+         * @description * `text` - Texto
+         *     * `table` - Tabla de una vista
+         *     * `chart` - Gráfico
+         * @enum {string}
+         */
+        ReportBlockKindEnum: "text" | "table" | "chart";
+        ReportBlockRequest: {
+            report: number;
+            position?: number;
+            kind: components["schemas"]["ReportBlockKindEnum"];
+            heading?: string;
+            text?: string;
+            view?: number | null;
+            chart?: number | null;
+        };
+        ReportChart: {
+            id: number;
+            view: number;
+            title: string;
+            kind: components["schemas"]["TableChartKindEnum"];
+            category: string;
+            values: string[];
+            series: string;
+        };
         RequestCancelRequest: {
             reason: string;
         };
@@ -17126,6 +17370,305 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FeedPushResult"];
+                };
+            };
+        };
+    };
+    v1_master_tables_report_blocks_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                kind?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "heading" | "id" | "kind" | "position" | "text" | "-heading" | "-id" | "-kind" | "-position" | "-text";
+                /** @description Exact match */
+                report?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedReportBlockList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_report_blocks_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportBlockRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportBlock"];
+                };
+            };
+        };
+    };
+    v1_master_tables_report_blocks_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este report block. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportBlock"];
+                };
+            };
+        };
+    };
+    v1_master_tables_report_blocks_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este report block. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_master_tables_report_blocks_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este report block. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedReportBlockRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportBlock"];
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "created_at" | "description" | "id" | "is_active" | "responsible_unit_label" | "title" | "updated_at" | "-created_at" | "-description" | "-id" | "-is_active" | "-responsible_unit_label" | "-title" | "-updated_at";
+                /** @description Exact match */
+                responsible_unit?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDatasetReportList"];
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DatasetReportRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasetReport"];
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este dataset report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasetReport"];
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este dataset report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DatasetReportRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasetReport"];
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este dataset report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDatasetReportRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasetReport"];
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_export_retrieve: {
+        parameters: {
+            query?: {
+                as?: "xlsx";
+            };
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este dataset report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    v1_master_tables_reports_render_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este dataset report. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RenderedReport"];
                 };
             };
         };

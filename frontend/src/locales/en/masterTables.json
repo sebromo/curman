@@ -6,7 +6,8 @@
     "formats": "Formats",
     "columns": "Format columns",
     "tables": "Tables per period",
-    "views": "Views"
+    "views": "Views",
+    "reports": "Reports and dashboards"
   },
   "fields": {
     "code": "Code",
@@ -234,5 +235,29 @@
     "lastPushed": "last pushed {{when}}",
     "neverPushed": "never pushed",
     "failed": "The indicator feed could not be processed."
+  },
+  "reports": {
+    "help": "A report puts text, view tables and charts in order. Its numbers are read from the views each time it opens, for the person reading it. Print it for a PDF.",
+    "title": "Title",
+    "failed": "The report could not be loaded or saved.",
+    "empty": "This report has no blocks yet.",
+    "missing": "No data to show.",
+    "table": "Table",
+    "newBlock": "Add a block",
+    "kind": "Block type",
+    "heading": "Heading",
+    "view": "View to show as a table",
+    "chart": "Chart",
+    "text": "Text",
+    "addBlock": "Add block",
+    "print": "Print or save as PDF",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove block",
+    "kinds": {
+      "text": "Text",
+      "table": "Table from a view",
+      "chart": "Chart"
+    }
   }
 }

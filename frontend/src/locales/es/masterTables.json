@@ -6,7 +6,8 @@
     "formats": "Formatos",
     "columns": "Columnas del formato",
     "tables": "Cuadros por periodo",
-    "views": "Vistas"
+    "views": "Vistas",
+    "reports": "Informes y tableros"
   },
   "fields": {
     "code": "Código",
@@ -238,5 +239,29 @@
     "lastPushed": "último envío {{when}}",
     "neverPushed": "sin envíos",
     "failed": "No fue posible procesar el envío al indicador."
+  },
+  "reports": {
+    "help": "Un informe ordena textos, tablas de vistas y gráficos. Sus cifras se leen de las vistas cada vez que se abre, para quien lo lee. Imprímalo para obtener un PDF.",
+    "title": "Título",
+    "failed": "No fue posible cargar o guardar el informe.",
+    "empty": "Este informe aún no tiene bloques.",
+    "missing": "No hay datos para mostrar.",
+    "table": "Tabla",
+    "newBlock": "Agregar un bloque",
+    "kind": "Tipo de bloque",
+    "heading": "Encabezado",
+    "view": "Vista que se muestra como tabla",
+    "chart": "Gráfico",
+    "text": "Texto",
+    "addBlock": "Agregar bloque",
+    "print": "Imprimir o guardar como PDF",
+    "up": "Subir",
+    "down": "Bajar",
+    "remove": "Quitar bloque",
+    "kinds": {
+      "text": "Texto",
+      "table": "Tabla de una vista",
+      "chart": "Gráfico"
+    }
   }
 }

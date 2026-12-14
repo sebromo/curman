@@ -20,15 +20,11 @@ const result: ViewResult = {
 };
 
 const chart = (patch: Partial<Chart>): Chart => ({
-  id: 1,
-  view: 1,
-  view_name: "v",
   title: "t",
   kind: "bar",
   category: "period",
   values: ["students"],
   series: "",
-  created_at: "",
   ...patch,
 });
 

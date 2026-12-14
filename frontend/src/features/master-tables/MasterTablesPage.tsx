@@ -10,6 +10,7 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { Row } from "@/shared/components/ResourceList";
 import { useApiData } from "@/shared/api/useApiData";
 
+import ReportEditor from "./ReportEditor";
 import TableEditor from "./TableEditor";
 import ViewBuilder from "./ViewBuilder";
 import { useInstitutionRelations } from "@/shared/institution/relations";
@@ -64,6 +65,7 @@ export default function MasterTablesPage() {
   const definitionId = Number(params.get("definition")) || null;
   const tableId = Number(params.get("table")) || null;
   const viewId = Number(params.get("view")) || null;
+  const reportId = Number(params.get("report")) || null;
   const bump = () => setRefresh((n) => n + 1);
   const post = (path: string, body: unknown = {}) =>
     apiRequest(path, { method: "POST", body }).finally(bump);
@@ -275,6 +277,32 @@ export default function MasterTablesPage() {
         rowActions={[{ label: t("actions.open"), run: openWith("view") }]}
       />
       {viewId !== null && <SelectedView key={viewId} id={viewId} onChanged={bump} />}
+      <ResourceList
+        title={t("sections.reports")}
+        description={t("reports.help")}
+        endpoint={`${BASE}reports/?is_active=true`}
+        createPermission="master_tables.add_datasetreport"
+        refreshKey={refresh}
+        searchable
+        columns={[
+          { key: "title", label: t("reports.title") },
+          { key: "responsible_unit_label", label: t("fields.unit") },
+          { key: "updated_at", label: t("fields.updated") },
+        ]}
+        fields={[
+          { name: "title", label: t("reports.title"), type: "text", required: true },
+          { name: "description", label: t("fields.purpose"), type: "textarea" },
+          relations.unit({ name: "responsible_unit", label: t("fields.unit"), required: true }),
+        ]}
+        rowActions={[{ label: t("actions.open"), run: openWith("report") }]}
+      />
+      {reportId !== null && (
+        <ReportEditor
+          key={reportId}
+          reportId={reportId}
+          canEdit={can("master_tables.change_datasetreport")}
+        />
+      )}
     </>
   );
 }

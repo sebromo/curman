@@ -7,12 +7,12 @@ import { ApiError, apiRequest } from "@/shared/api/client";
 import type { components } from "@/shared/api/schema";
 import { useApiData } from "@/shared/api/useApiData";
 
-import type { Chart } from "./ViewChart";
 import type { ViewResult } from "./ViewResults";
 
 // Carbon Charts (D3) only loads when a chart is shown.
 const ViewChart = lazy(() => import("./ViewChart"));
 
+type Chart = components["schemas"]["TableChart"];
 type Kind = components["schemas"]["TableChartKindEnum"];
 type ChartRequest = components["schemas"]["TableChartRequest"];
 const KINDS: Kind[] = [

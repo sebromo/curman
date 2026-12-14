@@ -290,3 +290,65 @@ class TableIndicatorFeed(models.Model):
 
     def __str__(self) -> str:
         return f"{self.view} → {self.indicator_code}"
+
+
+class DatasetReport(models.Model):
+    """A report (or on-screen dashboard): an ordered list of text, tables and charts, each table
+    or chart read from a dataset view when the report is opened, for the person reading it."""
+
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    responsible_unit = models.ForeignKey(
+        "organization.OrganizationalUnit", on_delete=models.PROTECT, related_name="+"
+    )
+    is_active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["title", "id"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class BlockKind(models.TextChoices):
+    TEXT = "text", _("Text")
+    TABLE = "table", _("Table of a view")
+    CHART = "chart", _("Chart")
+
+
+class ReportBlock(models.Model):
+    """One part of a report: a paragraph, a view's result as a table, or a saved chart."""
+
+    report = models.ForeignKey(DatasetReport, on_delete=models.PROTECT, related_name="blocks")
+    position = models.PositiveIntegerField(default=0)
+    kind = models.CharField(max_length=8, choices=BlockKind.choices)
+    heading = models.CharField(max_length=200, blank=True)
+    text = models.TextField(blank=True)
+    view = models.ForeignKey(
+        TableView, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    chart = models.ForeignKey(
+        TableChart, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+
+    class Meta:
+        ordering = ["report", "position", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(kind="text", view__isnull=True, chart__isnull=True)
+                    & ~models.Q(text="")
+                )
+                | models.Q(kind="table", view__isnull=False, chart__isnull=True)
+                | models.Q(kind="chart", chart__isnull=False, view__isnull=True),
+                name="report_block_matches_kind",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.report} #{self.position} {self.kind}"

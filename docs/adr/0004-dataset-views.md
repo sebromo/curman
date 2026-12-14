@@ -25,7 +25,7 @@ calculation). There was no shared step between "rows" and "charts".
   `view_mastertablesnapshot`, whoever saved the view.
 - No dataframe library (pandas, polars): PostgreSQL does the work, and results are bounded
   (`MAX_LIMIT` rows).
-- Charts, indicators and reports will read from views, so every number has one definition.
+- Charts, indicators and reports read from views, so every number has one definition.
 
 - A `TableChart` belongs to a view and names its category column, plotted number columns and
   optional series column, validated against the view's output. It is drawn in the browser with
@@ -40,6 +40,12 @@ calculation). There was no shared step between "rows" and "charts".
   nothing, and the indicators module checks the person's permission to record observations.
   `master_tables` depends on `indicators`, never the reverse, so there is no cycle; the
   indicator's own CSV import stays as a second path.
+- A `DatasetReport` (report or dashboard) belongs to a responsible unit and holds ordered
+  `ReportBlock`s: text, a view's result as a table, or a saved chart. It stores no numbers: each
+  block runs its view when the report opens, for the reader, so every reader sees only rows in
+  their scope. A block may only point at views its author can read. The visual PDF is the
+  browser's print with a print stylesheet (no server-side rendering library); XLSX export gives
+  one sheet per table or chart block through `common/exports`; reportlab stays for tabular PDFs.
 
 ## Consequences
 

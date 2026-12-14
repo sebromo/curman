@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 17:23+0000\n"
+"POT-Creation-Date: 2026-12-14 17:37+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1654,7 +1654,9 @@ msgstr "Esta alimentación está inactiva."
 #, python-format
 msgid ""
 "The view returns more than %(max)s rows; group it by period and unit first."
-msgstr "La vista devuelve más de %(max)s filas; agrúpela primero por periodo y unidad."
+msgstr ""
+"La vista devuelve más de %(max)s filas; agrúpela primero por periodo y "
+"unidad."
 
 #: apps/master_tables/feeds.py:128
 msgid "The view returns no rows for your units."
@@ -1730,11 +1732,11 @@ msgid "Regulatory or institutional source of the format (pending validation)."
 msgstr ""
 "Fuente normativa o institucional del formato (pendiente de validación)."
 
-#: apps/master_tables/models.py:62 apps/master_tables/views.py:200
+#: apps/master_tables/models.py:62 apps/master_tables/views.py:204
 msgid "A published format cannot change; create a new version."
 msgstr "Un formato publicado no puede cambiar; cree una nueva versión."
 
-#: apps/master_tables/models.py:66
+#: apps/master_tables/models.py:66 apps/master_tables/models.py:319
 msgid "Text"
 msgstr "Texto"
 
@@ -1763,7 +1765,7 @@ msgid "Key columns identify a row; their combination is unique."
 msgstr "Las columnas clave identifican una fila; su combinación es única."
 
 #: apps/master_tables/models.py:167 apps/master_tables/services.py:186
-#: apps/master_tables/services.py:285 apps/master_tables/views.py:280
+#: apps/master_tables/services.py:285 apps/master_tables/views.py:284
 msgid "Only draft tables can change."
 msgstr "Solo los cuadros en borrador pueden cambiar."
 
@@ -1822,7 +1824,21 @@ msgstr "Código del indicador; se alimenta su versión publicada vigente."
 msgid ""
 "Optional output column with unit codes; without it, every row is for the "
 "indicator's own unit."
-msgstr "Columna opcional del resultado con códigos de unidad; sin ella, cada fila corresponde a la unidad del indicador."
+msgstr ""
+"Columna opcional del resultado con códigos de unidad; sin ella, cada fila "
+"corresponde a la unidad del indicador."
+
+#: apps/master_tables/models.py:320
+msgid "Table of a view"
+msgstr "Tabla de una vista"
+
+#: apps/master_tables/models.py:321
+msgid "Chart"
+msgstr "Gráfico"
+
+#: apps/master_tables/reports.py:36
+msgid "Choose a view you can read."
+msgstr "Elija una vista que pueda consultar."
 
 #: apps/master_tables/services.py:40
 msgid "Only draft formats can be published."
@@ -1917,30 +1933,50 @@ msgstr "Asocie al menos una columna del archivo."
 msgid "The table would have more than %(max)s rows."
 msgstr "La tabla tendría más de %(max)s filas."
 
-#: apps/master_tables/views.py:62
+#: apps/master_tables/views.py:66
 msgid "Expected a list of texts."
 msgstr "Se esperaba una lista de textos."
 
-#: apps/master_tables/views.py:157
+#: apps/master_tables/views.py:161
 msgid "Use an object of column codes to file headers."
 msgstr ""
 "Use un objeto que asocie códigos de columna con encabezados del archivo."
 
-#: apps/master_tables/views.py:278
+#: apps/master_tables/views.py:282
 msgid "Only the notes can be edited."
 msgstr "Solo se pueden editar las notas."
 
-#: apps/master_tables/views.py:458
+#: apps/master_tables/views.py:462
 msgid "A view cannot move to another format; create a new view."
 msgstr "Una vista no puede pasar a otro formato; cree una vista nueva."
 
-#: apps/master_tables/views.py:557
+#: apps/master_tables/views.py:561
 msgid "A chart cannot move to another view; create a new chart."
 msgstr "Un gráfico no puede pasar a otra vista; cree un gráfico nuevo."
 
-#: apps/master_tables/views.py:631
+#: apps/master_tables/views.py:635
 msgid "A feed cannot move to another view; create a new feed."
 msgstr "Una alimentación no puede pasar a otra vista; cree una nueva."
+
+#: apps/master_tables/views.py:752
+msgid "The report has no tables or charts to export."
+msgstr "El informe no tiene tablas ni gráficos para exportar."
+
+#: apps/master_tables/views.py:771
+msgid "A block cannot move to another report."
+msgstr "Un bloque no puede pasar a otro informe."
+
+#: apps/master_tables/views.py:776
+msgid "A text block needs text only."
+msgstr "Un bloque de texto solo lleva texto."
+
+#: apps/master_tables/views.py:778
+msgid "Choose the view to show as a table."
+msgstr "Elija la vista que se muestra como tabla."
+
+#: apps/master_tables/views.py:780
+msgid "Choose the chart to show."
+msgstr "Elija el gráfico que se muestra."
 
 #: apps/module_registry/services.py:28 apps/module_registry/services.py:45
 msgid "Unknown module."

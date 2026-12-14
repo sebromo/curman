@@ -216,6 +216,8 @@ SPECTACULAR_SETTINGS = {
         "ViewTableStatusEnum": ["draft", "submitted", "approved"],
         "ViewAggregateFnEnum": ["avg", "count", "count_distinct", "max", "min", "sum"],
         "ViewColumnTypeEnum": ["text", "number", "date", "boolean"],
+        "TableChartKindEnum": "apps.master_tables.models.ChartKind",
+        "ReportBlockKindEnum": "apps.master_tables.models.BlockKind",
         "AccountStatusEnum": "apps.identity.models.AccountStatus",
         "FrameworkVersionStatusEnum": "apps.regulatory_framework.models.VersionStatus",
         "EvaluationModelStatusEnum": "apps.evaluation_engine.models.ModelStatus",
