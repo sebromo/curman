@@ -27,7 +27,7 @@ x-app-environment: &app-environment
 
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
@@ -45,7 +45,7 @@ services:
     networks: [internal]
 
   db-init:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     entrypoint: ["/bin/sh", "/ensure-app-role.sh"]
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup-env.sh to create .env}
