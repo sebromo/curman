@@ -12671,6 +12671,31 @@ paths:
               schema:
                 $ref: '#/components/schemas/QualityProcess'
           description: ''
+  /api/v1/quality/processes/{id}/archive-package/:
+    get:
+      operationId: v1_quality_processes_archive_package_retrieve
+      description: |-
+        ZIP for the institution's records-management system: dossier, decisions, evidence
+        files and a manifest with checksums. Only for archived processes.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este quality process.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+          description: ''
   /api/v1/quality/processes/{id}/compare/:
     get:
       operationId: v1_quality_processes_compare_retrieve
@@ -13229,6 +13254,172 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Requirement'
+          description: ''
+  /api/v1/quality/retention-rules/:
+    get:
+      operationId: v1_quality_retention_rules_list
+      description: |-
+        Retention periods per kind of process. Readable by whoever can see processes' rules;
+        set only by institution-wide roles (see retention.save_rule).
+      parameters:
+      - name: kind
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: El índice inicial a partir del cual devolver los resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Sort by one of these fields; prefix with '-' for descending order.
+        schema:
+          type: string
+          enum:
+          - basis
+          - disposition
+          - id
+          - kind
+          - retention_years
+          - updated_at
+          - updated_by_username
+          - -basis
+          - -disposition
+          - -id
+          - -kind
+          - -retention_years
+          - -updated_at
+          - -updated_by_username
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRetentionRuleList'
+          description: ''
+    post:
+      operationId: v1_quality_retention_rules_create
+      description: |-
+        Retention periods per kind of process. Readable by whoever can see processes' rules;
+        set only by institution-wide roles (see retention.save_rule).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetentionRuleRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionRule'
+          description: ''
+  /api/v1/quality/retention-rules/{id}/:
+    get:
+      operationId: v1_quality_retention_rules_retrieve
+      description: |-
+        Retention periods per kind of process. Readable by whoever can see processes' rules;
+        set only by institution-wide roles (see retention.save_rule).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este retention rule.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionRule'
+          description: ''
+    put:
+      operationId: v1_quality_retention_rules_update
+      description: |-
+        Retention periods per kind of process. Readable by whoever can see processes' rules;
+        set only by institution-wide roles (see retention.save_rule).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este retention rule.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetentionRuleRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionRule'
+          description: ''
+    patch:
+      operationId: v1_quality_retention_rules_partial_update
+      description: |-
+        Retention periods per kind of process. Readable by whoever can see processes' rules;
+        set only by institution-wide roles (see retention.save_rule).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este retention rule.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRetentionRuleRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetentionRule'
           description: ''
   /api/v1/regulatory/documents/:
     get:
@@ -21594,7 +21785,7 @@ components:
         * `meeting` - Reunión
         * `improvement` - Seguimiento de mejoramiento
         * `process` - Cambio de etapa del proceso
-        * `indicator_alert` - Indicator alert
+        * `indicator_alert` - Alerta de indicador
     OIDCProvider:
       type: object
       properties:
@@ -23553,6 +23744,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Result'
+    PaginatedRetentionRuleList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RetentionRule'
     PaginatedReviewList:
       type: object
       required:
@@ -25346,6 +25560,24 @@ components:
           type: string
           format: decimal
           pattern: ^-?\d{0,4}(?:\.\d{0,4})?$
+    PatchedRetentionRuleRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/QualityProcessKindEnum'
+        retention_years:
+          type: integer
+          maximum: 200
+          minimum: 1
+        basis:
+          type: string
+          minLength: 1
+          description: Where the period comes from, e.g. the institution's retention
+            schedule.
+        disposition:
+          type: string
+          description: What happens when the period is reached, e.g. transfer to the
+            archive.
     PatchedReviewRequest:
       type: object
       properties:
@@ -26525,7 +26757,23 @@ components:
           type: string
           format: date-time
           readOnly: true
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        retention_until:
+          type: string
+          format: date
+          nullable: true
+          description: End of the retention period set for this kind of process, counted
+            from archiving.
+          readOnly: true
+        retention_reached:
+          type: boolean
+          readOnly: true
       required:
+      - archived_at
       - created_at
       - decision
       - evaluation
@@ -26543,6 +26791,8 @@ components:
       - pin_resolution
       - process_type_code
       - program_label
+      - retention_reached
+      - retention_until
       - status
       - subject_kind
       - submitted_on
@@ -27608,6 +27858,62 @@ components:
       - max_value
       - min_value
       - model
+    RetentionRule:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/QualityProcessKindEnum'
+        retention_years:
+          type: integer
+          maximum: 200
+          minimum: 1
+        basis:
+          type: string
+          description: Where the period comes from, e.g. the institution's retention
+            schedule.
+        disposition:
+          type: string
+          description: What happens when the period is reached, e.g. transfer to the
+            archive.
+        updated_by_username:
+          type: string
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - basis
+      - id
+      - kind
+      - retention_years
+      - updated_at
+      - updated_by_username
+    RetentionRuleRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/QualityProcessKindEnum'
+        retention_years:
+          type: integer
+          maximum: 200
+          minimum: 1
+        basis:
+          type: string
+          minLength: 1
+          description: Where the period comes from, e.g. the institution's retention
+            schedule.
+        disposition:
+          type: string
+          description: What happens when the period is reached, e.g. transfer to the
+            archive.
+      required:
+      - basis
+      - kind
+      - retention_years
     Review:
       type: object
       properties:

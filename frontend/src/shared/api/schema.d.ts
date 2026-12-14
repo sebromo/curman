@@ -4479,6 +4479,26 @@ export interface paths {
         patch: operations["v1_quality_processes_partial_update"];
         trace?: never;
     };
+    "/api/v1/quality/processes/{id}/archive-package/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description ZIP for the institution's records-management system: dossier, decisions, evidence
+         *     files and a manifest with checksums. Only for archived processes.
+         */
+        get: operations["v1_quality_processes_archive_package_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/quality/processes/{id}/compare/": {
         parameters: {
             query?: never;
@@ -4751,6 +4771,58 @@ export interface paths {
         head?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         patch: operations["v1_quality_requirements_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/quality/retention-rules/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Retention periods per kind of process. Readable by whoever can see processes' rules;
+         *     set only by institution-wide roles (see retention.save_rule).
+         */
+        get: operations["v1_quality_retention_rules_list"];
+        put?: never;
+        /**
+         * @description Retention periods per kind of process. Readable by whoever can see processes' rules;
+         *     set only by institution-wide roles (see retention.save_rule).
+         */
+        post: operations["v1_quality_retention_rules_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quality/retention-rules/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Retention periods per kind of process. Readable by whoever can see processes' rules;
+         *     set only by institution-wide roles (see retention.save_rule).
+         */
+        get: operations["v1_quality_retention_rules_retrieve"];
+        /**
+         * @description Retention periods per kind of process. Readable by whoever can see processes' rules;
+         *     set only by institution-wide roles (see retention.save_rule).
+         */
+        put: operations["v1_quality_retention_rules_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * @description Retention periods per kind of process. Readable by whoever can see processes' rules;
+         *     set only by institution-wide roles (see retention.save_rule).
+         */
+        patch: operations["v1_quality_retention_rules_partial_update"];
         trace?: never;
     };
     "/api/v1/regulatory/documents/": {
@@ -7968,7 +8040,7 @@ export interface components {
          *     * `meeting` - Reunión
          *     * `improvement` - Seguimiento de mejoramiento
          *     * `process` - Cambio de etapa del proceso
-         *     * `indicator_alert` - Indicator alert
+         *     * `indicator_alert` - Alerta de indicador
          * @enum {string}
          */
         NotificationKindEnum: "assignment" | "deadline" | "overdue" | "evidence_request" | "review_request" | "approval_request" | "deliberation" | "meeting" | "improvement" | "process" | "indicator_alert";
@@ -9149,6 +9221,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Result"][];
         };
+        PaginatedRetentionRuleList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["RetentionRule"][];
+        };
         PaginatedReviewList: {
             /** @example 123 */
             count: number;
@@ -10030,6 +10117,14 @@ export interface components {
             /** Format: decimal */
             max_value?: string;
         };
+        PatchedRetentionRuleRequest: {
+            kind?: components["schemas"]["QualityProcessKindEnum"];
+            retention_years?: number;
+            /** @description Where the period comes from, e.g. the institution's retention schedule. */
+            basis?: string;
+            /** @description What happens when the period is reached, e.g. transfer to the archive. */
+            disposition?: string;
+        };
         PatchedReviewRequest: {
             program?: number;
             version?: number | null;
@@ -10492,6 +10587,14 @@ export interface components {
             readonly decision: components["schemas"]["ExternalDecision"] | null;
             /** Format: date-time */
             readonly created_at: string;
+            /** Format: date-time */
+            readonly archived_at: string | null;
+            /**
+             * Format: date
+             * @description End of the retention period set for this kind of process, counted from archiving.
+             */
+            readonly retention_until: string | null;
+            readonly retention_reached: boolean;
         };
         /**
          * @description * `self_evaluation` - Autoevaluación
@@ -10958,6 +11061,26 @@ export interface components {
             min_value: string;
             /** Format: decimal */
             max_value: string;
+        };
+        RetentionRule: {
+            readonly id: number;
+            kind: components["schemas"]["QualityProcessKindEnum"];
+            retention_years: number;
+            /** @description Where the period comes from, e.g. the institution's retention schedule. */
+            basis: string;
+            /** @description What happens when the period is reached, e.g. transfer to the archive. */
+            disposition?: string;
+            readonly updated_by_username: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        RetentionRuleRequest: {
+            kind: components["schemas"]["QualityProcessKindEnum"];
+            retention_years: number;
+            /** @description Where the period comes from, e.g. the institution's retention schedule. */
+            basis: string;
+            /** @description What happens when the period is reached, e.g. transfer to the archive. */
+            disposition?: string;
         };
         Review: {
             readonly id: number;
@@ -21492,6 +21615,28 @@ export interface operations {
             };
         };
     };
+    v1_quality_processes_archive_package_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este quality process. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
+                };
+            };
+        };
+    };
     v1_quality_processes_compare_retrieve: {
         parameters: {
             query: {
@@ -21946,6 +22091,133 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Requirement"];
+                };
+            };
+        };
+    };
+    v1_quality_retention_rules_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                kind?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "basis" | "disposition" | "id" | "kind" | "retention_years" | "updated_at" | "updated_by_username" | "-basis" | "-disposition" | "-id" | "-kind" | "-retention_years" | "-updated_at" | "-updated_by_username";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRetentionRuleList"];
+                };
+            };
+        };
+    };
+    v1_quality_retention_rules_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetentionRuleRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionRule"];
+                };
+            };
+        };
+    };
+    v1_quality_retention_rules_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este retention rule. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionRule"];
+                };
+            };
+        };
+    };
+    v1_quality_retention_rules_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este retention rule. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetentionRuleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionRule"];
+                };
+            };
+        };
+    };
+    v1_quality_retention_rules_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este retention rule. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRetentionRuleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionRule"];
                 };
             };
         };

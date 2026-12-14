@@ -163,6 +163,9 @@ def link_evidence(
             }
         )
     content_type, target = resolve_target(target_type, target_id)
+    # Records of an archived quality process (and the like) are read-only.
+    if getattr(target, "is_archived", False):
+        raise ValidationError(_("The record is archived; evidence can no longer be linked to it."))
     perm = f"{content_type.app_label}.change_{content_type.model}"
     path = settings.EVIDENCE_LINK_TARGETS[target_type]
     if path is None:

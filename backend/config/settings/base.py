@@ -238,6 +238,7 @@ SPECTACULAR_SETTINGS = {
         "EvidenceVerificationStatusEnum": "apps.evidence.models.VerificationStatus",
         "RegulatoryVerificationStatusEnum": "apps.regulatory_framework.models.VerificationStatus",
         "QualityProcessStatusEnum": "apps.quality_processes.models.ProcessStatus",
+        "QualityProcessKindEnum": "apps.quality_processes.models.ProcessKind",
         "QualityDecisionOutcomeEnum": "apps.quality_processes.models.DecisionOutcome",
         "QualitySubjectKindEnum": "apps.quality_processes.models.SubjectKind",
         "RegulatorySubjectKindEnum": "apps.regulatory_framework.models.SubjectKind",

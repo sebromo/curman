@@ -558,6 +558,15 @@
     "position",
     "status"
   ],
+  "/api/v1/quality/retention-rules/": [
+    "basis",
+    "disposition",
+    "id",
+    "kind",
+    "retention_years",
+    "updated_at",
+    "updated_by_username"
+  ],
   "/api/v1/regulatory/documents/": [
     "access_kind",
     "accessed_on",

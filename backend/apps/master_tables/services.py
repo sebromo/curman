@@ -174,6 +174,9 @@ def create_snapshot(*, data: dict[str, Any], actor: User) -> MasterTableSnapshot
         raise ValidationError(_("Use a published format."))
     if not data["unit"].path.startswith(definition.responsible_unit.path):
         raise ValidationError({"unit": _("The unit is outside the format's scope.")})
+    process = data.get("process")
+    if process is not None and process.is_archived:
+        raise ValidationError({"process": _("The process is archived; its record is read-only.")})
     snapshot = MasterTableSnapshot(created_by=actor, **data)
     snapshot.full_clean()
     snapshot.save()

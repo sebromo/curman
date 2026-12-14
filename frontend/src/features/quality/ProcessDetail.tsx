@@ -8,6 +8,7 @@ import { ApiError, apiRequest } from "@/shared/api/client";
 import ResourceList, { display } from "@/shared/components/ResourceList";
 import type { Row } from "@/shared/components/ResourceList";
 import { useFormatters } from "@/shared/i18n/format";
+import { StatusTag } from "@/design-system";
 
 import {
   DECISION_OUTCOMES,
@@ -342,7 +343,35 @@ export default function ProcessDetail({ id, onClose }: { id: number; onClose: ()
             </dd>
           </>
         )}
+        {process.status === "archived" && (
+          <>
+            <dt>{t("archive.archivedAt")}</dt>
+            <dd>{process.archived_at ? format.day(process.archived_at) : "—"}</dd>
+            <dt>{t("archive.retentionUntil")}</dt>
+            <dd>
+              {process.retention_until ? format.day(process.retention_until) : t("archive.noRule")}
+              {process.retention_reached && (
+                <>
+                  {" "}
+                  <StatusTag status="retention" tone="warning" label={t("archive.reached")} />
+                </>
+              )}
+            </dd>
+          </>
+        )}
       </dl>
+      {process.status === "archived" && (
+        <div className="cm-actions">
+          <Button
+            kind="tertiary"
+            size="sm"
+            href={`${QUALITY}/processes/${String(process.id)}/archive-package/`}
+          >
+            {t("archive.download")}
+          </Button>
+          <p className="cm-help">{t("archive.help")}</p>
+        </div>
+      )}
       {canChange && !locked && (
         <form
           key={refresh}

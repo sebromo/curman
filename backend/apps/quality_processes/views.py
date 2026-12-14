@@ -20,9 +20,9 @@ from apps.audit import services as audit
 from apps.evidence.models import EvidenceLink
 from common import exports
 
-from . import reports, selectors, services
+from . import archive, reports, retention, selectors, services
 from .judgment_serializers import ProcessSnapshotSerializer
-from .models import Finding, Participant, QualityProcess, Requirement
+from .models import Finding, Participant, QualityProcess, Requirement, RetentionRule
 from .serializers import (
     CreatedIdSerializer,
     DecisionRequestSerializer,
@@ -38,6 +38,7 @@ from .serializers import (
     QualityProcessSerializer,
     ReadinessSerializer,
     RequirementSerializer,
+    RetentionRuleSerializer,
     StatusChangeSerializer,
     TransitionSerializer,
 )
@@ -83,13 +84,15 @@ def _domain(fn: Any) -> Any:
 
 class QualityProcessViewSet(ScopedViewSet):
     module_code = MODULE
-    queryset = QualityProcess.objects.select_related(
-        "program",
-        "responsible_unit",
-        "process_type",
-        "framework_version__framework",
-        "evaluation_model",
-        "decision",
+    queryset = retention.with_archived_at(
+        QualityProcess.objects.select_related(
+            "program",
+            "responsible_unit",
+            "process_type",
+            "framework_version__framework",
+            "evaluation_model",
+            "decision",
+        )
     )
     serializer_class = QualityProcessSerializer
     unit_field = "responsible_unit"
@@ -110,6 +113,7 @@ class QualityProcessViewSet(ScopedViewSet):
         "readiness": VIEW,
         "dossier": VIEW,
         "report": VIEW,
+        "archive_package": VIEW,
         "compare": VIEW,
         "history": VIEW,
         "snapshots": VIEW,
@@ -233,6 +237,16 @@ class QualityProcessViewSet(ScopedViewSet):
         content, content_type, filename = reports.render(process, fmt)
         audit.record(actor=self.actor, action="quality_process.report", entity=process, context=fmt)
         return exports.file_response(content, content_type, filename)
+
+    @extend_schema(responses={(200, "application/zip"): OpenApiTypes.BINARY})
+    @action(detail=True, methods=["get"], url_path="archive-package")
+    def archive_package(self, request: Request, pk: str | None = None) -> HttpResponse:
+        """ZIP for the institution's records-management system: dossier, decisions, evidence
+        files and a manifest with checksums. Only for archived processes."""
+        process = self.get_object()
+        content, filename = _domain(lambda: archive.package(process, self.actor))
+        audit.record(actor=self.actor, action="quality_process.archive_package", entity=process)
+        return exports.file_response(content, "application/zip", filename)
 
     @extend_schema(
         parameters=[OpenApiParameter("other", int, required=True)],
@@ -364,3 +378,30 @@ class FindingViewSet(ScopedViewSet):
     unit_field = "process__responsible_unit"
     filter_fields = ("process", "kind", "source", "requirement")
     search_fields = ("description",)
+
+
+class RetentionRuleViewSet(ScopedViewSet):
+    """Retention periods per kind of process. Readable by whoever can see processes' rules;
+    set only by institution-wide roles (see retention.save_rule)."""
+
+    module_code = MODULE
+    queryset = RetentionRule.objects.select_related("updated_by")
+    serializer_class = RetentionRuleSerializer
+    filter_fields = ("kind",)
+
+    def perform_create(self, serializer: Any) -> None:
+        serializer.instance = _domain(
+            lambda: retention.save_rule(data=dict(serializer.validated_data), actor=self.actor)
+        )
+
+    def perform_update(self, serializer: Any) -> None:
+        serializer.instance = _domain(
+            lambda: retention.save_rule(
+                data=dict(serializer.validated_data),
+                actor=self.actor,
+                rule_id=serializer.instance.pk,
+            )
+        )
+
+    def perform_destroy(self, instance: RetentionRule) -> None:
+        _domain(lambda: retention.delete_rule(rule_id=instance.pk, actor=self.actor))
