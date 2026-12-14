@@ -225,7 +225,12 @@ export default function IndicatorsPage() {
           { name: "baseline_value", label: t("fields.baseline"), type: "number" },
           { name: "baseline_period", label: t("fields.baselinePeriod"), type: "text" },
           { name: "threshold_warning", label: t("fields.thresholdWarning"), type: "number" },
-          { name: "threshold_critical", label: t("fields.thresholdCritical"), type: "number" },
+          {
+            name: "threshold_critical",
+            label: t("fields.thresholdCritical"),
+            type: "number",
+            helperText: t("help.thresholds"),
+          },
           { name: "purpose", label: t("fields.purpose"), type: "textarea" },
           relations.unit({
             name: "responsible_unit",

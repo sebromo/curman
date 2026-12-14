@@ -138,7 +138,8 @@
     "rejectReason": "Qué debe corregirse",
     "chartTitle_one": "Tendencia del indicador, {{count}} periodo",
     "chartTitle_other": "Tendencia del indicador, {{count}} periodos",
-    "series": "Versión {{version}} de la definición"
+    "series": "Versión {{version}} de la definición",
+    "alert": "Umbral"
   },
   "import": {
     "show": "Importar CSV",
@@ -161,5 +162,13 @@
     "apply": "Aplicar importación",
     "discard": "Descartar",
     "applied": "Importación aplicada."
+  },
+  "alert": {
+    "none": "Dentro de umbrales",
+    "warning": "Advertencia",
+    "critical": "Crítico"
+  },
+  "help": {
+    "thresholds": "Los valores validados que alcanzan un umbral generan una alerta. Mayor es mejor: igual o por debajo del umbral. Menor es mejor: igual o por encima. Dentro de un rango: a esa distancia o más de la meta."
   }
 }

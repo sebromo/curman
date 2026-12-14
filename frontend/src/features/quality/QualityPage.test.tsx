@@ -206,4 +206,41 @@ describe("QualityPage", () => {
       });
     });
   });
+
+  it("lists archived processes with their retention date", async () => {
+    mockApi({
+      "GET /api/v1/auth/session/": () => ({ body: sessionFor("es") }),
+      "GET /api/v1/context/": () => ({
+        body: contextFor(
+          ["quality_processes.view_qualityprocess"],
+          [moduleInfo("quality_processes")],
+        ),
+      }),
+      "GET /api/v1/quality/processes/?kind=self_evaluation&limit=10&offset=0": () => page([]),
+      "GET /api/v1/quality/processes/?kind=self_evaluation&status=archived&limit=10&offset=0": () =>
+        page([
+          {
+            ...process,
+            kind: "self_evaluation",
+            status: "archived",
+            archived_at: "2015-02-01T10:00:00Z",
+            retention_until: "2025-02-01",
+            retention_reached: true,
+          },
+        ]),
+    });
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <AccessProvider>
+            <QualityPage />
+          </AccessProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    );
+    await user.click(await screen.findByRole("tab", { name: "Archivados" }));
+    expect(await screen.findByText("Plazo de conservación cumplido")).toBeVisible();
+    expect(screen.getByText("Acreditación TDS")).toBeVisible();
+  });
 });

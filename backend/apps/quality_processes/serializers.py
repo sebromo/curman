@@ -1,8 +1,11 @@
+import datetime
 from typing import Any
 
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from rest_framework import serializers
 
+from . import retention
 from .models import (
     ExternalDecision,
     Finding,
@@ -13,6 +16,7 @@ from .models import (
     QualityProcess,
     QualityProcessRelation,
     Requirement,
+    RetentionRule,
     StatusChange,
 )
 
@@ -53,6 +57,9 @@ class QualityProcessSerializer(serializers.ModelSerializer[QualityProcess]):
         source="evaluation_model", read_only=True, allow_null=True
     )
     decision = ExternalDecisionSerializer(read_only=True, allow_null=True)
+    archived_at = serializers.DateTimeField(read_only=True, allow_null=True, default=None)
+    retention_until = serializers.SerializerMethodField()
+    retention_reached = serializers.SerializerMethodField()
 
     class Meta:
         model = QualityProcess
@@ -93,6 +100,9 @@ class QualityProcessSerializer(serializers.ModelSerializer[QualityProcess]):
             "external_reference",
             "decision",
             "created_at",
+            "archived_at",
+            "retention_until",
+            "retention_reached",
         ]
         read_only_fields = [
             "framework_version",
@@ -116,6 +126,38 @@ class QualityProcessSerializer(serializers.ModelSerializer[QualityProcess]):
             fields["previous_processes"].read_only = True
             fields["previous_process_relation"].read_only = True
         return fields
+
+    def _retention(self, obj: QualityProcess) -> datetime.date | None:
+        # Loaded once per response: the context is shared by every row of a list.
+        cache: dict[str, Any] = self.context  # type: ignore[assignment]
+        rules = cache.get("retention_rules")
+        if rules is None:
+            rules = cache["retention_rules"] = retention.rules_by_kind()
+        return retention.retention_until(obj.kind, getattr(obj, "archived_at", None), rules)
+
+    def get_retention_until(self, obj: QualityProcess) -> datetime.date | None:
+        """End of the retention period set for this kind of process, counted from archiving."""
+        return self._retention(obj)
+
+    def get_retention_reached(self, obj: QualityProcess) -> bool:
+        until = self._retention(obj)
+        return until is not None and until <= timezone.localdate()
+
+
+class RetentionRuleSerializer(serializers.ModelSerializer[RetentionRule]):
+    updated_by_username = serializers.CharField(source="updated_by.username", read_only=True)
+
+    class Meta:
+        model = RetentionRule
+        fields = [
+            "id",
+            "kind",
+            "retention_years",
+            "basis",
+            "disposition",
+            "updated_by_username",
+            "updated_at",
+        ]
 
 
 class StatusChangeSerializer(serializers.ModelSerializer[StatusChange]):

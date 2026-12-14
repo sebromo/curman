@@ -6,6 +6,7 @@ from typing import Any
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -194,6 +195,17 @@ class QualityProcess(models.Model):
     def is_locked(self) -> bool:
         return self.status in LOCKED_STATUSES
 
+    @property
+    def is_archived(self) -> bool:
+        """Read by other modules (e.g. evidence links) that must not touch an archived record."""
+        return self.status == ProcessStatus.ARCHIVED
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        # Archiving itself saves a closed process; an archived one never changes again.
+        if self.pk is not None:
+            ensure_not_archived(self.pk)
+        super().save(*args, **kwargs)
+
 
 class ProcessRelationType(models.TextChoices):
     CONTINUITY = "continuity", _("Continues a previous process")
@@ -250,6 +262,16 @@ class StatusChange(models.Model):
         raise ValidationError(_("History records cannot be deleted."))
 
 
+def ensure_not_archived(process_id: int | None) -> None:
+    """An archived process is the institution's formal academic record: nothing under it
+    changes any more (see signals.py, which applies this to every record of the process)."""
+    if process_id is None:
+        return
+    status = QualityProcess.objects.filter(pk=process_id).values_list("status", flat=True).first()
+    if status == ProcessStatus.ARCHIVED:
+        raise ValidationError(_("The process is archived; its record is read-only."))
+
+
 def ensure_process_editable(process_id: int) -> None:
     status = QualityProcess.objects.values_list("status", flat=True).get(pk=process_id)
     if status in LOCKED_STATUSES:
@@ -298,6 +320,7 @@ class Participant(models.Model):
         return f"{self.person} ({self.role})"
 
     def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
         ensure_process_editable(self.process_id)
         super().save(*args, **kwargs)
 
@@ -350,7 +373,12 @@ class Requirement(models.Model):
     def __str__(self) -> str:
         return f"{self.code} {self.name}"
 
+    @property
+    def is_archived(self) -> bool:
+        return self.process.is_archived
+
     def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
         ensure_process_editable(self.process_id)
         super().save(*args, **kwargs)
 
@@ -403,7 +431,12 @@ class Finding(models.Model):
     def __str__(self) -> str:
         return f"{self.get_kind_display()}: {self.description[:60]}"
 
+    @property
+    def is_archived(self) -> bool:
+        return self.process.is_archived
+
     def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
         # External recommendations arrive after submission; everything else is frozen.
         if self.source != FindingSource.EXTERNAL_DECISION:
             ensure_process_editable(self.process_id)
@@ -451,6 +484,10 @@ class ExternalDecision(models.Model):
     def __str__(self) -> str:
         return f"{self.get_outcome_display()} {self.resolution_number}"
 
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
+        super().save(*args, **kwargs)
+
 
 # --- Configuration snapshot ------------------------------------------------------------------
 
@@ -478,6 +515,7 @@ class ProcessSnapshot(models.Model):
         default_permissions = ("view",)
 
     def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
         if not self._state.adding:
             raise ValidationError(_("Snapshots cannot be modified."))
         super().save(*args, **kwargs)
@@ -524,6 +562,10 @@ class AssessmentAssignment(models.Model):
                 name="quality_assessment_assignment_unique_active",
             )
         ]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
+        super().save(*args, **kwargs)
 
 
 class AssessmentStatus(models.TextChoices):
@@ -582,6 +624,14 @@ class IndividualAssessment(models.Model):
     def __str__(self) -> str:
         return f"{self.requirement.code} · {self.assessor_person}"
 
+    @property
+    def is_archived(self) -> bool:
+        return self.process.is_archived
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
+        super().save(*args, **kwargs)
+
 
 class AssessmentRevision(models.Model):
     """Append-only copy of each submitted version of an individual assessment."""
@@ -606,6 +656,7 @@ class AssessmentRevision(models.Model):
         ]
 
     def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.assessment.process_id)
         if not self._state.adding:
             raise ValidationError(_("History records cannot be modified."))
         super().save(*args, **kwargs)
@@ -676,6 +727,10 @@ class Deliberation(models.Model):
     def __str__(self) -> str:
         return f"{self.requirement.code} ({self.get_status_display()})"
 
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
+        super().save(*args, **kwargs)
+
 
 class EntryKind(models.TextChoices):
     OBSERVATION = "observation", _("Observation")
@@ -699,6 +754,7 @@ class DeliberationEntry(models.Model):
         ordering = ["deliberation", "created_at", "id"]
 
     def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.deliberation.process_id)
         if not self._state.adding:
             raise ValidationError(_("Deliberation entries cannot be modified."))
         super().save(*args, **kwargs)
@@ -787,7 +843,12 @@ class AcademicJudgment(models.Model):
     def __str__(self) -> str:
         return f"{self.requirement.code} v{self.version}"
 
+    @property
+    def is_archived(self) -> bool:
+        return self.process.is_archived
+
     def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
         if self.pk:
             stored = type(self).objects.filter(pk=self.pk).values_list("status", flat=True).first()
             # The only change an approved judgment admits is being superseded.
@@ -910,6 +971,14 @@ class ProcessActivity(models.Model):
     def __str__(self) -> str:
         return self.title
 
+    @property
+    def is_archived(self) -> bool:
+        return self.process.is_archived
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.process_id)
+        super().save(*args, **kwargs)
+
 
 class ActivityComment(models.Model):
     activity = models.ForeignKey(ProcessActivity, on_delete=models.PROTECT, related_name="comments")
@@ -921,9 +990,42 @@ class ActivityComment(models.Model):
         ordering = ["activity", "created_at", "id"]
 
     def save(self, *args: Any, **kwargs: Any) -> None:
+        ensure_not_archived(self.activity.process_id)
         if not self._state.adding:
             raise ValidationError(_("Comments cannot be modified."))
         super().save(*args, **kwargs)
 
     def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
         raise ValidationError(_("Comments cannot be deleted."))
+
+
+# --- Retention ----------------------------------------------------------------------------------
+
+
+class RetentionRule(models.Model):
+    """How long the institution keeps the record of an archived process of one kind, counted from
+    the archive date. The institution sets every period (there are no defaults) and states where it
+    comes from. CurMan never deletes anything: it shows when the period is reached, and disposal
+    is decided and carried out in the institution's records-management system."""
+
+    kind = models.CharField(max_length=30, choices=ProcessKind.choices, unique=True)
+    retention_years = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(200)]
+    )
+    basis = models.TextField(
+        help_text=_("Where the period comes from, e.g. the institution's retention schedule.")
+    )
+    disposition = models.TextField(
+        blank=True,
+        help_text=_("What happens when the period is reached, e.g. transfer to the archive."),
+    )
+    updated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["kind"]
+
+    def __str__(self) -> str:
+        return f"{self.get_kind_display()}: {self.retention_years}"

@@ -185,5 +185,27 @@
     "units": "Unidades organizacionales activas",
     "processTypes": "Procedimientos del marco regulatorio",
     "checkAgain": "Comprobar de nuevo"
+  },
+  "archive": {
+    "allProcesses": "Todos los procesos",
+    "archivedProcesses": "Archivados",
+    "archivedTitle": "{{kind}}: archivados",
+    "archivedAt": "Archivado el",
+    "retentionUntil": "Se conserva hasta",
+    "noRule": "Sin plazo de conservación definido",
+    "reached": "Plazo de conservación cumplido",
+    "download": "Descargar paquete de archivo",
+    "help": "Un ZIP con el expediente, las decisiones, los archivos de evidencia y un manifiesto con sumas de verificación, para el sistema de gestión documental de la institución. El registro archivado es de solo lectura y CurMan nunca lo elimina."
+  },
+  "retention": {
+    "title": "Plazos de conservación",
+    "help": "Cuánto tiempo conserva la institución el registro de un proceso archivado, contado desde la fecha de archivo. CurMan muestra cuándo se cumple el plazo, pero nunca elimina nada: la disposición final se decide en el sistema de gestión documental de la institución.",
+    "years": "Años de conservación",
+    "basis": "Fundamento",
+    "basisHelp": "De dónde sale el plazo, por ejemplo la tabla de retención documental de la institución.",
+    "disposition": "Al cumplirse el plazo",
+    "dispositionHelp": "Qué debe hacer el sistema de gestión documental, por ejemplo transferir al archivo histórico.",
+    "delete": "Quitar",
+    "confirmDelete": "¿Quitar el plazo de conservación de {{kind}}?"
   }
 }

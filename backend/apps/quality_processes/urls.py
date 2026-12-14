@@ -7,6 +7,7 @@ router.register("processes", views.QualityProcessViewSet, basename="quality-proc
 router.register("participants", views.ParticipantViewSet, basename="quality-participant")
 router.register("requirements", views.RequirementViewSet, basename="quality-requirement")
 router.register("findings", views.FindingViewSet, basename="quality-finding")
+router.register("retention-rules", views.RetentionRuleViewSet, basename="quality-retention-rule")
 router.register(
     "assessment-assignments",
     judgment_views.AssessmentAssignmentViewSet,

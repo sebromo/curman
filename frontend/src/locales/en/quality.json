@@ -183,5 +183,27 @@
     "units": "Active organizational units",
     "processTypes": "Regulatory framework procedures",
     "checkAgain": "Check again"
+  },
+  "archive": {
+    "allProcesses": "All processes",
+    "archivedProcesses": "Archived",
+    "archivedTitle": "{{kind}}: archived",
+    "archivedAt": "Archived on",
+    "retentionUntil": "Kept until",
+    "noRule": "No retention period set",
+    "reached": "Retention period reached",
+    "download": "Download archive package",
+    "help": "A ZIP with the dossier, the decisions, the evidence files and a manifest with checksums, for the institution's records-management system. The archived record is read-only and CurMan never deletes it."
+  },
+  "retention": {
+    "title": "Retention periods",
+    "help": "How long the institution keeps the record of an archived process, counted from the archive date. CurMan shows when the period is reached but never deletes anything: disposal is decided in the institution's records-management system.",
+    "years": "Years to keep",
+    "basis": "Basis",
+    "basisHelp": "Where the period comes from, e.g. the institution's retention schedule.",
+    "disposition": "When the period is reached",
+    "dispositionHelp": "What the records-management system should do, e.g. transfer to the historical archive.",
+    "delete": "Remove",
+    "confirmDelete": "Remove the retention period for {{kind}}?"
   }
 }

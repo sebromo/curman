@@ -8,7 +8,7 @@ import { choose, openCreate, row, save, section } from "./ui";
 /**
  * Scenario 9 (browser part): results of a published indicator are recorded per period, a
  * duplicate period is refused, the trend shows the series, and a different person validates
- * the data.
+ * the data; a validated value below the warning threshold is tagged.
  */
 test.describe.configure({ mode: "serial" });
 
@@ -72,6 +72,7 @@ test("the trend shows the series and data is validated by another person", async
   const row2025 = reviewerTrend.getByRole("row", { name: /2025/ });
   await row2025.getByRole("button", { name: "Validar" }).click();
   await expect(row2025).toContainText("Validado");
+  await expect(row2025).toContainText("Advertencia");
   await reviewer.reload();
   await row(section(reviewer, "Catálogo de indicadores"), INDICATOR)
     .getByRole("button", { name: "Tendencia" })

@@ -198,6 +198,9 @@ def seed() -> None:
             "numerator_definition": "Graduados en el tiempo previsto",
             "denominator_definition": "Estudiantes de la cohorte",
             "target": Decimal("70.0000"),
+            # 2025 (74 %) lands between them: a warning when it is validated.
+            "threshold_warning": Decimal("76.0000"),
+            "threshold_critical": Decimal("72.0000"),
             "responsible_unit": faculty,
             "effective_from": datetime.date(2024, 1, 1),
         },

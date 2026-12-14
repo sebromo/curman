@@ -140,3 +140,26 @@ Peer-visit scheduling, official CNA/MEN report templates (the per-process PDF/XL
 CurMan's own layout),
 automatic reminders before accreditation/registration expiry (the decision stores `valid_until`;
 notifications can use it).
+
+## Archive and retention
+
+`closed → archived` is the formal end of a process. From then on the process and every record
+under it (participants, requirements, findings, decision, snapshots, assessments, deliberations,
+judgments, activities and comments) refuse changes in the models, whatever API or service writes
+them; evidence cannot be linked to them, and no new committee meeting or table snapshot can point
+at the process. There is no transition out of `archived`.
+
+- **Archived list**: the Quality screen has an *Archived* switch (`?status=archived`) with the
+  archive date and the retention date. `archived_at` comes from the status history.
+- **Retention periods** (`/api/v1/quality/retention-rules/`): one per kind of process, in years
+  from the archive date, with the basis it comes from (e.g. the retention schedule) and what should
+  happen when it is reached. There are no defaults; only institution-wide roles set them
+  (`change_retentionrule`). Processes show `retention_until` and `retention_reached`. CurMan never
+  deletes anything; disposal is decided and carried out in the records-management system.
+- **Archive package** (`GET /api/v1/quality/processes/{id}/archive-package/`, archived only): a
+  ZIP with `dossier/` (PDF, XLSX, JSON), `record/` (status history, snapshots), `decisions/`
+  (external decision, judgments, deliberations), `evidence/` (the linked evidence files the
+  requester may open) and `manifest.json` (process, retention, evidence list, withheld files and a
+  SHA-256 for every file). Individual assessments stay out: they are personal working records and
+  the approved judgments are the formal result. Downloads are audited.
+

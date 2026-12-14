@@ -66,7 +66,7 @@ Statuses:
 | 8–9 | Committees, meetings, minutes, decisions, commitments; activities | Done | `governance` tests; process activities |
 | 10.1–10.3 | Improvement plans with three independent dimensions and effectiveness evaluation | Done | `test_effectiveness.py` |
 | 11 | Surveys with integrity and privacy | Out of scope | The survey engine was removed (2026-12-14). Surveys run in outside tools; results will be entered in the module their subject belongs to |
-| 12.1–12.4 | Indicators: definitions, data, trends, imports, relationships | Partial | Done, except that threshold alerts are not raised. Data from institutional systems comes in by file import, never by integration |
+| 12.1–12.4 | Indicators: definitions, data, trends, imports, relationships | Done | Threshold alerts on validated values notify the responsible person and the unit's indicator managers (`test_alerts.py`). Data from institutional systems comes in by file import, never by integration |
 | 13 | Learning outcomes and curriculum | Done | `curriculum`, `learning_outcomes` tests |
 | 14 | Master tables | Done | `master_tables`; ADR 0002; no official formats bundled (by design) |
 | 15 | SIS/LMS integration | Out of scope | By design CurMan never integrates with institutional systems; users import the data (AGENTS.md) |
@@ -74,7 +74,7 @@ Statuses:
 | 17 | Notifications | Done | in-app and e-mail, preferences, scheduled commands |
 | 18.1–18.3 | Structure, users and roles, authorization | Done | `organization`, `access_control` tests; scope sweep in `tests_e2e` |
 | 19.1–19.3 | Integrity, audit, reproducibility | Done | constraints, append-only audit with DB trigger |
-| 19.4 | Retention and lifecycle (archival, retention periods) | Open | No retention policies or archival UI (ARCHITECTURE.md known limitations) |
+| 19.4 | Retention and lifecycle (archival, retention periods) | Done (CurMan's own history) | Archived processes are read-only with everything under them; retention periods per kind of process, set by the institution with no defaults; archive package (ZIP + manifest with checksums) for the records-management system, which owns disposal. CurMan never deletes (`test_archive.py`). The periods themselves need institutional validation |
 | 20.1–20.4 | Carbon design system, screens, interaction states, accessibility | Partial | Automated axe passes. Manual keyboard and screen-reader audit not performed |
 | 20.5 | Usability validation with users | Open | Requires institutional users |
 | 20.6 | Dark mode | Done (decision) | Deliberately not shipped; reasons and path in DESIGN-SYSTEM.md |
@@ -92,7 +92,7 @@ Statuses:
 
 | Gate | Result | Reason |
 | --- | --- | --- |
-| A Functional completeness | **Not passed** | Retention/archival (§19.4) not implemented; threshold alerts partial |
+| A Functional completeness | **Not passed (pending)** | Threshold alerts and archival with retention periods are implemented. Still open: the institution-wide report catalogue and official templates (§16) and usability validation (§20.5) |
 | B Academic and regulatory correctness | **Not passed** | Mechanisms correct and tested. Regulatory content is pending institutional and legal validation, and recent CNA guidelines are not loaded |
 | C Data integrity | Passed | DB constraints, `PROTECT`, append-only records with tests; improvement effectiveness separate from execution |
 | D Security and privacy | **Not passed (pending)** | No open critical or high finding is known. Python dependency audit passed (2026-12-13). Still pending: independent security review, legal validation of data-protection notices; no MFA or antivirus by design |
@@ -114,5 +114,5 @@ Statuses:
 4. Load-test the main list and report endpoints with representative data volumes.
 5. Manual accessibility audit (keyboard, NVDA/VoiceOver) and usability sessions with coordinators,
    evaluators and committee members (scenario 16).
-6. Decide whether retention policies are in the first production scope. If not, record them as
-   deferred.
+6. Set the retention period for each kind of process from the institution's retention schedule,
+   and agree with the records-management team how they receive archive packages.

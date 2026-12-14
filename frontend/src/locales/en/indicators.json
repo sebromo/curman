@@ -138,7 +138,8 @@
     "rejectReason": "What must be corrected",
     "chartTitle_one": "Indicator trend, {{count}} period",
     "chartTitle_other": "Indicator trend, {{count}} periods",
-    "series": "Definition version {{version}}"
+    "series": "Definition version {{version}}",
+    "alert": "Threshold"
   },
   "import": {
     "show": "Import CSV",
@@ -161,5 +162,13 @@
     "apply": "Apply import",
     "discard": "Discard",
     "applied": "Import applied."
+  },
+  "alert": {
+    "none": "Within thresholds",
+    "warning": "Warning",
+    "critical": "Critical"
+  },
+  "help": {
+    "thresholds": "Validated values that reach a threshold raise an alert. Higher is better: at or below the threshold. Lower is better: at or above it. Within a range: this far or more from the target."
   }
 }

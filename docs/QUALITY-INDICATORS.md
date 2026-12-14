@@ -48,6 +48,15 @@ revisions remain queryable. Writes and revisions are audited.
   only if there are no problems); `discard` abandons it. Limits: UTF-8, comma or semicolon,
   2 MB, 5000 rows. Columns: `period`, `unit_code`, `value` (or `numerator` + `denominator`),
   `qualitative_value`, `source`, `notes`.
+- **Threshold alerts**: when a value is validated, it is compared with the warning and critical
+  thresholds by direction. Higher is better: at or below the threshold. Lower is better: at or
+  above it. Within a range: at least that far from the target (thresholds are tolerances). Not
+  applicable, qualitative values or no thresholds: no alert. The level is stored on the
+  validation (`alert_level`, append-only), shown as a *Threshold* tag in the trend table and in
+  `alert_level` of observations and trend points. Warning and critical levels notify (kind
+  `indicator_alert`, in-app and e-mail by preference) the definition's responsible person and
+  the people whose role lets them manage indicators for the unit (granted on the unit, a parent
+  or the institution), not the validator; once per value and level.
 - The Indicators screen lists definitions and results, provides draft lifecycle actions, registers
   observations, displays paginated revision history, shows the trend chart (with a data table and
   validate/reject controls) and runs the CSV import with preview.
@@ -59,7 +68,7 @@ number.
 
 ## Current limits
 
-Not included: configurable rate multipliers, and direct links between indicator results and quality-process requirements. Threshold
-semantics are stored but not yet used to raise alerts. These require explicit product decisions and
+Not included: configurable rate multipliers, and direct links between indicator results and
+quality-process requirements. These require explicit product decisions and
 are not implied by the current API. Indicators will never be fed by integrations with
 institutional systems; the planned source is a dataset view (see `docs/MODULES.md`).

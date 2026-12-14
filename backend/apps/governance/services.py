@@ -66,6 +66,8 @@ def schedule_meeting(*, data: dict[str, Any], actor: User) -> Meeting:
         actor, "quality_processes.view_qualityprocess", process.responsible_unit
     ):
         raise PermissionDenied
+    if process is not None and process.is_archived:
+        raise ValidationError({"process": _("The process is archived; its record is read-only.")})
     meeting = Meeting(created_by=actor, **data)
     meeting.full_clean()
     meeting.save()

@@ -140,6 +140,7 @@ class IndicatorObservationSerializer(serializers.ModelSerializer[IndicatorObserv
     unit_label = serializers.CharField(source="responsible_unit.__str__", read_only=True)
     latest_revision = serializers.SerializerMethodField()
     data_quality = serializers.SerializerMethodField()
+    alert_level = serializers.SerializerMethodField()
 
     class Meta:
         model = IndicatorObservation
@@ -155,16 +156,26 @@ class IndicatorObservationSerializer(serializers.ModelSerializer[IndicatorObserv
             "created_at",
             "latest_revision",
             "data_quality",
+            "alert_level",
         ]
         read_only_fields = fields
 
-    def get_data_quality(self, obj: IndicatorObservation) -> str:
+    def _latest_validation(self, obj: IndicatorObservation) -> Any:
         revision = next(iter(obj.revisions.all()), None)
         if revision is None:
-            return "pending"
+            return None
         # Uses the prefetched validations (see selectors.observations); no query per row.
-        latest = max(revision.validations.all(), key=lambda v: (v.occurred_at, v.pk), default=None)
+        return max(revision.validations.all(), key=lambda v: (v.occurred_at, v.pk), default=None)
+
+    def get_data_quality(self, obj: IndicatorObservation) -> str:
+        latest = self._latest_validation(obj)
         return latest.decision if latest else "pending"
+
+    def get_alert_level(self, obj: IndicatorObservation) -> str:
+        """warning or critical when the validated value crossed a threshold; none when it did
+        not; blank while not validated."""
+        latest = self._latest_validation(obj)
+        return latest.alert_level if latest else ""
 
     def get_latest_revision(self, obj: IndicatorObservation) -> Any:
         revision = next(iter(obj.revisions.all()), None)

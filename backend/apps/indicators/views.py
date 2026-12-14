@@ -48,6 +48,7 @@ class TrendPointSerializer(serializers.Serializer[None]):
     denominator = serializers.CharField(allow_null=True)
     revisions = serializers.IntegerField()
     validation = serializers.CharField()
+    alert_level = serializers.CharField()
     definition_version = serializers.IntegerField()
     data_source = serializers.CharField()
 
