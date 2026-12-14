@@ -2968,18 +2968,6 @@ paths:
           type: integer
         description: Un valor de entero único que identifique este evidence item.
         required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -2989,7 +2977,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedUsageList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/Usage'
           description: ''
   /api/v1/evidence/links/:
     get:
@@ -3360,18 +3350,6 @@ paths:
           type: integer
         description: Un valor de entero único que identifique este evidence request.
         required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -3381,7 +3359,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedEvidenceRequestEventList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/EvidenceRequestEvent'
           description: ''
   /api/v1/evidence/requests/{id}/respond/:
     post:
@@ -3572,18 +3552,6 @@ paths:
           type: integer
         description: Un valor de entero único que identifique este evidence version.
         required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -3593,7 +3561,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedEvidenceReviewList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/EvidenceReview'
           description: ''
   /api/v1/evidence/versions/{id}/verify/:
     post:
@@ -4407,18 +4377,6 @@ paths:
           type: integer
         description: Un valor de entero único que identifique este improvement action.
         required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -4428,7 +4386,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedHistoryList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/History'
           description: ''
   /api/v1/improvement-plans/actions/{id}/progress/:
     post:
@@ -9200,19 +9160,6 @@ paths:
       operationId: v1_organization_units_tree_list
       description: 'Create/read/update with audit. Deletion is not exposed: records
         are deactivated.'
-      parameters:
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -9222,7 +9169,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedUnitTreeNodeList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/UnitTreeNode'
           description: ''
   /api/v1/organization/user-links/:
     get:
@@ -10319,18 +10268,6 @@ paths:
           type: integer
         description: Un valor de entero único que identifique este individual assessment.
         required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -10340,7 +10277,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedAssessmentRevisionList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssessmentRevision'
           description: ''
   /api/v1/quality/assessments/{id}/submit/:
     post:
@@ -11584,18 +11523,6 @@ paths:
           type: integer
         description: Un valor de entero único que identifique este quality process.
         required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -11605,7 +11532,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedStatusChangeList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/StatusChange'
           description: ''
   /api/v1/quality/processes/{id}/improvement-plan/:
     post:
@@ -11830,18 +11759,6 @@ paths:
           type: integer
         description: Un valor de entero único que identifique este quality process.
         required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -11851,7 +11768,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedProcessSnapshotList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProcessSnapshot'
           description: ''
   /api/v1/quality/processes/{id}/transition/:
     post:
@@ -13917,18 +13836,6 @@ paths:
           type: integer
         description: Un valor de entero único que identifique este framework version.
         required: true
-      - name: limit
-        required: false
-        in: query
-        description: Número de resultados a devolver por página.
-        schema:
-          type: integer
-      - name: offset
-        required: false
-        in: query
-        description: El índice inicial a partir del cual devolver los resultados.
-        schema:
-          type: integer
       tags:
       - v1
       security:
@@ -13938,7 +13845,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedFrameworkTreeNodeList'
+                type: array
+                items:
+                  $ref: '#/components/schemas/FrameworkTreeNode'
           description: ''
   /api/v1/regulatory/versions/{id}/verify/:
     post:
@@ -21977,29 +21886,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Assessment'
-    PaginatedAssessmentRevisionList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/AssessmentRevision'
     PaginatedAssignmentList:
       type: object
       required:
@@ -22368,29 +22254,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/EvidenceLink'
-    PaginatedEvidenceRequestEventList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/EvidenceRequestEvent'
     PaginatedEvidenceRequestList:
       type: object
       required:
@@ -22414,29 +22277,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/EvidenceRequest'
-    PaginatedEvidenceReviewList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/EvidenceReview'
     PaginatedEvidenceVersionList:
       type: object
       required:
@@ -22506,29 +22346,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/FrameworkNode'
-    PaginatedFrameworkTreeNodeList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/FrameworkTreeNode'
     PaginatedFrameworkVersionList:
       type: object
       required:
@@ -23058,29 +22875,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ProcessActivity'
-    PaginatedProcessSnapshotList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/ProcessSnapshot'
     PaginatedProcessTypeList:
       type: object
       required:
@@ -23495,29 +23289,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Snapshot'
-    PaginatedStatusChangeList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/StatusChange'
     PaginatedSurveyList:
       type: object
       required:
@@ -23587,29 +23358,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UnitReorganization'
-    PaginatedUnitTreeNodeList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/UnitTreeNode'
     PaginatedUnitTypeList:
       type: object
       required:
@@ -23633,29 +23381,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UnitType'
-    PaginatedUsageList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=400&limit=100
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?offset=200&limit=100
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Usage'
     PaginatedUserPersonLinkList:
       type: object
       required:
