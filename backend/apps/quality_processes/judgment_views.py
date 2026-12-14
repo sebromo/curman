@@ -160,7 +160,7 @@ class IndividualAssessmentViewSet(ScopedViewSet):
         return Response(self.get_serializer(done).data)
 
     @extend_schema(responses=AssessmentRevisionSerializer(many=True))
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get"], pagination_class=None)
     def revisions(self, request: Request, pk: str | None = None) -> Response:
         item = self.get_object()
         rows = item.revisions.select_related("submitted_by")

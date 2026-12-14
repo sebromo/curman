@@ -7,8 +7,24 @@ export interface MockResponse {
 
 type Handler = (init: RequestInit) => MockResponse;
 
+/** `fetch(path, init)` from `apiRequest`, or `fetch(Request)` from the typed client. */
+async function normalize(input: string | Request, init: RequestInit = {}) {
+  if (typeof input === "string") return { path: input, init };
+  const url = new URL(input.url);
+  const text = await input.text();
+  return {
+    path: `${url.pathname}${url.search}`,
+    init: {
+      method: input.method,
+      headers: input.headers,
+      body: text === "" ? undefined : text,
+    } satisfies RequestInit,
+  };
+}
+
 /** Replaces fetch with a router keyed by "METHOD /path". Unexpected requests fail the test. */
 export function mockApi(routes: Record<string, Handler>) {
+  // Recorded calls always read (path, init), whichever client made them.
   const fetchMock = vi.fn((path: string, init: RequestInit = {}) => {
     const key = `${init.method ?? "GET"} ${path}`;
     const handler = routes[key];
@@ -21,7 +37,10 @@ export function mockApi(routes: Record<string, Handler>) {
       }),
     );
   });
-  vi.stubGlobal("fetch", fetchMock);
+  vi.stubGlobal("fetch", async (input: string | Request, init?: RequestInit) => {
+    const call = await normalize(input, init);
+    return fetchMock(call.path, call.init);
+  });
   return fetchMock;
 }
 

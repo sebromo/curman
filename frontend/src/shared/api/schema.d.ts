@@ -2654,6 +2654,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/master-tables/tables/{id}/import/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_tables_import_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/master-tables/tables/{id}/import/preview/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
+        post: operations["v1_master_tables_tables_import_preview_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/master-tables/tables/{id}/review/": {
         parameters: {
             query?: never;
@@ -6909,6 +6943,14 @@ export interface components {
          * @enum {string}
          */
         FollowUpDecisionEnum: "continue" | "modify" | "close" | "replace";
+        /**
+         * @description * `csv` - csv
+         *     * `txt` - txt
+         *     * `json` - json
+         *     * `xlsx` - xlsx
+         * @enum {string}
+         */
+        FormatEnum: "csv" | "txt" | "json" | "xlsx";
         FrameworkNode: {
             readonly id: number;
             version: number;
@@ -7113,10 +7155,16 @@ export interface components {
             data_source: string | null;
             notes: string | null;
         };
+        /**
+         * @description * `create` - create
+         *     * `revise` - revise
+         * @enum {string}
+         */
+        ImportUploadModeEnum: "create" | "revise";
         ImportUploadRequest: {
             definition: number;
             /** @default create */
-            mode: components["schemas"]["ModeEnum"];
+            mode: components["schemas"]["ImportUploadModeEnum"];
             /** Format: binary */
             file: string;
         };
@@ -7684,12 +7732,6 @@ export interface components {
          * @enum {string}
          */
         ModalityEnum: "on_site" | "virtual" | "blended" | "distance";
-        /**
-         * @description * `create` - create
-         *     * `revise` - revise
-         * @enum {string}
-         */
-        ModeEnum: "create" | "revise";
         Module: {
             code: string;
             name: string;
@@ -8098,21 +8140,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Assessment"][];
         };
-        PaginatedAssessmentRevisionList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["AssessmentRevision"][];
-        };
         PaginatedAssignmentList: {
             /** @example 123 */
             count: number;
@@ -8353,21 +8380,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["EvidenceLink"][];
         };
-        PaginatedEvidenceRequestEventList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["EvidenceRequestEvent"][];
-        };
         PaginatedEvidenceRequestList: {
             /** @example 123 */
             count: number;
@@ -8382,21 +8394,6 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["EvidenceRequest"][];
-        };
-        PaginatedEvidenceReviewList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["EvidenceReview"][];
         };
         PaginatedEvidenceVersionList: {
             /** @example 123 */
@@ -8442,21 +8439,6 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["FrameworkNode"][];
-        };
-        PaginatedFrameworkTreeNodeList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["FrameworkTreeNode"][];
         };
         PaginatedFrameworkVersionList: {
             /** @example 123 */
@@ -8803,21 +8785,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["ProcessActivity"][];
         };
-        PaginatedProcessSnapshotList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["ProcessSnapshot"][];
-        };
         PaginatedProcessTypeList: {
             /** @example 123 */
             count: number;
@@ -9088,21 +9055,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Snapshot"][];
         };
-        PaginatedStatusChangeList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["StatusChange"][];
-        };
         PaginatedSurveyList: {
             /** @example 123 */
             count: number;
@@ -9148,21 +9100,6 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["UnitReorganization"][];
         };
-        PaginatedUnitTreeNodeList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["UnitTreeNode"][];
-        };
         PaginatedUnitTypeList: {
             /** @example 123 */
             count: number;
@@ -9177,21 +9114,6 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["UnitType"][];
-        };
-        PaginatedUsageList: {
-            /** @example 123 */
-            count: number;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=400&limit=100
-             */
-            next?: string | null;
-            /**
-             * Format: uri
-             * @example http://api.example.org/accounts/?offset=200&limit=100
-             */
-            previous?: string | null;
-            results: components["schemas"]["Usage"][];
         };
         PaginatedUserPersonLinkList: {
             /** @example 123 */
@@ -11198,6 +11120,37 @@ export interface components {
          * @enum {string}
          */
         SurveyVersionStatusEnum: "draft" | "published" | "closed";
+        TableImportPreview: {
+            format: components["schemas"]["FormatEnum"];
+            headers: string[];
+            mapping: {
+                [key: string]: string | null;
+            };
+            unmapped_headers: string[];
+            total_rows: number;
+            sample: {
+                [key: string]: unknown;
+            }[];
+            problem_count: number;
+            problems: components["schemas"]["Problem"][];
+        };
+        /**
+         * @description * `replace` - replace
+         *     * `append` - append
+         * @enum {string}
+         */
+        TableImportUploadModeEnum: "replace" | "append";
+        TableImportUploadRequest: {
+            /**
+             * Format: binary
+             * @description CSV, TXT, JSON or XLSX.
+             */
+            file: string;
+            /** @description Column code → file header (or null). Omit to use the suggested mapping. */
+            mapping?: unknown;
+            /** @default replace */
+            mode: components["schemas"]["TableImportUploadModeEnum"];
+        };
         TokenPasswordRequest: {
             token: string;
             new_password: string;
@@ -13813,12 +13766,7 @@ export interface operations {
     };
     v1_evidence_items_usages_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este evidence item. */
@@ -13833,7 +13781,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedUsageList"];
+                    "application/json": components["schemas"]["Usage"][];
                 };
             };
         };
@@ -14084,12 +14032,7 @@ export interface operations {
     };
     v1_evidence_requests_events_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este evidence request. */
@@ -14104,7 +14047,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedEvidenceRequestEventList"];
+                    "application/json": components["schemas"]["EvidenceRequestEvent"][];
                 };
             };
         };
@@ -14239,12 +14182,7 @@ export interface operations {
     };
     v1_evidence_versions_reviews_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este evidence version. */
@@ -14259,7 +14197,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedEvidenceReviewList"];
+                    "application/json": components["schemas"]["EvidenceReview"][];
                 };
             };
         };
@@ -14870,12 +14808,7 @@ export interface operations {
     };
     v1_improvement_plans_actions_history_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este improvement action. */
@@ -14890,7 +14823,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedHistoryList"];
+                    "application/json": components["schemas"]["History"][];
                 };
             };
         };
@@ -17201,6 +17134,58 @@ export interface operations {
             };
         };
     };
+    v1_master_tables_tables_import_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["TableImportUploadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Quality"];
+                };
+            };
+        };
+    };
+    v1_master_tables_tables_import_preview_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este master table snapshot. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["TableImportUploadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableImportPreview"];
+                };
+            };
+        };
+    };
     v1_master_tables_tables_review_create: {
         parameters: {
             query?: never;
@@ -18635,12 +18620,7 @@ export interface operations {
     };
     v1_organization_units_tree_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path?: never;
             cookie?: never;
@@ -18652,7 +18632,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedUnitTreeNodeList"];
+                    "application/json": components["schemas"]["UnitTreeNode"][];
                 };
             };
         };
@@ -19444,12 +19424,7 @@ export interface operations {
     };
     v1_quality_assessments_revisions_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este individual assessment. */
@@ -19464,7 +19439,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedAssessmentRevisionList"];
+                    "application/json": components["schemas"]["AssessmentRevision"][];
                 };
             };
         };
@@ -20401,12 +20376,7 @@ export interface operations {
     };
     v1_quality_processes_history_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este quality process. */
@@ -20421,7 +20391,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedStatusChangeList"];
+                    "application/json": components["schemas"]["StatusChange"][];
                 };
             };
         };
@@ -20606,12 +20576,7 @@ export interface operations {
     };
     v1_quality_processes_snapshots_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este quality process. */
@@ -20626,7 +20591,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedProcessSnapshotList"];
+                    "application/json": components["schemas"]["ProcessSnapshot"][];
                 };
             };
         };
@@ -22085,12 +22050,7 @@ export interface operations {
     };
     v1_regulatory_versions_tree_list: {
         parameters: {
-            query?: {
-                /** @description Número de resultados a devolver por página. */
-                limit?: number;
-                /** @description El índice inicial a partir del cual devolver los resultados. */
-                offset?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 /** @description Un valor de entero único que identifique este framework version. */
@@ -22105,7 +22065,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PaginatedFrameworkTreeNodeList"];
+                    "application/json": components["schemas"]["FrameworkTreeNode"][];
                 };
             };
         };

@@ -213,7 +213,7 @@ class QualityProcessViewSet(ScopedViewSet):
         return Response(selectors.dossier(self.get_object()))
 
     @extend_schema(responses=StatusChangeSerializer(many=True))
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get"], pagination_class=None)
     def history(self, request: Request, pk: str | None = None) -> Response:
         process = self.get_object()
         return Response(
@@ -249,7 +249,7 @@ class QualityProcessViewSet(ScopedViewSet):
         return Response(reports.compare(process, other))
 
     @extend_schema(responses=ProcessSnapshotSerializer(many=True))
-    @action(detail=True, methods=["get"])
+    @action(detail=True, methods=["get"], pagination_class=None)
     def snapshots(self, request: Request, pk: str | None = None) -> Response:
         process = self.get_object()
         return Response(
