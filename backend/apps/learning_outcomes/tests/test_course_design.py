@@ -170,6 +170,13 @@ class TestStructure:
         assert client_for(editor).delete(url).status_code == 204
         assert not design["indicator"].contents.exists()
 
+    def test_a_record_others_depend_on_is_not_deleted(
+        self, admin: User, design: dict[str, Any], client_for: Callable[..., Any]
+    ) -> None:
+        r = client_for(admin).delete(f"{API}/units/{design['unit'].pk}/")
+        assert r.status_code == 400
+        assert PerformanceIndicator.objects.filter(pk=design["indicator"].pk).exists()
+
     def test_lists_are_scoped_to_the_users_units(
         self,
         design: dict[str, Any],

@@ -45,18 +45,25 @@ function Latest({ row }: { row: AssessmentRow | null }) {
 
 function CoverageView({ data }: { data: Coverage }) {
   const { t } = useTranslation("outcomes");
-  const raps = Object.keys(data.matrix).sort();
-  const raas = [...new Set(raps.flatMap((rap) => Object.keys(data.matrix[rap] ?? {})))].sort();
+  const program = Object.keys(data.matrix).sort();
+  const course = [
+    ...new Set(program.flatMap((code) => Object.keys(data.matrix[code] ?? {}))),
+  ].sort();
   return (
     <>
       <p className="cm-muted">
         {t("reports.totals", {
-          raps: data.totals.raps,
-          raas: data.totals.raas,
+          program: data.totals.program_outcomes,
+          course: data.totals.course_outcomes,
           mappings: data.totals.mappings,
+        })}{" "}
+        {t("reports.designTotals", {
+          units: data.totals.units,
+          indicators: data.totals.indicators,
+          contents: data.totals.contents,
         })}
       </p>
-      {raps.length === 0 ? (
+      {program.length === 0 ? (
         <p className="cm-muted">{t("reports.emptyMatrix")}</p>
       ) : (
         <div className="cm-table-scroll">
@@ -64,20 +71,20 @@ function CoverageView({ data }: { data: Coverage }) {
             <caption>{t("reports.matrix")}</caption>
             <TableHead>
               <TableRow>
-                <TableHeader scope="col">{t("reports.rap")}</TableHeader>
-                {raas.map((raa) => (
-                  <TableHeader key={raa} scope="col">
-                    {raa}
+                <TableHeader scope="col">{t("reports.programOutcome")}</TableHeader>
+                {course.map((code) => (
+                  <TableHeader key={code} scope="col">
+                    {code}
                   </TableHeader>
                 ))}
               </TableRow>
             </TableHead>
             <TableBody>
-              {raps.map((rap) => (
-                <TableRow key={rap}>
-                  <TableHeader scope="row">{rap}</TableHeader>
-                  {raas.map((raa) => (
-                    <TableCell key={raa}>{data.matrix[rap]?.[raa] ?? ""}</TableCell>
+              {program.map((row) => (
+                <TableRow key={row}>
+                  <TableHeader scope="row">{row}</TableHeader>
+                  {course.map((col) => (
+                    <TableCell key={col}>{data.matrix[row]?.[col] ?? ""}</TableCell>
                   ))}
                 </TableRow>
               ))}
@@ -85,10 +92,23 @@ function CoverageView({ data }: { data: Coverage }) {
           </Table>
         </div>
       )}
-      <CodeList label={t("reports.unmappedRaps")} codes={data.unmapped_raps} />
-      <CodeList label={t("reports.singleSupport")} codes={data.single_support_raps} />
-      <CodeList label={t("reports.unmappedRaas")} codes={data.unmapped_raas} />
-      <CodeList label={t("reports.coursesWithoutRaa")} codes={data.courses_without_raa} />
+      <CodeList label={t("reports.unmappedProgram")} codes={data.unmapped_program_outcomes} />
+      <CodeList label={t("reports.singleSupport")} codes={data.single_support_program_outcomes} />
+      <CodeList label={t("reports.unmappedCourse")} codes={data.unmapped_course_outcomes} />
+      <CodeList label={t("reports.coursesWithoutOutcomes")} codes={data.courses_without_outcomes} />
+      <CodeList
+        label={t("reports.courseOutcomesWithoutUnits")}
+        codes={data.course_outcomes_without_units}
+      />
+      <CodeList label={t("reports.unitsWithoutIndicators")} codes={data.units_without_indicators} />
+      <CodeList
+        label={t("reports.indicatorsWithoutContent")}
+        codes={data.indicators_without_content}
+      />
+      <CodeList
+        label={t("reports.indicatorsWithoutCriteria")}
+        codes={data.indicators_without_criteria}
+      />
     </>
   );
 }
@@ -109,7 +129,7 @@ function AchievementView({ data }: { data: Achievement }) {
             <TableHead>
               <TableRow>
                 <TableHeader scope="col">{t("columns.code")}</TableHeader>
-                <TableHeader scope="col">{t("columns.kind")}</TableHeader>
+                <TableHeader scope="col">{t("columns.scope")}</TableHeader>
                 <TableHeader scope="col">{t("columns.course")}</TableHeader>
                 <TableHeader scope="col">{t("columns.target")}</TableHeader>
                 <TableHeader scope="col">{t("reports.latest")}</TableHeader>
@@ -122,7 +142,7 @@ function AchievementView({ data }: { data: Achievement }) {
               {data.outcomes.map((row) => (
                 <TableRow key={row.id}>
                   <TableCell>{row.code}</TableCell>
-                  <TableCell>{t(`enums.kind.${row.kind}`)}</TableCell>
+                  <TableCell>{t(`enums.scope.${row.scope}`)}</TableCell>
                   <TableCell>{row.course ?? "—"}</TableCell>
                   <TableCell>{row.target ?? "—"}</TableCell>
                   <TableCell>
@@ -131,7 +151,7 @@ function AchievementView({ data }: { data: Achievement }) {
                   <TableCell>
                     {row.met === null ? "—" : row.met ? t("reports.yes") : t("reports.no")}
                   </TableCell>
-                  <TableCell>{row.indicative_from_raa ?? "—"}</TableCell>
+                  <TableCell>{row.indicative_from_courses ?? "—"}</TableCell>
                   <TableCell>{row.history.length}</TableCell>
                 </TableRow>
               ))}
@@ -148,15 +168,15 @@ function TraceabilityView({ rows }: { rows: TraceRow[] }) {
   if (rows.length === 0) return <p className="cm-muted">{t("reports.emptyOutcomes")}</p>;
   return (
     <ul className="cm-tree">
-      {rows.map((rap) => (
-        <li key={rap.code}>
+      {rows.map((program) => (
+        <li key={program.code}>
           <p>
-            <strong>{rap.code}</strong> — {rap.description}
+            <strong>{program.code}</strong> — {program.description}
           </p>
           <p className="cm-muted">
             {t("reports.alignedTo")}:{" "}
-            {rap.alignments.length
-              ? rap.alignments
+            {program.alignments.length
+              ? program.alignments
                   .map(
                     (a) =>
                       `${a.framework} ${a.node} (${t(`enums.verification.${a.verification_status}`, { defaultValue: a.verification_status })})`,
@@ -164,18 +184,38 @@ function TraceabilityView({ rows }: { rows: TraceRow[] }) {
                   .join("; ")
               : t("reports.none")}
             {" · "}
-            {t("reports.latest")}: <Latest row={rap.latest} />
+            {t("reports.latest")}: <Latest row={program.latest} />
             {" · "}
-            {t("reports.evidence", { count: rap.evidence })}
+            {t("reports.evidence", { count: program.evidence })}
           </p>
-          {rap.supporting.length === 0 ? (
+          {program.supporting.length === 0 ? (
             <p className="cm-warning">{t("reports.noSupport")}</p>
           ) : (
             <ul>
-              {rap.supporting.map((raa) => (
-                <li key={raa.code}>
-                  {raa.code} · {raa.course ?? "—"} {raa.course_name ?? ""} · {raa.level} ·{" "}
-                  <Latest row={raa.latest} /> · {t("reports.evidence", { count: raa.evidence })}
+              {program.supporting.map((co) => (
+                <li key={co.code}>
+                  {co.code} · {co.course ?? "—"} {co.course_name ?? ""} · {co.level} ·{" "}
+                  <Latest row={co.latest} /> · {t("reports.evidence", { count: co.evidence })}
+                  {co.units.length > 0 && (
+                    <ul>
+                      {co.units.map((unit) => (
+                        <li key={unit.code}>
+                          {t("reports.unitsLabel")}: {unit.code} {unit.name}
+                          {unit.indicators.length > 0 && (
+                            <ul>
+                              {unit.indicators.map((indicator) => (
+                                <li key={indicator.code}>
+                                  {indicator.code} {indicator.statement}
+                                  {indicator.contents.length > 0 &&
+                                    ` · ${t("reports.contentsLabel")}: ${indicator.contents.join(", ")}`}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

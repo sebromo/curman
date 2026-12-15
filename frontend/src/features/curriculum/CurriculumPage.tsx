@@ -72,6 +72,15 @@ export default function CurriculumPage() {
       fields: programFields,
     },
   };
+  // Prerequisites and corequisites are courses of the same draft version (checked by the API).
+  const requisiteFields: FieldDef[] = (["prerequisites", "corequisites"] as const).map((name) => ({
+    name,
+    label: t(`fields.${name}`),
+    type: "relations",
+    endpoint: "/api/v1/curriculum/courses/?version__status=draft",
+    optionLabel: "display_name",
+    helperText: t("fields.requisitesHint"),
+  }));
 
   const createDraft = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -240,7 +249,9 @@ export default function CurriculumPage() {
           { name: "term", label: t("columns.term"), type: "number", required: true },
           { name: "credits", label: t("columns.credits"), type: "number", required: true },
           { name: "hours", label: t("columns.hours"), type: "number" },
+          ...requisiteFields,
         ]}
+        edit={{ permission: "curriculum.change_course", fields: requisiteFields }}
       />
       <ResourceList
         title={t("sections.reviews")}

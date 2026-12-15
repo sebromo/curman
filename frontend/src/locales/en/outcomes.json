@@ -1,27 +1,44 @@
 {
   "title": "Learning outcomes",
-  "intro": "Program (RAP) and course (RAA) learning outcomes per curriculum version: mapping, regulatory alignment, recorded assessments and coverage, achievement and traceability reports.",
+  "intro": "Program and course learning outcomes per curriculum version: how course outcomes contribute to program outcomes, regulatory alignment, each course's design (learning units, performance indicators, learning content and assessment), recorded assessments and coverage, achievement and traceability reports.",
   "loading": "Loading…",
   "emptyVersions": "There are no curriculum versions. Create them first under Curriculum.",
   "selectVersion": "Select a curriculum version",
-  "readOnly": "This version is not a draft: its outcomes and mappings cannot be changed. Assessments can still be recorded.",
+  "readOnly": "This version is not a draft: its outcomes, contributions and course design cannot be changed. Assessments can still be recorded.",
   "sections": {
     "outcomes": "Learning outcomes",
-    "mappings": "RAA → RAP mapping",
+    "mappings": "Course outcome contributions to program outcomes",
     "alignments": "Regulatory framework alignment",
     "assessments": "Recorded assessments",
     "levels": "Contribution levels",
-    "reports": "Reports"
+    "reports": "Reports",
+    "courseDesign": "Course design",
+    "units": "Learning units",
+    "indicators": "Performance indicators",
+    "content": "Learning content",
+    "instruments": "Assessment instruments",
+    "criteria": "Assessment criteria",
+    "descriptors": "Descriptors per mastery level",
+    "rubric": "Rubric",
+    "methods": "Assessment methods",
+    "scales": "Mastery scales",
+    "masteryLevels": "Mastery levels"
+  },
+  "descriptions": {
+    "courseDesign": "Each course contains its learning units and, within each unit, its performance indicators. Learning content items are independent and linked to indicators; course outcomes are linked to the units that develop them.",
+    "indicators": "Observable or measurable evidence of performance within a unit. Not the quality indicators of the Indicators module.",
+    "content": "The dimension classifies the content; it is not a level of the hierarchy.",
+    "descriptors": "Expected performance for a criterion at one level of the instrument's scale: the cells of the rubric."
   },
   "columns": {
     "code": "Code",
-    "kind": "Type",
-    "description": "Description",
+    "scope": "Scope",
+    "description": "Statement",
     "course": "Course",
     "target": "Target",
     "active": "Active",
-    "raa": "RAA",
-    "rap": "RAP",
+    "courseOutcome": "Course outcome",
+    "programOutcome": "Program outcome",
     "level": "Contribution level",
     "outcome": "Outcome",
     "node": "Framework element",
@@ -34,27 +51,67 @@
     "achieved": "Students who achieved it",
     "observations": "Observations",
     "name": "Name",
-    "value": "Value"
+    "value": "Value",
+    "unit": "Unit",
+    "statement": "Statement",
+    "position": "Order",
+    "outcomesDeveloped": "Course outcomes it develops",
+    "title": "Title",
+    "dimension": "Dimension",
+    "contents": "Content that supports it",
+    "instrument": "Instrument",
+    "instrumentType": "Instrument type",
+    "assessmentMethod": "Assessment method",
+    "scale": "Mastery scale",
+    "indicators": "Indicators it examines",
+    "criterion": "Criterion",
+    "masteryLevel": "Mastery level",
+    "order": "Order",
+    "levelDescription": "Description"
   },
   "fields": {
     "curriculumVersion": "Curriculum version",
-    "descriptionEn": "English description (unofficial)",
+    "descriptionEn": "English statement (unofficial)",
     "nameEn": "English name",
-    "courseHint": "RAA only: this version has no courses."
+    "statementEn": "English statement (unofficial)",
+    "titleEn": "English title",
+    "courseHint": "Course outcomes only: this version has no courses.",
+    "selectCourse": "Select a course",
+    "emptyCourses": "This version has no courses. Add them under Curriculum.",
+    "noScale": "Choose a mastery scale for the instrument before describing its levels."
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this record from the draft? If other records depend on it, delete those first."
   },
   "copy": {
-    "from": "Copy outcomes and mappings from",
+    "from": "Copy outcomes, contributions and course design from",
     "submit": "Copy",
-    "done": "Copied {{outcomes}} outcomes and {{mappings}} mappings."
+    "done": "Copied {{outcomes}} outcomes, {{mappings}} contributions, {{units}} units, {{indicators}} indicators, {{contents}} content items and {{instruments}} instruments."
   },
   "errors": {
     "load": "The curriculum versions could not be loaded.",
     "generic": "The operation could not be completed."
   },
   "enums": {
-    "kind": {
-      "rap": "RAP (program)",
-      "raa": "RAA (course)"
+    "scope": {
+      "program": "Program learning outcome",
+      "course": "Course learning outcome"
+    },
+    "dimension": {
+      "knowledge": "Knowledge",
+      "skills": "Skills",
+      "attitudes": "Attitudes",
+      "responsibility": "Responsibility",
+      "autonomy": "Autonomy"
+    },
+    "instrumentType": {
+      "rubric": "Rubric",
+      "test": "Test",
+      "checklist": "Checklist",
+      "observation_guide": "Observation guide",
+      "other": "Other"
     },
     "versionStatus": {
       "draft": "Draft",
@@ -67,6 +124,11 @@
       "officially_verified": "officially verified"
     }
   },
+  "rubric": {
+    "empty": "The instrument has no criteria yet.",
+    "noScale": "The instrument has no mastery scale.",
+    "loading": "Loading rubric…"
+  },
   "reports": {
     "tabs": {
       "coverage": "Coverage",
@@ -76,28 +138,35 @@
     "loading": "Loading report…",
     "error": "The report could not be loaded.",
     "none": "none",
-    "totals": "{{raps}} RAP, {{raas}} RAA and {{mappings}} active mappings.",
-    "matrix": "RAP × RAA contribution matrix",
-    "rap": "RAP",
-    "emptyMatrix": "There are no RAA–RAP mappings yet.",
-    "unmappedRaps": "RAP with no supporting RAA",
-    "singleSupport": "RAP supported by a single RAA",
-    "unmappedRaas": "RAA with no RAP",
-    "coursesWithoutRaa": "Courses without RAA",
-    "achievementNote": "Only recorded results are shown. The indicative value derived from RAA never replaces a direct RAP assessment.",
+    "totals": "{{program}} program outcomes, {{course}} course outcomes and {{mappings}} active contributions.",
+    "designTotals": "{{units}} units, {{indicators}} performance indicators and {{contents}} content items.",
+    "matrix": "Contribution matrix: program outcomes × course outcomes",
+    "programOutcome": "Program outcome",
+    "emptyMatrix": "There are no contributions from course outcomes to program outcomes yet.",
+    "unmappedProgram": "Program outcomes with no contributing course outcome",
+    "singleSupport": "Program outcomes with a single contributing course outcome",
+    "unmappedCourse": "Course outcomes that contribute to no program outcome",
+    "coursesWithoutOutcomes": "Courses without learning outcomes",
+    "courseOutcomesWithoutUnits": "Course outcomes no unit develops",
+    "unitsWithoutIndicators": "Units without performance indicators",
+    "indicatorsWithoutContent": "Indicators without linked content",
+    "indicatorsWithoutCriteria": "Indicators no assessment criterion examines",
+    "achievementNote": "Only recorded results are shown. The indicative value derived from course outcomes never replaces a direct assessment of the program outcome.",
     "belowTarget": "Below target",
     "notAssessedList": "Not assessed",
     "withoutTarget": "No target set",
     "emptyOutcomes": "There are no active outcomes in this version.",
     "latest": "Latest assessment",
     "met": "Meets target",
-    "indicative": "Indicative from RAA",
+    "indicative": "Indicative from courses",
     "history": "Assessments",
     "yes": "Yes",
     "no": "No",
     "notAssessed": "not assessed",
     "alignedTo": "Aligned with",
-    "noSupport": "No RAA supports this RAP.",
+    "noSupport": "No course outcome contributes to this program outcome.",
+    "unitsLabel": "Units",
+    "contentsLabel": "Content",
     "evidence_one": "{{count}} evidence item",
     "evidence_other": "{{count}} evidence items"
   }

@@ -1,6 +1,7 @@
 from typing import Any
 
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db.models import ProtectedError
 from django.utils.translation import gettext as _
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import mixins, serializers
@@ -354,6 +355,7 @@ class MasteryScaleSerializer(serializers.ModelSerializer[MasteryScale]):
 
 class MasteryLevelSerializer(serializers.ModelSerializer[MasteryLevel]):
     scale_name = serializers.CharField(source="scale.name", read_only=True)
+    display_name = serializers.SerializerMethodField()
 
     class Meta:
         model = MasteryLevel
@@ -367,7 +369,11 @@ class MasteryLevelSerializer(serializers.ModelSerializer[MasteryLevel]):
             "order",
             "value",
             "is_active",
+            "display_name",
         ]
+
+    def get_display_name(self, obj: MasteryLevel) -> str:
+        return f"{obj.scale.name}: {obj.order}. {obj.name}"
 
 
 class LearningUnitSerializer(serializers.ModelSerializer[LearningUnit]):
@@ -547,6 +553,10 @@ class DesignViewSet(mixins.DestroyModelMixin, ScopedViewSet):
             instance.delete()
         except DjangoValidationError as exc:
             raise convert_errors(exc) from exc
+        except ProtectedError as exc:
+            raise ValidationError(
+                _("Other records depend on this one; remove or move them first.")
+            ) from exc
         audit.record(actor=self.actor, action="delete", entity=instance, changes=snapshot)
 
 

@@ -919,6 +919,12 @@ paths:
         description: Exact match
         schema:
           type: string
+      - name: version__status
+        required: false
+        in: query
+        description: Exact match
+        schema:
+          type: string
       tags:
       - v1
       security:
@@ -20141,8 +20147,12 @@ components:
           items:
             type: integer
           description: Cursos que deben cursarse en el mismo periodo o antes.
+        display_name:
+          type: string
+          readOnly: true
       required:
       - code
+      - display_name
       - id
       - name
       - version
@@ -23990,7 +24000,11 @@ components:
           nullable: true
         is_active:
           type: boolean
+        display_name:
+          type: string
+          readOnly: true
       required:
+      - display_name
       - id
       - name
       - order

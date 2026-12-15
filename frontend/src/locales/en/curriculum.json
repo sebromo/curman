@@ -30,7 +30,10 @@
     "nameEn": "English name",
     "findings": "Findings",
     "recommendations": "Recommendations",
-    "decision": "Decision"
+    "decision": "Decision",
+    "prerequisites": "Prerequisites",
+    "corequisites": "Corequisites",
+    "requisitesHint": "Only courses of the same draft version."
   },
   "actions": {
     "publish": "Publish",

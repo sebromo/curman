@@ -278,7 +278,7 @@ class LearningContent(CourseDesignRecord):
 class PerformanceIndicator(CourseDesignRecord):
     """Observable evidence of performance within a learning unit (not a quality indicator)."""
 
-    unit = models.ForeignKey(LearningUnit, on_delete=models.CASCADE, related_name="indicators")
+    unit = models.ForeignKey(LearningUnit, on_delete=models.PROTECT, related_name="indicators")
     code = models.CharField(max_length=40)
     statement = models.TextField()
     statement_en = models.TextField(blank=True)
@@ -412,7 +412,7 @@ class AssessmentCriterion(CourseDesignRecord):
     """What an instrument examines; linked to the performance indicators it assesses."""
 
     instrument = models.ForeignKey(
-        AssessmentInstrument, on_delete=models.CASCADE, related_name="criteria"
+        AssessmentInstrument, on_delete=models.PROTECT, related_name="criteria"
     )
     statement = models.TextField()
     statement_en = models.TextField(blank=True)
@@ -443,7 +443,7 @@ class CriterionDescriptor(CourseDesignRecord):
     """Expected performance for a criterion at one mastery level: a cell of a rubric."""
 
     criterion = models.ForeignKey(
-        AssessmentCriterion, on_delete=models.CASCADE, related_name="descriptors"
+        AssessmentCriterion, on_delete=models.PROTECT, related_name="descriptors"
     )
     level = models.ForeignKey(MasteryLevel, on_delete=models.PROTECT, related_name="+")
     description = models.TextField()

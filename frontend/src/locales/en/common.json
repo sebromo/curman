@@ -90,6 +90,10 @@
         "all": "Clear selected items",
         "selection": "Clear selection"
       }
+    },
+    "multi": {
+      "clearHint": "To clear the selection, press Delete or Backspace",
+      "selected": "Items selected: "
     }
   },
   "access": {

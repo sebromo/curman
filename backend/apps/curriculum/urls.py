@@ -51,6 +51,8 @@ class VersionSerializer(serializers.ModelSerializer[CurriculumVersion]):
 
 
 class CourseSerializer(serializers.ModelSerializer[Course]):
+    display_name = serializers.SerializerMethodField()
+
     class Meta:
         model = Course
         fields = [
@@ -65,7 +67,11 @@ class CourseSerializer(serializers.ModelSerializer[Course]):
             "hours",
             "prerequisites",
             "corequisites",
+            "display_name",
         ]
+
+    def get_display_name(self, obj: Course) -> str:
+        return f"{obj.code} {obj.name} · {obj.version}"
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         version = attrs.get("version") or (self.instance.version if self.instance else None)
@@ -176,11 +182,13 @@ class VersionViewSet(ScopedViewSet):
 
 class CourseViewSet(ScopedViewSet):
     module_code = MODULE
-    queryset = Course.objects.select_related("version__program__unit")
+    queryset = Course.objects.select_related("version__program__unit").prefetch_related(
+        "prerequisites", "corequisites"
+    )
     serializer_class = CourseSerializer
     unit_field = "version__program__unit"
     search_fields = ("code", "name")
-    filter_fields = ("version", "term", "component")
+    filter_fields = ("version", "version__status", "term", "component")
 
 
 class ReviewViewSet(ScopedViewSet):

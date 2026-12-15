@@ -5,6 +5,7 @@ import {
   Checkbox,
   ComboBox,
   ComposedModal,
+  FilterableMultiSelect,
   ModalBody,
   ModalFooter,
   ModalHeader,
@@ -73,10 +74,12 @@ export interface FieldDef {
     | "datetime-local"
     | "checkbox"
     | "select"
-    | "relation";
+    | "relation"
+    | "relations";
   required?: boolean;
   options?: FieldOption[];
-  /** For "relation" fields: list endpoint and the property shown as the option label. */
+  /** For "relation" (one record) and "relations" (several records) fields: list endpoint and
+   * the property shown as the option label. */
   endpoint?: string;
   optionLabel?: string;
   emptyMessage?: string;
@@ -394,9 +397,72 @@ function FieldInput({
           preselect={relation.preselect ?? value}
         />
       );
+    case "relations":
+      return (
+        <RelationMultiSelect
+          id={id}
+          field={field}
+          error={error}
+          reloadKey={relation.reloadKey}
+          initial={Array.isArray(initial) ? initial.map(display) : []}
+        />
+      );
     default:
       return <TextInput {...common} type={field.type} defaultValue={value} />;
   }
+}
+
+/**
+ * Several related records chosen from a searchable list (an association, e.g. the content that
+ * supports an indicator). The chosen ids travel in hidden inputs with the field's name.
+ */
+function RelationMultiSelect({
+  id,
+  field,
+  error,
+  reloadKey,
+  initial,
+}: {
+  id: string;
+  field: FieldDef;
+  error?: string;
+  reloadKey: number;
+  initial: string[];
+}) {
+  const { t } = useTranslation();
+  const current = useRelationOptions(field, reloadKey);
+  const [values, setValues] = useState<string[]>(initial);
+  const options = current?.options ?? [];
+  const empty = current !== null && current.state !== "ready" && options.length === 0;
+  return (
+    <div className="cm-relation">
+      {current === null ? (
+        <p className="cm-muted">{t("status.loading")}</p>
+      ) : (
+        <FilterableMultiSelect<FieldOption>
+          id={id}
+          titleText={fieldLabel(field)}
+          items={options}
+          itemToString={(item) => item?.label ?? ""}
+          initialSelectedItems={options.filter((o) => values.includes(o.value))}
+          onChange={({ selectedItems }) => setValues(selectedItems.map((o) => o.value))}
+          selectionFeedback="top-after-reopen"
+          translateWithId={(messageId) => t(`table.combo.${messageId}`)}
+          clearSelectionText={t("table.multi.clearHint")}
+          clearSelectionDescription={t("table.multi.selected")}
+          disabled={empty}
+          invalid={Boolean(error) || Boolean(current.error)}
+          invalidText={error ?? current.error ?? undefined}
+          helperText={empty && field.emptyMessage ? field.emptyMessage : field.helperText}
+        />
+      )}
+      {values.map((value) => (
+        <input key={value} type="hidden" name={field.name} value={value} />
+      ))}
+      {/* Marks the field as present so an edit can clear every association. */}
+      <input type="hidden" name={`${field.name}__present`} value="1" />
+    </div>
+  );
 }
 
 function ActionInputField({
@@ -565,7 +631,12 @@ function buildPayload(form: FormData, fields: FieldDef[], editing = false): Row 
   for (const field of fields) {
     const raw = form.get(field.name);
     const numeric = field.type === "number" || field.type === "relation";
-    if (field.type === "checkbox") {
+    if (field.type === "relations") {
+      const ids = form.getAll(field.name).map(Number);
+      if (ids.length > 0 || (editing && form.has(`${field.name}__present`))) {
+        payload[field.name] = ids;
+      }
+    } else if (field.type === "checkbox") {
       payload[field.name] = raw !== null;
     } else if (typeof raw === "string" && raw !== "") {
       payload[field.name] = numeric ? Number(raw) : raw;

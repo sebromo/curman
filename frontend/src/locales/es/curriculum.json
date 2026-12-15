@@ -30,7 +30,10 @@
     "nameEn": "Nombre en inglés",
     "findings": "Hallazgos",
     "recommendations": "Recomendaciones",
-    "decision": "Decisión"
+    "decision": "Decisión",
+    "prerequisites": "Prerrequisitos",
+    "corequisites": "Correquisitos",
+    "requisitesHint": "Solo cursos de la misma versión en borrador."
   },
   "actions": {
     "publish": "Publicar",

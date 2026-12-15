@@ -7274,6 +7274,7 @@ export interface components {
             prerequisites?: number[];
             /** @description Cursos que deben cursarse en el mismo periodo o antes. */
             corequisites?: number[];
+            readonly display_name: string;
         };
         CourseRequest: {
             version: number;
@@ -8766,6 +8767,7 @@ export interface components {
             /** Format: decimal */
             value?: string | null;
             is_active?: boolean;
+            readonly display_name: string;
         };
         MasteryLevelRequest: {
             scale: number;
@@ -13828,6 +13830,8 @@ export interface operations {
                 term?: string;
                 /** @description Exact match */
                 version?: string;
+                /** @description Exact match */
+                version__status?: string;
             };
             header?: never;
             path?: never;

@@ -1,27 +1,44 @@
 {
   "title": "Resultados de aprendizaje",
-  "intro": "RAP del programa y RAA de los cursos por versión curricular: mapeo, alineación regulatoria, valoraciones registradas e informes de cobertura, logro y trazabilidad.",
+  "intro": "Resultados de aprendizaje del programa y de los cursos por versión curricular: contribución entre ellos, alineación regulatoria, diseño de cada curso (unidades, indicadores de desempeño, contenidos y evaluación), valoraciones registradas e informes de cobertura, logro y trazabilidad.",
   "loading": "Cargando…",
   "emptyVersions": "No hay versiones curriculares. Créelas primero en Currículo.",
   "selectVersion": "Seleccione una versión curricular",
-  "readOnly": "Esta versión no es un borrador: sus resultados y mapeos no se pueden modificar. Las valoraciones sí pueden registrarse.",
+  "readOnly": "Esta versión no es un borrador: sus resultados, contribuciones y diseño de cursos no se pueden modificar. Las valoraciones sí pueden registrarse.",
   "sections": {
     "outcomes": "Resultados de aprendizaje",
-    "mappings": "Mapeo RAA → RAP",
+    "mappings": "Contribución de los resultados del curso a los del programa",
     "alignments": "Alineación con el marco regulatorio",
     "assessments": "Valoraciones registradas",
     "levels": "Niveles de contribución",
-    "reports": "Informes"
+    "reports": "Informes",
+    "courseDesign": "Diseño del curso",
+    "units": "Unidades de aprendizaje",
+    "indicators": "Indicadores de desempeño",
+    "content": "Contenidos de aprendizaje",
+    "instruments": "Instrumentos de evaluación",
+    "criteria": "Criterios de evaluación",
+    "descriptors": "Descriptores por nivel de dominio",
+    "rubric": "Rúbrica",
+    "methods": "Métodos de evaluación",
+    "scales": "Escalas de dominio",
+    "masteryLevels": "Niveles de dominio"
+  },
+  "descriptions": {
+    "courseDesign": "Cada curso contiene sus unidades de aprendizaje y, dentro de cada unidad, sus indicadores de desempeño. Los contenidos son independientes y se asocian con los indicadores; los resultados del curso se asocian con las unidades que los desarrollan.",
+    "indicators": "Evidencia observable o medible del desempeño dentro de una unidad. No son los indicadores de calidad del módulo Indicadores.",
+    "content": "La dimensión clasifica el contenido; no es un nivel de la jerarquía.",
+    "descriptors": "Desempeño esperado de un criterio en un nivel de la escala del instrumento: las celdas de la rúbrica."
   },
   "columns": {
     "code": "Código",
-    "kind": "Tipo",
-    "description": "Descripción",
+    "scope": "Alcance",
+    "description": "Enunciado",
     "course": "Curso",
     "target": "Meta",
     "active": "Activo",
-    "raa": "RAA",
-    "rap": "RAP",
+    "courseOutcome": "Resultado del curso",
+    "programOutcome": "Resultado del programa",
     "level": "Nivel de contribución",
     "outcome": "Resultado",
     "node": "Elemento del marco",
@@ -34,27 +51,67 @@
     "achieved": "Estudiantes que alcanzaron",
     "observations": "Observaciones",
     "name": "Nombre",
-    "value": "Valor"
+    "value": "Valor",
+    "unit": "Unidad",
+    "statement": "Enunciado",
+    "position": "Orden",
+    "outcomesDeveloped": "Resultados del curso que desarrolla",
+    "title": "Título",
+    "dimension": "Dimensión",
+    "contents": "Contenidos que lo soportan",
+    "instrument": "Instrumento",
+    "instrumentType": "Tipo de instrumento",
+    "assessmentMethod": "Método de evaluación",
+    "scale": "Escala de dominio",
+    "indicators": "Indicadores que examina",
+    "criterion": "Criterio",
+    "masteryLevel": "Nivel de dominio",
+    "order": "Orden",
+    "levelDescription": "Descripción"
   },
   "fields": {
     "curriculumVersion": "Versión curricular",
-    "descriptionEn": "Descripción en inglés (no oficial)",
+    "descriptionEn": "Enunciado en inglés (no oficial)",
     "nameEn": "Nombre en inglés",
-    "courseHint": "Solo para RAA: la versión no tiene cursos."
+    "statementEn": "Enunciado en inglés (no oficial)",
+    "titleEn": "Título en inglés",
+    "courseHint": "Solo para resultados del curso: la versión no tiene cursos.",
+    "selectCourse": "Seleccione un curso",
+    "emptyCourses": "Esta versión no tiene cursos. Agréguelos en Currículo.",
+    "noScale": "Elija una escala de dominio para el instrumento antes de describir sus niveles."
+  },
+  "actions": {
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "confirmDelete": "¿Eliminar este registro del borrador? Si otros registros dependen de él, elimínelos primero."
   },
   "copy": {
-    "from": "Copiar resultados y mapeos desde",
+    "from": "Copiar resultados, contribuciones y diseño de cursos desde",
     "submit": "Copiar",
-    "done": "Se copiaron {{outcomes}} resultados y {{mappings}} mapeos."
+    "done": "Se copiaron {{outcomes}} resultados, {{mappings}} contribuciones, {{units}} unidades, {{indicators}} indicadores, {{contents}} contenidos y {{instruments}} instrumentos."
   },
   "errors": {
     "load": "No fue posible cargar las versiones curriculares.",
     "generic": "La operación no se pudo completar."
   },
   "enums": {
-    "kind": {
-      "rap": "RAP (programa)",
-      "raa": "RAA (curso)"
+    "scope": {
+      "program": "Resultado de aprendizaje del programa",
+      "course": "Resultado de aprendizaje del curso"
+    },
+    "dimension": {
+      "knowledge": "Conocimientos",
+      "skills": "Habilidades",
+      "attitudes": "Actitudes",
+      "responsibility": "Responsabilidad",
+      "autonomy": "Autonomía"
+    },
+    "instrumentType": {
+      "rubric": "Rúbrica",
+      "test": "Prueba",
+      "checklist": "Lista de chequeo",
+      "observation_guide": "Guía de observación",
+      "other": "Otro"
     },
     "versionStatus": {
       "draft": "Borrador",
@@ -67,6 +124,11 @@
       "officially_verified": "verificado oficialmente"
     }
   },
+  "rubric": {
+    "empty": "El instrumento todavía no tiene criterios.",
+    "noScale": "El instrumento no tiene escala de dominio.",
+    "loading": "Cargando rúbrica…"
+  },
   "reports": {
     "tabs": {
       "coverage": "Cobertura",
@@ -76,28 +138,35 @@
     "loading": "Cargando informe…",
     "error": "No fue posible cargar el informe.",
     "none": "ninguno",
-    "totals": "{{raps}} RAP, {{raas}} RAA y {{mappings}} mapeos activos.",
-    "matrix": "Matriz de contribución RAP × RAA",
-    "rap": "RAP",
-    "emptyMatrix": "Todavía no hay mapeos entre RAA y RAP.",
-    "unmappedRaps": "RAP sin RAA que los soporten",
-    "singleSupport": "RAP soportados por un solo RAA",
-    "unmappedRaas": "RAA sin RAP asociado",
-    "coursesWithoutRaa": "Cursos sin RAA",
-    "achievementNote": "Solo se muestran resultados registrados. El valor indicativo derivado de los RAA nunca reemplaza una valoración directa del RAP.",
+    "totals": "{{program}} resultados del programa, {{course}} resultados de cursos y {{mappings}} contribuciones activas.",
+    "designTotals": "{{units}} unidades, {{indicators}} indicadores de desempeño y {{contents}} contenidos.",
+    "matrix": "Matriz de contribución: resultados del programa × resultados de los cursos",
+    "programOutcome": "Resultado del programa",
+    "emptyMatrix": "Todavía no hay contribuciones de resultados de cursos a resultados del programa.",
+    "unmappedProgram": "Resultados del programa sin resultados de cursos que contribuyan",
+    "singleSupport": "Resultados del programa con un solo resultado de curso que contribuye",
+    "unmappedCourse": "Resultados de cursos que no contribuyen a ningún resultado del programa",
+    "coursesWithoutOutcomes": "Cursos sin resultados de aprendizaje",
+    "courseOutcomesWithoutUnits": "Resultados de cursos que ninguna unidad desarrolla",
+    "unitsWithoutIndicators": "Unidades sin indicadores de desempeño",
+    "indicatorsWithoutContent": "Indicadores sin contenidos asociados",
+    "indicatorsWithoutCriteria": "Indicadores que ningún criterio de evaluación examina",
+    "achievementNote": "Solo se muestran resultados registrados. El valor indicativo derivado de los resultados de cursos nunca reemplaza una valoración directa del resultado del programa.",
     "belowTarget": "Por debajo de la meta",
     "notAssessedList": "Sin valoración",
     "withoutTarget": "Sin meta definida",
     "emptyOutcomes": "No hay resultados activos en esta versión.",
     "latest": "Última valoración",
     "met": "Cumple la meta",
-    "indicative": "Indicativo desde RAA",
+    "indicative": "Indicativo desde los cursos",
     "history": "Valoraciones",
     "yes": "Sí",
     "no": "No",
     "notAssessed": "sin valoración",
     "alignedTo": "Alineado con",
-    "noSupport": "Ningún RAA soporta este RAP.",
+    "noSupport": "Ningún resultado de curso contribuye a este resultado del programa.",
+    "unitsLabel": "Unidades",
+    "contentsLabel": "Contenidos",
     "evidence_one": "{{count}} evidencia",
     "evidence_other": "{{count}} evidencias"
   }

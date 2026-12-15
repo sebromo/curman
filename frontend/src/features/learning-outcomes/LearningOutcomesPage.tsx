@@ -9,10 +9,22 @@ import ResourceList, { display } from "@/shared/components/ResourceList";
 
 import { BASE, listVersions } from "./api";
 import type { CurriculumVersion } from "./api";
+import Catalogs from "./Catalogs";
+import CourseDesign from "./CourseDesign";
 import Reports from "./Reports";
 import { PageHeader } from "@/design-system";
 
-const KINDS = ["rap", "raa"];
+const SCOPES = ["program", "course"];
+
+interface CopySummary {
+  outcomes: number;
+  mappings: number;
+  units: number;
+  indicators: number;
+  contents: number;
+  instruments: number;
+  skipped: string[];
+}
 
 export default function LearningOutcomesPage() {
   const { t } = useTranslation("outcomes");
@@ -49,11 +61,11 @@ export default function LearningOutcomesPage() {
     if (!from || selected === null) return;
     setError(null);
     try {
-      const summary = await apiRequest<{ outcomes: number; mappings: number; skipped: string[] }>(
-        `${BASE}/outcomes/copy/`,
-        { method: "POST", body: { from_version: Number(from), to_version: selected } },
-      );
-      setMessage(t("copy.done", { outcomes: summary.outcomes, mappings: summary.mappings }));
+      const summary = await apiRequest<CopySummary>(`${BASE}/outcomes/copy/`, {
+        method: "POST",
+        body: { from_version: Number(from), to_version: selected },
+      });
+      setMessage(t("copy.done", { ...summary }));
       setRefresh((n) => n + 1);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : t("errors.generic"));
@@ -121,9 +133,9 @@ export default function LearningOutcomesPage() {
             columns={[
               { key: "code", label: t("columns.code") },
               {
-                key: "kind",
-                label: t("columns.kind"),
-                render: (row) => t(`enums.kind.${display(row.kind)}`),
+                key: "scope",
+                label: t("columns.scope"),
+                render: (row) => t(`enums.scope.${display(row.scope)}`),
               },
               { key: "description", label: t("columns.description") },
               { key: "target", label: t("columns.target") },
@@ -132,11 +144,11 @@ export default function LearningOutcomesPage() {
             fields={[
               { name: "code", label: t("columns.code"), type: "text", required: true },
               {
-                name: "kind",
-                label: t("columns.kind"),
+                name: "scope",
+                label: t("columns.scope"),
                 type: "select",
                 required: true,
-                options: KINDS.map((value) => ({ value, label: t(`enums.kind.${value}`) })),
+                options: SCOPES.map((value) => ({ value, label: t(`enums.scope.${value}`) })),
               },
               {
                 name: "description",
@@ -157,29 +169,29 @@ export default function LearningOutcomesPage() {
           />
           <ResourceList
             title={t("sections.mappings")}
-            endpoint={`${BASE}/mappings/?raa__${q}`}
+            endpoint={`${BASE}/mappings/?course_outcome__${q}`}
             searchable={false}
             createPermission="learning_outcomes.add_outcomemapping"
             refreshKey={refresh}
             columns={[
-              { key: "raa", label: t("columns.raa") },
-              { key: "rap", label: t("columns.rap") },
+              { key: "course_outcome", label: t("columns.courseOutcome") },
+              { key: "program_outcome", label: t("columns.programOutcome") },
               { key: "level", label: t("columns.level") },
             ]}
             fields={[
               {
-                name: "raa",
-                label: t("columns.raa"),
+                name: "course_outcome",
+                label: t("columns.courseOutcome"),
                 type: "relation",
-                endpoint: `${BASE}/outcomes/?${q}&kind=raa`,
+                endpoint: `${BASE}/outcomes/?${q}&scope=course`,
                 optionLabel: "code",
                 required: true,
               },
               {
-                name: "rap",
-                label: t("columns.rap"),
+                name: "program_outcome",
+                label: t("columns.programOutcome"),
                 type: "relation",
-                endpoint: `${BASE}/outcomes/?${q}&kind=rap`,
+                endpoint: `${BASE}/outcomes/?${q}&scope=program`,
                 optionLabel: "code",
                 required: true,
               },
@@ -253,6 +265,13 @@ export default function LearningOutcomesPage() {
               { name: "observations", label: t("columns.observations"), type: "textarea" },
             ]}
           />
+          {version && (
+            <CourseDesign
+              key={`${version.id}-${refresh}`}
+              version={version.id}
+              editable={version.status === "draft"}
+            />
+          )}
           <Reports key={`${selected}-${refresh}`} version={selected} />
         </>
       )}
@@ -275,6 +294,7 @@ export default function LearningOutcomesPage() {
           { name: "value", label: t("columns.value"), type: "number", required: true },
         ]}
       />
+      <Catalogs />
     </>
   );
 }
