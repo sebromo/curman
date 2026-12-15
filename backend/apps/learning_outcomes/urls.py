@@ -1,25 +1,37 @@
 from typing import Any
 
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils.translation import gettext as _
 from drf_spectacular.utils import OpenApiParameter, extend_schema
-from rest_framework import serializers
+from rest_framework import mixins, serializers
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.routers import DefaultRouter
 
-from apps.access_control.drf import ScopedViewSet
+from apps.access_control.drf import ScopedViewSet, convert_errors
 from apps.access_control.services import has_permission
+from apps.audit import services as audit
 from apps.curriculum.models import CurriculumVersion
 
 from . import selectors, services
 from .models import (
+    AssessmentCriterion,
+    AssessmentInstrument,
+    AssessmentMethod,
     ContributionLevel,
+    CriterionDescriptor,
+    LearningContent,
     LearningOutcome,
+    LearningUnit,
+    MasteryLevel,
+    MasteryScale,
     OutcomeAlignment,
     OutcomeAssessment,
     OutcomeMapping,
+    PerformanceIndicator,
+    validate_same_course,
 )
 
 MODULE = "learning_outcomes"
@@ -37,7 +49,7 @@ class OutcomeSerializer(serializers.ModelSerializer[LearningOutcome]):
         fields = [
             "id",
             "curriculum_version",
-            "kind",
+            "scope",
             "code",
             "description",
             "description_en",
@@ -74,22 +86,33 @@ class CopySummarySerializer(serializers.Serializer[None]):
     outcomes = serializers.IntegerField()
     mappings = serializers.IntegerField()
     alignments = serializers.IntegerField()
+    units = serializers.IntegerField()
+    indicators = serializers.IntegerField()
+    contents = serializers.IntegerField()
+    instruments = serializers.IntegerField()
     skipped = serializers.ListField(child=serializers.CharField())
 
 
 class CoverageTotalsSerializer(serializers.Serializer[None]):
-    raps = serializers.IntegerField()
-    raas = serializers.IntegerField()
+    program_outcomes = serializers.IntegerField()
+    course_outcomes = serializers.IntegerField()
     mappings = serializers.IntegerField()
+    units = serializers.IntegerField()
+    indicators = serializers.IntegerField()
+    contents = serializers.IntegerField()
 
 
 class CoverageSerializer(serializers.Serializer[None]):
     matrix = serializers.DictField(child=serializers.DictField(child=serializers.CharField()))
-    unmapped_raps = serializers.ListField(child=serializers.CharField())
-    unmapped_raas = serializers.ListField(child=serializers.CharField())
-    courses_without_raa = serializers.ListField(child=serializers.CharField())
-    rap_support = serializers.DictField(child=serializers.IntegerField())
-    single_support_raps = serializers.ListField(child=serializers.CharField())
+    unmapped_program_outcomes = serializers.ListField(child=serializers.CharField())
+    unmapped_course_outcomes = serializers.ListField(child=serializers.CharField())
+    courses_without_outcomes = serializers.ListField(child=serializers.CharField())
+    program_outcome_support = serializers.DictField(child=serializers.IntegerField())
+    single_support_program_outcomes = serializers.ListField(child=serializers.CharField())
+    course_outcomes_without_units = serializers.ListField(child=serializers.CharField())
+    units_without_indicators = serializers.ListField(child=serializers.CharField())
+    indicators_without_content = serializers.ListField(child=serializers.CharField())
+    indicators_without_criteria = serializers.ListField(child=serializers.CharField())
     totals = CoverageTotalsSerializer()
 
 
@@ -105,13 +128,13 @@ class AssessmentRowSerializer(serializers.Serializer[None]):
 class AchievementRowSerializer(serializers.Serializer[None]):
     id = serializers.IntegerField()
     code = serializers.CharField()
-    kind = serializers.CharField()
+    scope = serializers.CharField()
     course = serializers.CharField(allow_null=True)
     target = serializers.CharField(allow_null=True)
     history = AssessmentRowSerializer(many=True)
     latest = AssessmentRowSerializer(allow_null=True)
     met = serializers.BooleanField(allow_null=True)
-    indicative_from_raa = serializers.CharField(allow_null=True)
+    indicative_from_courses = serializers.CharField(allow_null=True)
 
 
 class AchievementSummarySerializer(serializers.Serializer[None]):
@@ -133,6 +156,18 @@ class TraceAlignmentSerializer(serializers.Serializer[None]):
     verification_status = serializers.CharField()
 
 
+class TraceIndicatorSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    statement = serializers.CharField()
+    contents = serializers.ListField(child=serializers.CharField())
+
+
+class TraceUnitSerializer(serializers.Serializer[None]):
+    code = serializers.CharField()
+    name = serializers.CharField()
+    indicators = TraceIndicatorSerializer(many=True)
+
+
 class TraceSupportSerializer(serializers.Serializer[None]):
     code = serializers.CharField()
     course = serializers.CharField(allow_null=True)
@@ -141,6 +176,7 @@ class TraceSupportSerializer(serializers.Serializer[None]):
     alignments = TraceAlignmentSerializer(many=True)
     latest = AssessmentRowSerializer(allow_null=True)
     evidence = serializers.IntegerField()
+    units = TraceUnitSerializer(many=True)
 
 
 class TraceRowSerializer(serializers.Serializer[None]):
@@ -155,7 +191,7 @@ class TraceRowSerializer(serializers.Serializer[None]):
 class MappingSerializer(serializers.ModelSerializer[OutcomeMapping]):
     class Meta:
         model = OutcomeMapping
-        fields = ["id", "raa", "rap", "level"]
+        fields = ["id", "course_outcome", "program_outcome", "level"]
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         OutcomeMapping(**attrs).clean()
@@ -193,7 +229,7 @@ class OutcomeViewSet(ScopedViewSet):
     serializer_class = OutcomeSerializer
     unit_field = "curriculum_version__program__unit"
     search_fields = ("code", "description")
-    filter_fields = ("curriculum_version", "kind", "course", "is_active")
+    filter_fields = ("curriculum_version", "scope", "course", "is_active")
     action_permissions = {
         "coverage": "learning_outcomes.view_learningoutcome",
         "achievement": "learning_outcomes.view_learningoutcome",
@@ -267,11 +303,15 @@ class AlignmentViewSet(ScopedViewSet):
 class MappingViewSet(ScopedViewSet):
     module_code = MODULE
     queryset = OutcomeMapping.objects.select_related(
-        "raa__curriculum_version__program__unit", "rap", "level"
+        "course_outcome__curriculum_version__program__unit", "program_outcome", "level"
     )
     serializer_class = MappingSerializer
-    unit_field = "raa__curriculum_version__program__unit"
-    filter_fields = ("raa", "rap", "raa__curriculum_version")
+    unit_field = "course_outcome__curriculum_version__program__unit"
+    filter_fields = (
+        "course_outcome",
+        "program_outcome",
+        "course_outcome__curriculum_version",
+    )
 
 
 class AssessmentViewSet(ScopedViewSet):
@@ -297,10 +337,287 @@ class AssessmentViewSet(ScopedViewSet):
         )
 
 
+# --- Course design: units, indicators, content and assessment ---------------------------------
+
+
+class AssessmentMethodSerializer(serializers.ModelSerializer[AssessmentMethod]):
+    class Meta:
+        model = AssessmentMethod
+        fields = ["id", "code", "name", "name_en", "description", "is_active"]
+
+
+class MasteryScaleSerializer(serializers.ModelSerializer[MasteryScale]):
+    class Meta:
+        model = MasteryScale
+        fields = ["id", "code", "name", "name_en", "description", "is_active"]
+
+
+class MasteryLevelSerializer(serializers.ModelSerializer[MasteryLevel]):
+    scale_name = serializers.CharField(source="scale.name", read_only=True)
+
+    class Meta:
+        model = MasteryLevel
+        fields = [
+            "id",
+            "scale",
+            "scale_name",
+            "name",
+            "name_en",
+            "description",
+            "order",
+            "value",
+            "is_active",
+        ]
+
+
+class LearningUnitSerializer(serializers.ModelSerializer[LearningUnit]):
+    course_code = serializers.CharField(source="course.code", read_only=True)
+    display_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = LearningUnit
+        fields = [
+            "id",
+            "course",
+            "course_code",
+            "code",
+            "name",
+            "name_en",
+            "description",
+            "position",
+            "outcomes",
+            "display_name",
+        ]
+
+    def get_display_name(self, obj: LearningUnit) -> str:
+        return f"{obj.code} {obj.name}"
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        course = attrs.get("course") or (self.instance.course if self.instance else None)
+        if "outcomes" in attrs and course is not None:
+            validate_same_course(course.pk, attrs["outcomes"], "outcomes")
+        return attrs
+
+
+class LearningContentSerializer(serializers.ModelSerializer[LearningContent]):
+    class Meta:
+        model = LearningContent
+        fields = [
+            "id",
+            "course",
+            "title",
+            "title_en",
+            "description",
+            "dimension",
+            "position",
+        ]
+
+
+class PerformanceIndicatorSerializer(serializers.ModelSerializer[PerformanceIndicator]):
+    unit_code = serializers.CharField(source="unit.code", read_only=True)
+    display_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = PerformanceIndicator
+        fields = [
+            "id",
+            "unit",
+            "unit_code",
+            "code",
+            "statement",
+            "statement_en",
+            "position",
+            "contents",
+            "display_name",
+        ]
+
+    def get_display_name(self, obj: PerformanceIndicator) -> str:
+        return f"{obj.code} {obj.statement[:80]}"
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        unit = attrs.get("unit") or (self.instance.unit if self.instance else None)
+        if "contents" in attrs and unit is not None:
+            validate_same_course(unit.course_id, attrs["contents"], "contents")
+        return attrs
+
+
+class AssessmentInstrumentSerializer(serializers.ModelSerializer[AssessmentInstrument]):
+    class Meta:
+        model = AssessmentInstrument
+        fields = [
+            "id",
+            "course",
+            "name",
+            "name_en",
+            "instrument_type",
+            "method",
+            "scale",
+            "description",
+            "position",
+        ]
+
+
+class AssessmentCriterionSerializer(serializers.ModelSerializer[AssessmentCriterion]):
+    instrument_name = serializers.CharField(source="instrument.name", read_only=True)
+    display_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = AssessmentCriterion
+        fields = [
+            "id",
+            "instrument",
+            "instrument_name",
+            "statement",
+            "statement_en",
+            "position",
+            "indicators",
+            "display_name",
+        ]
+
+    def get_display_name(self, obj: AssessmentCriterion) -> str:
+        return obj.statement[:80]
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        instrument = attrs.get("instrument") or (
+            self.instance.instrument if self.instance else None
+        )
+        if "indicators" in attrs and instrument is not None:
+            validate_same_course(instrument.course_id, attrs["indicators"], "indicators")
+        return attrs
+
+
+class CriterionDescriptorSerializer(serializers.ModelSerializer[CriterionDescriptor]):
+    level_name = serializers.CharField(source="level.name", read_only=True)
+    level_order = serializers.IntegerField(source="level.order", read_only=True)
+
+    class Meta:
+        model = CriterionDescriptor
+        fields = [
+            "id",
+            "criterion",
+            "level",
+            "level_name",
+            "level_order",
+            "description",
+            "description_en",
+        ]
+
+
+class CatalogViewSet(ScopedViewSet):
+    """Institution-wide catalogs: no organizational scope, deactivated instead of deleted."""
+
+    module_code = MODULE
+    filter_fields: tuple[str, ...] = ("is_active",)
+
+
+class MethodViewSet(CatalogViewSet):
+    queryset = AssessmentMethod.objects.all()
+    serializer_class = AssessmentMethodSerializer
+    search_fields = ("code", "name")
+
+
+class ScaleViewSet(CatalogViewSet):
+    queryset = MasteryScale.objects.all()
+    serializer_class = MasteryScaleSerializer
+    search_fields = ("code", "name")
+
+
+class MasteryLevelViewSet(CatalogViewSet):
+    queryset = MasteryLevel.objects.select_related("scale")
+    serializer_class = MasteryLevelSerializer
+    filter_fields = ("scale", "is_active")
+
+
+class DesignViewSet(mixins.DestroyModelMixin, ScopedViewSet):
+    """Course design records. Editable (and removable) only while the curriculum is a draft;
+    removing one needs the same permission as changing it, because both edit the design.
+    """
+
+    module_code = MODULE
+
+    def required_permission(self) -> str | None:
+        if self.action == "destroy":
+            meta = self.queryset.model._meta  # type: ignore[union-attr]
+            return f"{meta.app_label}.change_{meta.model_name}"
+        return super().required_permission()
+
+    def perform_destroy(self, instance: Any) -> None:
+        snapshot = audit.snapshot(instance)
+        try:
+            instance.delete()
+        except DjangoValidationError as exc:
+            raise convert_errors(exc) from exc
+        audit.record(actor=self.actor, action="delete", entity=instance, changes=snapshot)
+
+
+class UnitViewSet(DesignViewSet):
+    queryset = LearningUnit.objects.select_related(
+        "course__version__program__unit"
+    ).prefetch_related("outcomes")
+    serializer_class = LearningUnitSerializer
+    unit_field = "course__version__program__unit"
+    search_fields = ("code", "name")
+    filter_fields = ("course", "course__version")
+
+
+class ContentViewSet(DesignViewSet):
+    queryset = LearningContent.objects.select_related("course__version__program__unit")
+    serializer_class = LearningContentSerializer
+    unit_field = "course__version__program__unit"
+    search_fields = ("title",)
+    filter_fields = ("course", "course__version", "dimension")
+
+
+class IndicatorViewSet(DesignViewSet):
+    queryset = PerformanceIndicator.objects.select_related(
+        "unit__course__version__program__unit"
+    ).prefetch_related("contents")
+    serializer_class = PerformanceIndicatorSerializer
+    unit_field = "unit__course__version__program__unit"
+    search_fields = ("code", "statement")
+    filter_fields = ("unit", "unit__course", "unit__course__version")
+
+
+class InstrumentViewSet(DesignViewSet):
+    queryset = AssessmentInstrument.objects.select_related("course__version__program__unit")
+    serializer_class = AssessmentInstrumentSerializer
+    unit_field = "course__version__program__unit"
+    search_fields = ("name",)
+    filter_fields = ("course", "course__version", "instrument_type")
+
+
+class CriterionViewSet(DesignViewSet):
+    queryset = AssessmentCriterion.objects.select_related(
+        "instrument__course__version__program__unit"
+    ).prefetch_related("indicators")
+    serializer_class = AssessmentCriterionSerializer
+    unit_field = "instrument__course__version__program__unit"
+    search_fields = ("statement",)
+    filter_fields = ("instrument", "instrument__course")
+
+
+class DescriptorViewSet(DesignViewSet):
+    queryset = CriterionDescriptor.objects.select_related(
+        "criterion__instrument__course__version__program__unit", "level"
+    )
+    serializer_class = CriterionDescriptorSerializer
+    unit_field = "criterion__instrument__course__version__program__unit"
+    filter_fields = ("criterion", "criterion__instrument", "criterion__instrument__course")
+
+
 router = DefaultRouter()
 router.register("levels", LevelViewSet, basename="contribution-level")
 router.register("outcomes", OutcomeViewSet, basename="learning-outcome")
 router.register("alignments", AlignmentViewSet, basename="outcome-alignment")
 router.register("mappings", MappingViewSet, basename="outcome-mapping")
 router.register("assessments", AssessmentViewSet, basename="outcome-assessment")
+router.register("units", UnitViewSet, basename="learning-unit")
+router.register("performance-indicators", IndicatorViewSet, basename="performance-indicator")
+router.register("content", ContentViewSet, basename="learning-content")
+router.register("assessment-methods", MethodViewSet, basename="assessment-method")
+router.register("mastery-scales", ScaleViewSet, basename="mastery-scale")
+router.register("mastery-levels", MasteryLevelViewSet, basename="mastery-level")
+router.register("instruments", InstrumentViewSet, basename="assessment-instrument")
+router.register("criteria", CriterionViewSet, basename="assessment-criterion")
+router.register("descriptors", DescriptorViewSet, basename="criterion-descriptor")
 urlpatterns = router.urls

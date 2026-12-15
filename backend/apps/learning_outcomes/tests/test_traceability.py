@@ -57,19 +57,19 @@ def design(faculty: OrganizationalUnit, node: FrameworkNode) -> dict[str, Any]:
     c2 = Course.objects.create(version=v, code="PRG1", name="Programación", credits=3)
     high = ContributionLevel.objects.create(code="alto", name="Alto", value=3)
     low = ContributionLevel.objects.create(code="bajo", name="Bajo", value=1)
-    rap = LearningOutcome.objects.create(
-        curriculum_version=v, kind="rap", code="RAP1", description="Resuelve", target=D(70)
+    po = LearningOutcome.objects.create(
+        curriculum_version=v, scope="program", code="PO1", description="Resuelve", target=D(70)
     )
-    raa1 = LearningOutcome.objects.create(
-        curriculum_version=v, kind="raa", code="RAA1", description="Deriva", course=c1
+    co1 = LearningOutcome.objects.create(
+        curriculum_version=v, scope="course", code="CO1", description="Deriva", course=c1
     )
-    raa2 = LearningOutcome.objects.create(
-        curriculum_version=v, kind="raa", code="RAA2", description="Programa", course=c2
+    co2 = LearningOutcome.objects.create(
+        curriculum_version=v, scope="course", code="CO2", description="Programa", course=c2
     )
-    OutcomeMapping.objects.create(raa=raa1, rap=rap, level=high)
-    OutcomeMapping.objects.create(raa=raa2, rap=rap, level=low)
-    OutcomeAlignment.objects.create(outcome=rap, framework_node=node, rationale="Pensamiento")
-    return {"version": v, "rap": rap, "raa1": raa1, "raa2": raa2}
+    OutcomeMapping.objects.create(course_outcome=co1, program_outcome=po, level=high)
+    OutcomeMapping.objects.create(course_outcome=co2, program_outcome=po, level=low)
+    OutcomeAlignment.objects.create(outcome=po, framework_node=node, rationale="Pensamiento")
+    return {"version": v, "po": po, "co1": co1, "co2": co2}
 
 
 def assess(outcome: LearningOutcome, actor: User, period: str, result: Any, **counts: Any) -> Any:
@@ -88,12 +88,12 @@ def assess(outcome: LearningOutcome, actor: User, period: str, result: Any, **co
 class TestAssessments:
     def test_counts_are_validated(self, admin: User, design: dict[str, Any]) -> None:
         with pytest.raises(ValidationError):
-            assess(design["raa1"], admin, "2026-1", 80, assessed=10, achieved=11)
+            assess(design["co1"], admin, "2026-1", 80, assessed=10, achieved=11)
         with pytest.raises(ValidationError):
-            assess(design["raa1"], admin, "2026-1", None)
+            assess(design["co1"], admin, "2026-1", None)
         with pytest.raises(IntegrityError):
             OutcomeAssessment.objects.create(
-                outcome=design["raa1"],
+                outcome=design["co1"],
                 period="x",
                 method="m",
                 students_achieved=3,
@@ -106,42 +106,42 @@ class TestAssessments:
         from django.core.exceptions import PermissionDenied
 
         with pytest.raises(PermissionDenied):
-            assess(design["raa1"], make_user("nobody"), "2026-1", 80)
+            assess(design["co1"], make_user("nobody"), "2026-1", 80)
 
 
 class TestReports:
     def test_achievement_against_target_and_indicative_aggregation(
         self, admin: User, design: dict[str, Any]
     ) -> None:
-        assess(design["rap"], admin, "2025-2", 75)
-        assess(design["rap"], admin, "2026-1", 60, assessed=20, achieved=12)
-        assess(design["raa1"], admin, "2026-1", 80)
-        assess(design["raa2"], admin, "2026-1", 40)
+        assess(design["po"], admin, "2025-2", 75)
+        assess(design["po"], admin, "2026-1", 60, assessed=20, achieved=12)
+        assess(design["co1"], admin, "2026-1", 80)
+        assess(design["co2"], admin, "2026-1", 40)
         report = selectors.achievement(design["version"].pk)
-        rap = next(r for r in report["outcomes"] if r["code"] == "RAP1")
-        assert [h["period"] for h in rap["history"]] == ["2025-2", "2026-1"]
-        assert rap["latest"]["achievement_rate"] == 60.0
-        assert rap["met"] is False  # 60 < target 70
-        assert rap["indicative_from_raa"] == "70.00"  # (80·3 + 40·1) / 4
-        assert report["summary"]["below_target"] == ["RAP1"]
-        assert report["summary"]["without_target"] == ["RAA1", "RAA2"]
+        program = next(r for r in report["outcomes"] if r["code"] == "PO1")
+        assert [h["period"] for h in program["history"]] == ["2025-2", "2026-1"]
+        assert program["latest"]["achievement_rate"] == 60.0
+        assert program["met"] is False  # 60 < target 70
+        assert program["indicative_from_courses"] == "70.00"  # (80·3 + 40·1) / 4
+        assert report["summary"]["below_target"] == ["PO1"]
+        assert report["summary"]["without_target"] == ["CO1", "CO2"]
 
     def test_latest_assessment_uses_assessment_time_not_period_text(
         self, admin: User, design: dict[str, Any]
     ) -> None:
-        rap = design["rap"]
-        assess(rap, admin, "2026-2", 40)
-        assess(rap, admin, "2026-10", 90)
+        program = design["po"]
+        assess(program, admin, "2026-2", 40)
+        assess(program, admin, "2026-10", 90)
 
         report = selectors.achievement(design["version"].pk)
-        latest = next(row for row in report["outcomes"] if row["code"] == "RAP1")["latest"]
+        latest = next(row for row in report["outcomes"] if row["code"] == "PO1")["latest"]
         assert latest["period"] == "2026-10"
         assert latest["result"] == "90.00"
 
         chain = selectors.traceability(design["version"].pk)
-        rap_trace = next(row for row in chain if row["code"] == "RAP1")
-        assert rap_trace["latest"]["period"] == "2026-10"
-        assert rap_trace["latest"]["result"] == "90.00"
+        program_trace = next(row for row in chain if row["code"] == "PO1")
+        assert program_trace["latest"]["period"] == "2026-10"
+        assert program_trace["latest"]["result"] == "90.00"
 
     def test_traceability_chain(
         self, admin: User, design: dict[str, Any], faculty: OrganizationalUnit
@@ -158,27 +158,27 @@ class TestReports:
         evidence.link_evidence(
             version_id=version.pk,
             target_type="learning_outcomes.learningoutcome",
-            target_id=design["raa1"].pk,
+            target_id=design["co1"].pk,
             purpose="Rúbrica aplicada",
             actor=admin,
         )
-        assess(design["raa1"], admin, "2026-1", 80)
+        assess(design["co1"], admin, "2026-1", 80)
         chain = selectors.traceability(design["version"].pk)
         assert len(chain) == 1
-        rap = chain[0]
-        assert rap["alignments"][0]["node"] == "C17"
-        assert [s["code"] for s in rap["supporting"]] == ["RAA1", "RAA2"]
-        raa1 = rap["supporting"][0]
-        assert (raa1["course"], raa1["level"], raa1["evidence"]) == ("MAT1", "Alto", 1)
-        assert raa1["latest"]["result"] == "80.00"
+        program = chain[0]
+        assert program["alignments"][0]["node"] == "C17"
+        assert [s["code"] for s in program["supporting"]] == ["CO1", "CO2"]
+        co1 = program["supporting"][0]
+        assert (co1["course"], co1["level"], co1["evidence"]) == ("MAT1", "Alto", 1)
+        assert co1["latest"]["result"] == "80.00"
 
     def test_traceability_skips_inactive_learning_outcomes(self, design: dict[str, Any]) -> None:
-        LearningOutcome.objects.filter(pk=design["raa2"].pk).update(is_active=False)
+        LearningOutcome.objects.filter(pk=design["co2"].pk).update(is_active=False)
 
         chain = selectors.traceability(design["version"].pk)
 
-        rap = next(row for row in chain if row["code"] == "RAP1")
-        assert [outcome["code"] for outcome in rap["supporting"]] == ["RAA1"]
+        program = next(row for row in chain if row["code"] == "PO1")
+        assert [outcome["code"] for outcome in program["supporting"]] == ["CO1"]
 
     def test_api(self, admin: User, design: dict[str, Any], client_for: Callable[..., Any]) -> None:
         c = client_for(admin)
@@ -199,7 +199,7 @@ class TestReports:
         r = c.post(
             "/api/v1/learning-outcomes/assessments/",
             {
-                "outcome": design["raa1"].pk,
+                "outcome": design["co1"].pk,
                 "period": "2026-1",
                 "method": "Prueba",
                 "students_assessed": 10,
@@ -216,7 +216,7 @@ class TestReports:
         trace = c.get(
             f"/api/v1/learning-outcomes/outcomes/traceability/?curriculum_version={v}"
         ).json()
-        assert isinstance(trace, list) and trace[0]["code"] == "RAP1"
+        assert isinstance(trace, list) and trace[0]["code"] == "PO1"
 
     def test_reports_respect_unit_scope(
         self,
@@ -245,11 +245,20 @@ class TestVersioning:
         v = design["version"]
         curriculum.publish_version(version_id=v.pk, actor=admin)
         with pytest.raises(LockedRecordError):
-            OutcomeAlignment.objects.create(outcome=design["raa1"], framework_node=node)
+            OutcomeAlignment.objects.create(outcome=design["co1"], framework_node=node)
         draft = curriculum.new_draft_from(version_id=v.pk, label="2027", actor=admin)
         Course.objects.filter(version=draft, code="PRG1").delete()
         summary = services.copy_outcomes(source_id=v.pk, target_id=draft.pk, actor=admin)
-        assert summary == {"outcomes": 2, "mappings": 1, "alignments": 1, "skipped": ["RAA2"]}
-        assert LearningOutcome.objects.get(curriculum_version=draft, code="RAP1").target == D(70)
+        assert summary == {
+            "outcomes": 2,
+            "mappings": 1,
+            "alignments": 1,
+            "units": 0,
+            "indicators": 0,
+            "contents": 0,
+            "instruments": 0,
+            "skipped": ["CO2"],
+        }
+        assert LearningOutcome.objects.get(curriculum_version=draft, code="PO1").target == D(70)
         with pytest.raises(ValidationError):  # never twice
             services.copy_outcomes(source_id=v.pk, target_id=draft.pk, actor=admin)

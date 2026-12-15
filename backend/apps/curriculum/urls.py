@@ -64,6 +64,7 @@ class CourseSerializer(serializers.ModelSerializer[Course]):
             "credits",
             "hours",
             "prerequisites",
+            "corequisites",
         ]
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
@@ -76,6 +77,15 @@ class CourseSerializer(serializers.ModelSerializer[Course]):
             if self.instance and p.pk == self.instance.pk:
                 raise serializers.ValidationError(
                     {"prerequisites": _("A course cannot require itself.")}
+                )
+        for p in attrs.get("corequisites", []):
+            if version is not None and p.version_id != version.pk:
+                raise serializers.ValidationError(
+                    {"corequisites": _("Corequisites must belong to the same version.")}
+                )
+            if self.instance and p.pk == self.instance.pk:
+                raise serializers.ValidationError(
+                    {"corequisites": _("A course cannot be its own corequisite.")}
                 )
         return attrs
 

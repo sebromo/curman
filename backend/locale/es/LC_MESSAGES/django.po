@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 22:58+0000\n"
+"POT-Creation-Date: 2026-12-15 13:53+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -156,51 +156,181 @@ msgstr "Reactive primero la cuenta."
 msgid "Only pending accounts can be sent an activation link."
 msgstr "Solo se puede enviar un enlace de activación a cuentas pendientes."
 
-#: apps/access_control/models.py:34
+#: apps/access_control/auth_config.py:54
+msgid "Only a superuser can manage the authentication settings."
+msgstr ""
+"Solo un superusuario puede gestionar la configuración de autenticación."
+
+#: apps/access_control/auth_config.py:68
+msgid "Confirm your password to change the authentication settings."
+msgstr "Confirme su contraseña para cambiar la configuración de autenticación."
+
+#: apps/access_control/auth_config.py:78
+msgid "The password is not correct."
+msgstr "La contraseña no es correcta."
+
+#: apps/access_control/auth_config.py:91
+#: apps/improvement_plans/effectiveness.py:252
+msgid "This field is required."
+msgstr "Este campo es obligatorio."
+
+#: apps/access_control/auth_config.py:94
+msgid "Give an https:// address."
+msgstr "Indique una dirección https://."
+
+#: apps/access_control/auth_config.py:104
+msgid "Give a name of up to 120 characters."
+msgstr "Indique un nombre de hasta 120 caracteres."
+
+#: apps/access_control/auth_config.py:117
+msgid "Give the client ID issued by the provider."
+msgstr "Indique el ID de cliente emitido por el proveedor."
+
+#: apps/access_control/auth_config.py:121
+msgid "Choose a supported method."
+msgstr "Elija un método admitido."
+
+#: apps/access_control/auth_config.py:126
+msgid "The scopes must include openid."
+msgstr "Los alcances deben incluir openid."
+
+#: apps/access_control/auth_config.py:131
+msgid "Give at most 255 characters."
+msgstr "Indique como máximo 255 caracteres."
+
+#: apps/access_control/auth_config.py:136
+msgid "Give a list of e-mail domains."
+msgstr "Indique una lista de dominios de correo electrónico."
+
+#: apps/access_control/auth_config.py:140
+msgid "Give e-mail domains such as example.edu."
+msgstr "Indique dominios de correo como example.edu."
+
+#: apps/access_control/auth_config.py:152
+msgid "Give the client secret issued by the provider."
+msgstr "Indique el secreto de cliente emitido por el proveedor."
+
+#: apps/access_control/auth_config.py:158
+msgid ""
+"Secrets cannot be stored: the operator must set CURMAN_SECRETS_KEY first."
+msgstr ""
+"No se pueden guardar secretos: el operador debe definir primero "
+"CURMAN_SECRETS_KEY."
+
+#: apps/access_control/auth_config.py:197
+msgid "Use up to 40 lower-case letters, digits and hyphens."
+msgstr "Use hasta 40 letras minúsculas, dígitos y guiones."
+
+#: apps/access_control/auth_config.py:199
+msgid "A provider with this code already exists."
+msgstr "Ya existe un proveedor con este código."
+
+#: apps/access_control/auth_config.py:220
+msgid "This provider is configured by environment variables; change it there."
+msgstr "Este proveedor se configura con variables de entorno; cámbielo allí."
+
+#: apps/access_control/auth_config.py:226
+#: apps/access_control/auth_config.py:356
+msgid "This provider does not exist."
+msgstr "Este proveedor no existe."
+
+#: apps/access_control/auth_config.py:258
+msgid ""
+"The new settings failed the discovery test, so they were not saved. The "
+"provider keeps working with its previous settings."
+msgstr ""
+"La nueva configuración no superó la prueba de descubrimiento y no se guardó. "
+"El proveedor sigue funcionando con la configuración anterior."
+
+#: apps/access_control/auth_config.py:307
+msgid "Enter the client secret before enabling the provider."
+msgstr "Introduzca el secreto de cliente antes de habilitar el proveedor."
+
+#: apps/access_control/auth_config.py:310
+msgid ""
+"Run a successful discovery test of the current settings before enabling it."
+msgstr ""
+"Supere una prueba de descubrimiento con la configuración actual antes de "
+"habilitarlo."
+
+#: apps/access_control/auth_config.py:337
+msgid "Disable the provider before deleting it."
+msgstr "Deshabilite el proveedor antes de eliminarlo."
+
+#: apps/access_control/auth_config.py:340
+msgid ""
+"Accounts have been linked to this provider; disable it instead of deleting "
+"it."
+msgstr ""
+"Hay cuentas vinculadas a este proveedor; deshabilítelo en lugar de "
+"eliminarlo."
+
+#: apps/access_control/models.py:37
 msgid "Whole institution"
 msgstr "Toda la institución"
 
-#: apps/access_control/models.py:35
+#: apps/access_control/models.py:38
 msgid "Organizational unit and its descendants"
 msgstr "Unidad organizacional y sus dependientes"
 
-#: apps/access_control/models.py:88
+#: apps/access_control/models.py:109
+msgid "The user already holds this role in this scope for part of that period."
+msgstr ""
+"El usuario ya tiene este rol en este ámbito durante parte de ese periodo."
+
+#: apps/access_control/models.py:116
 msgid "Account activation"
 msgstr "Activación de la cuenta"
 
-#: apps/access_control/models.py:89
+#: apps/access_control/models.py:117
 msgid "E-mail verification"
 msgstr "Verificación del correo electrónico"
 
-#: apps/access_control/models.py:93 apps/notifications/models.py:26
+#: apps/access_control/models.py:121 apps/notifications/models.py:26
 msgid "Sent"
 msgstr "Enviado"
 
-#: apps/access_control/models.py:94
+#: apps/access_control/models.py:122
 msgid "Delivery failed"
 msgstr "El envío falló"
 
-#: apps/access_control/models.py:95
+#: apps/access_control/models.py:123
 msgid "E-mail delivery not configured"
 msgstr "Correo electrónico no configurado"
 
-#: apps/access_control/models.py:96
+#: apps/access_control/models.py:124
 msgid "Delivered by the operator"
 msgstr "Entregado por el operador"
 
-#: apps/access_control/oidc.py:449
+#: apps/access_control/models.py:176
+msgid "Client secret in the Authorization header"
+msgstr "Secreto de cliente en la cabecera Authorization"
+
+#: apps/access_control/models.py:177
+msgid "Client secret in the request body"
+msgstr "Secreto de cliente en el cuerpo de la solicitud"
+
+#: apps/access_control/models.py:244
+msgid "Discovery and connectivity test"
+msgstr "Prueba de descubrimiento y conectividad"
+
+#: apps/access_control/models.py:245
+msgid "Test sign-in"
+msgstr "Inicio de sesión de prueba"
+
+#: apps/access_control/oidc.py:564
 msgid "This identity provider is not configured."
 msgstr "Este proveedor de identidad no está configurado."
 
-#: apps/access_control/oidc.py:452
+#: apps/access_control/oidc.py:567
 msgid "Give the identifier assigned by the provider."
 msgstr "Indique el identificador asignado por el proveedor."
 
-#: apps/access_control/oidc.py:458
+#: apps/access_control/oidc.py:573
 msgid "This identity is already bound to another account."
 msgstr "Esta identidad ya está vinculada a otra cuenta."
 
-#: apps/access_control/oidc.py:471
+#: apps/access_control/oidc.py:586
 msgid "This identity is already revoked."
 msgstr "Esta identidad ya está revocada."
 
@@ -238,23 +368,19 @@ msgstr "No puede asignar un rol con permisos que usted no tiene: %(perm)s."
 msgid "Roles cannot be assigned to an inactive account."
 msgstr "No se pueden asignar roles a una cuenta inactiva."
 
-#: apps/access_control/models.py
-msgid "The user already holds this role in this scope for part of that period."
-msgstr "El usuario ya tiene este rol en este ámbito durante parte de ese periodo."
-
-#: apps/access_control/services.py:150
+#: apps/access_control/services.py:148
 msgid "The end date cannot precede the start date."
 msgstr "La fecha final no puede ser anterior a la fecha inicial."
 
-#: apps/access_control/services.py:174
+#: apps/access_control/services.py:175
 msgid "The assignment is already revoked."
 msgstr "La asignación ya está revocada."
 
-#: apps/access_control/services.py:190
+#: apps/access_control/services.py:191
 msgid "System roles are maintained by seed_roles."
 msgstr "Los roles del sistema se mantienen con seed_roles."
 
-#: apps/access_control/services.py:195
+#: apps/access_control/services.py:196
 #, python-format
 msgid "You cannot grant a permission you do not hold: %(perm)s."
 msgstr "No puede otorgar un permiso que usted no tiene: %(perm)s."
@@ -303,7 +429,7 @@ msgstr "Híbrida"
 msgid "Distance"
 msgstr "A distancia"
 
-#: apps/curriculum/models.py:49 apps/evaluation_engine/models.py:13
+#: apps/curriculum/models.py:49 apps/evaluation_engine/models.py:15
 #: apps/governance/models.py:24 apps/improvement_plans/models.py:20
 #: apps/improvement_plans/models.py:212 apps/indicators/models.py:36
 #: apps/master_tables/models.py:17 apps/master_tables/models.py:117
@@ -312,7 +438,7 @@ msgstr "A distancia"
 msgid "Draft"
 msgstr "Borrador"
 
-#: apps/curriculum/models.py:50 apps/evaluation_engine/models.py:14
+#: apps/curriculum/models.py:50 apps/evaluation_engine/models.py:16
 #: apps/indicators/models.py:37 apps/master_tables/models.py:18
 #: apps/regulatory_framework/models.py:64
 msgid "Published"
@@ -323,7 +449,7 @@ msgstr "Publicado"
 msgid "Superseded"
 msgstr "Sustituido"
 
-#: apps/curriculum/models.py:102 apps/evaluation_engine/models.py:84
+#: apps/curriculum/models.py:102 apps/evaluation_engine/models.py:86
 msgid "Invalid status change."
 msgstr "Cambio de estado no válido."
 
@@ -331,12 +457,16 @@ msgstr "Cambio de estado no válido."
 msgid "A published curriculum version is immutable."
 msgstr "Una versión curricular publicada es inmutable."
 
-#: apps/curriculum/models.py:152 apps/evaluation_engine/models.py:204
+#: apps/curriculum/models.py:137
+msgid "Courses that must be taken in the same period or earlier."
+msgstr "Cursos que deben cursarse en el mismo periodo o antes."
+
+#: apps/curriculum/models.py:159 apps/evaluation_engine/models.py:226
 #: apps/governance/models.py:200 apps/quality_processes/models.py:669
 msgid "Open"
 msgstr "Abierta"
 
-#: apps/curriculum/models.py:153 apps/evaluation_engine/models.py:205
+#: apps/curriculum/models.py:160 apps/evaluation_engine/models.py:227
 #: apps/improvement_plans/models.py:22 apps/quality_processes/models.py:38
 #: apps/quality_processes/models.py:670
 msgid "Closed"
@@ -358,55 +488,67 @@ msgstr "Una versión curricular requiere al menos un curso."
 msgid "Only a published version can be superseded."
 msgstr "Solo una versión publicada puede ser sustituida."
 
-#: apps/curriculum/services.py:50
+#: apps/curriculum/services.py:51
 msgid "Only published versions can be used as a base."
 msgstr "Solo las versiones publicadas pueden usarse como base."
 
-#: apps/curriculum/services.py:93
+#: apps/curriculum/services.py:95
 msgid "Prerequisites must belong to the same curriculum version."
 msgstr "Los prerrequisitos deben pertenecer a la misma versión curricular."
 
-#: apps/curriculum/services.py:95
+#: apps/curriculum/services.py:97
 msgid "A course cannot be its own prerequisite."
 msgstr "Un curso no puede ser su propio prerrequisito."
 
-#: apps/curriculum/urls.py:74
+#: apps/curriculum/urls.py:75
 msgid "Prerequisites must belong to the same version."
 msgstr "Los prerrequisitos deben pertenecer a la misma versión."
 
-#: apps/curriculum/urls.py:78
+#: apps/curriculum/urls.py:79
 msgid "A course cannot require itself."
 msgstr "Un curso no puede ser prerrequisito de sí mismo."
 
-#: apps/curriculum/urls.py:163
+#: apps/curriculum/urls.py:84
+msgid "Corequisites must belong to the same version."
+msgstr "Los correquisitos deben pertenecer a la misma versión."
+
+#: apps/curriculum/urls.py:88
+msgid "A course cannot be its own corequisite."
+msgstr "Un curso no puede ser su propio correquisito."
+
+#: apps/curriculum/urls.py:173
 msgid "This version does not supersede another."
 msgstr "Esta versión no reemplaza a otra."
 
-#: apps/evaluation_engine/models.py:18
+#: apps/evaluation_engine/models.py:20
 msgid "Ignore missing scores and redistribute weights"
 msgstr "Ignorar puntajes faltantes y redistribuir los pesos"
 
-#: apps/evaluation_engine/models.py:19
+#: apps/evaluation_engine/models.py:21
 msgid "Treat missing scores as the scale minimum"
 msgstr "Tratar los puntajes faltantes como el mínimo de la escala"
 
-#: apps/evaluation_engine/models.py:20
+#: apps/evaluation_engine/models.py:22
 msgid "Reject calculation when scores are missing"
 msgstr "Rechazar el cálculo si faltan puntajes"
 
-#: apps/evaluation_engine/models.py:82
+#: apps/evaluation_engine/models.py:84
 msgid "A published evaluation model is immutable."
 msgstr "Un modelo de evaluación publicado es inmutable."
 
-#: apps/evaluation_engine/models.py:124
+#: apps/evaluation_engine/models.py:126
 msgid "The parent criterion belongs to a different model."
 msgstr "El criterio superior pertenece a otro modelo."
 
-#: apps/evaluation_engine/models.py:311
+#: apps/evaluation_engine/models.py:207
+msgid "This band overlaps another band of the same model."
+msgstr "Esta banda se superpone con otra banda del mismo modelo."
+
+#: apps/evaluation_engine/models.py:333
 msgid "Calculation results are immutable."
 msgstr "Los resultados de cálculo son inmutables."
 
-#: apps/evaluation_engine/models.py:315
+#: apps/evaluation_engine/models.py:337
 msgid "Calculation results cannot be deleted."
 msgstr "Los resultados de cálculo no pueden eliminarse."
 
@@ -433,74 +575,70 @@ msgstr "El nivel %(value)s está fuera de la escala de %(min)s a %(max)s."
 msgid "Result band %(code)s is outside the scale %(min)s to %(max)s."
 msgstr "La banda %(code)s está fuera de la escala de %(min)s a %(max)s."
 
-#: apps/evaluation_engine/models.py
-msgid "This band overlaps another band of the same model."
-msgstr "Esta banda se superpone con otra banda del mismo modelo."
-
-#: apps/evaluation_engine/services.py:84
+#: apps/evaluation_engine/services.py:79
 msgid "Only draft models can be published."
 msgstr "Solo los modelos en borrador pueden publicarse."
 
-#: apps/evaluation_engine/services.py:155
+#: apps/evaluation_engine/services.py:150
 msgid "Evaluations require a published model."
 msgstr "Las evaluaciones requieren un modelo publicado."
 
-#: apps/evaluation_engine/services.py:186
-#: apps/evaluation_engine/services.py:244
+#: apps/evaluation_engine/services.py:181
+#: apps/evaluation_engine/services.py:239
 msgid "The evaluation is closed."
 msgstr "La evaluación está cerrada."
 
-#: apps/evaluation_engine/services.py:189
-#: apps/evaluation_engine/services.py:258
+#: apps/evaluation_engine/services.py:184
+#: apps/evaluation_engine/services.py:253
 msgid "The criterion does not belong to the evaluation's model."
 msgstr "El criterio no pertenece al modelo de la evaluación."
 
-#: apps/evaluation_engine/services.py:191
+#: apps/evaluation_engine/services.py:186
 msgid "Only leaf criteria can be scored."
 msgstr "Solo los criterios de último nivel pueden calificarse."
 
-#: apps/evaluation_engine/services.py:195
+#: apps/evaluation_engine/services.py:190
 msgid "The value is outside the model's scale."
 msgstr "El valor está fuera de la escala del modelo."
 
-#: apps/evaluation_engine/services.py:199
+#: apps/evaluation_engine/services.py:194
 #: apps/quality_processes/judgment_services.py:119
 #, python-format
 msgid "The value must be one of the scale levels: %(levels)s."
 msgstr "El valor debe ser uno de los niveles de la escala: %(levels)s."
 
-#: apps/evaluation_engine/services.py:232
+#: apps/evaluation_engine/services.py:227
 msgid "You are not assigned to evaluate this criterion."
 msgstr "Usted no está asignado para evaluar este criterio."
 
-#: apps/evaluation_engine/services.py:247
+#: apps/evaluation_engine/services.py:242
 msgid "Inactive users cannot be assigned."
 msgstr "No se pueden asignar usuarios inactivos."
 
-#: apps/evaluation_engine/services.py:253
+#: apps/evaluation_engine/services.py:248
 msgid "The user has no permission to score evaluations for this unit."
 msgstr ""
 "El usuario no tiene permiso para calificar evaluaciones de esta unidad."
 
-#: apps/evaluation_engine/services.py:262
+#: apps/evaluation_engine/services.py:257
 msgid "This assignment already exists."
 msgstr "Esta asignación ya existe."
 
-#: apps/evaluation_engine/services.py:284
+#: apps/evaluation_engine/services.py:279
 #: apps/quality_processes/judgment_services.py:195
 msgid "The assignment has already ended."
 msgstr "La asignación ya finalizó."
 
-#: apps/evaluation_engine/services.py:310
+#: apps/evaluation_engine/services.py:305
 #, python-format
 msgid "Missing scores: %(codes)s."
 msgstr "Faltan calificaciones: %(codes)s."
 
-#: apps/evaluation_engine/services.py:396
+#: apps/evaluation_engine/services.py:391
 msgid "A reason is required to recalculate a closed evaluation."
 msgstr "Se requiere un motivo para recalcular una evaluación cerrada."
 
-#: apps/evaluation_engine/services.py:418
+#: apps/evaluation_engine/services.py:413
 msgid "The evaluation is already closed."
 msgstr "La evaluación ya está cerrada."
 
@@ -973,10 +1111,6 @@ msgstr "No hay entregable pendiente de revisión."
 msgid "Explain why the deliverable is rejected."
 msgstr "Explique por qué se rechaza el entregable."
 
-#: apps/improvement_plans/effectiveness.py:252
-msgid "This field is required."
-msgstr "Este campo es obligatorio."
-
 #: apps/improvement_plans/effectiveness.py:254
 msgid "Record the effectiveness judgment."
 msgstr "Registre el juicio de eficacia."
@@ -1021,16 +1155,16 @@ msgid "Curricular surveillance"
 msgstr "Vigilancia curricular"
 
 #: apps/improvement_plans/models.py:14
-msgid "RAP/RAA evaluation"
-msgstr "Evaluación de RAP/RAA"
+msgid "Learning-outcome assessment"
+msgstr "Valoración de resultados de aprendizaje"
 
 #: apps/improvement_plans/models.py:15
 msgid "Institutional indicator"
 msgstr "Indicador institucional"
 
 #: apps/improvement_plans/models.py:16 apps/indicators/models.py:32
-#: apps/organization/models.py:105 apps/organization/models.py:195
-#: apps/regulatory_framework/models.py:35
+#: apps/learning_outcomes/models.py:367 apps/organization/models.py:105
+#: apps/organization/models.py:195 apps/regulatory_framework/models.py:35
 #: apps/regulatory_framework/models.py:58
 msgid "Other"
 msgstr "Otro"
@@ -1496,12 +1630,12 @@ msgid "An observation already exists for this definition, period and unit."
 msgstr "Ya existe una observación para esta definición, periodo y unidad."
 
 #: apps/learning_outcomes/models.py:30
-msgid "Program learning outcome (RAP)"
-msgstr "Resultado de aprendizaje del programa (RAP)"
+msgid "Program learning outcome"
+msgstr "Resultado de aprendizaje del programa"
 
 #: apps/learning_outcomes/models.py:31
-msgid "Course learning outcome (RAA)"
-msgstr "Resultado de aprendizaje de la asignatura (RAA)"
+msgid "Course learning outcome"
+msgstr "Resultado de aprendizaje del curso"
 
 #: apps/learning_outcomes/models.py:56
 msgid ""
@@ -1515,43 +1649,114 @@ msgstr ""
 msgid "The course belongs to a different curriculum version."
 msgstr "El curso pertenece a otra versión curricular."
 
-#: apps/learning_outcomes/models.py:101
-msgid "A mapping links a course outcome (RAA) to a program outcome (RAP)."
+#: apps/learning_outcomes/models.py:109
+msgid ""
+"A mapping links a course learning outcome to a program learning outcome."
 msgstr ""
-"Un mapeo vincula un resultado de asignatura (RAA) con un resultado de "
-"programa (RAP)."
+"Un mapeo vincula un resultado de aprendizaje del curso con un resultado de "
+"aprendizaje del programa."
 
-#: apps/learning_outcomes/models.py:104
+#: apps/learning_outcomes/models.py:112
 msgid "Both outcomes must belong to the same curriculum version."
 msgstr "Ambos resultados deben pertenecer a la misma versión curricular."
 
-#: apps/learning_outcomes/services.py:37
+#: apps/learning_outcomes/models.py:232
+msgid "Course learning outcomes this unit develops."
+msgstr "Resultados de aprendizaje del curso que desarrolla esta unidad."
+
+#: apps/learning_outcomes/models.py:249
+msgid "Knowledge"
+msgstr "Conocimientos"
+
+#: apps/learning_outcomes/models.py:250
+msgid "Skills"
+msgstr "Habilidades"
+
+#: apps/learning_outcomes/models.py:251
+msgid "Attitudes"
+msgstr "Actitudes"
+
+#: apps/learning_outcomes/models.py:252
+msgid "Responsibility"
+msgstr "Responsabilidad"
+
+#: apps/learning_outcomes/models.py:253
+msgid "Autonomy"
+msgstr "Autonomía"
+
+#: apps/learning_outcomes/models.py:290
+msgid "Learning content that supports this indicator."
+msgstr "Contenidos de aprendizaje que soportan este indicador."
+
+#: apps/learning_outcomes/models.py:363
+msgid "Rubric"
+msgstr "Rúbrica"
+
+#: apps/learning_outcomes/models.py:364
+msgid "Test"
+msgstr "Prueba"
+
+#: apps/learning_outcomes/models.py:365
+msgid "Checklist"
+msgstr "Lista de chequeo"
+
+#: apps/learning_outcomes/models.py:366
+msgid "Observation guide"
+msgstr "Guía de observación"
+
+#: apps/learning_outcomes/models.py:407
+msgid "The scale cannot change while criteria have level descriptors."
+msgstr ""
+"La escala no puede cambiar mientras los criterios tengan descriptores por "
+"nivel."
+
+#: apps/learning_outcomes/models.py:424
+msgid "Performance indicators this criterion examines."
+msgstr "Indicadores de desempeño que examina este criterio."
+
+#: apps/learning_outcomes/models.py:474
+msgid "Choose a mastery scale for the instrument first."
+msgstr "Elija primero una escala de dominio para el instrumento."
+
+#: apps/learning_outcomes/models.py:480
+msgid "The level must belong to the instrument's mastery scale."
+msgstr "El nivel debe pertenecer a la escala de dominio del instrumento."
+
+#: apps/learning_outcomes/models.py:489
+msgid "Linked records must belong to the same course."
+msgstr "Los registros vinculados deben pertenecer al mismo curso."
+
+#: apps/learning_outcomes/models.py:491
+msgid "Only course learning outcomes can be linked."
+msgstr "Solo se pueden vincular resultados de aprendizaje del curso."
+
+#: apps/learning_outcomes/services.py:48
 msgid "Inactive outcomes cannot be assessed."
 msgstr "Los resultados inactivos no se pueden valorar."
 
-#: apps/learning_outcomes/services.py:41
+#: apps/learning_outcomes/services.py:52
 msgid "Students who achieved cannot exceed students assessed."
 msgstr ""
 "Los estudiantes que alcanzaron el resultado no pueden superar a los "
 "valorados."
 
-#: apps/learning_outcomes/services.py:43
+#: apps/learning_outcomes/services.py:54
 msgid "Record a result or the number of students assessed."
 msgstr "Registre un resultado o el número de estudiantes valorados."
 
-#: apps/learning_outcomes/services.py:74
+#: apps/learning_outcomes/services.py:87
 msgid "Both versions must belong to the same program."
 msgstr "Ambas versiones deben pertenecer al mismo programa."
 
-#: apps/learning_outcomes/services.py:76
+#: apps/learning_outcomes/services.py:89
 msgid "Outcomes can only be copied into a draft version."
 msgstr "Los resultados solo se pueden copiar a una versión en borrador."
 
-#: apps/learning_outcomes/services.py:78
-msgid "The target version already has outcomes."
-msgstr "La versión de destino ya tiene resultados."
+#: apps/learning_outcomes/services.py:96
+msgid "The target version already has outcomes or course design."
+msgstr "La versión de destino ya tiene resultados o diseño de cursos."
 
-#: apps/learning_outcomes/urls.py:211
+#: apps/learning_outcomes/urls.py:247
 msgid "This parameter is required."
 msgstr "Este parámetro es obligatorio."
 
@@ -2975,11 +3180,15 @@ msgstr "Los comentarios no se pueden eliminar."
 
 #: apps/quality_processes/models.py:1016
 msgid "Where the period comes from, e.g. the institution's retention schedule."
-msgstr "De dónde sale el plazo, por ejemplo la tabla de retención documental de la institución."
+msgstr ""
+"De dónde sale el plazo, por ejemplo la tabla de retención documental de la "
+"institución."
 
 #: apps/quality_processes/models.py:1020
 msgid "What happens when the period is reached, e.g. transfer to the archive."
-msgstr "Qué ocurre al cumplirse el plazo, por ejemplo la transferencia al archivo histórico."
+msgstr ""
+"Qué ocurre al cumplirse el plazo, por ejemplo la transferencia al archivo "
+"histórico."
 
 #: apps/quality_processes/reports.py:54
 msgid "Requirements"
@@ -3780,107 +3989,3 @@ msgstr "Este tipo de archivo no está permitido."
 #: common/uploads.py:61
 msgid "The file is empty or exceeds the size limit."
 msgstr "El archivo está vacío o excede el tamaño máximo."
-
-#: apps/access_control/auth_config.py
-msgid "Only a superuser can manage the authentication settings."
-msgstr "Solo un superusuario puede gestionar la configuración de autenticación."
-
-#: apps/access_control/auth_config.py
-msgid "Confirm your password to change the authentication settings."
-msgstr "Confirme su contraseña para cambiar la configuración de autenticación."
-
-#: apps/access_control/auth_config.py
-msgid "The password is not correct."
-msgstr "La contraseña no es correcta."
-
-#: apps/access_control/auth_config.py
-msgid "Give an https:// address."
-msgstr "Indique una dirección https://."
-
-#: apps/access_control/auth_config.py
-msgid "Give a name of up to 120 characters."
-msgstr "Indique un nombre de hasta 120 caracteres."
-
-#: apps/access_control/auth_config.py
-msgid "Give the client ID issued by the provider."
-msgstr "Indique el ID de cliente emitido por el proveedor."
-
-#: apps/access_control/auth_config.py
-msgid "Choose a supported method."
-msgstr "Elija un método admitido."
-
-#: apps/access_control/auth_config.py
-msgid "The scopes must include openid."
-msgstr "Los alcances deben incluir openid."
-
-#: apps/access_control/auth_config.py
-msgid "Give at most 255 characters."
-msgstr "Indique como máximo 255 caracteres."
-
-#: apps/access_control/auth_config.py
-msgid "Give a list of e-mail domains."
-msgstr "Indique una lista de dominios de correo electrónico."
-
-#: apps/access_control/auth_config.py
-msgid "Give e-mail domains such as example.edu."
-msgstr "Indique dominios de correo como example.edu."
-
-#: apps/access_control/auth_config.py
-msgid "Give the client secret issued by the provider."
-msgstr "Indique el secreto de cliente emitido por el proveedor."
-
-#: apps/access_control/auth_config.py
-msgid "Secrets cannot be stored: the operator must set CURMAN_SECRETS_KEY first."
-msgstr "No se pueden guardar secretos: el operador debe definir primero CURMAN_SECRETS_KEY."
-
-#: apps/access_control/auth_config.py
-msgid "Use up to 40 lower-case letters, digits and hyphens."
-msgstr "Use hasta 40 letras minúsculas, dígitos y guiones."
-
-#: apps/access_control/auth_config.py
-msgid "A provider with this code already exists."
-msgstr "Ya existe un proveedor con este código."
-
-#: apps/access_control/auth_config.py
-msgid "This provider is configured by environment variables; change it there."
-msgstr "Este proveedor se configura con variables de entorno; cámbielo allí."
-
-#: apps/access_control/auth_config.py
-msgid "This provider does not exist."
-msgstr "Este proveedor no existe."
-
-#: apps/access_control/auth_config.py
-msgid "The new settings failed the discovery test, so they were not saved. The provider keeps working with its previous settings."
-msgstr "La nueva configuración no superó la prueba de descubrimiento y no se guardó. El proveedor sigue funcionando con la configuración anterior."
-
-#: apps/access_control/auth_config.py
-msgid "Enter the client secret before enabling the provider."
-msgstr "Introduzca el secreto de cliente antes de habilitar el proveedor."
-
-#: apps/access_control/auth_config.py
-msgid "Run a successful discovery test of the current settings before enabling it."
-msgstr "Supere una prueba de descubrimiento con la configuración actual antes de habilitarlo."
-
-#: apps/access_control/auth_config.py
-msgid "Disable the provider before deleting it."
-msgstr "Deshabilite el proveedor antes de eliminarlo."
-
-#: apps/access_control/auth_config.py
-msgid "Accounts have been linked to this provider; disable it instead of deleting it."
-msgstr "Hay cuentas vinculadas a este proveedor; deshabilítelo en lugar de eliminarlo."
-
-#: apps/access_control/models.py
-msgid "Client secret in the Authorization header"
-msgstr "Secreto de cliente en la cabecera Authorization"
-
-#: apps/access_control/models.py
-msgid "Client secret in the request body"
-msgstr "Secreto de cliente en el cuerpo de la solicitud"
-
-#: apps/access_control/models.py
-msgid "Discovery and connectivity test"
-msgstr "Prueba de descubrimiento y conectividad"
-
-#: apps/access_control/models.py
-msgid "Test sign-in"
-msgstr "Inicio de sesión de prueba"

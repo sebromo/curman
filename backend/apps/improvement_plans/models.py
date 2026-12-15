@@ -11,7 +11,7 @@ class Origin(models.TextChoices):
     ACCREDITATION = "accreditation", _("High-quality accreditation")
     QUALIFIED_REGISTRATION = "qualified_registration", _("Qualified registration")
     CURRICULAR = "curricular", _("Curricular surveillance")
-    LEARNING_OUTCOMES = "learning_outcomes", _("RAP/RAA evaluation")
+    LEARNING_OUTCOMES = "learning_outcomes", _("Learning-outcome assessment")
     INDICATOR = "indicator", _("Institutional indicator")
     OTHER = "other", _("Other")
 

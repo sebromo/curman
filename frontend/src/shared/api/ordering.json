@@ -278,6 +278,14 @@
     "outcome_code",
     "rationale"
   ],
+  "/api/v1/learning-outcomes/assessment-methods/": [
+    "code",
+    "description",
+    "id",
+    "is_active",
+    "name",
+    "name_en"
+  ],
   "/api/v1/learning-outcomes/assessments/": [
     "assessed_at",
     "id",
@@ -288,16 +296,81 @@
     "students_achieved",
     "students_assessed"
   ],
+  "/api/v1/learning-outcomes/content/": [
+    "description",
+    "dimension",
+    "id",
+    "position",
+    "title",
+    "title_en"
+  ],
+  "/api/v1/learning-outcomes/criteria/": [
+    "id",
+    "instrument_name",
+    "position",
+    "statement",
+    "statement_en"
+  ],
+  "/api/v1/learning-outcomes/descriptors/": [
+    "description",
+    "description_en",
+    "id",
+    "level_name",
+    "level_order"
+  ],
+  "/api/v1/learning-outcomes/instruments/": [
+    "description",
+    "id",
+    "instrument_type",
+    "name",
+    "name_en",
+    "position"
+  ],
   "/api/v1/learning-outcomes/levels/": ["code", "id", "is_active", "name", "name_en", "value"],
   "/api/v1/learning-outcomes/mappings/": ["id"],
+  "/api/v1/learning-outcomes/mastery-levels/": [
+    "description",
+    "id",
+    "is_active",
+    "name",
+    "name_en",
+    "order",
+    "scale_name",
+    "value"
+  ],
+  "/api/v1/learning-outcomes/mastery-scales/": [
+    "code",
+    "description",
+    "id",
+    "is_active",
+    "name",
+    "name_en"
+  ],
   "/api/v1/learning-outcomes/outcomes/": [
     "code",
     "description",
     "description_en",
     "id",
     "is_active",
-    "kind",
+    "scope",
     "target"
+  ],
+  "/api/v1/learning-outcomes/performance-indicators/": [
+    "code",
+    "id",
+    "position",
+    "statement",
+    "statement_en",
+    "unit_code"
+  ],
+  "/api/v1/learning-outcomes/units/": [
+    "code",
+    "course_code",
+    "description",
+    "id",
+    "name",
+    "name_en",
+    "position"
   ],
   "/api/v1/master-tables/charts/": [
     "category",
