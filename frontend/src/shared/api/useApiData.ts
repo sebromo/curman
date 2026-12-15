@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useCallback } from "react";
 
 import { ApiError, apiRequest } from "./client";
+import { queryClient } from "./query";
 
 export interface ApiData<T> {
   data: T | null;
@@ -9,44 +11,28 @@ export interface ApiData<T> {
   reload: () => void;
 }
 
-interface Settled<T> {
-  key: string;
-  data: T | null;
-  error: string | null;
-}
-
-/** Loads a GET endpoint, ignoring stale responses; `path` null skips the request. */
+/**
+ * Loads a GET endpoint through the shared query cache; `path` null skips the request. Screens
+ * that ask for the same path share one request, and stale responses are ignored.
+ */
 export function useApiData<T>(path: string | null, fallbackError: string): ApiData<T> {
-  const [tick, setTick] = useState(0);
-  const [settled, setSettled] = useState<Settled<T> | null>(null);
-  const reload = useCallback(() => setTick((n) => n + 1), []);
-  const key = `${path ?? ""}#${String(tick)}`;
-
-  useEffect(() => {
-    if (path === null) return;
-    let cancelled = false;
-    apiRequest<T>(path)
-      .then((body) => {
-        if (!cancelled) setSettled({ key, data: body, error: null });
-      })
-      .catch((caught: unknown) => {
-        if (!cancelled)
-          setSettled((prev) => ({
-            key,
-            data: prev?.data ?? null,
-            error: caught instanceof ApiError ? caught.message : fallbackError,
-          }));
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [path, key, fallbackError]);
-
+  const query = useQuery(
+    {
+      queryKey: ["api", path],
+      queryFn: () => apiRequest<T>(path ?? ""),
+      enabled: path !== null,
+      // Keep showing the previous data while another path or a reload is in flight.
+      placeholderData: keepPreviousData,
+    },
+    queryClient,
+  );
+  const { refetch } = query;
+  const reload = useCallback(() => void refetch(), [refetch]);
+  const error = query.error;
   return {
-    // Keep showing the previous data while a reload is in flight.
-    data: settled?.data ?? null,
-    error: settled?.key === key ? settled.error : null,
-    loading: path !== null && settled?.key !== key,
+    data: query.data ?? null,
+    error: error === null ? null : error instanceof ApiError ? error.message : fallbackError,
+    loading: path !== null && query.isFetching,
     reload,
   };
 }

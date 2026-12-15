@@ -24,6 +24,7 @@
     "@carbon/charts-react": "^1.27.28",
     "@carbon/icons-react": "^11.93.0",
     "@carbon/react": "^1.122.1",
+    "@tanstack/react-query": "^5.108.7",
     "i18next": "^27.2.12",
     "i18next-browser-languagedetector": "^8.3.1",
     "openapi-fetch": "^0.17.0",
