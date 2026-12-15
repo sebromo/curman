@@ -20,7 +20,13 @@
     "evaluation": "Evaluation",
     "curriculum": "Curriculum",
     "improvement": "Improvement",
-    "administration": "Administration",
+    "admin": {
+      "authentication": "Authentication",
+      "modules": "Modules",
+      "users": "User accounts",
+      "roles": "Roles",
+      "audit": "Audit"
+    },
     "regulatory": "Regulatory framework",
     "account": "My account",
     "quality": "Quality processes",

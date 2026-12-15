@@ -7,13 +7,13 @@ import {
   TableHeader,
   TableRow,
 } from "@carbon/react";
-import { ArrowRight } from "@carbon/icons-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 
 import { useAccess } from "@/app/AccessContext";
 import type { ModuleInfo } from "@/app/AccessContext";
+import { FEATURES, isFeatureAvailable } from "@/app/features";
 import { ApiError, apiRequest } from "@/shared/api/client";
 import type { components } from "@/shared/api/schema";
 import { useApiData } from "@/shared/api/useApiData";
@@ -28,9 +28,7 @@ import {
 } from "@/shared/identity/accounts";
 import type { DeliveryStatus } from "@/shared/identity/accounts";
 
-import { LoadingState, PageHeader, Section } from "@/design-system";
-
-const AuthenticationPage = lazy(() => import("./AuthenticationPage"));
+import { PageHeader } from "@/design-system";
 
 export function ModulesPanel() {
   const { t, i18n } = useTranslation("administration");
@@ -237,77 +235,100 @@ export function UsersPanel() {
   );
 }
 
-export default function AdministrationPage() {
+/** Header shared by the administration sections: Administration › <section>. */
+function AdministrationHeader({ section }: { section: string }) {
   const { t } = useTranslation("administration");
-  const { can, isSuperuser } = useAccess();
-  const format = useFormatters();
-  // Routed as "administration/*": "authentication" is the operator's own screen.
-  const section = (useParams()["*"] ?? "").split("/")[0] ?? "";
+  return (
+    <PageHeader
+      title={t("title")}
+      breadcrumbs={[{ label: t("title"), to: "/administration" }, { label: section }]}
+    />
+  );
+}
 
-  if (section === "authentication" && isSuperuser) {
-    return (
-      <Suspense fallback={<LoadingState />}>
-        <AuthenticationPage />
-      </Suspense>
-    );
-  }
-
+export function ModulesPage() {
+  const { t } = useTranslation("administration");
   return (
     <>
-      <PageHeader title={t("title")} />
-      {isSuperuser && (
-        <Section
-          title={t("auth.title")}
-          description={t("auth.entry")}
-          actions={
-            <Button
-              as={Link}
-              to="/administration/authentication"
-              size="sm"
-              kind="tertiary"
-              renderIcon={ArrowRight}
-            >
-              {t("auth.open")}
-            </Button>
-          }
-        >
-          {null}
-        </Section>
-      )}
+      <AdministrationHeader section={t("sections.modules")} />
       <ModulesPanel />
-      {can("identity.view_user") && <UsersPanel />}
-      {can("access_control.view_role") && (
-        <ResourceList
-          title={t("sections.roles")}
-          endpoint="/api/v1/roles/"
-          createPermission="access_control.add_role"
-          columns={[
-            { key: "code", label: t("columns.code") },
-            { key: "name", label: t("columns.name") },
-            { key: "is_system", label: t("columns.system") },
-          ]}
-          fields={[
-            { name: "code", label: t("columns.code"), type: "text", required: true },
-            { name: "name", label: t("columns.name"), type: "text", required: true },
-          ]}
-        />
-      )}
-      {can("audit.view_auditrecord") && (
-        <ResourceList
-          title={t("sections.audit")}
-          endpoint="/api/v1/audit/records/"
-          columns={[
-            {
-              key: "timestamp",
-              label: t("columns.when"),
-              render: (row) => format.dateTime(display(row.timestamp)),
-            },
-            { key: "actor_username", label: t("columns.actor") },
-            { key: "action", label: t("columns.action") },
-            { key: "entity_label", label: t("columns.entity") },
-          ]}
-        />
-      )}
     </>
+  );
+}
+
+export function UsersPage() {
+  const { t } = useTranslation("administration");
+  return (
+    <>
+      <AdministrationHeader section={t("sections.users")} />
+      <UsersPanel />
+    </>
+  );
+}
+
+export function RolesPage() {
+  const { t } = useTranslation("administration");
+  return (
+    <>
+      <AdministrationHeader section={t("sections.roles")} />
+      <ResourceList
+        title={t("sections.roles")}
+        endpoint="/api/v1/roles/"
+        createPermission="access_control.add_role"
+        columns={[
+          { key: "code", label: t("columns.code") },
+          { key: "name", label: t("columns.name") },
+          { key: "is_system", label: t("columns.system") },
+        ]}
+        fields={[
+          { name: "code", label: t("columns.code"), type: "text", required: true },
+          { name: "name", label: t("columns.name"), type: "text", required: true },
+        ]}
+      />
+    </>
+  );
+}
+
+export function AuditPage() {
+  const { t } = useTranslation("administration");
+  const format = useFormatters();
+  return (
+    <>
+      <AdministrationHeader section={t("sections.audit")} />
+      <ResourceList
+        title={t("sections.audit")}
+        endpoint="/api/v1/audit/records/"
+        columns={[
+          {
+            key: "timestamp",
+            label: t("columns.when"),
+            render: (row) => format.dateTime(display(row.timestamp)),
+          },
+          { key: "actor_username", label: t("columns.actor") },
+          { key: "action", label: t("columns.action") },
+          { key: "entity_label", label: t("columns.entity") },
+        ]}
+      />
+    </>
+  );
+}
+
+/**
+ * "/administration" itself: opens the first section (in menu order) the user may see. The
+ * sections are separate pages listed under Administration in the side navigation.
+ */
+export default function AdministrationPage() {
+  const { t } = useTranslation();
+  const access = useAccess();
+  const first = FEATURES.find(
+    (feature) =>
+      feature.group === "administration" && !feature.hidden && isFeatureAvailable(feature, access),
+  );
+  if (first) return <Navigate to={`/${first.path}`} replace />;
+  return (
+    <section className="cm-section" role="alert">
+      <h1>{t("access.forbiddenTitle")}</h1>
+      <p>{t("access.forbiddenText")}</p>
+    </section>
   );
 }

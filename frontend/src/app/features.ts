@@ -46,7 +46,28 @@ export interface FeatureDefinition {
   Component: LazyExoticComponent<ComponentType>;
   /** Routed but not listed in the side navigation (reached from the header or links). */
   hidden?: boolean;
+  /** Only superusers (the operator) see and open it, whatever their permissions. */
+  superuserOnly?: boolean;
 }
+
+/** What a user's access must answer to decide whether a feature is offered. */
+interface FeatureAccess {
+  isModuleEnabled: (code: string) => boolean;
+  can: (permission: string) => boolean;
+  isSuperuser: boolean;
+}
+
+/** True when the feature's module is enabled and the user may open it (the backend enforces the
+ * same rules). */
+export function isFeatureAvailable(feature: FeatureDefinition, access: FeatureAccess): boolean {
+  return (
+    access.isModuleEnabled(feature.moduleCode) &&
+    (!feature.superuserOnly || access.isSuperuser) &&
+    (feature.permission === undefined || access.can(feature.permission))
+  );
+}
+
+const administration = () => import("@/features/administration/AdministrationPage");
 
 // Each feature is its own chunk. Register a new module's screens here (see docs/MODULES.md).
 export const FEATURES: FeatureDefinition[] = [
@@ -186,13 +207,60 @@ export const FEATURES: FeatureDefinition[] = [
     icon: Growth,
     Component: lazy(() => import("@/features/improvement-plans/ImprovementPage")),
   },
+  // Administration: each section is its own page under /administration/<section>.
+  {
+    moduleCode: "identity",
+    path: "administration/authentication",
+    labelKey: "nav.admin.authentication",
+    superuserOnly: true,
+    group: "administration",
+    icon: Settings,
+    Component: lazy(() => import("@/features/administration/AuthenticationPage")),
+  },
   {
     moduleCode: "module_registry",
-    path: "administration",
-    labelKey: "nav.administration",
+    path: "administration/modules",
+    labelKey: "nav.admin.modules",
     permission: "module_registry.view_modulestate",
     group: "administration",
     icon: Settings,
-    Component: lazy(() => import("@/features/administration/AdministrationPage")),
+    Component: lazy(() => administration().then((m) => ({ default: m.ModulesPage }))),
+  },
+  {
+    moduleCode: "access_control",
+    path: "administration/users",
+    labelKey: "nav.admin.users",
+    permission: "identity.view_user",
+    group: "administration",
+    icon: Settings,
+    Component: lazy(() => administration().then((m) => ({ default: m.UsersPage }))),
+  },
+  {
+    moduleCode: "access_control",
+    path: "administration/roles",
+    labelKey: "nav.admin.roles",
+    permission: "access_control.view_role",
+    group: "administration",
+    icon: Settings,
+    Component: lazy(() => administration().then((m) => ({ default: m.RolesPage }))),
+  },
+  {
+    moduleCode: "audit",
+    path: "administration/audit",
+    labelKey: "nav.admin.audit",
+    permission: "audit.view_auditrecord",
+    group: "administration",
+    icon: Settings,
+    Component: lazy(() => administration().then((m) => ({ default: m.AuditPage }))),
+  },
+  {
+    // "/administration" itself opens the first section the user may see.
+    moduleCode: "module_registry",
+    path: "administration",
+    labelKey: "nav.groups.administration",
+    group: "administration",
+    icon: Settings,
+    hidden: true,
+    Component: lazy(administration),
   },
 ];
