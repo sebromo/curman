@@ -47,5 +47,150 @@
     "confirm": {
       "revokeIdentity": "La persona ya no podrá ingresar con esta identidad institucional. El registro se conserva."
     }
+  },
+  "auth": {
+    "title": "Autenticación",
+    "open": "Abrir",
+    "entry": "Proveedores de identidad (OpenID Connect) con los que las personas inician sesión. Solo para el operador.",
+    "description": "Registre y mantenga los proveedores de identidad institucionales (OpenID Connect). Solo los superusuarios ven esta pantalla; cada cambio pide su contraseña y queda en la auditoría.",
+    "add": "Agregar proveedor",
+    "changes": "Cambios",
+    "locked": "Bloqueados: se le pedirá su contraseña",
+    "unlockedUntil": "Desbloqueados hasta {{time}}",
+    "breakGlass": "El inicio de sesión con contraseña siempre sigue disponible, así que un error en un proveedor nunca puede dejar fuera al operador.",
+    "noSecretsKey": "CURMAN_SECRETS_KEY no está definida en el servidor, así que no se pueden guardar secretos de cliente. Pida al operador que la defina (install.sh la genera).",
+    "signInTest": {
+      "ok": "El inicio de sesión de prueba con {{provider}} funcionó. No se inició sesión a nadie ni se vinculó nada.",
+      "failed": "El inicio de sesión de prueba con {{provider}} falló ({{reason}})."
+    },
+    "providers": "Proveedores de identidad",
+    "empty": "Aún no hay proveedores de identidad.",
+    "emptyHelp": "Agregue uno para que las personas inicien sesión con su cuenta institucional. El inicio con contraseña sigue funcionando.",
+    "fromEnvironment": "Entorno",
+    "lastValidation": "Última validación correcta",
+    "lastSignInTest": "Último inicio de prueba correcto",
+    "linked": "Cuentas vinculadas",
+    "never": "Nunca",
+    "manage": "Gestionar",
+    "close": "Cerrar",
+    "detailTitle": "{{name}}",
+    "environmentHelp": "Configurado con variables de entorno CURMAN_OIDC_* en el servidor: se puede probar aquí, pero solo se cambia allí.",
+    "enableNeedsTest": "Supere la prueba de descubrimiento antes de habilitar este proveedor.",
+    "callback": "URI de retorno",
+    "callbackHelp": "Registre exactamente esta URI de redirección en la configuración del cliente del proveedor.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "settings": "Configuración",
+    "derived": "Derivado del emisor",
+    "anyDomain": "Cualquier dominio",
+    "yes": "Sí",
+    "no": "No",
+    "secretSet": "Definido",
+    "secretSetAt": "Definido el {{time}} (nunca se muestra)",
+    "secretMissing": "Sin definir",
+    "testing": "Probando el proveedor…",
+    "latestTest": "Última prueba",
+    "testHistory": "Pruebas recientes",
+    "noTests": "Aún no hay pruebas.",
+    "kind": "Prueba",
+    "outcome": "Resultado",
+    "failedChecks": "Comprobaciones fallidas",
+    "check": "Comprobación",
+    "detail": "Detalle",
+    "changeHistory": "Cambios de configuración",
+    "noChanges": "No hay cambios registrados.",
+    "changedFields": "Cambiado",
+    "system": "Sistema",
+    "kinds": {
+      "discovery": "Descubrimiento y conectividad",
+      "sign_in": "Inicio de sesión de prueba"
+    },
+    "outcomes": {
+      "ok": "Correcto",
+      "warn": "Advertencia",
+      "fail": "Fallido"
+    },
+    "checks": {
+      "scopes_include_openid": "Los alcances incluyen openid",
+      "client_secret": "Secreto de cliente guardado",
+      "callback_uri": "URI de retorno (HTTPS, host permitido)",
+      "discovery_reachable": "Documento de descubrimiento accesible",
+      "issuer_matches": "El emisor coincide exactamente",
+      "endpoints_https": "Los endpoints usan HTTPS",
+      "keys_available": "Claves de firma (JWKS) disponibles",
+      "code_flow": "Flujo de código de autorización",
+      "pkce_s256": "PKCE (S256)",
+      "token_auth_method": "Método de autenticación del token admitido",
+      "signing_algorithms": "Algoritmo de firma admitido",
+      "scopes_supported": "Alcances solicitados ofrecidos",
+      "sign_in": "Ida y vuelta del inicio de sesión y token de ID",
+      "email_domain": "Dominio de correo permitido"
+    },
+    "actionNames": {
+      "provider_create": "Proveedor registrado",
+      "provider_update": "Configuración cambiada",
+      "provider_enable": "Habilitado",
+      "provider_disable": "Deshabilitado",
+      "provider_delete": "Eliminado",
+      "provider_test_discovery": "Prueba de descubrimiento",
+      "provider_test_sign_in": "Inicio de sesión de prueba"
+    },
+    "tokenMethods": {
+      "client_secret_basic": "Secreto en la cabecera Authorization (client_secret_basic)",
+      "client_secret_post": "Secreto en el cuerpo de la solicitud (client_secret_post)"
+    },
+    "actions": {
+      "test": "Probar descubrimiento",
+      "testSignIn": "Probar inicio de sesión",
+      "edit": "Editar",
+      "delete": "Eliminar"
+    },
+    "confirm": {
+      "title": "Confirme que es usted",
+      "body": "Los cambios en la autenticación requieren de nuevo su contraseña. Quedan desbloqueados durante 10 minutos.",
+      "password": "Su contraseña",
+      "submit": "Confirmar"
+    },
+    "confirmDisable": {
+      "title": "¿Deshabilitar este proveedor?",
+      "body_one": "{{count}} cuenta está vinculada a él y no podrá iniciar sesión con él hasta que lo vuelva a habilitar. El inicio con contraseña no se ve afectado.",
+      "body_many": "{{count}} cuentas están vinculadas a él y no podrán iniciar sesión con él hasta que lo vuelva a habilitar. El inicio con contraseña no se ve afectado.",
+      "body_other": "{{count}} cuentas están vinculadas a él y no podrán iniciar sesión con él hasta que lo vuelva a habilitar. El inicio con contraseña no se ve afectado."
+    },
+    "confirmDelete": {
+      "title": "¿Eliminar este proveedor?",
+      "body": "Nunca se ha usado para iniciar sesión. Su historial de pruebas y la auditoría se conservan."
+    },
+    "form": {
+      "editTitle": "Editar {{name}}",
+      "save": "Guardar"
+    },
+    "fields": {
+      "code": "Código",
+      "name": "Nombre en la página de inicio de sesión",
+      "issuer": "Emisor",
+      "discoveryUrl": "URL de descubrimiento",
+      "clientId": "ID de cliente",
+      "clientSecret": "Secreto de cliente",
+      "tokenAuthMethod": "Método de autenticación del token",
+      "scopes": "Alcances",
+      "audience": "Audiencia esperada",
+      "allowedDomains": "Dominios de correo permitidos",
+      "allowSuperuser": "Los superusuarios pueden iniciar sesión con él"
+    },
+    "help": {
+      "code": "Letras minúsculas, dígitos y guiones. No se puede cambiar después: forma parte de la URI de retorno.",
+      "name": "Por ejemplo: Cuenta institucional",
+      "issuer": "Exactamente como lo publica el proveedor (https://…), incluida cualquier barra final.",
+      "discoveryUrl": "Opcional. Vacío: <emisor>/.well-known/openid-configuration.",
+      "secret": "Se guarda cifrado y nunca se vuelve a mostrar.",
+      "secretKeep": "Se definió un secreto el {{time}}. Déjelo vacío para conservarlo; escriba uno nuevo para rotarlo.",
+      "scopes": "Separados por espacios; deben incluir openid.",
+      "audience": "Opcional. Vacío: el ID de cliente.",
+      "allowedDomains": "Opcional, separados por comas. Solo se aceptan correos verificados de estos dominios.",
+      "allowSuperuser": "Desactivado por defecto: el operador sigue usando el inicio con contraseña.",
+      "retest": "Cambiar el emisor, la URL de descubrimiento, el ID de cliente, el secreto, el método o los alcances exige una nueva prueba. Si el proveedor está habilitado, la nueva configuración se prueba antes de guardarse."
+    },
+    "clientIdDefault": "El ID de cliente"
   }
 }

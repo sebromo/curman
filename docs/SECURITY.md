@@ -83,8 +83,10 @@ in [AUTHORIZATION.md](AUTHORIZATION.md); deployment hardening in [DEPLOYMENT.md]
 
 ## Institutional sign-in (OpenID Connect)
 
-Optional, configured only by environment variables (see [DEVELOPMENT.md](DEVELOPMENT.md)); CurMan
-is an OIDC *client* (relying party), never an identity provider.
+Optional. Providers are managed by superusers in Administration > Authentication
+([ADR 0005](adr/0005-operator-managed-identity-providers.md)), or set by environment variables
+(see [DEVELOPMENT.md](DEVELOPMENT.md)), which then appear there read-only. CurMan is an OIDC
+*client* (relying party), never an identity provider.
 
 - Authorization-code flow with PKCE (`S256`), `state` and `nonce`, through `joserfc` and
   `requests`. `state`, `nonce` and the code verifier live in the server-side session for at most
@@ -116,6 +118,25 @@ is an OIDC *client* (relying party), never an identity provider.
   missing client id or secret, unknown client authentication method, or a non-`https`
   `CURMAN_PUBLIC_ORIGIN`).
 
+### Authentication settings (Administration > Authentication)
+
+- Only active superusers reach these endpoints (`/api/v1/auth-config/…`); role permissions never
+  grant them. Every change also needs the operator's password again within the last 10 minutes;
+  failed confirmations are audited and rate-limited (`auth_config`, 10/min, also for tests).
+- Client secrets are encrypted at rest (Fernet from `cryptography`, key derived from
+  `CURMAN_SECRETS_KEY`, separate from `DJANGO_SECRET_KEY`) and write-only: responses show only
+  whether a secret is set and since when; no log or audit record contains it. Rotate a client
+  secret by entering a new one. Rotate the key itself with `CURMAN_SECRETS_KEY=<new>,<old>`,
+  `manage.py rotate_secrets_key`, then remove `<old>`. Back the key up apart from the database
+  backups. `migrate` stops (`access_control.E001`) if stored secrets exist without a key, and
+  warns (`W001`) for a secret no configured key opens.
+- A provider is enabled only after a passing discovery test of its current settings; edits to
+  an enabled provider are tested before they are saved. One that was ever used to link accounts
+  is disabled, never deleted. The test sign-in validates a real round trip and signs nobody in.
+- Requests to providers are HTTPS only, follow no redirects, time out and are size-capped.
+- Password sign-in cannot be switched off from this screen, so a wrong provider setting can never
+  lock the operator out.
+
 ## Audit of security events
 
 `login` (with its method, password or OIDC), `login_failed` (username and consecutive-failure
@@ -123,7 +144,9 @@ count only), `login_locked`, `oidc.login_denied` (hashed identity fingerprint an
 `password_change`, `password_reset_requested`, `password_reset`, `password_set_by_admin`, account
 creation, activation links issued and used, `account.activate|suspend|deactivate|reactivate`
 (with the reason), identity links and revocations, person activation/deactivation (with the
-reason) and e-mail changes, `organization.attach_account`, OIDC configuration checks, role edits
+reason) and e-mail changes, `organization.attach_account`, OIDC configuration checks,
+authentication settings changes and tests (`auth_config.*`, a secret change only as
+`secret: replaced`), role edits
 and role assignments/revocations are recorded in the append-only audit trail. Passwords, tokens and reset links are never recorded;
 `audit.snapshot()` drops any field whose name contains `password`, `token` or `secret`.
 

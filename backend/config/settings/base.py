@@ -208,7 +208,12 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 25,
     "EXCEPTION_HANDLER": "common.exceptions.api_exception_handler",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"login": "10/min", "password_reset": "5/hour"},
+    "DEFAULT_THROTTLE_RATES": {
+        "login": "10/min",
+        "password_reset": "5/hour",
+        # Provider tests and password confirmations on the authentication settings screen.
+        "auth_config": "10/min",
+    },
     # Proxies in front of Django that append to X-Forwarded-For (the bundled Nginx is one; add
     # one per institutional proxy). Throttles then key on the address the nearest trusted proxy
     # saw, so a client cannot get a fresh bucket by sending its own X-Forwarded-For.
@@ -394,6 +399,16 @@ def _oidc_providers() -> dict[str, dict[str, object]]:
 
 
 OIDC_PROVIDERS = _oidc_providers()
-# Seconds a started sign-in may take before its state expires; HTTP timeout towards providers.
+# Seconds a started sign-in may take before its state expires; HTTP timeout towards providers;
+# largest discovery or key document accepted from a provider.
 OIDC_STATE_SECONDS = 600
 OIDC_HTTP_TIMEOUT = 10
+OIDC_MAX_RESPONSE_BYTES = 512 * 1024
+
+# Encryption of secrets stored in the database (ADR 0005), such as the client secrets of the
+# identity providers configured in Administration > Authentication. Comma-separated keys of at
+# least 32 random characters: the first encrypts, all decrypt (key rotation, see docs/SECURITY.md).
+# Kept apart from DJANGO_SECRET_KEY so either can be rotated without the other.
+SECRETS_KEYS = [k.strip() for k in env("CURMAN_SECRETS_KEY", default="").split(",") if k.strip()]
+# Seconds an operator's password confirmation unlocks changes to the authentication settings.
+AUTH_CONFIG_CONFIRM_SECONDS = 10 * 60

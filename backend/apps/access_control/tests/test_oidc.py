@@ -2,6 +2,7 @@
 
 import base64
 import hashlib
+import json
 import time
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
@@ -50,6 +51,12 @@ class FakeResponse:
     def json(self) -> Any:
         return self._body
 
+    def iter_content(self, chunk_size: int = 1) -> Iterator[bytes]:
+        yield json.dumps(self._body).encode()
+
+    def close(self) -> None:
+        pass
+
     def raise_for_status(self) -> None:
         if self.status_code >= 400:
             import requests
@@ -77,6 +84,7 @@ class Provider:
                     "token_endpoint": f"{ISSUER}/token",
                     "jwks_uri": f"{ISSUER}/jwks",
                     "id_token_signing_alg_values_supported": ["RS256", "HS256"],
+                    "response_types_supported": ["code"],
                 }
             )
         if url == f"{ISSUER}/jwks":

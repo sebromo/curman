@@ -13,6 +13,8 @@ interface AccessValue {
   ready: boolean;
   modules: ModuleInfo[];
   can: (permission: string) => boolean;
+  /** Superusers only: the operator's settings (authentication). The backend enforces it. */
+  isSuperuser: boolean;
   isModuleEnabled: (code: string) => boolean;
   reload: () => Promise<void>;
 }
@@ -60,6 +62,7 @@ export function AccessProvider({ children }: { children: ReactNode }) {
       modules,
       // The backend remains authoritative; this only decides what the UI offers.
       can: (permission) => current?.is_superuser === true || permissions.has(permission),
+      isSuperuser: current?.is_superuser === true,
       isModuleEnabled: (code) => modules.some((m) => m.code === code && m.enabled),
       reload,
     };

@@ -3781,3 +3781,107 @@ msgstr "Este tipo de archivo no está permitido."
 #: common/uploads.py:61
 msgid "The file is empty or exceeds the size limit."
 msgstr "El archivo está vacío o excede el tamaño máximo."
+
+#: apps/access_control/auth_config.py
+msgid "Only a superuser can manage the authentication settings."
+msgstr "Solo un superusuario puede gestionar la configuración de autenticación."
+
+#: apps/access_control/auth_config.py
+msgid "Confirm your password to change the authentication settings."
+msgstr "Confirme su contraseña para cambiar la configuración de autenticación."
+
+#: apps/access_control/auth_config.py
+msgid "The password is not correct."
+msgstr "La contraseña no es correcta."
+
+#: apps/access_control/auth_config.py
+msgid "Give an https:// address."
+msgstr "Indique una dirección https://."
+
+#: apps/access_control/auth_config.py
+msgid "Give a name of up to 120 characters."
+msgstr "Indique un nombre de hasta 120 caracteres."
+
+#: apps/access_control/auth_config.py
+msgid "Give the client ID issued by the provider."
+msgstr "Indique el ID de cliente emitido por el proveedor."
+
+#: apps/access_control/auth_config.py
+msgid "Choose a supported method."
+msgstr "Elija un método admitido."
+
+#: apps/access_control/auth_config.py
+msgid "The scopes must include openid."
+msgstr "Los alcances deben incluir openid."
+
+#: apps/access_control/auth_config.py
+msgid "Give at most 255 characters."
+msgstr "Indique como máximo 255 caracteres."
+
+#: apps/access_control/auth_config.py
+msgid "Give a list of e-mail domains."
+msgstr "Indique una lista de dominios de correo electrónico."
+
+#: apps/access_control/auth_config.py
+msgid "Give e-mail domains such as example.edu."
+msgstr "Indique dominios de correo como example.edu."
+
+#: apps/access_control/auth_config.py
+msgid "Give the client secret issued by the provider."
+msgstr "Indique el secreto de cliente emitido por el proveedor."
+
+#: apps/access_control/auth_config.py
+msgid "Secrets cannot be stored: the operator must set CURMAN_SECRETS_KEY first."
+msgstr "No se pueden guardar secretos: el operador debe definir primero CURMAN_SECRETS_KEY."
+
+#: apps/access_control/auth_config.py
+msgid "Use up to 40 lower-case letters, digits and hyphens."
+msgstr "Use hasta 40 letras minúsculas, dígitos y guiones."
+
+#: apps/access_control/auth_config.py
+msgid "A provider with this code already exists."
+msgstr "Ya existe un proveedor con este código."
+
+#: apps/access_control/auth_config.py
+msgid "This provider is configured by environment variables; change it there."
+msgstr "Este proveedor se configura con variables de entorno; cámbielo allí."
+
+#: apps/access_control/auth_config.py
+msgid "This provider does not exist."
+msgstr "Este proveedor no existe."
+
+#: apps/access_control/auth_config.py
+msgid "The new settings failed the discovery test, so they were not saved. The provider keeps working with its previous settings."
+msgstr "La nueva configuración no superó la prueba de descubrimiento y no se guardó. El proveedor sigue funcionando con la configuración anterior."
+
+#: apps/access_control/auth_config.py
+msgid "Enter the client secret before enabling the provider."
+msgstr "Introduzca el secreto de cliente antes de habilitar el proveedor."
+
+#: apps/access_control/auth_config.py
+msgid "Run a successful discovery test of the current settings before enabling it."
+msgstr "Supere una prueba de descubrimiento con la configuración actual antes de habilitarlo."
+
+#: apps/access_control/auth_config.py
+msgid "Disable the provider before deleting it."
+msgstr "Deshabilite el proveedor antes de eliminarlo."
+
+#: apps/access_control/auth_config.py
+msgid "Accounts have been linked to this provider; disable it instead of deleting it."
+msgstr "Hay cuentas vinculadas a este proveedor; deshabilítelo en lugar de eliminarlo."
+
+#: apps/access_control/models.py
+msgid "Client secret in the Authorization header"
+msgstr "Secreto de cliente en la cabecera Authorization"
+
+#: apps/access_control/models.py
+msgid "Client secret in the request body"
+msgstr "Secreto de cliente en el cuerpo de la solicitud"
+
+#: apps/access_control/models.py
+msgid "Discovery and connectivity test"
+msgstr "Prueba de descubrimiento y conectividad"
+
+#: apps/access_control/models.py
+msgid "Test sign-in"
+msgstr "Inicio de sesión de prueba"

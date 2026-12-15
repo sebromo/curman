@@ -12,6 +12,7 @@ from .base import (
     OIDC_PROVIDERS,
     PASSWORD_RESET_ENABLED,
     PUBLIC_ORIGIN,
+    SECRETS_KEYS,
     env,
 )
 
@@ -90,6 +91,9 @@ def _validate_production_settings() -> None:
             errors.append(f"CURMAN_OIDC_{code.upper()}_CLIENT_SECRET must be set.")
         if not ALLOW_INSECURE_HTTP and not PUBLIC_ORIGIN.startswith("https://"):
             errors.append("CURMAN_PUBLIC_ORIGIN must be an https:// origin (OIDC redirect URI).")
+    for index, key in enumerate(SECRETS_KEYS, start=1):
+        if len(key) < 32 or key.startswith("insecure"):
+            errors.append(f"CURMAN_SECRETS_KEY key #{index} must be at least 32 random characters.")
     if errors:
         raise ImproperlyConfigured("Invalid production configuration:\n- " + "\n- ".join(errors))
 

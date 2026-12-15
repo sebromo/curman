@@ -47,5 +47,149 @@
     "confirm": {
       "revokeIdentity": "The person can no longer sign in with this institutional identity. The record is kept."
     }
+  },
+  "auth": {
+    "title": "Authentication",
+    "open": "Open",
+    "entry": "Identity providers (OpenID Connect) people can sign in with. Operator only.",
+    "description": "Register and maintain the institutional identity providers (OpenID Connect). Only superusers see this screen; every change asks for your password and is recorded in the audit trail.",
+    "add": "Add provider",
+    "changes": "Changes",
+    "locked": "Locked: you will be asked for your password",
+    "unlockedUntil": "Unlocked until {{time}}",
+    "breakGlass": "Password sign-in always stays available, so a wrong provider setting can never lock the operator out.",
+    "noSecretsKey": "CURMAN_SECRETS_KEY is not set on the server, so client secrets cannot be stored. Ask the operator to set it (install.sh generates it).",
+    "signInTest": {
+      "ok": "Test sign-in with {{provider}} succeeded. Nobody was signed in and nothing was linked.",
+      "failed": "Test sign-in with {{provider}} failed ({{reason}})."
+    },
+    "providers": "Identity providers",
+    "empty": "No identity providers yet.",
+    "emptyHelp": "Add one to let people sign in with their institutional account. Password sign-in keeps working.",
+    "fromEnvironment": "Environment",
+    "lastValidation": "Last successful validation",
+    "lastSignInTest": "Last successful test sign-in",
+    "linked": "Linked accounts",
+    "never": "Never",
+    "manage": "Manage",
+    "close": "Close",
+    "detailTitle": "{{name}}",
+    "environmentHelp": "Configured by CURMAN_OIDC_* environment variables on the server: it can be tested here but changed only there.",
+    "enableNeedsTest": "Run the discovery test successfully before enabling this provider.",
+    "callback": "Callback URI",
+    "callbackHelp": "Register exactly this redirect URI in the provider's client settings.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "settings": "Settings",
+    "derived": "Derived from the issuer",
+    "anyDomain": "Any domain",
+    "yes": "Yes",
+    "no": "No",
+    "secretSet": "Set",
+    "secretSetAt": "Set on {{time}} (never shown)",
+    "secretMissing": "Not set",
+    "testing": "Testing the provider…",
+    "latestTest": "Latest test",
+    "testHistory": "Recent tests",
+    "noTests": "No tests yet.",
+    "kind": "Test",
+    "outcome": "Result",
+    "failedChecks": "Failed checks",
+    "check": "Check",
+    "detail": "Detail",
+    "changeHistory": "Configuration changes",
+    "noChanges": "No changes recorded.",
+    "changedFields": "Changed",
+    "system": "System",
+    "kinds": {
+      "discovery": "Discovery and connectivity",
+      "sign_in": "Test sign-in"
+    },
+    "outcomes": {
+      "ok": "Passed",
+      "warn": "Warning",
+      "fail": "Failed"
+    },
+    "checks": {
+      "scopes_include_openid": "Scopes include openid",
+      "client_secret": "Client secret stored",
+      "callback_uri": "Callback URI (HTTPS, allowed host)",
+      "discovery_reachable": "Discovery document reachable",
+      "issuer_matches": "Issuer matches exactly",
+      "endpoints_https": "Endpoints use HTTPS",
+      "keys_available": "Signing keys (JWKS) available",
+      "code_flow": "Authorization code flow",
+      "pkce_s256": "PKCE (S256)",
+      "token_auth_method": "Token authentication method supported",
+      "signing_algorithms": "Supported signing algorithm",
+      "scopes_supported": "Requested scopes offered",
+      "sign_in": "Sign-in round trip and ID token",
+      "email_domain": "E-mail domain allowed"
+    },
+    "actionNames": {
+      "provider_create": "Provider registered",
+      "provider_update": "Settings changed",
+      "provider_enable": "Enabled",
+      "provider_disable": "Disabled",
+      "provider_delete": "Deleted",
+      "provider_test_discovery": "Discovery test",
+      "provider_test_sign_in": "Test sign-in"
+    },
+    "tokenMethods": {
+      "client_secret_basic": "Secret in the Authorization header (client_secret_basic)",
+      "client_secret_post": "Secret in the request body (client_secret_post)"
+    },
+    "actions": {
+      "test": "Test discovery",
+      "testSignIn": "Test sign-in",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "title": "Confirm it's you",
+      "body": "Changes to authentication need your password again. They stay unlocked for 10 minutes.",
+      "password": "Your password",
+      "submit": "Confirm"
+    },
+    "confirmDisable": {
+      "title": "Disable this provider?",
+      "body_one": "{{count}} account is linked to it and can no longer sign in with it until you enable it again. Password sign-in is not affected.",
+      "body_other": "{{count}} accounts are linked to it and can no longer sign in with it until you enable it again. Password sign-in is not affected."
+    },
+    "confirmDelete": {
+      "title": "Delete this provider?",
+      "body": "It has never been used to sign in. Its test history and audit records are kept."
+    },
+    "form": {
+      "editTitle": "Edit {{name}}",
+      "save": "Save"
+    },
+    "fields": {
+      "code": "Code",
+      "name": "Name shown on the sign-in page",
+      "issuer": "Issuer",
+      "discoveryUrl": "Discovery URL",
+      "clientId": "Client ID",
+      "clientSecret": "Client secret",
+      "tokenAuthMethod": "Token authentication method",
+      "scopes": "Scopes",
+      "audience": "Expected audience",
+      "allowedDomains": "Allowed e-mail domains",
+      "allowSuperuser": "Superusers may sign in with it"
+    },
+    "help": {
+      "code": "Lower-case letters, digits and hyphens. Fixed after creation: it is part of the callback URI.",
+      "name": "For example: Institutional account",
+      "issuer": "Exactly as the provider publishes it (https://…), including any trailing slash.",
+      "discoveryUrl": "Optional. Empty: <issuer>/.well-known/openid-configuration.",
+      "secret": "Stored encrypted and never shown again.",
+      "secretKeep": "A secret was set on {{time}}. Leave empty to keep it; type a new one to rotate it.",
+      "scopes": "Separated by spaces; must include openid.",
+      "audience": "Optional. Empty: the client ID.",
+      "allowedDomains": "Optional, separated by commas. Only verified e-mails in these domains are accepted.",
+      "allowSuperuser": "Off by default: the operator keeps using password sign-in.",
+      "retest": "Changing the issuer, discovery URL, client ID, secret, method or scopes needs a new test. If the provider is enabled, the new settings are tested before they are saved."
+    },
+    "clientIdDefault": "The client ID"
   }
 }

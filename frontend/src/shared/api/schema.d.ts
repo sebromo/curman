@@ -120,6 +120,174 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth-config/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_auth_config_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/confirm/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The operator types their password again; changes are unlocked for a few minutes. */
+        post: operations["v1_auth_config_confirm_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_auth_config_providers_list"];
+        put?: never;
+        post: operations["v1_auth_config_providers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_auth_config_providers_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["v1_auth_config_providers_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["v1_auth_config_providers_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/checks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The provider's most recent tests, newest first. */
+        get: operations["v1_auth_config_providers_checks_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/disable/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_config_providers_disable_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/enable/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_config_providers_enable_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/history/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Configuration changes and tests of the provider from the audit trail, newest first. */
+        get: operations["v1_auth_config_providers_history_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/test/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Discovery, keys and callback checks (fetched fresh from the provider). */
+        post: operations["v1_auth_config_providers_test_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/test-sign-in/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Starts a test sign-in with the provider: the browser goes there and comes back to the
+         *     callback, which validates the tokens and records the outcome without signing anyone in.
+         */
+        post: operations["v1_auth_config_providers_test_sign_in_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/email/verify/": {
         parameters: {
             query?: never;
@@ -6258,10 +6426,120 @@ export interface components {
             context?: string;
             request_id?: string;
         };
+        AuthCheckResult: {
+            check: string;
+            outcome: components["schemas"]["AuthCheckResultOutcomeEnum"];
+            detail: string;
+        };
+        /**
+         * @description * `ok` - ok
+         *     * `warn` - warn
+         *     * `fail` - fail
+         * @enum {string}
+         */
+        AuthCheckResultOutcomeEnum: "ok" | "warn" | "fail";
+        AuthConfigConfirmRequest: {
+            password: string;
+        };
+        AuthConfigStatus: {
+            /**
+             * Format: date-time
+             * @description Until when changes are unlocked by the password confirmation.
+             */
+            confirmed_until: string | null;
+            secrets_key_configured: boolean;
+            /** @description Always true: password sign-in cannot be switched off (break-glass access). */
+            local_sign_in: boolean;
+        };
         AuthOptions: {
             password_reset_enabled: boolean;
             session_idle_seconds: number;
             session_absolute_seconds: number;
+        };
+        AuthProvider: {
+            code: string;
+            name: string;
+            configured_in: components["schemas"]["ConfiguredInEnum"];
+            enabled: boolean;
+            issuer: string;
+            discovery_url: string;
+            client_id: string;
+            token_auth_method: components["schemas"]["TokenAuthMethodEnum"];
+            scopes: string;
+            audience: string;
+            allowed_domains: string[];
+            allow_superuser: boolean;
+            /** @description Whether a client secret is set (never shown). */
+            secret_set: boolean;
+            /** Format: date-time */
+            secret_set_at: string | null;
+            /**
+             * Format: date-time
+             * @description Last successful discovery test of the current settings.
+             */
+            validated_at: string | null;
+            /**
+             * Format: date-time
+             * @description Last successful test sign-in of the current settings.
+             */
+            sign_in_tested_at: string | null;
+            /** @description Active identities bound through it. */
+            linked_identities: number;
+            /** @description Register this callback URI at the provider. */
+            redirect_uri: string;
+            /** Format: date-time */
+            updated_at: string | null;
+            updated_by: string;
+        };
+        AuthProviderChange: {
+            readonly id: number;
+            /** Format: date-time */
+            timestamp?: string;
+            actor_username?: string;
+            /** Acción */
+            action: string;
+            changes: {
+                [key: string]: unknown;
+            };
+        };
+        AuthProviderCheck: {
+            readonly id: number;
+            kind: components["schemas"]["AuthProviderCheckKindEnum"];
+            ok: boolean;
+            results: components["schemas"]["AuthCheckResult"][];
+            /** Format: date-time */
+            readonly run_at: string;
+            readonly run_by: string;
+        };
+        /**
+         * @description * `discovery` - Prueba de descubrimiento y conectividad
+         *     * `sign_in` - Inicio de sesión de prueba
+         * @enum {string}
+         */
+        AuthProviderCheckKindEnum: "discovery" | "sign_in";
+        /** @description Fields to set; omitted fields keep their value. Validation happens in the service. */
+        AuthProviderInputRequest: {
+            /** @description Only when creating; fixed afterwards. */
+            code?: string;
+            name?: string;
+            issuer?: string;
+            discovery_url?: string;
+            client_id?: string;
+            /** @description Write-only. Empty or omitted keeps the stored secret. */
+            client_secret?: string;
+            token_auth_method?: components["schemas"]["TokenAuthMethodEnum"];
+            scopes?: string;
+            audience?: string;
+            allowed_domains?: string[];
+            allow_superuser?: boolean;
+        };
+        AuthProviderTestResult: {
+            ok: boolean;
+            results: components["schemas"]["AuthCheckResult"][];
+        };
+        AuthProviderTestSignIn: {
+            /** Format: uri */
+            redirect_url: string;
         };
         /**
          * @description * `text` - Lectura directa del texto de la fuente
@@ -6438,6 +6716,12 @@ export interface components {
          * @enum {string}
          */
         ConfidentialityEnum: "internal" | "restricted" | "confidential";
+        /**
+         * @description * `environment` - environment
+         *     * `database` - database
+         * @enum {string}
+         */
+        ConfiguredInEnum: "environment" | "database";
         /**
          * @description * `unanimous` - Unanimidad
          *     * `consensus` - Consenso
@@ -9597,6 +9881,22 @@ export interface components {
             students_achieved?: number | null;
             observations?: string;
         };
+        /** @description Fields to set; omitted fields keep their value. Validation happens in the service. */
+        PatchedAuthProviderInputRequest: {
+            /** @description Only when creating; fixed afterwards. */
+            code?: string;
+            name?: string;
+            issuer?: string;
+            discovery_url?: string;
+            client_id?: string;
+            /** @description Write-only. Empty or omitted keeps the stored secret. */
+            client_secret?: string;
+            token_auth_method?: components["schemas"]["TokenAuthMethodEnum"];
+            scopes?: string;
+            audience?: string;
+            allowed_domains?: string[];
+            allow_superuser?: boolean;
+        };
         PatchedColumnRequest: {
             definition?: number;
             code?: string;
@@ -11416,6 +11716,12 @@ export interface components {
             spec?: components["schemas"]["ViewSpecRequest"];
             is_active?: boolean;
         };
+        /**
+         * @description * `client_secret_basic` - Secreto de cliente en la cabecera Authorization
+         *     * `client_secret_post` - Secreto de cliente en el cuerpo de la solicitud
+         * @enum {string}
+         */
+        TokenAuthMethodEnum: "client_secret_basic" | "client_secret_post";
         TokenPasswordRequest: {
             token: string;
             new_password: string;
@@ -12010,6 +12316,282 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditRecord"];
+                };
+            };
+        };
+    };
+    v1_auth_config_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthConfigStatus"];
+                };
+            };
+        };
+    };
+    v1_auth_config_confirm_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuthConfigConfirmRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthConfigStatus"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProvider"][];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AuthProviderInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProvider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProvider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_auth_config_providers_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAuthProviderInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProvider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_checks_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProviderCheck"][];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_disable_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProvider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_enable_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProvider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_history_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProviderChange"][];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_test_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProviderTestResult"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_test_sign_in_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthProviderTestSignIn"];
                 };
             };
         };

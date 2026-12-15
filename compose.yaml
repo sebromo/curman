@@ -29,6 +29,7 @@ x-app-environment: &app-environment
   CURMAN_TIME_ZONE: ${CURMAN_TIME_ZONE:-UTC}
   CURMAN_ADMINS: ${CURMAN_ADMINS:-}
   CURMAN_LOG_FORMAT: ${CURMAN_LOG_FORMAT:-text}
+  CURMAN_SECRETS_KEY: ${CURMAN_SECRETS_KEY:-}
 
 services:
   db:
