@@ -167,8 +167,6 @@ class OIDCCallbackView(APIView):
             provider = oidc.get_provider(code)
             done = oidc.complete(request._request, provider, params)
             intent = done.intent
-            if done.intent == "test":
-                raise oidc.OIDCError("expired")
             if done.intent == "link":
                 current = request.user
                 if not isinstance(current, User) or current.pk != done.user_id:

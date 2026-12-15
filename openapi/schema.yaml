@@ -17719,19 +17719,15 @@ components:
       properties:
         code:
           type: string
-          minLength: 1
           description: Only when creating; fixed afterwards.
         name:
           type: string
-          minLength: 1
         issuer:
           type: string
-          minLength: 1
         discovery_url:
           type: string
         client_id:
           type: string
-          minLength: 1
         client_secret:
           type: string
           writeOnly: true
@@ -17740,7 +17736,6 @@ components:
           $ref: '#/components/schemas/TokenAuthMethodEnum'
         scopes:
           type: string
-          minLength: 1
         audience:
           type: string
         allowed_domains:
@@ -24879,19 +24874,15 @@ components:
       properties:
         code:
           type: string
-          minLength: 1
           description: Only when creating; fixed afterwards.
         name:
           type: string
-          minLength: 1
         issuer:
           type: string
-          minLength: 1
         discovery_url:
           type: string
         client_id:
           type: string
-          minLength: 1
         client_secret:
           type: string
           writeOnly: true
@@ -24900,7 +24891,6 @@ components:
           $ref: '#/components/schemas/TokenAuthMethodEnum'
         scopes:
           type: string
-          minLength: 1
         audience:
           type: string
         allowed_domains:

@@ -15,7 +15,7 @@ from django.core.management.base import CommandError
 from django.test import override_settings
 from rest_framework.test import APIClient
 
-from apps.access_control import secret_store
+from apps.access_control import oidc, secret_store
 from apps.access_control.checks import stored_secrets
 from apps.access_control.models import IdentityProvider, ProviderCheck
 from apps.audit.models import AuditRecord
@@ -186,6 +186,7 @@ def test_key_rotation_reencrypts_every_secret(
 def test_startup_check_refuses_stored_secrets_without_a_key(
     idp: FakeIdP, browser: APIClient, settings: Any
 ) -> None:
+    assert stored_secrets(databases=["default"]) == []
     create(browser)
     assert stored_secrets(databases=["default"]) == []
     settings.SECRETS_KEYS = []
@@ -407,3 +408,192 @@ def test_history_lists_the_changes(idp: FakeIdP, browser: APIClient) -> None:
         "auth_config.provider_update",
         "auth_config.provider_create",
     ]
+
+
+# --- Edge cases ---------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("changes", "field"),
+    [
+        ({"name": ""}, "name"),
+        ({"client_id": " "}, "client_id"),
+        ({"code": ""}, "code"),
+        ({"audience": "a" * 300}, "audience"),
+        ({"issuer": ""}, "issuer"),
+    ],
+)
+def test_more_invalid_settings(
+    idp: FakeIdP, browser: APIClient, changes: dict[str, Any], field: str
+) -> None:
+    r = browser.post(f"{BASE}/providers/", {**FORM, **changes}, format="json")
+    assert r.status_code == 400 and field in r.json(), r.json()
+
+
+def test_unknown_providers_and_idempotent_toggles(idp: FakeIdP, browser: APIClient) -> None:
+    assert browser.patch(f"{BASE}/providers/nope/", {"name": "x"}, format="json").status_code == 400
+    assert browser.post(f"{BASE}/providers/nope/test/").status_code == 400
+    assert browser.get(f"{BASE}/providers/nope/").status_code == 400
+    create(browser)
+    r = browser.patch(
+        f"{BASE}/providers/uni/",
+        {
+            "allow_superuser": True,
+            "audience": "aud",
+            "scopes": "openid  email openid",
+            "token_auth_method": "client_secret_post",
+            "discovery_url": "",
+        },
+        format="json",
+    )
+    assert r.json()["scopes"] == "openid email"
+    assert r.json()["token_auth_method"] == "client_secret_post"
+    assert browser.patch(f"{BASE}/providers/uni/", {}, format="json").status_code == 200
+    assert r.json()["allow_superuser"] is True and r.json()["audience"] == "aud"
+    assert browser.post(f"{BASE}/providers/uni/disable/").json()["enabled"] is False
+
+
+def test_provider_without_secret_fails_its_test(idp: FakeIdP, browser: APIClient) -> None:
+    create(browser, client_secret="")
+    body = browser.post(f"{BASE}/providers/uni/test/").json()
+    assert body["ok"] is False
+    assert {r["check"]: r["outcome"] for r in body["results"]}["client_secret"] == "fail"
+    assert browser.post(f"{BASE}/providers/uni/enable/").status_code == 400
+
+
+def test_secret_no_key_opens_leaves_the_provider_unusable(
+    idp: FakeIdP, browser: APIClient, settings: Any
+) -> None:
+    create(browser)
+    enable(browser)
+    settings.SECRETS_KEYS = ["unrelated-key-0123456789abcdefghijk"]
+    assert APIClient().get("/api/v1/auth/oidc/providers/").json() == []
+    settings.SECRETS_KEYS = []
+    with pytest.raises(secret_store.SecretsKeyError):
+        secret_store.decrypt("anything")
+    assert stored_secrets(databases=None) == []
+    with pytest.raises(CommandError):
+        call_command("rotate_secrets_key", stdout=StringIO())
+
+
+@pytest.mark.parametrize(
+    ("document", "check", "outcome"),
+    [
+        ({"response_types_supported": ["id_token"]}, "code_flow", "fail"),
+        ({"code_challenge_methods_supported": ["plain"]}, "pkce_s256", "fail"),
+        ({"code_challenge_methods_supported": ["S256"]}, "pkce_s256", "ok"),
+        (
+            {"token_endpoint_auth_methods_supported": ["private_key_jwt"]},
+            "token_auth_method",
+            "fail",
+        ),
+        ({"id_token_signing_alg_values_supported": ["HS256"]}, "signing_algorithms", "fail"),
+        ({"scopes_supported": ["openid"]}, "scopes_supported", "warn"),
+        ({"scopes_supported": ["openid", "email", "profile"]}, "scopes_supported", "ok"),
+        ({"jwks_uri": "http://idp.example.edu/jwks"}, "endpoints_https", "fail"),
+        ({"jwks_uri": f"{ISSUER}/missing"}, "keys_available", "fail"),
+        ({"jwks_uri": f"{ISSUER}/bad-keys"}, "keys_available", "fail"),
+    ],
+)
+def test_discovery_checks_judge_the_published_metadata(
+    idp: FakeIdP,
+    browser: APIClient,
+    monkeypatch: pytest.MonkeyPatch,
+    document: dict[str, Any],
+    check: str,
+    outcome: str,
+) -> None:
+    create(browser)
+    original = idp.get
+
+    def publishing(url: str, **kwargs: Any) -> FakeResponse:
+        if url.endswith("openid-configuration"):
+            return FakeResponse({**original(url, **kwargs).json(), **document})
+        if url.endswith("/bad-keys"):
+            return FakeResponse({"keys": [{"kty": "nonsense"}]})
+        return original(url, **kwargs)
+
+    monkeypatch.setattr("apps.access_control.oidc.requests.get", publishing)
+    body = browser.post(f"{BASE}/providers/uni/test/").json()
+    assert {r["check"]: r["outcome"] for r in body["results"]}[check] == outcome
+
+
+@pytest.mark.parametrize(
+    ("behaviour", "reason"),
+    [("raise", "unreachable"), ("text", "not_json"), ("list", "not_json"), ("500", "http_500")],
+)
+def test_fetch_failures_are_named(
+    idp: FakeIdP,
+    browser: APIClient,
+    monkeypatch: pytest.MonkeyPatch,
+    behaviour: str,
+    reason: str,
+) -> None:
+    import requests
+
+    create(browser)
+
+    class Raw(FakeResponse):
+        def iter_content(self, chunk_size: int = 1) -> Iterator[bytes]:
+            yield b"<html>"
+
+    def failing(url: str, **kwargs: Any) -> FakeResponse:
+        if behaviour == "raise":
+            raise requests.ConnectionError("down")
+        if behaviour == "text":
+            return Raw({})
+        if behaviour == "list":
+            return FakeResponse([1, 2])
+        return FakeResponse({}, 500)
+
+    monkeypatch.setattr("apps.access_control.oidc.requests.get", failing)
+    body = browser.post(f"{BASE}/providers/uni/test/").json()
+    found = next(r for r in body["results"] if r["check"] == "discovery_reachable")
+    assert found["detail"] == reason
+
+
+def test_plain_http_provider_documents_are_not_fetched(idp: FakeIdP) -> None:
+    from apps.access_control import oidc
+
+    with pytest.raises(oidc.FetchError) as caught:
+        oidc.fetch_json("http://idp.example.edu/.well-known/openid-configuration")
+    assert caught.value.reason == "not_https"
+
+
+def test_test_sign_in_belongs_to_an_operator(
+    idp: FakeIdP, browser: APIClient, operator: User
+) -> None:
+    create(browser)
+    r = browser.post(f"{BASE}/providers/uni/test-sign-in/")
+    params = {k: v[0] for k, v in parse_qs(urlparse(r.json()["redirect_url"]).query).items()}
+    idp.nonce, idp.challenge = params["nonce"], params["code_challenge"]
+    # The flow names another operator than the one now signed in: refused, not recorded.
+    session = browser.session
+    flow = session[oidc.SESSION_KEY]
+    session[oidc.SESSION_KEY] = {**flow, "user_id": operator.pk + 1000}
+    session.save()
+    back = browser.get(
+        "/api/v1/auth/oidc/uni/callback/", {"code": "the-code", "state": params["state"]}
+    )
+    assert back["Location"].endswith("test_result=expired")
+    assert not ProviderCheck.objects.filter(kind="sign_in").exists()
+
+
+def test_test_sign_in_of_a_removed_provider(idp: FakeIdP, browser: APIClient) -> None:
+    create(browser)
+    r = browser.post(f"{BASE}/providers/uni/test-sign-in/")
+    state = parse_qs(urlparse(r.json()["redirect_url"]).query)["state"][0]
+    browser.delete(f"{BASE}/providers/uni/")
+    back = browser.get("/api/v1/auth/oidc/uni/callback/", {"code": "the-code", "state": state})
+    assert back["Location"].endswith("test_provider=uni&test_result=unavailable")
+    assert browser.post(f"{BASE}/providers/uni/test-sign-in/").status_code == 400
+
+
+def test_test_sign_in_reports_a_disallowed_domain(idp: FakeIdP, browser: APIClient) -> None:
+    create(browser, allowed_domains=["other.edu"])
+    r = browser.post(f"{BASE}/providers/uni/test-sign-in/")
+    params = {k: v[0] for k, v in parse_qs(urlparse(r.json()["redirect_url"]).query).items()}
+    idp.nonce, idp.challenge = params["nonce"], params["code_challenge"]
+    browser.get("/api/v1/auth/oidc/uni/callback/", {"code": "the-code", "state": params["state"]})
+    results = ProviderCheck.objects.get(kind="sign_in").results
+    assert {r["check"]: r["outcome"] for r in results}["email_domain"] == "warn"

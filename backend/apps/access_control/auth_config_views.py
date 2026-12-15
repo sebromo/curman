@@ -74,11 +74,13 @@ class AuthProviderSerializer(serializers.Serializer[None]):
 class AuthProviderInputSerializer(serializers.Serializer[None]):
     """Fields to set; omitted fields keep their value. Validation happens in the service."""
 
-    code = serializers.CharField(required=False, help_text="Only when creating; fixed afterwards.")
-    name = serializers.CharField(required=False)
-    issuer = serializers.CharField(required=False)
+    code = serializers.CharField(
+        required=False, allow_blank=True, help_text="Only when creating; fixed afterwards."
+    )
+    name = serializers.CharField(required=False, allow_blank=True)
+    issuer = serializers.CharField(required=False, allow_blank=True)
     discovery_url = serializers.CharField(required=False, allow_blank=True)
-    client_id = serializers.CharField(required=False)
+    client_id = serializers.CharField(required=False, allow_blank=True)
     client_secret = serializers.CharField(
         required=False,
         allow_blank=True,
@@ -87,7 +89,7 @@ class AuthProviderInputSerializer(serializers.Serializer[None]):
         help_text="Write-only. Empty or omitted keeps the stored secret.",
     )
     token_auth_method = serializers.ChoiceField(choices=TokenAuthMethod.choices, required=False)
-    scopes = serializers.CharField(required=False)
+    scopes = serializers.CharField(required=False, allow_blank=True)
     audience = serializers.CharField(required=False, allow_blank=True)
     allowed_domains = serializers.ListField(child=serializers.CharField(), required=False)
     allow_superuser = serializers.BooleanField(required=False)
