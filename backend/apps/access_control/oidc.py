@@ -9,6 +9,8 @@ people or accounts. Nothing here records codes, tokens or secrets.
 
 import base64
 import hashlib
+import json
+import logging
 import secrets
 import time
 from dataclasses import dataclass, field
@@ -32,8 +34,11 @@ from joserfc.jwk import KeySet
 from apps.audit import services as audit
 from apps.identity.models import ExternalIdentity, ExternalIdentityStatus, User
 
-from . import accounts
+from . import accounts, secret_store
+from .models import IdentityProvider
 from .services import require_institution_scope
+
+logger = logging.getLogger(__name__)
 
 SESSION_KEY = "curman_oidc_flow"
 # Asymmetric algorithms only: a shared-secret (HS*) ID token would be signed with the client
@@ -50,6 +55,9 @@ class OIDCError(Exception):
         self.code = code
 
 
+ENVIRONMENT, DATABASE = "environment", "database"
+
+
 @dataclass(frozen=True)
 class Provider:
     code: str
@@ -63,18 +71,22 @@ class Provider:
     audience: str
     allowed_domains: tuple[str, ...]
     allow_superuser: bool
+    enabled: bool = True
+    # environment (CURMAN_OIDC_*, read-only) or database (Administration > Authentication).
+    source: str = ENVIRONMENT
 
     @property
     def redirect_uri(self) -> str:
-        return f"{settings.PUBLIC_ORIGIN}/api/v1/auth/oidc/{self.code}/callback/"
+        return redirect_uri(self.code)
 
 
-def providers() -> dict[str, Provider]:
-    """Enabled, completely configured providers."""
+def redirect_uri(code: str) -> str:
+    return f"{settings.PUBLIC_ORIGIN}/api/v1/auth/oidc/{code}/callback/"
+
+
+def _from_environment() -> dict[str, Provider]:
     found: dict[str, Provider] = {}
     for code, raw in settings.OIDC_PROVIDERS.items():
-        if not raw.get("enabled") or not raw.get("issuer") or not raw.get("client_id"):
-            continue
         found[code] = Provider(
             code=code,
             name=str(raw["name"]),
@@ -87,30 +99,132 @@ def providers() -> dict[str, Provider]:
             audience=str(raw["audience"]),
             allowed_domains=tuple(raw["allowed_domains"]),  # type: ignore[arg-type]
             allow_superuser=bool(raw["allow_superuser"]),
+            enabled=bool(raw.get("enabled")),
+            source=ENVIRONMENT,
         )
     return found
 
 
-def get_provider(code: str) -> Provider:
-    provider = providers().get(code)
-    if provider is None:
+def from_record(record: IdentityProvider) -> Provider:
+    """The runtime view of a stored provider. The secret is decrypted here, for the token
+    request only; a secret that no configured key opens leaves the provider without one."""
+    secret = ""
+    if record.client_secret_encrypted:
+        try:
+            secret = secret_store.decrypt(record.client_secret_encrypted)
+        except secret_store.SecretsKeyError:
+            logger.error("OIDC provider %s: its client secret cannot be decrypted", record.code)
+    return Provider(
+        code=record.code,
+        name=record.name,
+        issuer=record.issuer,
+        discovery_url=record.effective_discovery_url,
+        client_id=record.client_id,
+        client_secret=secret,
+        token_auth_method=record.token_auth_method,
+        scopes=record.scopes,
+        audience=record.audience or record.client_id,
+        allowed_domains=tuple(str(d) for d in record.allowed_domains),
+        allow_superuser=record.allow_superuser,
+        enabled=record.enabled,
+        source=DATABASE,
+    )
+
+
+def all_providers() -> dict[str, Provider]:
+    """Every configured provider, enabled or not. Environment providers come first and keep
+    their code: a stored provider can never take it over (the service refuses such codes)."""
+    found = _from_environment()
+    for record in IdentityProvider.objects.all():
+        found.setdefault(record.code, from_record(record))
+    return found
+
+
+def _usable(provider: Provider) -> bool:
+    return bool(
+        provider.issuer
+        and provider.client_id
+        and (provider.client_secret or provider.source == ENVIRONMENT)
+    )
+
+
+def providers() -> dict[str, Provider]:
+    """Enabled, completely configured providers."""
+    return {c: p for c, p in all_providers().items() if p.enabled and _usable(p)}
+
+
+def get_provider(code: str, *, include_disabled: bool = False) -> Provider:
+    """An enabled provider; with `include_disabled`, any usable one (operator tests)."""
+    provider = all_providers().get(code)
+    if provider is None or not _usable(provider):
+        raise OIDCError("unavailable")
+    if not provider.enabled and not include_disabled:
         raise OIDCError("unavailable")
     return provider
+
+
+def forget(code: str) -> None:
+    """Drops the cached discovery document and keys of a provider whose settings changed."""
+    cache.delete_many([f"oidc-metadata:{code}", f"oidc-jwks:{code}"])
 
 
 # --- Provider metadata and keys ----------------------------------------------------------------
 
 
+class FetchError(Exception):
+    """A provider document could not be fetched. `reason` is safe to show to the operator."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(reason)
+        self.reason = reason
+
+
+def is_secure_url(url: str) -> bool:
+    """HTTPS, or plain HTTP to this machine (development providers only)."""
+    return url.startswith(("https://", "http://localhost", "http://127.0.0.1"))
+
+
+def fetch_json(url: str) -> dict[str, Any]:
+    """GETs a JSON object from a provider: HTTPS only, no redirects followed, a timeout and a
+    size cap, so a provider address cannot be turned against other hosts or exhaust memory."""
+    if not is_secure_url(url):
+        raise FetchError("not_https")
+    limit = settings.OIDC_MAX_RESPONSE_BYTES
+    try:
+        response = requests.get(
+            url,
+            timeout=settings.OIDC_HTTP_TIMEOUT,
+            allow_redirects=False,
+            stream=True,
+            headers={"Accept": "application/json"},
+        )
+        try:
+            if 300 <= response.status_code < 400:
+                raise FetchError("redirect")
+            if response.status_code != 200:
+                raise FetchError(f"http_{response.status_code}")
+            body = b""
+            for chunk in response.iter_content(chunk_size=16384):
+                body += chunk
+                if len(body) > limit:
+                    raise FetchError("too_large")
+        finally:
+            response.close()
+        data = json.loads(body)
+    except requests.RequestException:
+        raise FetchError("unreachable") from None
+    except ValueError:
+        raise FetchError("not_json") from None
+    if not isinstance(data, dict):
+        raise FetchError("not_json")
+    return data
+
+
 def _get_json(url: str) -> dict[str, Any]:
     try:
-        response = requests.get(url, timeout=settings.OIDC_HTTP_TIMEOUT)
-        response.raise_for_status()
-        data = response.json()
-    except requests.RequestException, ValueError:
+        return fetch_json(url)
+    except FetchError:
         raise OIDCError("unavailable") from None
-    if not isinstance(data, dict):
-        raise OIDCError("unavailable")
-    return data
 
 
 def metadata(provider: Provider) -> dict[str, Any]:
@@ -123,7 +237,7 @@ def metadata(provider: Provider) -> dict[str, Any]:
         if data.get("issuer") != provider.issuer:
             raise OIDCError("unavailable")
         for name in ("authorization_endpoint", "token_endpoint", "jwks_uri"):
-            if not str(data.get(name, "")).startswith(("https://", "http://localhost")):
+            if not is_secure_url(str(data.get(name, ""))):
                 raise OIDCError("unavailable")
         cache.set(key, data, 3600)
     return data
@@ -210,7 +324,8 @@ def begin(
     activation_hash: str | None = None,
 ) -> str:
     """Starts a flow and returns the provider's authorization URL. `intent`: login, link (bind
-    to the signed-in `user_id`) or activate (bind to the account of a pending activation)."""
+    to the signed-in `user_id`), activate (bind to the account of a pending activation) or test
+    (an operator's test sign-in: tokens are validated, nobody is signed in or bound)."""
     endpoint = str(metadata(provider)["authorization_endpoint"])
     state, nonce, verifier = (
         secrets.token_urlsafe(32),

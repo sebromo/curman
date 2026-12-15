@@ -25,6 +25,7 @@ from apps.identity.models import User
 
 from . import accounts, oidc
 from .account_serializers import TokenSerializer
+from .auth_config_views import finish_test_sign_in
 from .drf import convert_errors
 
 BACKEND = "apps.access_control.backends.AccountBackend"
@@ -158,11 +159,16 @@ class OIDCCallbackView(APIView):
     )
     def get(self, request: Request, code: str) -> HttpResponseRedirect:
         params: dict[str, Any] = {k: str(v) for k, v in request.query_params.items()}
+        flow = request.session.get(oidc.SESSION_KEY)
+        if isinstance(flow, dict) and flow.get("intent") == "test":
+            return self._test(request, code, params, flow.get("user_id"))
         intent = "login"
         try:
             provider = oidc.get_provider(code)
             done = oidc.complete(request._request, provider, params)
             intent = done.intent
+            if done.intent == "test":
+                raise oidc.OIDCError("expired")
             if done.intent == "link":
                 current = request.user
                 if not isinstance(current, User) or current.pk != done.user_id:
@@ -180,3 +186,26 @@ class OIDCCallbackView(APIView):
             return _to_frontend(done.next_path)
         except oidc.OIDCError as exc:
             return _to_frontend("/account" if intent == "link" else "/login", oidc_error=exc.code)
+
+    def _test(
+        self, request: Request, code: str, params: dict[str, Any], user_id: int | None
+    ) -> HttpResponseRedirect:
+        """An operator's test sign-in (may target a disabled provider): validates everything a
+        real sign-in would, records the outcome, and signs nobody in."""
+        target = "/administration/authentication"
+        try:
+            provider = oidc.get_provider(code, include_disabled=True)
+        except oidc.OIDCError as exc:
+            request.session.pop(oidc.SESSION_KEY, None)
+            return _to_frontend(target, test_provider=code, test_result=exc.code)
+        try:
+            done = oidc.complete(request._request, provider, params)
+            claims: dict[str, Any] | None = done.claims
+            reason = ""
+        except oidc.OIDCError as exc:
+            claims, reason = None, exc.code
+        try:
+            result = finish_test_sign_in(request, provider, user_id, claims, reason)
+        except oidc.OIDCError as exc:
+            result = exc.code
+        return _to_frontend(target, test_provider=code, test_result=result)

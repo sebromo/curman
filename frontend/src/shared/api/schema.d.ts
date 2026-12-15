@@ -120,6 +120,174 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth-config/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_auth_config_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/confirm/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The operator types their password again; changes are unlocked for a few minutes. */
+        post: operations["v1_auth_config_confirm_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_auth_config_providers_list"];
+        put?: never;
+        post: operations["v1_auth_config_providers_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_auth_config_providers_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["v1_auth_config_providers_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["v1_auth_config_providers_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/checks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The provider's most recent tests, newest first. */
+        get: operations["v1_auth_config_providers_checks_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/disable/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_config_providers_disable_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/enable/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_auth_config_providers_enable_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/history/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Configuration changes and tests of the provider from the audit trail, newest first. */
+        get: operations["v1_auth_config_providers_history_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/test/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Discovery, keys and callback checks (fetched fresh from the provider). */
+        post: operations["v1_auth_config_providers_test_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth-config/providers/{code}/test-sign-in/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Starts a test sign-in with the provider: the browser goes there and comes back to the
+         *     callback, which validates the tokens and records the outcome without signing anyone in.
+         */
+        post: operations["v1_auth_config_providers_test_sign_in_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/email/verify/": {
         parameters: {
             query?: never;
@@ -5728,55 +5896,35 @@ export interface components {
         };
         AcademicPeriod: {
             readonly id: number;
-            /** Código */
             code: string;
             /** Nombre */
             name: string;
-            /**
-             * Tipo
-             * @description p. ej. semestre, año, trimestre
-             */
+            /** @description e.g. semestre, año, trimestre */
             kind?: string;
-            /**
-             * Fecha de inicio
-             * Format: date
-             */
+            /** Format: date */
             start_date: string;
-            /**
-             * Fecha de fin
-             * Format: date
-             */
+            /** Format: date */
             end_date: string;
-            /** Actual */
+            /** Current */
             readonly is_current: boolean;
             is_active?: boolean;
         };
         AcademicPeriodRequest: {
-            /** Código */
             code: string;
             /** Nombre */
             name: string;
-            /**
-             * Tipo
-             * @description p. ej. semestre, año, trimestre
-             */
+            /** @description e.g. semestre, año, trimestre */
             kind?: string;
-            /**
-             * Fecha de inicio
-             * Format: date
-             */
+            /** Format: date */
             start_date: string;
-            /**
-             * Fecha de fin
-             * Format: date
-             */
+            /** Format: date */
             end_date: string;
             is_active?: boolean;
         };
         /**
-         * @description * `official_publisher` - Publicación oficial (autoridad emisora)
-         *     * `official_compilation` - Compilación normativa oficial
-         *     * `secondary_copy` - Copia secundaria (no oficial)
+         * @description * `official_publisher` - Official publisher (issuing authority)
+         *     * `official_compilation` - Official legal compilation
+         *     * `secondary_copy` - Secondary copy (non-official)
          * @enum {string}
          */
         AccessKindEnum: "official_publisher" | "official_compilation" | "secondary_copy";
@@ -5829,10 +5977,10 @@ export interface components {
             scope_unit: string | null;
         };
         /**
-         * @description * `pending` - Pendiente
-         *     * `active` - Activo
-         *     * `suspended` - Suspendida
-         *     * `deactivated` - Desactivada
+         * @description * `pending` - Pending
+         *     * `active` - Active
+         *     * `suspended` - Suspended
+         *     * `deactivated` - Deactivated
          * @enum {string}
          */
         AccountStatusEnum: "pending" | "active" | "suspended" | "deactivated";
@@ -5883,13 +6031,13 @@ export interface components {
             readonly deliverable_notes: string;
         };
         /**
-         * @description * `created` - Solicitada
-         *     * `submitted` - Respuesta enviada
-         *     * `correction_requested` - Corrección solicitada
-         *     * `accepted` - Aceptada
-         *     * `rejected` - Rechazada
-         *     * `cancelled` - Cancelado
-         *     * `reassigned` - Reasignada
+         * @description * `created` - Requested
+         *     * `submitted` - Response submitted
+         *     * `correction_requested` - Correction requested
+         *     * `accepted` - Accepted
+         *     * `rejected` - Rejected
+         *     * `cancelled` - Cancelled
+         *     * `reassigned` - Reassigned
          * @enum {string}
          */
         ActionEnum: "created" | "submitted" | "correction_requested" | "accepted" | "rejected" | "cancelled" | "reassigned";
@@ -5948,19 +6096,19 @@ export interface components {
             readonly created_at: string;
         };
         /**
-         * @description * `task` - Tarea
-         *     * `milestone` - Hito
-         *     * `deliverable` - Entregable
+         * @description * `task` - Task
+         *     * `milestone` - Milestone
+         *     * `deliverable` - Deliverable
          * @enum {string}
          */
         ActivityKindEnum: "task" | "milestone" | "deliverable";
         /**
-         * @description * `pending` - Pendiente
-         *     * `in_progress` - En progreso
-         *     * `blocked` - Bloqueada
-         *     * `awaiting_review` - En espera de revisión
-         *     * `done` - Terminada
-         *     * `cancelled` - Cancelado
+         * @description * `pending` - Pending
+         *     * `in_progress` - In progress
+         *     * `blocked` - Blocked
+         *     * `awaiting_review` - Awaiting review
+         *     * `done` - Done
+         *     * `cancelled` - Cancelled
          * @enum {string}
          */
         ActivityStatusEnum: "pending" | "in_progress" | "blocked" | "awaiting_review" | "done" | "cancelled";
@@ -6033,7 +6181,6 @@ export interface components {
         ApplicabilityResolutionOutcomeEnum: "resolved" | "choice_required" | "ambiguous" | "no_rule";
         ApplicabilityRule: {
             readonly id: number;
-            /** Código */
             code: string;
             process_type: number;
             readonly process_type_code: string;
@@ -6046,16 +6193,16 @@ export interface components {
             /** Format: date */
             applies_until?: string | null;
             effect: components["schemas"]["EffectEnum"];
-            /** @description Los números menores prevalecen cuando coinciden varias reglas obligatorias. */
+            /** @description Lower numbers win when several mandatory rules match. */
             priority?: number;
             source_instrument: number;
             readonly source_label: string;
             source_reference?: string;
             /**
-             * @description Indica si la regla reproduce el texto de la fuente o lo interpreta.
+             * @description Whether the rule restates the source text or interprets it.
              *
-             *     * `text` - Lectura directa del texto de la fuente
-             *     * `interpretation` - Interpretación institucional
+             *     * `text` - Direct reading of the source text
+             *     * `interpretation` - Institutional interpretation
              */
             basis?: components["schemas"]["BasisEnum"];
             notes?: string;
@@ -6064,7 +6211,6 @@ export interface components {
             is_active?: boolean;
         };
         ApplicabilityRuleRequest: {
-            /** Código */
             code: string;
             process_type: number;
             framework_version: number;
@@ -6075,15 +6221,15 @@ export interface components {
             /** Format: date */
             applies_until?: string | null;
             effect: components["schemas"]["EffectEnum"];
-            /** @description Los números menores prevalecen cuando coinciden varias reglas obligatorias. */
+            /** @description Lower numbers win when several mandatory rules match. */
             priority?: number;
             source_instrument: number;
             source_reference?: string;
             /**
-             * @description Indica si la regla reproduce el texto de la fuente o lo interpreta.
+             * @description Whether the rule restates the source text or interprets it.
              *
-             *     * `text` - Lectura directa del texto de la fuente
-             *     * `interpretation` - Interpretación institucional
+             *     * `text` - Direct reading of the source text
+             *     * `interpretation` - Institutional interpretation
              */
             basis?: components["schemas"]["BasisEnum"];
             notes?: string;
@@ -6178,10 +6324,10 @@ export interface components {
             achievement_rate: number | null;
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `submitted` - Enviado
-         *     * `revision_requested` - Revisión solicitada
-         *     * `withdrawn` - Retirada
+         * @description * `draft` - Draft
+         *     * `submitted` - Submitted
+         *     * `revision_requested` - Revision requested
+         *     * `withdrawn` - Withdrawn
          * @enum {string}
          */
         AssessmentStatusEnum: "draft" | "submitted" | "revision_requested" | "withdrawn";
@@ -6236,10 +6382,10 @@ export interface components {
             role: string;
         };
         /**
-         * @description * `invited` - Invitado
-         *     * `present` - Presente
-         *     * `absent` - Ausente
-         *     * `excused` - Excusado
+         * @description * `invited` - Invited
+         *     * `present` - Present
+         *     * `absent` - Absent
+         *     * `excused` - Excused
          * @enum {string}
          */
         AttendanceStatusEnum: "invited" | "present" | "absent" | "excused";
@@ -6249,7 +6395,6 @@ export interface components {
             timestamp?: string;
             actor?: number | null;
             actor_username?: string;
-            /** Acción */
             action: string;
             entity_type: string;
             entity_id: string;
@@ -6264,11 +6409,23 @@ export interface components {
             session_absolute_seconds: number;
         };
         /**
-         * @description * `text` - Lectura directa del texto de la fuente
-         *     * `interpretation` - Interpretación institucional
+         * @description * `text` - Direct reading of the source text
+         *     * `interpretation` - Institutional interpretation
          * @enum {string}
          */
         BasisEnum: "text" | "interpretation";
+        CheckResult: {
+            check: string;
+            outcome: components["schemas"]["CheckResultOutcomeEnum"];
+            detail: string;
+        };
+        /**
+         * @description * `ok` - ok
+         *     * `warn` - warn
+         *     * `fail` - fail
+         * @enum {string}
+         */
+        CheckResultOutcomeEnum: "ok" | "warn" | "fail";
         CloseDeliberationRequest: {
             consensus: components["schemas"]["ConsensusKindEnum"];
             conclusion: string;
@@ -6283,7 +6440,7 @@ export interface components {
             help_text?: string;
             data_type: components["schemas"]["MasterTableColumnTypeEnum"];
             required?: boolean;
-            /** @description Las columnas clave identifican una fila; su combinación es única. */
+            /** @description Key columns identify a row; their combination is unique. */
             is_key?: boolean;
             choices?: unknown;
             /** Format: decimal */
@@ -6299,7 +6456,7 @@ export interface components {
             help_text?: string;
             data_type: components["schemas"]["MasterTableColumnTypeEnum"];
             required?: boolean;
-            /** @description Las columnas clave identifican una fila; su combinación es única. */
+            /** @description Key columns identify a row; their combination is unique. */
             is_key?: boolean;
             choices?: unknown;
             /** Format: decimal */
@@ -6325,7 +6482,7 @@ export interface components {
             readonly completion_notes: string;
             /** Format: date-time */
             readonly completed_at: string | null;
-            /** @description La actividad del proceso creada para hacer seguimiento al compromiso. */
+            /** @description The process activity created to follow up the commitment. */
             readonly activity: number | null;
             readonly is_overdue: boolean;
         };
@@ -6337,10 +6494,10 @@ export interface components {
             due_date: string;
         };
         /**
-         * @description * `open` - Abierta
-         *     * `in_progress` - En progreso
-         *     * `done` - Terminada
-         *     * `cancelled` - Cancelado
+         * @description * `open` - Open
+         *     * `in_progress` - In progress
+         *     * `done` - Done
+         *     * `cancelled` - Cancelled
          * @enum {string}
          */
         CommitmentStatusEnum: "open" | "in_progress" | "done" | "cancelled";
@@ -6388,10 +6545,10 @@ export interface components {
             end_date?: string | null;
         };
         /**
-         * @description * `member` - Miembro
-         *     * `chair` - Presidencia / coordinación
-         *     * `secretary` - Secretaría
-         *     * `advisor` - Asesor
+         * @description * `member` - Member
+         *     * `chair` - Chair / coordinator
+         *     * `secretary` - Secretary
+         *     * `advisor` - Advisor
          * @enum {string}
          */
         CommitteeMembershipRoleEnum: "member" | "chair" | "secretary" | "advisor";
@@ -6408,15 +6565,15 @@ export interface components {
             is_active?: boolean;
         };
         /**
-         * @description * `academic` - Comité académico
-         *     * `curriculum` - Comité de currículo
-         *     * `self_evaluation` - Comité de autoevaluación
-         *     * `accreditation` - Comité de acreditación
-         *     * `quality` - Grupo de aseguramiento de la calidad
-         *     * `academic_support` - Grupo de apoyo académico
-         *     * `working_group` - Grupo de trabajo
-         *     * `special_commission` - Comisión especial
-         *     * `other` - Otro
+         * @description * `academic` - Academic committee
+         *     * `curriculum` - Curriculum committee
+         *     * `self_evaluation` - Self-evaluation committee
+         *     * `accreditation` - Accreditation committee
+         *     * `quality` - Quality-assurance group
+         *     * `academic_support` - Academic support group
+         *     * `working_group` - Working group
+         *     * `special_commission` - Special commission
+         *     * `other` - Other
          * @enum {string}
          */
         CommitteeTypeEnum: "academic" | "curriculum" | "self_evaluation" | "accreditation" | "quality" | "academic_support" | "working_group" | "special_commission" | "other";
@@ -6432,17 +6589,26 @@ export interface components {
             delta: string | null;
         };
         /**
-         * @description * `internal` - Interna
-         *     * `restricted` - Restringida
-         *     * `confidential` - Confidencial
+         * @description * `internal` - Internal
+         *     * `restricted` - Restricted
+         *     * `confidential` - Confidential
          * @enum {string}
          */
         ConfidentialityEnum: "internal" | "restricted" | "confidential";
         /**
-         * @description * `unanimous` - Unanimidad
-         *     * `consensus` - Consenso
-         *     * `majority` - Mayoría (con disenso registrado)
-         *     * `no_agreement` - Sin acuerdo (escalado)
+         * @description * `environment` - environment
+         *     * `database` - database
+         * @enum {string}
+         */
+        ConfiguredInEnum: "environment" | "database";
+        ConfirmRequest: {
+            password: string;
+        };
+        /**
+         * @description * `unanimous` - Unanimous
+         *     * `consensus` - Consensus
+         *     * `majority` - Majority (with dissent recorded)
+         *     * `no_agreement` - No agreement (escalated)
          * @enum {string}
          */
         ConsensusKindEnum: "unanimous" | "consensus" | "majority" | "no_agreement";
@@ -6539,15 +6705,15 @@ export interface components {
             framework_node?: number | null;
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `published` - Publicado
-         *     * `superseded` - Sustituido
+         * @description * `draft` - Draft
+         *     * `published` - Published
+         *     * `superseded` - Superseded
          * @enum {string}
          */
         CurriculumVersionStatusEnum: "draft" | "published" | "superseded";
         /**
-         * @description * `validated` - Validado
-         *     * `rejected` - Rechazado (requiere corrección)
+         * @description * `validated` - Validated
+         *     * `rejected` - Rejected (needs correction)
          * @enum {string}
          */
         DataValidationDecisionEnum: "validated" | "rejected";
@@ -6570,8 +6736,8 @@ export interface components {
             is_active?: boolean;
         };
         /**
-         * @description * `filing_date` - Fecha de radicación
-         *     * `process_start_date` - Fecha de inicio del proceso
+         * @description * `filing_date` - Filing date
+         *     * `process_start_date` - Process start date
          * @enum {string}
          */
         DateBasisEnum: "filing_date" | "process_start_date";
@@ -6618,10 +6784,10 @@ export interface components {
             readonly version: number;
             name: string;
             purpose?: string;
-            /** @description Fuente normativa o institucional del formato (pendiente de validación). */
+            /** @description Regulatory or institutional source of the format (pending validation). */
             source_reference?: string;
             data_sources?: string;
-            /** @description Si está activa, una segunda persona aprueba cada tabla. Si no, enviar una tabla completa la da por terminada. */
+            /** @description When on, a second person approves each table. When off, submitting a complete table finalizes it. */
             requires_approval?: boolean;
             responsible_unit: number;
             readonly responsible_unit_label: string;
@@ -6636,10 +6802,10 @@ export interface components {
             code: string;
             name: string;
             purpose?: string;
-            /** @description Fuente normativa o institucional del formato (pendiente de validación). */
+            /** @description Regulatory or institutional source of the format (pending validation). */
             source_reference?: string;
             data_sources?: string;
-            /** @description Si está activa, una segunda persona aprueba cada tabla. Si no, enviar una tabla completa la da por terminada. */
+            /** @description When on, a second person approves each table. When off, submitting a complete table finalizes it. */
             requires_approval?: boolean;
             responsible_unit: number;
         };
@@ -6673,11 +6839,11 @@ export interface components {
             readonly created_at: string;
         };
         /**
-         * @description * `observation` - Observación
-         *     * `objection` - Objeción / desacuerdo
-         *     * `evidence_request` - Solicitud de evidencia adicional
-         *     * `proposal` - Propuesta de decisión
-         *     * `dissent` - Opinión disidente
+         * @description * `observation` - Observation
+         *     * `objection` - Objection / disagreement
+         *     * `evidence_request` - Request for additional evidence
+         *     * `proposal` - Proposed resolution
+         *     * `dissent` - Dissenting opinion
          * @enum {string}
          */
         DeliberationEntryKindEnum: "observation" | "objection" | "evidence_request" | "proposal" | "dissent";
@@ -6708,11 +6874,11 @@ export interface components {
             notes: string;
         };
         /**
-         * @description * `not_applicable` - Sin entregable
-         *     * `pending` - Pendiente
-         *     * `submitted` - Enviado
-         *     * `accepted` - Aceptada
-         *     * `rejected` - Rechazada
+         * @description * `not_applicable` - No deliverable
+         *     * `pending` - Pending
+         *     * `submitted` - Submitted
+         *     * `accepted` - Accepted
+         *     * `rejected` - Rejected
          * @enum {string}
          */
         DeliverableStatusEnum: "not_applicable" | "pending" | "submitted" | "accepted" | "rejected";
@@ -6724,21 +6890,21 @@ export interface components {
             accepted: number;
         };
         /**
-         * @description * `sent` - Enviado
-         *     * `failed` - El envío falló
-         *     * `not_configured` - Correo electrónico no configurado
-         *     * `manual` - Entregado por el operador
+         * @description * `sent` - Sent
+         *     * `failed` - Delivery failed
+         *     * `not_configured` - E-mail delivery not configured
+         *     * `manual` - Delivered by the operator
          * @enum {string}
          */
         DeliveryStatusEnum: "sent" | "failed" | "not_configured" | "manual";
         /**
-         * @description * `law` - Ley
-         *     * `decree` - Decreto
-         *     * `resolution` - Resolución
-         *     * `agreement` - Acuerdo
+         * @description * `law` - Law
+         *     * `decree` - Decree
+         *     * `resolution` - Resolution
+         *     * `agreement` - Agreement
          *     * `circular` - Circular
-         *     * `guideline` - Lineamiento
-         *     * `other` - Otro
+         *     * `guideline` - Guideline
+         *     * `other` - Other
          * @enum {string}
          */
         DocumentTypeEnum: "law" | "decree" | "resolution" | "agreement" | "circular" | "guideline" | "other";
@@ -6746,9 +6912,9 @@ export interface components {
             notes: string;
         };
         /**
-         * @description * `cna` - CNA - Acreditación de alta calidad
-         *     * `men` - MEN - Registro calificado
-         *     * `other` - Otro
+         * @description * `cna` - CNA - High-quality accreditation
+         *     * `men` - MEN - Qualified registration
+         *     * `other` - Other
          * @enum {string}
          */
         DomainEnum: "cna" | "men" | "other";
@@ -6756,8 +6922,8 @@ export interface components {
             version_label: string;
         };
         /**
-         * @description * `mandatory` - Obligatoria
-         *     * `optional` - Opcional (la institución puede elegir)
+         * @description * `mandatory` - Mandatory
+         *     * `optional` - Optional (institution may choose)
          * @enum {string}
          */
         EffectEnum: "mandatory" | "optional";
@@ -6791,17 +6957,17 @@ export interface components {
             decision: components["schemas"]["FollowUpDecisionEnum"];
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `approved` - Aprobado
+         * @description * `draft` - Draft
+         *     * `approved` - Approved
          * @enum {string}
          */
         EffectivenessEvaluationStatusEnum: "draft" | "approved";
         /**
-         * @description * `not_evaluated` - Sin evaluar
-         *     * `effective` - Eficaz
-         *     * `partially_effective` - Parcialmente eficaz
-         *     * `not_effective` - No eficaz
-         *     * `inconclusive` - No concluyente
+         * @description * `not_evaluated` - Not evaluated
+         *     * `effective` - Effective
+         *     * `partially_effective` - Partially effective
+         *     * `not_effective` - Not effective
+         *     * `inconclusive` - Inconclusive
          * @enum {string}
          */
         EffectivenessJudgmentEnum: "not_evaluated" | "effective" | "partially_effective" | "not_effective" | "inconclusive";
@@ -6814,10 +6980,10 @@ export interface components {
             objectives_detail: components["schemas"]["ObjectiveDetail"][];
         };
         /**
-         * @description * `not_requested` - No solicitado
-         *     * `pending` - Pendiente
-         *     * `sent` - Enviado
-         *     * `failed` - Fallido
+         * @description * `not_requested` - Not requested
+         *     * `pending` - Pending
+         *     * `sent` - Sent
+         *     * `failed` - Failed
          * @enum {string}
          */
         EmailDeliveryStatusEnum: "not_requested" | "pending" | "sent" | "failed";
@@ -6877,8 +7043,8 @@ export interface components {
             weight_tolerance?: string;
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `published` - Publicado
+         * @description * `draft` - Draft
+         *     * `published` - Published
          * @enum {string}
          */
         EvaluationModelStatusEnum: "draft" | "published";
@@ -6952,7 +7118,7 @@ export interface components {
             /** Format: int64 */
             target_id: number;
             purpose?: string;
-            /** @description Por qué la evidencia fuera de su vigencia, o ya usada en otro lugar, sigue siendo pertinente. */
+            /** @description Why evidence outside its validity period, or already used elsewhere, still applies. */
             reuse_justification?: string;
             readonly linked_by: number;
             /** Format: date-time */
@@ -6965,7 +7131,7 @@ export interface components {
             /** Format: int64 */
             target_id: number;
             purpose?: string;
-            /** @description Por qué la evidencia fuera de su vigencia, o ya usada en otro lugar, sigue siendo pertinente. */
+            /** @description Why evidence outside its validity period, or already used elsewhere, still applies. */
             reuse_justification?: string;
         };
         EvidenceRequest: {
@@ -7019,12 +7185,12 @@ export interface components {
             priority?: components["schemas"]["PriorityEnum"];
         };
         /**
-         * @description * `open` - Solicitada
-         *     * `submitted` - Enviado a revisión
-         *     * `correction_requested` - Corrección solicitada
-         *     * `accepted` - Aceptada
-         *     * `rejected` - Rechazada
-         *     * `cancelled` - Cancelado
+         * @description * `open` - Requested
+         *     * `submitted` - Submitted for review
+         *     * `correction_requested` - Correction requested
+         *     * `accepted` - Accepted
+         *     * `rejected` - Rejected
+         *     * `cancelled` - Cancelled
          * @enum {string}
          */
         EvidenceRequestStatusEnum: "open" | "submitted" | "correction_requested" | "accepted" | "rejected" | "cancelled";
@@ -7038,9 +7204,9 @@ export interface components {
             readonly occurred_at: string;
         };
         /**
-         * @description * `unverified` - Sin verificar
-         *     * `verified` - Verificada
-         *     * `rejected` - Rechazada
+         * @description * `unverified` - Unverified
+         *     * `verified` - Verified
+         *     * `rejected` - Rejected
          * @enum {string}
          */
         EvidenceVerificationStatusEnum: "unverified" | "verified" | "rejected";
@@ -7100,7 +7266,6 @@ export interface components {
         /** @description A bound external identity. The provider's subject identifier is not exposed. */
         ExternalIdentity: {
             readonly id: number;
-            /** Proveedor */
             provider: string;
             status?: components["schemas"]["ExternalIdentityStatusEnum"];
             /** Format: date-time */
@@ -7111,8 +7276,8 @@ export interface components {
             revoked_at?: string | null;
         };
         /**
-         * @description * `active` - Activo
-         *     * `revoked` - Revocada
+         * @description * `active` - Active
+         *     * `revoked` - Revoked
          * @enum {string}
          */
         ExternalIdentityStatusEnum: "active" | "revoked";
@@ -7135,10 +7300,10 @@ export interface components {
             readonly created_at: string;
         };
         /**
-         * @description * `strength` - Fortaleza
-         *     * `weakness` - Debilidad / oportunidad de mejora
-         *     * `recommendation` - Recomendación externa
-         *     * `observation` - Observación
+         * @description * `strength` - Strength
+         *     * `weakness` - Weakness / improvement opportunity
+         *     * `recommendation` - External recommendation
+         *     * `observation` - Observation
          * @enum {string}
          */
         FindingKindEnum: "strength" | "weakness" | "recommendation" | "observation";
@@ -7150,10 +7315,10 @@ export interface components {
             description: string;
         };
         /**
-         * @description * `continue` - Continuar
-         *     * `modify` - Modificar
+         * @description * `continue` - Continue
+         *     * `modify` - Modify
          *     * `close` - Cerrar
-         *     * `replace` - Reemplazar por una nueva acción
+         *     * `replace` - Replace with a new action
          * @enum {string}
          */
         FollowUpDecisionEnum: "continue" | "modify" | "close" | "replace";
@@ -7179,7 +7344,7 @@ export interface components {
             position?: number;
             source_instrument?: number | null;
             readonly source_label: string;
-            /** @description Artículo, anexo, página o sección de la fuente. */
+            /** @description Article, annex, page or section of the source. */
             source_reference?: string;
             readonly verification_status: components["schemas"]["RegulatoryVerificationStatusEnum"];
         };
@@ -7194,7 +7359,7 @@ export interface components {
             description_en?: string;
             position?: number;
             source_instrument?: number | null;
-            /** @description Artículo, anexo, página o sección de la fuente. */
+            /** @description Article, annex, page or section of the source. */
             source_reference?: string;
         };
         FrameworkNodeType: {
@@ -7202,14 +7367,14 @@ export interface components {
             code: string;
             name: string;
             name_en?: string;
-            /** @description Profundidad en la jerarquía; 0 es el nivel superior. */
+            /** @description Depth in the hierarchy; 0 is the top level. */
             level: number;
         };
         FrameworkNodeTypeRequest: {
             code: string;
             name: string;
             name_en?: string;
-            /** @description Profundidad en la jerarquía; 0 es el nivel superior. */
+            /** @description Depth in the hierarchy; 0 is the top level. */
             level: number;
         };
         FrameworkTreeNode: {
@@ -7228,27 +7393,18 @@ export interface components {
             framework: number;
             readonly framework_code: string;
             readonly framework_name: string;
-            /** Etiqueta de la versión */
+            /** Version label */
             label: string;
-            /** Descripción */
             description?: string;
-            /** Traducción al inglés de la descripción */
+            /** English translation of the description */
             description_en?: string;
-            /** Disposiciones transitorias */
             transitional_provisions?: string;
             instruments?: number[];
             readonly status: components["schemas"]["FrameworkVersionStatusEnum"];
-            /** Estado de verificación */
             readonly verification_status: components["schemas"]["RegulatoryVerificationStatusEnum"];
-            /**
-             * Vigente desde
-             * Format: date
-             */
+            /** Format: date */
             effective_from?: string | null;
-            /**
-             * Vigente hasta
-             * Format: date
-             */
+            /** Format: date */
             effective_until?: string | null;
             supersedes?: number | null;
             /** Format: date-time */
@@ -7261,32 +7417,24 @@ export interface components {
         };
         FrameworkVersionRequest: {
             framework: number;
-            /** Etiqueta de la versión */
+            /** Version label */
             label: string;
-            /** Descripción */
             description?: string;
-            /** Traducción al inglés de la descripción */
+            /** English translation of the description */
             description_en?: string;
-            /** Disposiciones transitorias */
             transitional_provisions?: string;
             instruments?: number[];
-            /**
-             * Vigente desde
-             * Format: date
-             */
+            /** Format: date */
             effective_from?: string | null;
-            /**
-             * Vigente hasta
-             * Format: date
-             */
+            /** Format: date */
             effective_until?: string | null;
             supersedes?: number | null;
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `in_review` - En revisión
-         *     * `published` - Publicado
-         *     * `superseded` - Sustituido
+         * @description * `draft` - Draft
+         *     * `in_review` - In review
+         *     * `published` - Published
+         *     * `superseded` - Superseded
          * @enum {string}
          */
         FrameworkVersionStatusEnum: "draft" | "in_review" | "published" | "superseded";
@@ -7342,8 +7490,8 @@ export interface components {
             conflicts?: unknown;
         };
         /**
-         * @description * `applied` - Aplicada
-         *     * `unchanged` - Sin cambios (ya importado)
+         * @description * `applied` - Applied
+         *     * `unchanged` - No changes (already imported)
          * @enum {string}
          */
         ImportBatchStatusEnum: "applied" | "unchanged";
@@ -7383,11 +7531,11 @@ export interface components {
             file: string;
         };
         /**
-         * @description * `pending` - Pendiente
-         *     * `in_progress` - En progreso
-         *     * `completed` - Completada, pendiente de verificación
-         *     * `verified` - Verificada
-         *     * `cancelled` - Cancelado
+         * @description * `pending` - Pending
+         *     * `in_progress` - In progress
+         *     * `completed` - Completed, awaiting verification
+         *     * `verified` - Verified
+         *     * `cancelled` - Cancelled
          * @enum {string}
          */
         ImprovementActionStatusEnum: "pending" | "in_progress" | "completed" | "verified" | "cancelled";
@@ -7400,10 +7548,10 @@ export interface components {
             end_date: string;
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `active` - Activo
-         *     * `closed` - Cerrado
-         *     * `cancelled` - Cancelado
+         * @description * `draft` - Draft
+         *     * `active` - Active
+         *     * `closed` - Closed
+         *     * `cancelled` - Cancelled
          * @enum {string}
          */
         ImprovementPlanStatusEnum: "draft" | "active" | "closed" | "cancelled";
@@ -7434,9 +7582,9 @@ export interface components {
             /** Format: decimal */
             threshold_critical?: string | null;
             calculation_rules?: string;
-            /** @description Dimensiones por las que se pueden desagregar los datos. */
+            /** @description Dimensions the data can be broken down by. */
             disaggregation?: string;
-            /** @description Factores, características o aspectos que el indicador informa. */
+            /** @description Factors, characteristics or aspects the indicator informs. */
             framework_nodes?: number[];
             responsible_person?: number | null;
             responsible_unit: number;
@@ -7484,9 +7632,9 @@ export interface components {
             /** Format: decimal */
             threshold_critical?: string | null;
             calculation_rules?: string;
-            /** @description Dimensiones por las que se pueden desagregar los datos. */
+            /** @description Dimensions the data can be broken down by. */
             disaggregation?: string;
-            /** @description Factores, características o aspectos que el indicador informa. */
+            /** @description Factors, characteristics or aspects the indicator informs. */
             framework_nodes?: number[];
             responsible_person?: number | null;
             responsible_unit: number;
@@ -7497,45 +7645,45 @@ export interface components {
             change_reason?: string;
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `published` - Publicado
-         *     * `retired` - Retirado
+         * @description * `draft` - Draft
+         *     * `published` - Published
+         *     * `retired` - Retired
          * @enum {string}
          */
         IndicatorDefinitionStatusEnum: "draft" | "published" | "retired";
         /**
-         * @description * `higher` - Mayor es mejor
-         *     * `lower` - Menor es mejor
-         *     * `range` - Dentro de un rango meta
-         *     * `none` - No aplica
+         * @description * `higher` - Higher is better
+         *     * `lower` - Lower is better
+         *     * `range` - Within a target range
+         *     * `none` - Not applicable
          * @enum {string}
          */
         IndicatorDirectionEnum: "higher" | "lower" | "range" | "none";
         /**
-         * @description * `monthly` - Mensual
-         *     * `quarterly` - Trimestral
-         *     * `semester` - Semestral
-         *     * `annual` - Anual
-         *     * `event_based` - Por evento
-         *     * `other` - Otro
+         * @description * `monthly` - Monthly
+         *     * `quarterly` - Quarterly
+         *     * `semester` - Semester
+         *     * `annual` - Annual
+         *     * `event_based` - Event-based
+         *     * `other` - Other
          * @enum {string}
          */
         IndicatorFrequencyEnum: "monthly" | "quarterly" | "semester" | "annual" | "event_based" | "other";
         /**
-         * @description * `preview` - Vista previa
-         *     * `applied` - Aplicada
-         *     * `discarded` - Descartada
+         * @description * `preview` - Preview
+         *     * `applied` - Applied
+         *     * `discarded` - Discarded
          * @enum {string}
          */
         IndicatorImportStatusEnum: "preview" | "applied" | "discarded";
         /**
-         * @description * `count` - Conteo
-         *     * `percentage` - Porcentaje
-         *     * `rate` - Tasa
-         *     * `average` - Promedio
-         *     * `ratio` - Razón
-         *     * `currency` - Moneda
-         *     * `qualitative` - Cualitativo
+         * @description * `count` - Count
+         *     * `percentage` - Percentage
+         *     * `rate` - Rate
+         *     * `average` - Average
+         *     * `ratio` - Ratio
+         *     * `currency` - Currency
+         *     * `qualitative` - Qualitative
          * @enum {string}
          */
         IndicatorMeasurementTypeEnum: "count" | "percentage" | "rate" | "average" | "ratio" | "currency" | "qualitative";
@@ -7614,24 +7762,18 @@ export interface components {
         InstitutionProfile: {
             /** Nombre */
             name: string;
-            /** Nombre corto */
             short_name?: string;
             /**
-             * Carácter institucional
-             * @description Tal como figura en el registro oficial, p. ej. 'Institución Universitaria'.
+             * Institutional character
+             * @description As stated in the official record, e.g. 'Institución Universitaria'.
              */
             legal_character?: string;
-            /** Código SNIES */
             snies_code?: string;
-            /** Identificación tributaria (NIT) */
+            /** Tax identification (NIT) */
             tax_id?: string;
-            /** Ciudad */
             city?: string;
-            /** Sitio web */
             website?: string;
-            /** Color primario */
             primary_color?: string;
-            /** Color secundario */
             secondary_color?: string;
             readonly has_logo: boolean;
             /** Format: date-time */
@@ -7640,24 +7782,18 @@ export interface components {
         InstitutionProfileRequest: {
             /** Nombre */
             name: string;
-            /** Nombre corto */
             short_name?: string;
             /**
-             * Carácter institucional
-             * @description Tal como figura en el registro oficial, p. ej. 'Institución Universitaria'.
+             * Institutional character
+             * @description As stated in the official record, e.g. 'Institución Universitaria'.
              */
             legal_character?: string;
-            /** Código SNIES */
             snies_code?: string;
-            /** Identificación tributaria (NIT) */
+            /** Tax identification (NIT) */
             tax_id?: string;
-            /** Ciudad */
             city?: string;
-            /** Sitio web */
             website?: string;
-            /** Color primario */
             primary_color?: string;
-            /** Color secundario */
             secondary_color?: string;
         };
         InstrumentDocument: {
@@ -7667,22 +7803,14 @@ export interface components {
             readonly content_type: string;
             readonly size: number;
             readonly sha256: string;
-            /** Obtenida de */
+            /** Obtained from */
             readonly access_kind: components["schemas"]["AccessKindEnum"];
             readonly is_official_copy: boolean;
-            /** Editor */
             readonly publisher: string;
-            /**
-             * URL de origen
-             * Format: uri
-             */
+            /** Format: uri */
             readonly source_url: string;
-            /**
-             * Consultada el
-             * Format: date
-             */
+            /** Format: date */
             readonly accessed_on: string;
-            /** Notas */
             readonly notes: string;
             readonly uploaded_by: number;
             readonly uploaded_by_name: string;
@@ -7783,10 +7911,10 @@ export interface components {
             series: string;
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `in_review` - En revisión
-         *     * `approved` - Aprobado
-         *     * `superseded` - Reemplazado por una corrección
+         * @description * `draft` - Draft
+         *     * `in_review` - In review
+         *     * `approved` - Approved
+         *     * `superseded` - Superseded by a correction
          * @enum {string}
          */
         JudgmentStatusEnum: "draft" | "in_review" | "approved" | "superseded";
@@ -7794,10 +7922,10 @@ export interface components {
             preferred_language: components["schemas"]["PreferredLanguageEnum"];
         };
         /**
-         * @description * `unverified` - Sin verificar
-         *     * `in_force` - Vigente
-         *     * `superseded` - Sustituido
-         *     * `repealed` - Derogado
+         * @description * `unverified` - Unverified
+         *     * `in_force` - In force
+         *     * `superseded` - Superseded
+         *     * `repealed` - Repealed
          * @enum {string}
          */
         LegalStatusEnum: "unverified" | "in_force" | "superseded" | "repealed";
@@ -7815,12 +7943,12 @@ export interface components {
             count: number;
         };
         /**
-         * @description * `technical` - Técnico profesional
-         *     * `technological` - Tecnológico
-         *     * `undergraduate` - Universitario (pregrado)
-         *     * `specialization` - Especialización
-         *     * `masters` - Maestría
-         *     * `doctorate` - Doctorado
+         * @description * `technical` - Technical
+         *     * `technological` - Technological
+         *     * `undergraduate` - Undergraduate
+         *     * `specialization` - Specialization
+         *     * `masters` - Master's
+         *     * `doctorate` - Doctorate
          * @enum {string}
          */
         LevelEnum: "technical" | "technological" | "undergraduate" | "specialization" | "masters" | "doctorate";
@@ -7861,9 +7989,9 @@ export interface components {
          * @description * `text` - Texto
          *     * `integer` - Entero
          *     * `decimal` - Decimal
-         *     * `date` - Fecha
-         *     * `boolean` - Sí/No
-         *     * `choice` - Lista de opciones
+         *     * `date` - Date
+         *     * `boolean` - Yes/No
+         *     * `choice` - Choice
          * @enum {string}
          */
         MasterTableColumnTypeEnum: "text" | "integer" | "decimal" | "date" | "boolean" | "choice";
@@ -7873,9 +8001,9 @@ export interface components {
             notes: string;
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `submitted` - Enviado a revisión
-         *     * `approved` - Aprobado
+         * @description * `draft` - Draft
+         *     * `submitted` - Submitted for review
+         *     * `approved` - Approved
          * @enum {string}
          */
         MasterTableSnapshotStatusEnum: "draft" | "submitted" | "approved";
@@ -7929,9 +8057,9 @@ export interface components {
             readonly created_at: string;
         };
         /**
-         * @description * `decision` - Decisión
-         *     * `agreement` - Acuerdo
-         *     * `recommendation` - Recomendación
+         * @description * `decision` - Decision
+         *     * `agreement` - Agreement
+         *     * `recommendation` - Recommendation
          * @enum {string}
          */
         MeetingDecisionKindEnum: "decision" | "agreement" | "recommendation";
@@ -7946,9 +8074,9 @@ export interface components {
             location?: string;
         };
         /**
-         * @description * `scheduled` - Programada
-         *     * `held` - Realizada
-         *     * `cancelled` - Cancelado
+         * @description * `scheduled` - Scheduled
+         *     * `held` - Held
+         *     * `cancelled` - Cancelled
          * @enum {string}
          */
         MeetingStatusEnum: "scheduled" | "held" | "cancelled";
@@ -7967,24 +8095,24 @@ export interface components {
             minutes: string;
         };
         /**
-         * @description * `none` - Sin iniciar
-         *     * `draft` - Borrador
-         *     * `approved` - Aprobado
+         * @description * `none` - Not started
+         *     * `draft` - Draft
+         *     * `approved` - Approved
          * @enum {string}
          */
         MinutesStatusEnum: "none" | "draft" | "approved";
         /**
-         * @description * `ignore` - Ignorar puntajes faltantes y redistribuir los pesos
-         *     * `zero` - Tratar los puntajes faltantes como el mínimo de la escala
-         *     * `error` - Rechazar el cálculo si faltan puntajes
+         * @description * `ignore` - Ignore missing scores and redistribute weights
+         *     * `zero` - Treat missing scores as the scale minimum
+         *     * `error` - Reject calculation when scores are missing
          * @enum {string}
          */
         MissingPolicyEnum: "ignore" | "zero" | "error";
         /**
-         * @description * `on_site` - Presencial
+         * @description * `on_site` - On-site
          *     * `virtual` - Virtual
-         *     * `blended` - Híbrida
-         *     * `distance` - A distancia
+         *     * `blended` - Blended
+         *     * `distance` - Distance
          * @enum {string}
          */
         ModalityEnum: "on_site" | "virtual" | "blended" | "distance";
@@ -8001,9 +8129,9 @@ export interface components {
             view_permission: string;
         };
         /**
-         * @description * `activation` - Activación
-         *     * `approval` - Aprobación
-         *     * `correction` - Corrección autorizada
+         * @description * `activation` - Activation
+         *     * `approval` - Approval
+         *     * `correction` - Authorized correction
          * @enum {string}
          */
         MomentEnum: "activation" | "approval" | "correction";
@@ -8019,7 +8147,7 @@ export interface components {
             readonly kind: components["schemas"]["NotificationKindEnum"];
             readonly title: string;
             readonly body: string;
-            /** @description Ruta en la aplicación. */
+            /** @description Application path. */
             readonly link: string;
             readonly entity_type: string;
             readonly entity_id: string;
@@ -8030,17 +8158,17 @@ export interface components {
             readonly email_status: components["schemas"]["EmailDeliveryStatusEnum"];
         };
         /**
-         * @description * `assignment` - Asignación
-         *     * `deadline` - Vencimiento próximo
-         *     * `overdue` - Trabajo vencido
-         *     * `evidence_request` - Solicitud de evidencia
-         *     * `review_request` - Solicitud de revisión
-         *     * `approval_request` - Solicitud de aprobación
-         *     * `deliberation` - Invitación a deliberación
-         *     * `meeting` - Reunión
-         *     * `improvement` - Seguimiento de mejoramiento
-         *     * `process` - Cambio de etapa del proceso
-         *     * `indicator_alert` - Alerta de indicador
+         * @description * `assignment` - Assignment
+         *     * `deadline` - Upcoming deadline
+         *     * `overdue` - Overdue work
+         *     * `evidence_request` - Evidence request
+         *     * `review_request` - Review request
+         *     * `approval_request` - Approval request
+         *     * `deliberation` - Deliberation invitation
+         *     * `meeting` - Meeting
+         *     * `improvement` - Improvement follow-up
+         *     * `process` - Process transition
+         *     * `indicator_alert` - Indicator alert
          * @enum {string}
          */
         NotificationKindEnum: "assignment" | "deadline" | "overdue" | "evidence_request" | "review_request" | "approval_request" | "deliberation" | "meeting" | "improvement" | "process" | "indicator_alert";
@@ -8092,10 +8220,10 @@ export interface components {
             effectiveness: string;
         };
         /**
-         * @description * `increase` - Aumentar
-         *     * `decrease` - Disminuir
-         *     * `maintain` - Mantener
-         *     * `qualitative` - Cambio cualitativo
+         * @description * `increase` - Increase
+         *     * `decrease` - Decrease
+         *     * `maintain` - Maintain
+         *     * `qualitative` - Qualitative change
          * @enum {string}
          */
         ObjectiveDirectionEnum: "increase" | "decrease" | "maintain" | "qualitative";
@@ -8153,8 +8281,8 @@ export interface components {
             preferred_language?: components["schemas"]["PreferredLanguageEnum"];
         };
         /**
-         * @description * `open` - Abierta
-         *     * `closed` - Cerrado
+         * @description * `open` - Open
+         *     * `closed` - Closed
          * @enum {string}
          */
         OpenClosedStatusEnum: "open" | "closed";
@@ -8186,13 +8314,13 @@ export interface components {
             effective_until?: string | null;
         };
         /**
-         * @description * `self_evaluation` - Autoevaluación
-         *     * `accreditation` - Acreditación de alta calidad
-         *     * `qualified_registration` - Registro calificado
-         *     * `curricular` - Vigilancia curricular
-         *     * `learning_outcomes` - Evaluación de RAP/RAA
-         *     * `indicator` - Indicador institucional
-         *     * `other` - Otro
+         * @description * `self_evaluation` - Self-evaluation
+         *     * `accreditation` - High-quality accreditation
+         *     * `qualified_registration` - Qualified registration
+         *     * `curricular` - Curricular surveillance
+         *     * `learning_outcomes` - RAP/RAA evaluation
+         *     * `indicator` - Institutional indicator
+         *     * `other` - Other
          * @enum {string}
          */
         OriginEnum: "self_evaluation" | "accreditation" | "qualified_registration" | "curricular" | "learning_outcomes" | "indicator" | "other";
@@ -8207,13 +8335,13 @@ export interface components {
             is_active?: boolean;
             /**
              * Format: decimal
-             * @description Logro esperado en la misma escala de los resultados de valoración; lo define el programa.
+             * @description Expected achievement on the same scale as assessment results; set by the program.
              */
             target?: string | null;
         };
         /**
-         * @description * `rap` - Resultado de aprendizaje del programa (RAP)
-         *     * `raa` - Resultado de aprendizaje de la asignatura (RAA)
+         * @description * `rap` - Program learning outcome (RAP)
+         *     * `raa` - Course learning outcome (RAA)
          * @enum {string}
          */
         OutcomeKindEnum: "rap" | "raa";
@@ -8227,7 +8355,7 @@ export interface components {
             is_active?: boolean;
             /**
              * Format: decimal
-             * @description Logro esperado en la misma escala de los resultados de valoración; lo define el programa.
+             * @description Expected achievement on the same scale as assessment results; set by the program.
              */
             target?: string | null;
         };
@@ -9469,12 +9597,12 @@ export interface components {
             end_date?: string | null;
         };
         /**
-         * @description * `coordinator` - Coordinación
-         *     * `member` - Integrante del comité
-         *     * `evaluator` - Evaluador
-         *     * `reviewer` - Revisor
-         *     * `informant` - Informante (estudiantes, egresados, empleadores…)
-         *     * `external_peer` - Par externo
+         * @description * `coordinator` - Coordinator
+         *     * `member` - Committee member
+         *     * `evaluator` - Evaluator
+         *     * `reviewer` - Reviewer
+         *     * `informant` - Informant (students, graduates, employers…)
+         *     * `external_peer` - External peer
          * @enum {string}
          */
         ParticipantRoleEnum: "coordinator" | "member" | "evaluator" | "reviewer" | "informant" | "external_peer";
@@ -9509,24 +9637,14 @@ export interface components {
             decided_on?: string | null;
         };
         PatchedAcademicPeriodRequest: {
-            /** Código */
             code?: string;
             /** Nombre */
             name?: string;
-            /**
-             * Tipo
-             * @description p. ej. semestre, año, trimestre
-             */
+            /** @description e.g. semestre, año, trimestre */
             kind?: string;
-            /**
-             * Fecha de inicio
-             * Format: date
-             */
+            /** Format: date */
             start_date?: string;
-            /**
-             * Fecha de fin
-             * Format: date
-             */
+            /** Format: date */
             end_date?: string;
             is_active?: boolean;
         };
@@ -9552,7 +9670,6 @@ export interface components {
             rationale?: string;
         };
         PatchedApplicabilityRuleRequest: {
-            /** Código */
             code?: string;
             process_type?: number;
             framework_version?: number;
@@ -9563,15 +9680,15 @@ export interface components {
             /** Format: date */
             applies_until?: string | null;
             effect?: components["schemas"]["EffectEnum"];
-            /** @description Los números menores prevalecen cuando coinciden varias reglas obligatorias. */
+            /** @description Lower numbers win when several mandatory rules match. */
             priority?: number;
             source_instrument?: number;
             source_reference?: string;
             /**
-             * @description Indica si la regla reproduce el texto de la fuente o lo interpreta.
+             * @description Whether the rule restates the source text or interprets it.
              *
-             *     * `text` - Lectura directa del texto de la fuente
-             *     * `interpretation` - Interpretación institucional
+             *     * `text` - Direct reading of the source text
+             *     * `interpretation` - Institutional interpretation
              */
             basis?: components["schemas"]["BasisEnum"];
             notes?: string;
@@ -9604,7 +9721,7 @@ export interface components {
             help_text?: string;
             data_type?: components["schemas"]["MasterTableColumnTypeEnum"];
             required?: boolean;
-            /** @description Las columnas clave identifican una fila; su combinación es única. */
+            /** @description Key columns identify a row; their combination is unique. */
             is_key?: boolean;
             choices?: unknown;
             /** Format: decimal */
@@ -9668,10 +9785,10 @@ export interface components {
             code?: string;
             name?: string;
             purpose?: string;
-            /** @description Fuente normativa o institucional del formato (pendiente de validación). */
+            /** @description Regulatory or institutional source of the format (pending validation). */
             source_reference?: string;
             data_sources?: string;
-            /** @description Si está activa, una segunda persona aprueba cada tabla. Si no, enviar una tabla completa la da por terminada. */
+            /** @description When on, a second person approves each table. When off, submitting a complete table finalizes it. */
             requires_approval?: boolean;
             responsible_unit?: number;
         };
@@ -9747,29 +9864,21 @@ export interface components {
             description_en?: string;
             position?: number;
             source_instrument?: number | null;
-            /** @description Artículo, anexo, página o sección de la fuente. */
+            /** @description Article, annex, page or section of the source. */
             source_reference?: string;
         };
         PatchedFrameworkVersionRequest: {
             framework?: number;
-            /** Etiqueta de la versión */
+            /** Version label */
             label?: string;
-            /** Descripción */
             description?: string;
-            /** Traducción al inglés de la descripción */
+            /** English translation of the description */
             description_en?: string;
-            /** Disposiciones transitorias */
             transitional_provisions?: string;
             instruments?: number[];
-            /**
-             * Vigente desde
-             * Format: date
-             */
+            /** Format: date */
             effective_from?: string | null;
-            /**
-             * Vigente hasta
-             * Format: date
-             */
+            /** Format: date */
             effective_until?: string | null;
             supersedes?: number | null;
         };
@@ -9797,9 +9906,9 @@ export interface components {
             /** Format: decimal */
             threshold_critical?: string | null;
             calculation_rules?: string;
-            /** @description Dimensiones por las que se pueden desagregar los datos. */
+            /** @description Dimensions the data can be broken down by. */
             disaggregation?: string;
-            /** @description Factores, características o aspectos que el indicador informa. */
+            /** @description Factors, characteristics or aspects the indicator informs. */
             framework_nodes?: number[];
             responsible_person?: number | null;
             responsible_unit?: number;
@@ -9886,7 +9995,7 @@ export interface components {
             is_active?: boolean;
             /**
              * Format: decimal
-             * @description Logro esperado en la misma escala de los resultados de valoración; lo define el programa.
+             * @description Expected achievement on the same scale as assessment results; set by the program.
              */
             target?: string | null;
         };
@@ -9963,15 +10072,12 @@ export interface components {
             requires_deliverable?: boolean;
         };
         PatchedProcessTypeRequest: {
-            /** Código */
             code?: string;
-            /** Dominio */
             domain?: components["schemas"]["DomainEnum"];
             /** Nombre */
             name?: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             name_en?: string;
-            /** Descripción */
             description?: string;
             is_active?: boolean;
         };
@@ -9985,24 +10091,37 @@ export interface components {
             description?: string;
             is_active?: boolean;
         };
+        /** @description Fields to set; omitted fields keep their value. Validation happens in the service. */
+        PatchedProviderInputRequest: {
+            /** @description Only when creating; fixed afterwards. */
+            code?: string;
+            name?: string;
+            issuer?: string;
+            discovery_url?: string;
+            client_id?: string;
+            /** @description Write-only. Empty or omitted keeps the stored secret. */
+            client_secret?: string;
+            token_auth_method?: components["schemas"]["TokenAuthMethodEnum"];
+            scopes?: string;
+            audience?: string;
+            allowed_domains?: string[];
+            allow_superuser?: boolean;
+        };
         PatchedQualityProcessRequest: {
-            /** Tipo */
             kind?: components["schemas"]["QualityProcessKindEnum"];
-            /** @description El trámite externo (obligatorio para acreditación y registro calificado). */
+            /** @description The external procedure (required for accreditation and registration). */
             process_type?: number | null;
-            /** Sujeto */
+            /** Subject */
             subject_kind?: components["schemas"]["QualitySubjectKindEnum"];
             program?: number | null;
             responsible_unit?: number;
             period?: number | null;
             /** Nombre */
             name?: string;
-            /** Descripción */
             description?: string;
             /**
-             * Fecha de referencia
              * Format: date
-             * @description Fecha prevista o real de radicación; determina la versión aplicable del marco.
+             * @description Planned or actual filing date; decides the applicable framework version.
              */
             reference_date?: string | null;
             /** Format: date */
@@ -10016,80 +10135,52 @@ export interface components {
             objectives?: string;
             /**
              * Format: date
-             * @description Fecha de corte de la información para la evaluación.
+             * @description Data cutoff date for the evaluation.
              */
             cutoff_date?: string | null;
-            /** @description Nivel del árbol de requisitos (0 = nivel superior) en el que se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios son opcionales. Es una decisión institucional. */
+            /** @description Depth of the requirement tree (0 = top level) at which an approved formal judgment is required before review. Empty: judgments are optional. An institutional decision. */
             judgment_depth?: number | null;
             previous_processes?: number[];
             previous_process_relation?: components["schemas"]["PreviousProcessRelationEnum"];
         };
         PatchedRegulatoryFrameworkRequest: {
-            /** Código */
             code?: string;
-            /** Dominio */
             domain?: components["schemas"]["DomainEnum"];
             /** Nombre */
             name?: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             name_en?: string;
-            /** Descripción */
             description?: string;
-            /** Traducción al inglés de la descripción */
+            /** English translation of the description */
             description_en?: string;
         };
         PatchedRegulatoryInstrumentRequest: {
-            /** Autoridad emisora */
             issuing_authority?: string;
-            /** Tipo de documento */
             document_type?: components["schemas"]["DocumentTypeEnum"];
-            /**
-             * Número
-             * @default
-             */
+            /** @default  */
             number: string;
-            /** Año */
             year?: number | null;
-            /** Nombre oficial */
             official_name?: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             official_name_en?: string;
-            /** Resumen */
             summary?: string;
-            /** Traducción al inglés del resumen */
+            /** English translation of the summary */
             summary_en?: string;
-            /**
-             * Fecha de expedición
-             * Format: date
-             */
+            /** Format: date */
             issue_date?: string | null;
-            /**
-             * Fecha de publicación
-             * Format: date
-             */
+            /** Format: date */
             publication_date?: string | null;
-            /** Referencia del Diario Oficial */
+            /** Official gazette reference */
             gazette_reference?: string;
-            /**
-             * Vigente desde
-             * Format: date
-             */
+            /** Format: date */
             effective_from?: string | null;
-            /**
-             * Vigente hasta
-             * Format: date
-             */
+            /** Format: date */
             effective_until?: string | null;
-            /** URL de la fuente oficial */
+            /** Official source URL */
             source_url?: string;
-            /** Tipo de fuente */
             source_kind?: components["schemas"]["SourceKindEnum"];
-            /** Estado jurídico */
             legal_status?: components["schemas"]["LegalStatusEnum"];
-            /**
-             * Notas de procedencia
-             * @description Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
-             */
+            /** @description What was checked, discrepancies between sources and open questions. */
             provenance_notes?: string;
         };
         PatchedReportBlockRequest: {
@@ -10120,9 +10211,9 @@ export interface components {
         PatchedRetentionRuleRequest: {
             kind?: components["schemas"]["QualityProcessKindEnum"];
             retention_years?: number;
-            /** @description De dónde sale el plazo, por ejemplo la tabla de retención documental de la institución. */
+            /** @description Where the period comes from, e.g. the institution's retention schedule. */
             basis?: string;
-            /** @description Qué ocurre al cumplirse el plazo, por ejemplo la transferencia al archivo histórico. */
+            /** @description What happens when the period is reached, e.g. transfer to the archive. */
             disposition?: string;
         };
         PatchedReviewRequest: {
@@ -10165,20 +10256,20 @@ export interface components {
             view?: number;
             title?: string;
             kind?: components["schemas"]["TableChartKindEnum"];
-            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            /** @description Output column on the category axis (or pie slices). */
             category?: string;
             values?: string[];
-            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            /** @description Optional output column whose values split the data into series. */
             series?: string;
             position?: number;
             is_active?: boolean;
         };
         PatchedTableIndicatorFeedRequest: {
             view?: number;
-            /** @description Código del indicador; se alimenta su versión publicada vigente. */
+            /** @description Code of the indicator; its current published version is fed. */
             indicator_code?: string;
             period_column?: string;
-            /** @description Columna opcional del resultado con códigos de unidad; sin ella, cada fila corresponde a la unidad del indicador. */
+            /** @description Optional output column with unit codes; without it, every row is for the indicator's own unit. */
             unit_column?: string;
             value_column?: string;
             numerator_column?: string;
@@ -10238,13 +10329,13 @@ export interface components {
             reason: string;
         };
         /**
-         * @description * `teacher` - Docente
-         *     * `academic_director` - Dirección académica
-         *     * `program_coordinator` - Coordinación de programa
-         *     * `department_director` - Dirección de departamento
-         *     * `administrative` - Personal administrativo
-         *     * `academic_support` - Personal de apoyo académico
-         *     * `other` - Otro
+         * @description * `teacher` - Teacher
+         *     * `academic_director` - Academic director
+         *     * `program_coordinator` - Program coordinator
+         *     * `department_director` - Department director
+         *     * `administrative` - Administrative staff
+         *     * `academic_support` - Academic support staff
+         *     * `other` - Other
          * @enum {string}
          */
         PersonTypeEnum: "teacher" | "academic_director" | "program_coordinator" | "department_director" | "administrative" | "academic_support" | "other";
@@ -10362,16 +10453,16 @@ export interface components {
             previous_process_relation: components["schemas"]["PreviousProcessRelationEnum"];
         };
         /**
-         * @description * `continuity` - Continúa un proceso anterior
-         *     * `renewal` - Prepara una renovación
-         *     * `reference` - Usa como referencia
+         * @description * `continuity` - Continues a previous process
+         *     * `renewal` - Prepares a renewal
+         *     * `reference` - Uses as reference
          * @enum {string}
          */
         PreviousProcessRelationEnum: "continuity" | "renewal" | "reference";
         /**
-         * @description * `low` - Baja
-         *     * `medium` - Media
-         *     * `high` - Alta
+         * @description * `low` - Low
+         *     * `medium` - Medium
+         *     * `high` - High
          * @enum {string}
          */
         PriorityEnum: "low" | "medium" | "high";
@@ -10406,7 +10497,7 @@ export interface components {
             readonly deliverable_version: number | null;
             readonly blocked_reason: string;
             readonly completion_notes: string;
-            /** @description Origen de la actividad (p. ej., un compromiso de reunión). */
+            /** @description Where the activity comes from (e.g. a meeting commitment). */
             readonly source_reference: string;
             readonly is_overdue: boolean;
             /** Format: date-time */
@@ -10454,28 +10545,22 @@ export interface components {
         };
         ProcessType: {
             readonly id: number;
-            /** Código */
             code: string;
-            /** Dominio */
             domain: components["schemas"]["DomainEnum"];
             /** Nombre */
             name: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             name_en?: string;
-            /** Descripción */
             description?: string;
             is_active?: boolean;
         };
         ProcessTypeRequest: {
-            /** Código */
             code: string;
-            /** Dominio */
             domain: components["schemas"]["DomainEnum"];
             /** Nombre */
             name: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             name_en?: string;
-            /** Descripción */
             description?: string;
             is_active?: boolean;
         };
@@ -10515,6 +10600,86 @@ export interface components {
             /** @default  */
             note: string;
         };
+        Provider: {
+            code: string;
+            name: string;
+            configured_in: components["schemas"]["ConfiguredInEnum"];
+            enabled: boolean;
+            issuer: string;
+            discovery_url: string;
+            client_id: string;
+            token_auth_method: components["schemas"]["TokenAuthMethodEnum"];
+            scopes: string;
+            audience: string;
+            allowed_domains: string[];
+            allow_superuser: boolean;
+            /** @description Whether a client secret is set (never shown). */
+            secret_set: boolean;
+            /** Format: date-time */
+            secret_set_at: string | null;
+            /**
+             * Format: date-time
+             * @description Last successful discovery test of the current settings.
+             */
+            validated_at: string | null;
+            /**
+             * Format: date-time
+             * @description Last successful test sign-in of the current settings.
+             */
+            sign_in_tested_at: string | null;
+            /** @description Active identities bound through it. */
+            linked_identities: number;
+            /** @description Register this callback URI at the provider. */
+            redirect_uri: string;
+            /** Format: date-time */
+            updated_at: string | null;
+            updated_by: string;
+        };
+        ProviderChange: {
+            readonly id: number;
+            /** Format: date-time */
+            timestamp?: string;
+            actor_username?: string;
+            action: string;
+            changes: {
+                [key: string]: unknown;
+            };
+        };
+        ProviderCheck: {
+            readonly id: number;
+            kind: components["schemas"]["ProviderCheckKindEnum"];
+            ok: boolean;
+            results: components["schemas"]["CheckResult"][];
+            /** Format: date-time */
+            readonly run_at: string;
+            readonly run_by: string;
+        };
+        /**
+         * @description * `discovery` - Discovery and connectivity test
+         *     * `sign_in` - Test sign-in
+         * @enum {string}
+         */
+        ProviderCheckKindEnum: "discovery" | "sign_in";
+        /** @description Fields to set; omitted fields keep their value. Validation happens in the service. */
+        ProviderInputRequest: {
+            /** @description Only when creating; fixed afterwards. */
+            code?: string;
+            name?: string;
+            issuer?: string;
+            discovery_url?: string;
+            client_id?: string;
+            /** @description Write-only. Empty or omitted keeps the stored secret. */
+            client_secret?: string;
+            token_auth_method?: components["schemas"]["TokenAuthMethodEnum"];
+            scopes?: string;
+            audience?: string;
+            allowed_domains?: string[];
+            allow_superuser?: boolean;
+        };
+        ProviderTestSignIn: {
+            /** Format: uri */
+            redirect_url: string;
+        };
         Quality: {
             rows: number;
             /** Format: double */
@@ -10522,21 +10687,20 @@ export interface components {
             problems: components["schemas"]["Problem"][];
         };
         /**
-         * @description * `granted` - Otorgado
-         *     * `renewed` - Renovado
-         *     * `denied` - Negado
-         *     * `other` - Otro (ver notas)
+         * @description * `granted` - Granted
+         *     * `renewed` - Renewed
+         *     * `denied` - Denied
+         *     * `other` - Other (see notes)
          * @enum {string}
          */
         QualityDecisionOutcomeEnum: "granted" | "renewed" | "denied" | "other";
         QualityProcess: {
             readonly id: number;
-            /** Tipo */
             kind: components["schemas"]["QualityProcessKindEnum"];
-            /** @description El trámite externo (obligatorio para acreditación y registro calificado). */
+            /** @description The external procedure (required for accreditation and registration). */
             process_type?: number | null;
             readonly process_type_code: string | null;
-            /** Sujeto */
+            /** Subject */
             subject_kind: components["schemas"]["QualitySubjectKindEnum"];
             program?: number | null;
             readonly program_label: string | null;
@@ -10546,12 +10710,10 @@ export interface components {
             readonly period_label: string | null;
             /** Nombre */
             name: string;
-            /** Descripción */
             description?: string;
             /**
-             * Fecha de referencia
              * Format: date
-             * @description Fecha prevista o real de radicación; determina la versión aplicable del marco.
+             * @description Planned or actual filing date; decides the applicable framework version.
              */
             reference_date?: string | null;
             /** Format: date */
@@ -10565,15 +10727,15 @@ export interface components {
             objectives?: string;
             /**
              * Format: date
-             * @description Fecha de corte de la información para la evaluación.
+             * @description Data cutoff date for the evaluation.
              */
             cutoff_date?: string | null;
-            /** @description Nivel del árbol de requisitos (0 = nivel superior) en el que se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios son opcionales. Es una decisión institucional. */
+            /** @description Depth of the requirement tree (0 = top level) at which an approved formal judgment is required before review. Empty: judgments are optional. An institutional decision. */
             judgment_depth?: number | null;
             readonly framework_version: number | null;
             readonly framework_version_label: string | null;
             readonly pin_resolution: number | null;
-            /** @description La versión fijada no está publicada o la respuesta fue provisional. */
+            /** @description The pinned version is not published or the answer was provisional. */
             readonly pin_provisional: boolean;
             readonly pin_reason: string;
             readonly evaluation_model: number | null;
@@ -10582,7 +10744,7 @@ export interface components {
             readonly status: components["schemas"]["QualityProcessStatusEnum"];
             /** Format: date */
             readonly submitted_on: string | null;
-            /** Número de radicado */
+            /** External filing reference */
             readonly external_reference: string;
             readonly decision: components["schemas"]["ExternalDecision"] | null;
             /** Format: date-time */
@@ -10597,9 +10759,9 @@ export interface components {
             readonly retention_reached: boolean;
         };
         /**
-         * @description * `self_evaluation` - Autoevaluación
-         *     * `accreditation` - Acreditación en alta calidad (CNA)
-         *     * `qualified_registration` - Registro calificado (MEN)
+         * @description * `self_evaluation` - Self-evaluation
+         *     * `accreditation` - High-quality accreditation (CNA)
+         *     * `qualified_registration` - Qualified registration (MEN)
          * @enum {string}
          */
         QualityProcessKindEnum: "self_evaluation" | "accreditation" | "qualified_registration";
@@ -10616,23 +10778,20 @@ export interface components {
             readonly created_at: string;
         };
         QualityProcessRequest: {
-            /** Tipo */
             kind: components["schemas"]["QualityProcessKindEnum"];
-            /** @description El trámite externo (obligatorio para acreditación y registro calificado). */
+            /** @description The external procedure (required for accreditation and registration). */
             process_type?: number | null;
-            /** Sujeto */
+            /** Subject */
             subject_kind: components["schemas"]["QualitySubjectKindEnum"];
             program?: number | null;
             responsible_unit?: number;
             period?: number | null;
             /** Nombre */
             name: string;
-            /** Descripción */
             description?: string;
             /**
-             * Fecha de referencia
              * Format: date
-             * @description Fecha prevista o real de radicación; determina la versión aplicable del marco.
+             * @description Planned or actual filing date; decides the applicable framework version.
              */
             reference_date?: string | null;
             /** Format: date */
@@ -10646,33 +10805,33 @@ export interface components {
             objectives?: string;
             /**
              * Format: date
-             * @description Fecha de corte de la información para la evaluación.
+             * @description Data cutoff date for the evaluation.
              */
             cutoff_date?: string | null;
-            /** @description Nivel del árbol de requisitos (0 = nivel superior) en el que se exige un juicio formal aprobado antes de la revisión. Vacío: los juicios son opcionales. Es una decisión institucional. */
+            /** @description Depth of the requirement tree (0 = top level) at which an approved formal judgment is required before review. Empty: judgments are optional. An institutional decision. */
             judgment_depth?: number | null;
             previous_processes?: number[];
             previous_process_relation?: components["schemas"]["PreviousProcessRelationEnum"];
         };
         /**
-         * @description * `draft` - Borrador
-         *     * `planning` - Planeación
-         *     * `active` - Activo
-         *     * `evidence_collection` - Recolección de evidencias
-         *     * `evaluation` - Evaluación
-         *     * `consolidation` - Consolidación
-         *     * `review` - Revisión
-         *     * `approved` - Aprobado
-         *     * `submitted` - Radicado (trámite externo)
-         *     * `closed` - Cerrado
-         *     * `archived` - Archivado
-         *     * `cancelled` - Cancelado
+         * @description * `draft` - Draft
+         *     * `planning` - Planning
+         *     * `active` - Active
+         *     * `evidence_collection` - Evidence collection
+         *     * `evaluation` - Evaluation
+         *     * `consolidation` - Consolidation
+         *     * `review` - Review
+         *     * `approved` - Approved
+         *     * `submitted` - Submitted (external procedure)
+         *     * `closed` - Closed
+         *     * `archived` - Archived
+         *     * `cancelled` - Cancelled
          * @enum {string}
          */
         QualityProcessStatusEnum: "draft" | "planning" | "active" | "evidence_collection" | "evaluation" | "consolidation" | "review" | "approved" | "submitted" | "closed" | "archived" | "cancelled";
         /**
-         * @description * `program` - Programa académico
-         *     * `institution` - Institución
+         * @description * `program` - Academic program
+         *     * `institution` - Institution
          * @enum {string}
          */
         QualitySubjectKindEnum: "program" | "institution";
@@ -10727,90 +10886,58 @@ export interface components {
         };
         RegulatoryFramework: {
             readonly id: number;
-            /** Código */
             code: string;
-            /** Dominio */
             domain: components["schemas"]["DomainEnum"];
             /** Nombre */
             name: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             name_en?: string;
-            /** Descripción */
             description?: string;
-            /** Traducción al inglés de la descripción */
+            /** English translation of the description */
             description_en?: string;
             readonly node_types: components["schemas"]["FrameworkNodeType"][];
         };
         RegulatoryFrameworkRequest: {
-            /** Código */
             code: string;
-            /** Dominio */
             domain: components["schemas"]["DomainEnum"];
             /** Nombre */
             name: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             name_en?: string;
-            /** Descripción */
             description?: string;
-            /** Traducción al inglés de la descripción */
+            /** English translation of the description */
             description_en?: string;
         };
         RegulatoryInstrument: {
             readonly id: number;
             readonly citation: string;
-            /** Autoridad emisora */
             issuing_authority: string;
-            /** Tipo de documento */
             document_type: components["schemas"]["DocumentTypeEnum"];
-            /**
-             * Número
-             * @default
-             */
+            /** @default  */
             number: string;
-            /** Año */
             year?: number | null;
-            /** Nombre oficial */
             official_name: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             official_name_en?: string;
-            /** Resumen */
             summary?: string;
-            /** Traducción al inglés del resumen */
+            /** English translation of the summary */
             summary_en?: string;
-            /**
-             * Fecha de expedición
-             * Format: date
-             */
+            /** Format: date */
             issue_date?: string | null;
-            /**
-             * Fecha de publicación
-             * Format: date
-             */
+            /** Format: date */
             publication_date?: string | null;
-            /** Referencia del Diario Oficial */
+            /** Official gazette reference */
             gazette_reference?: string;
-            /**
-             * Vigente desde
-             * Format: date
-             */
+            /** Format: date */
             effective_from?: string | null;
-            /**
-             * Vigente hasta
-             * Format: date
-             */
+            /** Format: date */
             effective_until?: string | null;
-            /** URL de la fuente oficial */
+            /** Official source URL */
             source_url?: string;
-            /** Tipo de fuente */
             source_kind?: components["schemas"]["SourceKindEnum"];
-            /** Estado jurídico */
             legal_status?: components["schemas"]["LegalStatusEnum"];
-            /** Estado de verificación */
             readonly verification_status: components["schemas"]["RegulatoryVerificationStatusEnum"];
-            /**
-             * Notas de procedencia
-             * @description Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
-             */
+            /** @description What was checked, discrepancies between sources and open questions. */
             provenance_notes?: string;
             readonly sources: components["schemas"]["InstrumentSource"][];
             readonly documents: components["schemas"]["InstrumentDocument"][];
@@ -10818,81 +10945,56 @@ export interface components {
             readonly incoming_relations: components["schemas"]["InstrumentRelation"][];
         };
         RegulatoryInstrumentRequest: {
-            /** Autoridad emisora */
             issuing_authority: string;
-            /** Tipo de documento */
             document_type: components["schemas"]["DocumentTypeEnum"];
-            /**
-             * Número
-             * @default
-             */
+            /** @default  */
             number: string;
-            /** Año */
             year?: number | null;
-            /** Nombre oficial */
             official_name: string;
-            /** Traducción al inglés del nombre */
+            /** English translation of the name */
             official_name_en?: string;
-            /** Resumen */
             summary?: string;
-            /** Traducción al inglés del resumen */
+            /** English translation of the summary */
             summary_en?: string;
-            /**
-             * Fecha de expedición
-             * Format: date
-             */
+            /** Format: date */
             issue_date?: string | null;
-            /**
-             * Fecha de publicación
-             * Format: date
-             */
+            /** Format: date */
             publication_date?: string | null;
-            /** Referencia del Diario Oficial */
+            /** Official gazette reference */
             gazette_reference?: string;
-            /**
-             * Vigente desde
-             * Format: date
-             */
+            /** Format: date */
             effective_from?: string | null;
-            /**
-             * Vigente hasta
-             * Format: date
-             */
+            /** Format: date */
             effective_until?: string | null;
-            /** URL de la fuente oficial */
+            /** Official source URL */
             source_url?: string;
-            /** Tipo de fuente */
             source_kind?: components["schemas"]["SourceKindEnum"];
-            /** Estado jurídico */
             legal_status?: components["schemas"]["LegalStatusEnum"];
-            /**
-             * Notas de procedencia
-             * @description Qué se verificó, discrepancias entre fuentes y preguntas abiertas.
-             */
+            /** @description What was checked, discrepancies between sources and open questions. */
             provenance_notes?: string;
         };
         /**
-         * @description * `program` - Programa académico
-         *     * `institution` - Institución
-         *     * `any` - Cualquiera
+         * @description * `program` - Academic program
+         *     * `institution` - Institution
+         *     * `any` - Any
          * @enum {string}
          */
         RegulatorySubjectKindEnum: "program" | "institution" | "any";
         /**
-         * @description * `pending_validation` - Pendiente de validación
-         *     * `institutionally_validated` - Validado institucionalmente
-         *     * `officially_verified` - Verificado oficialmente
+         * @description * `pending_validation` - Pending validation
+         *     * `institutionally_validated` - Institutionally validated
+         *     * `officially_verified` - Officially verified
          * @enum {string}
          */
         RegulatoryVerificationStatusEnum: "pending_validation" | "institutionally_validated" | "officially_verified";
         /**
-         * @description * `amends` - Modifica
-         *     * `repeals` - Deroga
-         *     * `replaces` - Reemplaza
-         *     * `supersedes` - Sustituye
-         *     * `implements` - Implementa
-         *     * `develops` - Desarrolla
-         *     * `references` - Referencia
+         * @description * `amends` - Amends
+         *     * `repeals` - Repeals
+         *     * `replaces` - Replaces
+         *     * `supersedes` - Supersedes
+         *     * `implements` - Implements
+         *     * `develops` - Develops
+         *     * `references` - References
          * @enum {string}
          */
         RelationTypeEnum: "amends" | "repeals" | "replaces" | "supersedes" | "implements" | "develops" | "references";
@@ -10925,8 +11027,8 @@ export interface components {
         };
         /**
          * @description * `text` - Texto
-         *     * `table` - Tabla de una vista
-         *     * `chart` - Gráfico
+         *     * `table` - Table of a view
+         *     * `chart` - Chart
          * @enum {string}
          */
         ReportBlockKindEnum: "text" | "table" | "chart";
@@ -10994,10 +11096,10 @@ export interface components {
             not_applicable_reason?: string;
         };
         /**
-         * @description * `not_started` - Sin iniciar
-         *     * `in_progress` - En progreso
-         *     * `ready` - Listo
-         *     * `not_applicable` - No aplica
+         * @description * `not_started` - Not started
+         *     * `in_progress` - In progress
+         *     * `ready` - Ready
+         *     * `not_applicable` - Not applicable
          * @enum {string}
          */
         RequirementStatusEnum: "not_started" | "in_progress" | "ready" | "not_applicable";
@@ -11018,10 +11120,10 @@ export interface components {
             readonly version_label: string | null;
             readonly provisional: boolean;
             readonly interpretive: boolean;
-            /** @description Sobre qué se hizo la consulta, p. ej. un programa. */
+            /** @description What the question was about, e.g. a program. */
             readonly subject_reference: string;
             readonly purpose: string;
-            /** @description Respuesta completa del motor en el momento del registro. */
+            /** @description Full engine answer at the time it was recorded. */
             readonly snapshot: unknown;
             readonly recorded_by_username: string;
             /** Format: date-time */
@@ -11066,9 +11168,9 @@ export interface components {
             readonly id: number;
             kind: components["schemas"]["QualityProcessKindEnum"];
             retention_years: number;
-            /** @description De dónde sale el plazo, por ejemplo la tabla de retención documental de la institución. */
+            /** @description Where the period comes from, e.g. the institution's retention schedule. */
             basis: string;
-            /** @description Qué ocurre al cumplirse el plazo, por ejemplo la transferencia al archivo histórico. */
+            /** @description What happens when the period is reached, e.g. transfer to the archive. */
             disposition?: string;
             readonly updated_by_username: string;
             /** Format: date-time */
@@ -11077,9 +11179,9 @@ export interface components {
         RetentionRuleRequest: {
             kind: components["schemas"]["QualityProcessKindEnum"];
             retention_years: number;
-            /** @description De dónde sale el plazo, por ejemplo la tabla de retención documental de la institución. */
+            /** @description Where the period comes from, e.g. the institution's retention schedule. */
             basis: string;
-            /** @description Qué ocurre al cumplirse el plazo, por ejemplo la transferencia al archivo histórico. */
+            /** @description What happens when the period is reached, e.g. transfer to the archive. */
             disposition?: string;
         };
         Review: {
@@ -11187,8 +11289,8 @@ export interface components {
             description?: string;
         };
         /**
-         * @description * `institution` - Toda la institución
-         *     * `unit` - Unidad organizacional y sus dependientes
+         * @description * `institution` - Whole institution
+         *     * `unit` - Organizational unit and its descendants
          * @enum {string}
          */
         ScopeTypeEnum: "institution" | "unit";
@@ -11265,19 +11367,29 @@ export interface components {
             notes?: string;
         };
         /**
-         * @description * `self_evaluation` - Autoevaluación
-         *     * `peer_visit` - Visita de pares
-         *     * `external_decision` - Decisión externa
+         * @description * `self_evaluation` - Self-evaluation
+         *     * `peer_visit` - Peer visit
+         *     * `external_decision` - External decision
          * @enum {string}
          */
         SourceEnum: "self_evaluation" | "peer_visit" | "external_decision";
         /**
-         * @description * `official_instrument` - Instrumento normativo oficial
-         *     * `official_guidance` - Interpretación u orientación oficial
-         *     * `institutional_interpretation` - Interpretación institucional
+         * @description * `official_instrument` - Official regulatory instrument
+         *     * `official_guidance` - Official interpretation or guidance
+         *     * `institutional_interpretation` - Institutional interpretation
          * @enum {string}
          */
         SourceKindEnum: "official_instrument" | "official_guidance" | "institutional_interpretation";
+        Status: {
+            /**
+             * Format: date-time
+             * @description Until when changes are unlocked by the password confirmation.
+             */
+            confirmed_until: string | null;
+            secrets_key_configured: boolean;
+            /** @description Always true: password sign-in cannot be switched off (break-glass access). */
+            local_sign_in: boolean;
+        };
         StatusChange: {
             readonly id: number;
             from_status: components["schemas"]["QualityProcessStatusEnum"];
@@ -11297,10 +11409,10 @@ export interface components {
             readonly view_name: string;
             title: string;
             kind?: components["schemas"]["TableChartKindEnum"];
-            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            /** @description Output column on the category axis (or pie slices). */
             category: string;
             values: string[];
-            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            /** @description Optional output column whose values split the data into series. */
             series?: string;
             position?: number;
             is_active?: boolean;
@@ -11308,14 +11420,14 @@ export interface components {
             readonly created_at: string;
         };
         /**
-         * @description * `bar` - Barras
-         *     * `grouped_bar` - Barras agrupadas
-         *     * `stacked_bar` - Barras apiladas
-         *     * `line` - Línea
-         *     * `area` - Área
-         *     * `donut` - Dona
-         *     * `pie` - Torta
-         *     * `scatter` - Dispersión
+         * @description * `bar` - Bars
+         *     * `grouped_bar` - Grouped bars
+         *     * `stacked_bar` - Stacked bars
+         *     * `line` - Line
+         *     * `area` - Area
+         *     * `donut` - Donut
+         *     * `pie` - Pie
+         *     * `scatter` - Scatter
          * @enum {string}
          */
         TableChartKindEnum: "bar" | "grouped_bar" | "stacked_bar" | "line" | "area" | "donut" | "pie" | "scatter";
@@ -11323,10 +11435,10 @@ export interface components {
             view: number;
             title: string;
             kind?: components["schemas"]["TableChartKindEnum"];
-            /** @description Columna del resultado en el eje de categorías (o porciones de la torta). */
+            /** @description Output column on the category axis (or pie slices). */
             category: string;
             values: string[];
-            /** @description Columna opcional del resultado cuyos valores dividen los datos en series. */
+            /** @description Optional output column whose values split the data into series. */
             series?: string;
             position?: number;
             is_active?: boolean;
@@ -11366,10 +11478,10 @@ export interface components {
             readonly id: number;
             view: number;
             readonly view_name: string;
-            /** @description Código del indicador; se alimenta su versión publicada vigente. */
+            /** @description Code of the indicator; its current published version is fed. */
             indicator_code: string;
             period_column?: string;
-            /** @description Columna opcional del resultado con códigos de unidad; sin ella, cada fila corresponde a la unidad del indicador. */
+            /** @description Optional output column with unit codes; without it, every row is for the indicator's own unit. */
             unit_column?: string;
             value_column?: string;
             numerator_column?: string;
@@ -11382,10 +11494,10 @@ export interface components {
         };
         TableIndicatorFeedRequest: {
             view: number;
-            /** @description Código del indicador; se alimenta su versión publicada vigente. */
+            /** @description Code of the indicator; its current published version is fed. */
             indicator_code: string;
             period_column?: string;
-            /** @description Columna opcional del resultado con códigos de unidad; sin ella, cada fila corresponde a la unidad del indicador. */
+            /** @description Optional output column with unit codes; without it, every row is for the indicator's own unit. */
             unit_column?: string;
             value_column?: string;
             numerator_column?: string;
@@ -11416,6 +11528,16 @@ export interface components {
             spec?: components["schemas"]["ViewSpecRequest"];
             is_active?: boolean;
         };
+        TestResult: {
+            ok: boolean;
+            results: components["schemas"]["CheckResult"][];
+        };
+        /**
+         * @description * `client_secret_basic` - Client secret in the Authorization header
+         *     * `client_secret_post` - Client secret in the request body
+         * @enum {string}
+         */
+        TokenAuthMethodEnum: "client_secret_basic" | "client_secret_post";
         TokenPasswordRequest: {
             token: string;
             new_password: string;
@@ -11561,7 +11683,6 @@ export interface components {
              * Format: email
              */
             readonly email: string;
-            /** Idioma preferido */
             readonly preferred_language: components["schemas"]["PreferredLanguageEnum"];
         };
         UserPersonLink: {
@@ -12010,6 +12131,282 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditRecord"];
+                };
+            };
+        };
+    };
+    v1_auth_config_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    v1_auth_config_confirm_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Status"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"][];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ProviderInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_auth_config_providers_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProviderInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_checks_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderCheck"][];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_disable_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_enable_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_history_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderChange"][];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_test_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestResult"];
+                };
+            };
+        };
+    };
+    v1_auth_config_providers_test_sign_in_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderTestSignIn"];
                 };
             };
         };
