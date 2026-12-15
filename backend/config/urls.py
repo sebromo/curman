@@ -1,5 +1,4 @@
 from django.conf import settings
-from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
 
@@ -27,6 +26,8 @@ urlpatterns = [
 ]
 
 # The Django admin is a development tool only. Its login bypasses the API's lockout and
-# throttles, so production does not route it (superusers use manage.py instead).
-if settings.DEBUG:
+# throttles, so production does not install or route it (superusers use manage.py instead).
+if "django.contrib.admin" in settings.INSTALLED_APPS:
+    from django.contrib import admin
+
     urlpatterns.append(path("admin/", admin.site.urls))

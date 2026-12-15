@@ -183,8 +183,9 @@ in front of it (forwarding `X-Forwarded-Proto: https`); production settings redi
 set secure cookies. For a local trial over plain HTTP only, install with an `http://` address (the installer then sets
 `CURMAN_ALLOW_INSECURE_HTTP=true`).
 
-The Django admin at `/admin/` exists only in development (`DEBUG`). Production neither routes it
-in Django nor proxies it in Nginx, because its login does not go through the API's lockout and
+The Django admin at `/admin/` exists only in development: `config/settings/development.py` installs
+it together with the messages framework it needs, which the JSON API itself never uses. Production
+neither installs nor routes it in Django nor proxies it in Nginx, because its login does not go through the API's lockout and
 throttles; superusers use `manage.py` for emergencies.
 
 Throttles identify clients by the address the nearest trusted proxy appended to
