@@ -10,6 +10,17 @@
   records; evidence requests and meeting decisions that pointed at a survey keep their text but
   lose that target. Back up the database before applying it.
 
+### Operations and go-live criteria
+- **Go-live criteria** replace gates A–J in PRODUCTION-READINESS.md: software criteria (met),
+  pilot blockers and full-rollout blockers, each with its owner.
+- **Operations check**: `manage.py ops_check` (database and migrations, e-mail delivery, private
+  storage, settings) exits non-zero for monitoring.
+- **Error e-mails** to `CURMAN_ADMINS` (plain text, no local variables) and **JSON logs**
+  (`CURMAN_LOG_FORMAT=json`).
+- **Load testing**: `scripts/load-stack.sh` (synthetic data, production settings, gunicorn) and
+  `scripts/load-test.py` (standard library; latency percentiles and a concurrent-write check).
+- **Upgrade rehearsal** in `containers.yml`: the previous release is upgraded in place and checked.
+
 ### Indicator alerts, archiving and retention
 - **Threshold alerts**: a validated indicator value that reaches the warning or critical threshold
   (read by the definition's direction) is tagged in the trend table and notifies the responsible

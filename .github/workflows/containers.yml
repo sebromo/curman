@@ -134,3 +134,64 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+
+  upgrade:
+    # Deployment rehearsal: run the previous release with data, then upgrade it in place to this
+    # version as an operator would (same .env, volumes and project; build, migrate, start), and
+    # check that it comes back healthy with the data intact. For a pull request the previous
+    # release is its base branch; for a push to main, the commit before it.
+    name: Upgrade rehearsal from the previous release
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      COMPOSE_PROJECT_NAME: curman-upgrade
+      IBM_TELEMETRY_DISABLED: "true"
+      BASE_REF: ${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check out the previous release
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE_REF" ]; then previous="origin/$BASE_REF"; else previous="HEAD^1"; fi
+          git worktree add "$RUNNER_TEMP/previous" "$(git rev-parse "$previous")"
+          git -C "$RUNNER_TEMP/previous" log --oneline -1
+      - name: Run the previous release with data
+        working-directory: ${{ runner.temp }}/previous
+        run: |
+          set -euo pipefail
+          bash scripts/setup-env.sh
+          sed -i 's|^CURMAN_ALLOW_INSECURE_HTTP=.*|CURMAN_ALLOW_INSECURE_HTTP=true|' .env
+          docker compose build
+          docker compose up -d --wait --wait-timeout 240
+          docker compose exec -T -e DJANGO_SUPERUSER_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')" \
+            app python manage.py createsuperuser --noinput --username ops --email ops@ci.invalid
+          docker compose exec -T app python manage.py load_regulatory_dataset --actor ops
+          docker compose exec -T app python manage.py shell -c \
+            "from apps.regulatory_framework.models import FrameworkNode; print(FrameworkNode.objects.count())" \
+            | tail -n 1 > "$RUNNER_TEMP/nodes-before"
+          echo "framework nodes before: $(cat "$RUNNER_TEMP/nodes-before")"
+      - name: Upgrade in place to this version
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/previous/.env" .env
+          docker compose build
+          docker compose run --rm migrate
+          docker compose up -d --wait --wait-timeout 240
+          base="http://localhost:$(grep -E '^CURMAN_HTTP_PORT=' .env | cut -d= -f2)"
+          curl --fail --silent --show-error "$base/api/health/ready/"
+          after=$(docker compose exec -T app python manage.py shell -c \
+            "from apps.regulatory_framework.models import FrameworkNode; print(FrameworkNode.objects.count())" | tail -n 1)
+          echo "framework nodes after: $after"
+          [ "$after" = "$(cat "$RUNNER_TEMP/nodes-before")" ] && [ "$after" -gt 0 ]
+          docker compose exec -T app python manage.py makemigrations --check --dry-run
+          # Database, migrations, storage; warnings (no admin e-mail configured) are expected here.
+          docker compose exec -T app python manage.py ops_check
+      - name: Service logs
+        if: always()
+        run: docker compose logs --no-color --timestamps
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
