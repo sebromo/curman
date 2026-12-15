@@ -77,6 +77,13 @@ function renderList(routes: Parameters<typeof mockApi>[0], permissions: string[]
 }
 
 const ADD_UNIT = "organization.add_organizationalunit";
+
+/** Opens a relation field's list of choices once its options have loaded. */
+async function openChoices(user: ReturnType<typeof userEvent.setup>, label: RegExp) {
+  const field = await screen.findByRole("combobox", { name: label });
+  await waitFor(() => expect(field).toBeEnabled());
+  await user.click(field);
+}
 /** The JSON body of a mocked request (apiRequest always sends a string). */
 const bodyOf = (init: RequestInit | undefined): Record<string, unknown> =>
   typeof init?.body === "string" ? (JSON.parse(init.body) as Record<string, unknown>) : {};
@@ -155,6 +162,7 @@ describe("ResourceList: required relations without choices", () => {
       [ADD_UNIT],
     );
     await user.click(await screen.findByRole("button", { name: "Crear" }));
+    await openChoices(user, /^Tipo/);
     expect(await screen.findByRole("option", { name: "Facultad" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Guardar" })).toBeVisible();
     expect(screen.queryByText("Sin registros")).not.toBeInTheDocument();
@@ -195,7 +203,9 @@ describe("ResourceList: creating a related record from the form", () => {
 
     // Back on the original form: the new type is selected and the typed code is still there.
     expect(await screen.findByRole("heading", { name: "Crear: Unidades" })).toBeVisible();
-    await waitFor(() => expect(screen.getByLabelText(/^Tipo/)).toHaveValue("5"));
+    await waitFor(() =>
+      expect(screen.getByRole("combobox", { name: /^Tipo/ })).toHaveValue("Facultad"),
+    );
     expect(screen.getByLabelText(/^Código/)).toHaveValue("FAC-ING");
     expect(screen.getByRole("status", { hidden: true })).toHaveTextContent(
       "Tipo de unidad: registro creado y seleccionado.",
@@ -222,7 +232,7 @@ describe("ResourceList: creating a related record from the form", () => {
     await user.click(screen.getByRole("button", { name: "Volver" }));
     expect(screen.getByRole("heading", { name: "Crear: Unidades" })).toBeVisible();
     expect(screen.getByLabelText(/^Código/)).toHaveValue("FAC-ING");
-    expect(screen.getByLabelText(/^Tipo/)).toHaveValue("");
+    expect(screen.getByRole("combobox", { name: /^Tipo/ })).toHaveValue("");
     expect(posts(fetchMock, "/api/v1/things/")).toEqual([]);
   });
 
@@ -236,6 +246,7 @@ describe("ResourceList: creating a related record from the form", () => {
       [ADD_UNIT],
     );
     await user.click(await screen.findByRole("button", { name: "Crear" }));
+    await openChoices(user, /^Tipo/);
     await screen.findByRole("option", { name: "Facultad" });
     expect(
       screen.queryByRole("button", { name: "Nuevo registro: Tipo de unidad" }),

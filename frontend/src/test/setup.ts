@@ -31,3 +31,9 @@ class ResizeObserverStub {
 if (!("ResizeObserver" in globalThis)) {
   Object.defineProperty(globalThis, "ResizeObserver", { value: ResizeObserverStub });
 }
+
+// jsdom does not lay out, so it lacks scrollIntoView, which Carbon's ComboBox calls to keep the
+// highlighted choice in view.
+if (!("scrollIntoView" in Element.prototype)) {
+  Element.prototype.scrollIntoView = () => undefined;
+}

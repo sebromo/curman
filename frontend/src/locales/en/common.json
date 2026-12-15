@@ -78,7 +78,19 @@
     "newRelated": "New record: {{name}}",
     "createdAndSelected": "{{name}}: record created and selected.",
     "back": "Back",
-    "edit": "Edit"
+    "edit": "Edit",
+    "combo": {
+      "open": {
+        "menu": "Open list"
+      },
+      "close": {
+        "menu": "Close list"
+      },
+      "clear": {
+        "all": "Clear selected items",
+        "selection": "Clear selection"
+      }
+    }
   },
   "access": {
     "forbiddenTitle": "Access unavailable",

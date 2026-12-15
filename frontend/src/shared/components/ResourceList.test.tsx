@@ -203,8 +203,11 @@ describe("ResourceList", () => {
     const user = userEvent.setup();
     const fetchMock = setupRelation([{ id: 8, name: "Program" }]);
     await user.click(await screen.findByRole("button", { name: "Crear" }));
+    const choice = await screen.findByRole("combobox", { name: /^Tipo/ });
+    await waitFor(() => expect(choice).toBeEnabled());
+    await user.click(choice);
     expect(await screen.findByRole("option", { name: "Program" })).toBeVisible();
-    expect(screen.getByLabelText(/^Tipo/)).toBeRequired();
+    expect(choice).toBeRequired();
     expect(
       fetchMock.mock.calls.some(
         ([path]) => path === "/api/v1/organization/unit-types/?is_active=true&limit=200",

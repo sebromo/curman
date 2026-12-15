@@ -1,7 +1,9 @@
 import { Add } from "@carbon/icons-react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Button,
   Checkbox,
+  ComboBox,
   ComposedModal,
   ModalBody,
   ModalFooter,
@@ -28,6 +30,7 @@ import { useAccess } from "@/app/AccessContext";
 import { ConfirmDialog, EmptyState, LoadingState, Notice } from "@/design-system";
 import { ApiError, apiRequest } from "@/shared/api/client";
 import orderingFields from "@/shared/api/ordering.json";
+import { queryClient } from "@/shared/api/query";
 import Prerequisites from "@/shared/components/Prerequisites";
 import type { Prerequisite, PrerequisiteStatus } from "@/shared/components/Prerequisites";
 import { useFormatters } from "@/shared/i18n/format";
@@ -208,8 +211,27 @@ function formatCell(value: unknown, format: Formatters, yes: string, no: string)
 const withQuery = (endpoint: string, params: URLSearchParams) =>
   `${endpoint}${endpoint.includes("?") ? "&" : "?"}${params.toString()}`;
 
+const toOption = (record: Row, optionLabel: string): FieldOption => ({
+  value: display(record.id),
+  label: display(record[optionLabel]),
+});
+
+/** Pause after the last keystroke before a relation field searches the server. */
+const SEARCH_DELAY_MS = 300;
+
+function useDebounced(value: string, delay: number): string {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+  return settled;
+}
+
 interface RelationOptions {
   options: FieldOption[];
+  /** More records exist than the first page holds: typing then searches the server. */
+  truncated: boolean;
   state: RelationState;
   error: string | null;
 }
@@ -237,29 +259,38 @@ function useRelationOptions(field: FieldDef, reloadKey: number): RelationOptions
     };
     apiRequest<Page>(withQuery(endpoint, new URLSearchParams({ limit: "200" })))
       .then(async (page) => {
-        const options = page.results.map((r) => ({
-          value: display(r.id),
-          label: display(r[optionLabel]),
-        }));
+        const options = page.results.map((r) => toOption(r, optionLabel));
+        const truncated = page.count > options.length;
         if (options.length > 0) {
-          done({ options, state: "ready", error: null });
+          done({ options, truncated, state: "ready", error: null });
           return;
         }
         const base = endpoint.split("?")[0] ?? endpoint;
         if (!checkEligibility || base === endpoint) {
-          done({ options, state: "missing", error: null });
+          done({ options, truncated, state: "missing", error: null });
           return;
         }
         const all = await apiRequest<Page>(withQuery(base, new URLSearchParams({ limit: "1" })));
-        done({ options, state: all.count > 0 ? "inactive_only" : "missing", error: null });
+        done({
+          options,
+          truncated,
+          state: all.count > 0 ? "inactive_only" : "missing",
+          error: null,
+        });
       })
       .catch((caught: unknown) => {
         if (caught instanceof ApiError && caught.status === 403) {
-          done({ options: [], state: moduleOff ? "unavailable" : "no_permission", error: null });
+          done({
+            options: [],
+            truncated: false,
+            state: moduleOff ? "unavailable" : "no_permission",
+            error: null,
+          });
           return;
         }
         done({
           options: [],
+          truncated: false,
           state: "ready",
           error: caught instanceof ApiError ? caught.message : t("errors.generic"),
         });
@@ -354,6 +385,8 @@ function FieldInput({
     case "relation":
       return (
         <RelationSelect
+          // Starts over when its options reload (e.g. after creating the related record here).
+          key={`${String(relation.reloadKey)}-${relation.preselect ?? value ?? ""}`}
           id={id}
           field={field}
           error={error}
@@ -418,7 +451,11 @@ function ActionInputField({
   );
 }
 
-/** Relation selector with, when allowed, a "New" action that creates the related record. */
+/**
+ * Relation selector with, when allowed, a "New" action that creates the related record. The user
+ * types to filter; when the first page does not hold every record, typing searches the server
+ * (`?search=`), so no record is out of reach. Remounted (by key) when its options reload.
+ */
 function RelationSelect({
   id,
   field,
@@ -429,29 +466,74 @@ function RelationSelect({
   onCreate,
 }: { id: string; field: FieldDef; error?: string } & RelationProps) {
   const { t } = useTranslation();
+  const { endpoint = "", optionLabel = "name" } = field;
   const current = useRelationOptions(field, reloadKey);
   const state: RelationState = current?.state ?? "loading";
   useEffect(() => onState(field.name, state), [field.name, state, onState]);
   const empty = state !== "loading" && state !== "ready";
+
+  const [value, setValue] = useState(preselect ?? "");
+  const [typed, setTyped] = useState("");
+  const term = useDebounced(typed.trim(), SEARCH_DELAY_MS);
+  const options = current?.options ?? [];
+  const searchServer = current?.truncated === true && term !== "";
+  const found = useQuery(
+    {
+      queryKey: ["relation-search", endpoint, optionLabel, term],
+      queryFn: async () =>
+        (
+          await apiRequest<Page>(
+            withQuery(endpoint, new URLSearchParams({ search: term, limit: "200" })),
+          )
+        ).results.map((r) => toOption(r, optionLabel)),
+      enabled: searchServer,
+    },
+    queryClient,
+  );
+  // A chosen record beyond the first page (an edited row, a record created from here) is
+  // fetched on its own, so it shows and is not cleared on save.
+  const base = endpoint.split("?")[0] ?? endpoint;
+  const missing = value !== "" && current !== null && !options.some((o) => o.value === value);
+  const record = useQuery(
+    {
+      queryKey: ["relation-record", base, optionLabel, value],
+      queryFn: async () => toOption(await apiRequest<Row>(`${base}${value}/`), optionLabel),
+      enabled: missing,
+    },
+    queryClient,
+  );
+
+  const items = searchServer && found.data ? found.data : options;
+  const selected =
+    items.find((o) => o.value === value) ??
+    options.find((o) => o.value === value) ??
+    (record.data?.value === value ? record.data : null);
+  const shown = selected && !items.includes(selected) ? [selected, ...items] : items;
+
   return (
     <div className="cm-relation">
-      <Select
-        // Remounted once options arrive so a record created from here starts selected.
-        key={`${String(reloadKey)}-${current ? "ready" : "loading"}`}
+      <ComboBox<FieldOption>
         id={id}
-        name={field.name}
-        labelText={fieldLabel(field)}
+        titleText={fieldLabel(field)}
+        aria-label={field.label}
+        items={shown}
+        itemToString={(item) => item?.label ?? ""}
+        selectedItem={selected}
+        onChange={({ selectedItem }) => setValue(selectedItem?.value ?? "")}
+        onInputChange={setTyped}
+        // Server results are already filtered; the first page is filtered here.
+        shouldFilterItem={({ item, inputValue }) =>
+          searchServer || !inputValue || item.label.toLowerCase().includes(inputValue.toLowerCase())
+        }
         required={field.required}
-        defaultValue={preselect ?? ""}
-        invalid={Boolean(error) || Boolean(current?.error)}
-        invalidText={error ?? current?.error ?? undefined}
+        disabled={current === null}
+        invalid={Boolean(error) || Boolean(current?.error) || Boolean(found.error)}
+        invalidText={error ?? current?.error ?? found.error?.message}
         helperText={empty && field.emptyMessage ? field.emptyMessage : field.helperText}
-      >
-        <SelectItem value="" text="" />
-        {current?.options.map((o) => (
-          <SelectItem key={o.value} value={o.value} text={o.label} />
-        ))}
-      </Select>
+        translateWithId={(messageId) => t(`table.combo.${messageId}`)}
+      />
+      {/* Carries the chosen id into the form's FormData; the visible field holds its label. */}
+      <input type="hidden" name={field.name} value={value} />
       {onCreate && field.create && (
         <Button
           kind="ghost"

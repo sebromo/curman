@@ -81,6 +81,11 @@ All are exported from `@/design-system`.
   `required` attribute, are checked before the request with translated messages (the browser's
   own validation bubbles are disabled because they follow the browser language, not CurMan's),
   and server validation errors (`ApiError.fields`) appear next to the field they belong to.
+- **choosing a related record.** A relation field is a Carbon `ComboBox`: the user types to
+  filter its choices. It loads the first 200 records; when more exist, typing searches the
+  server (`?search=`), and a chosen record beyond that page (an edited row's) is fetched on its
+  own, so no record is out of reach and none is cleared on save. The chosen id travels in a
+  hidden form value, since the visible field holds the record's name.
 - **relations without choices.** A relation field declares, through `prerequisite`, where its
   records are configured. When a *required* relation has nothing to choose and cannot be created
   from the form, the dialog shows the `Prerequisites` screen instead of an unusable form. It says

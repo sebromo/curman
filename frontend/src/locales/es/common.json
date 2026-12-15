@@ -79,7 +79,19 @@
     "newRelated": "Nuevo registro: {{name}}",
     "createdAndSelected": "{{name}}: registro creado y seleccionado.",
     "back": "Volver",
-    "edit": "Editar"
+    "edit": "Editar",
+    "combo": {
+      "open": {
+        "menu": "Abrir lista"
+      },
+      "close": {
+        "menu": "Cerrar lista"
+      },
+      "clear": {
+        "all": "Quitar los elementos elegidos",
+        "selection": "Quitar la selección"
+      }
+    }
   },
   "access": {
     "forbiddenTitle": "Acceso no disponible",
