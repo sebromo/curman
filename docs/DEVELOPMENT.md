@@ -125,13 +125,38 @@ See [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md).
 
 ## Docker deployment
 
+Requirements on the server: Docker Engine with the Compose and Buildx plugins.
+
 ```bash
-./scripts/setup-env.sh
-# edit .env only if deploying beyond localhost: set CURMAN_PUBLIC_HOST and CURMAN_PUBLIC_ORIGIN
-docker compose up -d --build
-docker compose run --rm app python manage.py createsuperuser
-docker compose run --rm app python manage.py load_regulatory_dataset --actor <username>
+./install.sh                    # first install: questions, build, start, first administrator
+git pull && ./install.sh update # later versions: rebuild, migrate, restart
+./install.sh status | logs [service] | stop | start | restart | admin
+docker compose exec app python manage.py load_regulatory_dataset --actor <username>
 ```
+
+The installer asks for the public address (for example `https://quality.example.edu`), the port
+and the time zone, and writes `.env` from `.env.example` with generated secrets; it never
+overwrites an existing `.env`. For an unattended install, set `CURMAN_PUBLIC_ORIGIN` (and
+optionally `CURMAN_HTTP_PORT`, `CURMAN_TIME_ZONE`, `CURMAN_ADMIN_USERNAME`, `CURMAN_ADMIN_EMAIL`,
+`CURMAN_ADMIN_PASSWORD`) and run it with no terminal. An `http://` address turns on
+`CURMAN_ALLOW_INSECURE_HTTP` for a local trial only.
+
+**Nothing is left behind by the build.** Plain `docker compose build` keeps about 2 GB of build
+cache (the Node stage with `node_modules`, the Python build stage, base images used only to
+build) and every rebuild leaves the previous images behind. The installer instead builds on a
+temporary `docker-container` builder named `curman-install` and removes it, with its whole cache,
+as soon as the images are loaded; it also removes the BuildKit image if it had to pull it, the
+images an update replaced. Build caches of other projects on
+the same host are never touched. What stays is what runs: the `curman-app` and `curman-web`
+images, `postgres`, and the `db_data` and `private_files` volumes. `./install.sh cleanup` removes
+a builder left by an interrupted run. Cache left by earlier manual builds lives in Docker's shared
+default builder; remove it with `docker builder prune` only if no other project on the host needs
+its cache. Behind a TLS-inspecting proxy, give the builder a BuildKit image that trusts the
+proxy's CA (`CURMAN_BUILDKIT_IMAGE`) and any proxy settings (`CURMAN_BUILDER_OPTS`, extra
+`docker buildx create` options such as `--driver-opt env.HTTPS_PROXY=...`).
+
+Developers can still use `docker compose up -d --build` directly; it keeps the build cache so
+rebuilds are fast.
 
 Compose starts PostgreSQL, runs the idempotent `db-init` role/database reconciliation, then runs the
 `migrate` service (`migrate` + `seed_roles`) before `app` and `web`. The two database passwords are
@@ -148,8 +173,8 @@ must be institutionally and legally validated before use. An operator may explic
 `load_regulatory_dataset` as an authorized administrator.
 Nginx listens on `CURMAN_HTTP_PORT` (default 8090). Terminate TLS in an institutional reverse proxy
 in front of it (forwarding `X-Forwarded-Proto: https`); production settings redirect plain HTTP and
-set secure cookies. For a local trial over plain HTTP only:
-`CURMAN_ALLOW_INSECURE_HTTP=true docker compose up -d --build`.
+set secure cookies. For a local trial over plain HTTP only, install with an `http://` address (the installer then sets
+`CURMAN_ALLOW_INSECURE_HTTP=true`).
 
 The Django admin at `/admin/` exists only in development (`DEBUG`). Production neither routes it
 in Django nor proxies it in Nginx, because its login does not go through the API's lockout and
@@ -279,7 +304,7 @@ GitHub Actions and Docker base images (TypeScript is held at 6.0.x, see `AGENTS.
 | `ci.yml` | `scripts/check.sh` against a PostgreSQL 18 service container, with the compiled catalogues from `translations.yml`: the gates every change must pass locally too. A second job, `e2e`, runs the Playwright browser tests in Chromium and uploads the report and traces when they fail. |
 | `quality.yml` | Backend branch coverage (summary in the run page, `coverage.xml` artifact) and the coverage baseline of critical modules (below); on pull requests, that no existing migration was modified, renamed or deleted; `actionlint` and `zizmor` on the workflows. |
 | `security.yml` | CodeQL (`security-extended`) for Python, TypeScript and the workflows; `pip-audit` on `uv.lock`; `npm audit` (high/critical advisories in production dependencies fail, dev dependencies are reported); gitleaks over the full history; dependency review of new dependencies on pull requests. Also weekly. |
-| `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). A second job rehearses an upgrade: it runs the previous release (the pull request's base, or the commit before a push to `main`) with the regulatory baseline loaded, then upgrades it in place as an operator would (same `.env`, volumes and project; build, `migrate`, start) and checks readiness, that the data is intact and `ops_check`. Also weekly. |
+| `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). A second job rehearses an upgrade: it runs the previous release (the pull request's base, or the commit before a push to `main`) with the regulatory baseline loaded, then upgrades it in place as an operator would (same `.env`, volumes and project; build, `migrate`, start) and checks readiness, that the data is intact and `ops_check`. A third job runs `./install.sh` and `./install.sh update` unattended and fails if any build cache, builder, replaced image or stray volume is left; it reports the disk used in the run summary. Also weekly. |
 
 `pip-audit` is a locked dev dependency, so the Python audit also runs locally after `uv sync`:
 

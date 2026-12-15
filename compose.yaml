@@ -58,6 +58,9 @@ services:
       CURMAN_DB_ALLOW_CREATEDB: "false"
     volumes:
       - ./docker/postgres/ensure-app-role.sh:/ensure-app-role.sh:ro
+    # The image declares a data volume; this one-shot client needs none, so nothing is left behind.
+    tmpfs:
+      - /var/lib/postgresql
     depends_on:
       db:
         condition: service_healthy
