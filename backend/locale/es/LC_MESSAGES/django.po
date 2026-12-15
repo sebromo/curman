@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CurMan\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 13:53+0000\n"
+"POT-Creation-Date: 2026-12-15 14:08+0000\n"
 "PO-Revision-Date: 2026-12-12 10:45-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -500,23 +500,23 @@ msgstr "Los prerrequisitos deben pertenecer a la misma versión curricular."
 msgid "A course cannot be its own prerequisite."
 msgstr "Un curso no puede ser su propio prerrequisito."
 
-#: apps/curriculum/urls.py:75
+#: apps/curriculum/urls.py:81
 msgid "Prerequisites must belong to the same version."
 msgstr "Los prerrequisitos deben pertenecer a la misma versión."
 
-#: apps/curriculum/urls.py:79
+#: apps/curriculum/urls.py:85
 msgid "A course cannot require itself."
 msgstr "Un curso no puede ser prerrequisito de sí mismo."
 
-#: apps/curriculum/urls.py:84
+#: apps/curriculum/urls.py:90
 msgid "Corequisites must belong to the same version."
 msgstr "Los correquisitos deben pertenecer a la misma versión."
 
-#: apps/curriculum/urls.py:88
+#: apps/curriculum/urls.py:94
 msgid "A course cannot be its own corequisite."
 msgstr "Un curso no puede ser su propio correquisito."
 
-#: apps/curriculum/urls.py:173
+#: apps/curriculum/urls.py:179
 msgid "This version does not supersede another."
 msgstr "Esta versión no reemplaza a otra."
 
@@ -1756,9 +1756,13 @@ msgstr "Los resultados solo se pueden copiar a una versión en borrador."
 msgid "The target version already has outcomes or course design."
 msgstr "La versión de destino ya tiene resultados o diseño de cursos."
 
-#: apps/learning_outcomes/urls.py:247
+#: apps/learning_outcomes/urls.py:248
 msgid "This parameter is required."
 msgstr "Este parámetro es obligatorio."
+
+#: apps/learning_outcomes/urls.py:558
+msgid "Other records depend on this one; remove or move them first."
+msgstr "Otros registros dependen de este; elimínelos o muévalos primero."
 
 #: apps/master_tables/analysis.py:123
 #, python-format
