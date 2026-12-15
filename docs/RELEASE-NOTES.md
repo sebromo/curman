@@ -15,6 +15,14 @@
 - Requests to identity providers no longer follow redirects and are size-capped.
 
 ### Changed
+- **Related-record fields are searchable** (Carbon `ComboBox`): type to filter the choices. They
+  used to list only the first 200 records, so a later unit, program or period could not be chosen
+  and editing a row whose related record was beyond them cleared it on save; now typing searches
+  the server and such a record is loaded on its own.
+- **Data loads through one shared cache** (TanStack Query, ADR 0006): screens asking for the same
+  data share one request, network and server failures are retried, and the cache is emptied on
+  sign-in and sign-out.
+- The quality-process wizard shows its steps with Carbon's `ProgressIndicator`.
 - **Search ignores accents**: `?search=` on every list matches "educacion" to "Educación" (and the
   reverse), using PostgreSQL's `unaccent` through `django.contrib.postgres`.
 - **No-overlap rules are enforced by the database**: a person cannot hold the same role in the
