@@ -50,8 +50,6 @@
   },
   "auth": {
     "title": "Authentication",
-    "open": "Open",
-    "entry": "Identity providers (OpenID Connect) people can sign in with. Operator only.",
     "description": "Register and maintain the institutional identity providers (OpenID Connect). Only superusers see this screen; every change asks for your password and is recorded in the audit trail.",
     "add": "Add provider",
     "changes": "Changes",

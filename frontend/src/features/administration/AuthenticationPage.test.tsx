@@ -7,7 +7,17 @@ import { AccessProvider } from "@/app/AccessContext";
 import { AuthProvider } from "@/features/identity/AuthContext";
 import { contextFor, mockApi, moduleInfo, sessionFor } from "@/test/mockApi";
 
-import AdministrationPage from "./AdministrationPage";
+import FeatureGuard from "@/app/FeatureGuard";
+import { FEATURES } from "@/app/features";
+
+import AuthenticationPage from "./AuthenticationPage";
+
+function authenticationFeature() {
+  const found = FEATURES.find((f) => f.path === "administration/authentication");
+  if (!found) throw new Error("authentication feature not registered");
+  return found;
+}
+const feature = authenticationFeature();
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -47,7 +57,7 @@ function renderPage(superuser: boolean, routes: Parameters<typeof mockApi>[0] = 
   const fetchMock = mockApi({
     "GET /api/v1/auth/session/": () => ({ body: sessionFor("en") }),
     "GET /api/v1/context/": () => ({
-      body: contextFor([], [moduleInfo("module_registry", true, true)], superuser),
+      body: contextFor([], [moduleInfo("identity", true, true)], superuser),
     }),
     "GET /api/v1/modules/": () => ({ body: [] }),
     "GET /api/v1/auth-config/": () => ({ body: status(false) }),
@@ -61,7 +71,14 @@ function renderPage(superuser: boolean, routes: Parameters<typeof mockApi>[0] = 
       <AuthProvider>
         <AccessProvider>
           <Routes>
-            <Route path="administration/*" element={<AdministrationPage />} />
+            <Route
+              path="administration/authentication/*"
+              element={
+                <FeatureGuard feature={feature}>
+                  <AuthenticationPage />
+                </FeatureGuard>
+              }
+            />
           </Routes>
         </AccessProvider>
       </AuthProvider>
@@ -73,7 +90,7 @@ function renderPage(superuser: boolean, routes: Parameters<typeof mockApi>[0] = 
 describe("AuthenticationPage", () => {
   it("is not offered to administrators who are not superusers", async () => {
     renderPage(false);
-    expect(await screen.findByRole("heading", { name: "Administration" })).toBeVisible();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Access unavailable");
     expect(screen.queryByText("Identity providers")).not.toBeInTheDocument();
   });
 

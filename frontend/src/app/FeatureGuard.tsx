@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { useAuth } from "@/features/identity/AuthContext";
 
 import { useAccess } from "./AccessContext";
+import { isFeatureAvailable } from "./features";
 import type { FeatureDefinition } from "./features";
 
 export default function FeatureGuard({
@@ -20,10 +21,7 @@ export default function FeatureGuard({
 
   if (!authReady || !access.ready) return <p role="status">{t("status.loading")}</p>;
   if (!user) return <Navigate to="/login" replace />;
-  if (
-    !access.isModuleEnabled(feature.moduleCode) ||
-    (feature.permission !== undefined && !access.can(feature.permission))
-  ) {
+  if (!isFeatureAvailable(feature, access)) {
     return (
       <section className="cm-section" role="alert">
         <h1>{t("access.forbiddenTitle")}</h1>

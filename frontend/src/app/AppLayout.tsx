@@ -32,7 +32,7 @@ import { LOGO_ENDPOINT, getInstitution } from "@/shared/institution/api";
 import type { InstitutionProfile } from "@/shared/institution/api";
 
 import { useAccess } from "./AccessContext";
-import { FEATURES, NAV_GROUPS } from "./features";
+import { FEATURES, NAV_GROUPS, isFeatureAvailable } from "./features";
 import type { FeatureDefinition, NavGroup } from "./features";
 
 const GROUP_ICONS: Record<NavGroup, ComponentType> = {
@@ -85,12 +85,7 @@ export default function AppLayout() {
 
   const visible: FeatureDefinition[] =
     user && access.ready
-      ? FEATURES.filter(
-          (feature) =>
-            !feature.hidden &&
-            access.isModuleEnabled(feature.moduleCode) &&
-            (feature.permission === undefined || access.can(feature.permission)),
-        )
+      ? FEATURES.filter((feature) => !feature.hidden && isFeatureAvailable(feature, access))
       : [];
   const showNav = Boolean(user);
 

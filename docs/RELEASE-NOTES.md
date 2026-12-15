@@ -2,6 +2,12 @@
 
 ## Unreleased (working tree after `80afe45`)
 
+### Changed
+- The side menu lists Administration's sections (Authentication, Modules, User accounts, Roles,
+  Audit) directly under *Administration*, each as its own page at `/administration/<section>`,
+  instead of a second "Administration" entry holding them all on one page. `/administration`
+  opens the first section the user may see.
+
 ### Added
 - **Administration > Authentication** (ADR 0005): superusers register and edit OpenID Connect
   providers, enable or disable them, enter or rotate client secrets (encrypted at rest,

@@ -116,7 +116,9 @@ institution name/logo, language selector, account and sign-out actions) and a pe
 navigation. Modules are grouped (`NAV_GROUPS` in `app/features.ts`): *Institution* (first: the
 foundational configuration), *Quality and self-evaluation*, *Academic*, *Regulatory references*,
 *Administration*. Only enabled modules the
-user may view are listed. A skip link jumps to `<main id="content">`. On small screens the side
+user may view are listed. Administration's sections are menu entries of their own, each a page at
+`/administration/<section>` (authentication, modules, users, roles, audit); `/administration`
+opens the first one the user may see. A skip link jumps to `<main id="content">`. On small screens the side
 navigation becomes an overlay that closes after navigating.
 
 ### Institution area
@@ -129,8 +131,8 @@ screens) shows each section's number and state; the overview shows the progress 
 essential sections, one card per section with its purpose, and a single call to action for the
 next section the user can work on. A section whose base is missing shows its prerequisites
 instead of its forms. The Home page shows the same progress, with the next step, to users who
-can complete it, until the essential sections are ready. Administration keeps only modules,
-users, roles and audit.
+can complete it, until the essential sections are ready. Administration keeps only authentication,
+modules, users, roles and audit.
 
 ## Page templates
 

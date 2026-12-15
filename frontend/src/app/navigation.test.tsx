@@ -42,15 +42,35 @@ describe("module- and permission-aware navigation", () => {
     expect(await screen.findByRole("link", { name: "Evidencias" })).toBeVisible();
     expect(screen.queryByRole("link", { name: "Currículo" })).not.toBeInTheDocument(); // disabled
     expect(screen.queryByRole("link", { name: "Configuración" })).not.toBeInTheDocument(); // no permission
-    expect(screen.queryByRole("link", { name: "Administración" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Administración" })).not.toBeInTheDocument();
   });
 
   it("offers everything enabled to superusers", async () => {
     renderAt("/", contextFor([], modules, true));
 
     expect(await screen.findByRole("link", { name: "Configuración" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Administración" })).toBeVisible();
     expect(screen.queryByRole("link", { name: "Currículo" })).not.toBeInTheDocument();
+  });
+
+  it("lists the administration sections directly under Administration", async () => {
+    renderAt("/", contextFor([], [...modules, moduleInfo("identity", true, true)], true));
+
+    expect(await screen.findByRole("button", { name: "Administración" })).toBeVisible();
+    for (const name of ["Autenticación", "Módulos"]) {
+      expect(screen.getByRole("link", { name })).toHaveAttribute(
+        "href",
+        name === "Módulos" ? "/administration/modules" : "/administration/authentication",
+      );
+    }
+    // The sections whose modules are off here are not offered; there is no inner "Administración".
+    expect(screen.queryByRole("link", { name: "Auditoría" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Administración" })).not.toBeInTheDocument();
+  });
+
+  it("opens the first section the user may see at /administration", async () => {
+    renderAt("/administration", contextFor(["module_registry.view_modulestate"], modules));
+    expect(await screen.findByRole("heading", { name: "Módulos", level: 2 })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Módulos" })).toHaveAttribute("aria-current", "page");
   });
 
   it("marks only the current feature as active, not features sharing a name prefix", async () => {

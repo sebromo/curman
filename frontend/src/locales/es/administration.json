@@ -50,8 +50,6 @@
   },
   "auth": {
     "title": "Autenticación",
-    "open": "Abrir",
-    "entry": "Proveedores de identidad (OpenID Connect) con los que las personas inician sesión. Solo para el operador.",
     "description": "Registre y mantenga los proveedores de identidad institucionales (OpenID Connect). Solo los superusuarios ven esta pantalla; cada cambio pide su contraseña y queda en la auditoría.",
     "add": "Agregar proveedor",
     "changes": "Cambios",
