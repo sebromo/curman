@@ -192,7 +192,7 @@ module to `styles/index.scss`, for example:
 
 - Every control, table and tag is a Carbon component except the institution's colour picker,
   which stays a native `<input type="color">` because Carbon has none. `_patterns.scss` only
-  lays out CurMan's own patterns, all prefixed `cm-` (sections, facts, forms, trees, steps); the
+  lays out CurMan's own patterns, all prefixed `cm-` (sections, facts, forms, trees); the
   unprefixed legacy aliases (`.card`, `.facts`, `.inline-form`, `.tree` and others) are gone.
 - Collection screens use `ResourceList`, built from Carbon's data table parts (`Table`,
   sortable `TableHeader`, `Search`, `Pagination`) with sorting, search and paging done on the

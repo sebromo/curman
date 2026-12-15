@@ -101,7 +101,13 @@
     },
     "next": "Continuar",
     "back": "Anterior",
-    "create": "Crear proceso"
+    "create": "Crear proceso",
+    "stepState": {
+      "complete": "Completado",
+      "incomplete": "Pendiente",
+      "current": "Paso actual",
+      "invalid": "Con errores"
+    }
   },
   "sections": {
     "requirements": "Requisitos del marco",

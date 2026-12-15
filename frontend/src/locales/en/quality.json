@@ -101,7 +101,13 @@
     },
     "next": "Continue",
     "back": "Back",
-    "create": "Create process"
+    "create": "Create process",
+    "stepState": {
+      "complete": "Complete",
+      "incomplete": "Not started",
+      "current": "Current step",
+      "invalid": "Has errors"
+    }
   },
   "sections": {
     "requirements": "Framework requirements",
