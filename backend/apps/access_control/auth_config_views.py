@@ -38,13 +38,13 @@ def _operator(request: Request) -> User:
 # --- Serializers ---------------------------------------------------------------------------------
 
 
-class CheckResultSerializer(serializers.Serializer[None]):
+class AuthCheckResultSerializer(serializers.Serializer[None]):
     check = serializers.CharField()
     outcome = serializers.ChoiceField(choices=["ok", "warn", "fail"])
     detail = serializers.CharField(allow_blank=True)
 
 
-class ProviderSerializer(serializers.Serializer[None]):
+class AuthProviderSerializer(serializers.Serializer[None]):
     code = serializers.CharField()
     name = serializers.CharField()
     configured_in = serializers.ChoiceField(choices=[oidc.ENVIRONMENT, oidc.DATABASE])
@@ -71,7 +71,7 @@ class ProviderSerializer(serializers.Serializer[None]):
     updated_by = serializers.CharField(allow_blank=True)
 
 
-class ProviderInputSerializer(serializers.Serializer[None]):
+class AuthProviderInputSerializer(serializers.Serializer[None]):
     """Fields to set; omitted fields keep their value. Validation happens in the service."""
 
     code = serializers.CharField(required=False, help_text="Only when creating; fixed afterwards.")
@@ -93,16 +93,16 @@ class ProviderInputSerializer(serializers.Serializer[None]):
     allow_superuser = serializers.BooleanField(required=False)
 
 
-class ProviderCheckSerializer(serializers.ModelSerializer[ProviderCheck]):
+class AuthProviderCheckSerializer(serializers.ModelSerializer[ProviderCheck]):
     run_by = serializers.CharField(source="run_by.username", read_only=True)
-    results = CheckResultSerializer(many=True)
+    results = AuthCheckResultSerializer(many=True)
 
     class Meta:
         model = ProviderCheck
         fields = ["id", "kind", "ok", "results", "run_at", "run_by"]
 
 
-class ProviderChangeSerializer(serializers.ModelSerializer[AuditRecord]):
+class AuthProviderChangeSerializer(serializers.ModelSerializer[AuditRecord]):
     changes = serializers.DictField()
 
     class Meta:
@@ -110,7 +110,7 @@ class ProviderChangeSerializer(serializers.ModelSerializer[AuditRecord]):
         fields = ["id", "timestamp", "actor_username", "action", "changes"]
 
 
-class StatusSerializer(serializers.Serializer[None]):
+class AuthConfigStatusSerializer(serializers.Serializer[None]):
     confirmed_until = serializers.DateTimeField(
         allow_null=True, help_text="Until when changes are unlocked by the password confirmation."
     )
@@ -120,13 +120,13 @@ class StatusSerializer(serializers.Serializer[None]):
     )
 
 
-class ConfirmSerializer(serializers.Serializer[None]):
+class AuthConfigConfirmSerializer(serializers.Serializer[None]):
     password = serializers.CharField(trim_whitespace=False, style={"input_type": "password"})
 
 
-class TestResultSerializer(serializers.Serializer[None]):
+class AuthProviderTestResultSerializer(serializers.Serializer[None]):
     ok = serializers.BooleanField()
-    results = CheckResultSerializer(many=True)
+    results = AuthCheckResultSerializer(many=True)
 
 
 def _when(seconds: float | None) -> datetime.datetime | None:
@@ -185,7 +185,7 @@ def _one(code: str) -> dict[str, Any]:
 class AuthConfigStatusView(APIView):
     permission_classes = [IsOperator]
 
-    @extend_schema(responses=StatusSerializer)
+    @extend_schema(responses=AuthConfigStatusSerializer)
     def get(self, request: Request) -> Response:
         return Response(
             {
@@ -203,11 +203,11 @@ class AuthConfigConfirmView(APIView):
     throttle_scope = "auth_config"
 
     @extend_schema(
-        request=ConfirmSerializer,
-        responses=StatusSerializer,
+        request=AuthConfigConfirmSerializer,
+        responses=AuthConfigStatusSerializer,
     )
     def post(self, request: Request) -> Response:
-        data = ConfirmSerializer(data=request.data)
+        data = AuthConfigConfirmSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         until = auth_config.confirm_password(request._request, data.validated_data["password"])
         return Response(
@@ -222,14 +222,14 @@ class AuthConfigConfirmView(APIView):
 class ProviderListView(APIView):
     permission_classes = [IsOperator]
 
-    @extend_schema(responses=ProviderSerializer(many=True))
+    @extend_schema(responses=AuthProviderSerializer(many=True))
     def get(self, request: Request) -> Response:
         records = {r.code: r for r in IdentityProvider.objects.select_related("updated_by").all()}
         return Response([_represent(p, records.get(p.code)) for p in oidc.all_providers().values()])
 
-    @extend_schema(request=ProviderInputSerializer, responses={201: ProviderSerializer})
+    @extend_schema(request=AuthProviderInputSerializer, responses={201: AuthProviderSerializer})
     def post(self, request: Request) -> Response:
-        data = ProviderInputSerializer(data=request.data)
+        data = AuthProviderInputSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         provider = auth_config.create_provider(request._request, dict(data.validated_data))
         return Response(_one(provider.code), status=status.HTTP_201_CREATED)
@@ -238,13 +238,13 @@ class ProviderListView(APIView):
 class ProviderDetailView(APIView):
     permission_classes = [IsOperator]
 
-    @extend_schema(responses=ProviderSerializer)
+    @extend_schema(responses=AuthProviderSerializer)
     def get(self, request: Request, code: str) -> Response:
         return Response(_one(code))
 
-    @extend_schema(request=ProviderInputSerializer, responses=ProviderSerializer)
+    @extend_schema(request=AuthProviderInputSerializer, responses=AuthProviderSerializer)
     def patch(self, request: Request, code: str) -> Response:
-        data = ProviderInputSerializer(data=request.data)
+        data = AuthProviderInputSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         auth_config.update_provider(request._request, code, dict(data.validated_data))
         return Response(_one(code))
@@ -259,7 +259,7 @@ class ProviderEnableView(APIView):
     permission_classes = [IsOperator]
     enabled = True
 
-    @extend_schema(request=None, responses=ProviderSerializer)
+    @extend_schema(request=None, responses=AuthProviderSerializer)
     def post(self, request: Request, code: str) -> Response:
         auth_config.set_enabled(request._request, code, self.enabled)
         return Response(_one(code))
@@ -275,7 +275,7 @@ class ProviderTestView(APIView):
     permission_classes = [IsOperator]
     throttle_scope = "auth_config"
 
-    @extend_schema(request=None, responses=TestResultSerializer)
+    @extend_schema(request=None, responses=AuthProviderTestResultSerializer)
     def post(self, request: Request, code: str) -> Response:
         ok, results = auth_config.run_discovery_test(_operator(request), code)
         return Response({"ok": ok, "results": results})
@@ -290,7 +290,9 @@ class ProviderTestSignInView(APIView):
 
     @extend_schema(
         request=None,
-        responses=inline_serializer("ProviderTestSignIn", {"redirect_url": serializers.URLField()}),
+        responses=inline_serializer(
+            "AuthProviderTestSignIn", {"redirect_url": serializers.URLField()}
+        ),
     )
     def post(self, request: Request, code: str) -> Response:
         auth_config.require_confirmation(request._request)
@@ -313,10 +315,10 @@ class ProviderChecksView(APIView):
 
     permission_classes = [IsOperator]
 
-    @extend_schema(responses=ProviderCheckSerializer(many=True))
+    @extend_schema(responses=AuthProviderCheckSerializer(many=True))
     def get(self, request: Request, code: str) -> Response:
         checks = ProviderCheck.objects.filter(provider_code=code).select_related("run_by")[:20]
-        return Response(ProviderCheckSerializer(checks, many=True).data)
+        return Response(AuthProviderCheckSerializer(checks, many=True).data)
 
 
 class ProviderHistoryView(APIView):
@@ -324,7 +326,7 @@ class ProviderHistoryView(APIView):
 
     permission_classes = [IsOperator]
 
-    @extend_schema(responses=ProviderChangeSerializer(many=True))
+    @extend_schema(responses=AuthProviderChangeSerializer(many=True))
     def get(self, request: Request, code: str) -> Response:
         record = IdentityProvider.objects.filter(code=code).first()
         match = Q(entity_label=code)
@@ -333,7 +335,7 @@ class ProviderHistoryView(APIView):
         records = AuditRecord.objects.filter(
             match, entity_type="access_control.identityprovider"
         ).order_by("-timestamp", "-id")[:50]
-        return Response(ProviderChangeSerializer(records, many=True).data)
+        return Response(AuthProviderChangeSerializer(records, many=True).data)
 
 
 def finish_test_sign_in(

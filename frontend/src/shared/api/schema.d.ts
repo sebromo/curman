@@ -6403,20 +6403,9 @@ export interface components {
             context?: string;
             request_id?: string;
         };
-        AuthOptions: {
-            password_reset_enabled: boolean;
-            session_idle_seconds: number;
-            session_absolute_seconds: number;
-        };
-        /**
-         * @description * `text` - Direct reading of the source text
-         *     * `interpretation` - Institutional interpretation
-         * @enum {string}
-         */
-        BasisEnum: "text" | "interpretation";
-        CheckResult: {
+        AuthCheckResult: {
             check: string;
-            outcome: components["schemas"]["CheckResultOutcomeEnum"];
+            outcome: components["schemas"]["AuthCheckResultOutcomeEnum"];
             detail: string;
         };
         /**
@@ -6425,7 +6414,115 @@ export interface components {
          *     * `fail` - fail
          * @enum {string}
          */
-        CheckResultOutcomeEnum: "ok" | "warn" | "fail";
+        AuthCheckResultOutcomeEnum: "ok" | "warn" | "fail";
+        AuthConfigConfirmRequest: {
+            password: string;
+        };
+        AuthConfigStatus: {
+            /**
+             * Format: date-time
+             * @description Until when changes are unlocked by the password confirmation.
+             */
+            confirmed_until: string | null;
+            secrets_key_configured: boolean;
+            /** @description Always true: password sign-in cannot be switched off (break-glass access). */
+            local_sign_in: boolean;
+        };
+        AuthOptions: {
+            password_reset_enabled: boolean;
+            session_idle_seconds: number;
+            session_absolute_seconds: number;
+        };
+        AuthProvider: {
+            code: string;
+            name: string;
+            configured_in: components["schemas"]["ConfiguredInEnum"];
+            enabled: boolean;
+            issuer: string;
+            discovery_url: string;
+            client_id: string;
+            token_auth_method: components["schemas"]["TokenAuthMethodEnum"];
+            scopes: string;
+            audience: string;
+            allowed_domains: string[];
+            allow_superuser: boolean;
+            /** @description Whether a client secret is set (never shown). */
+            secret_set: boolean;
+            /** Format: date-time */
+            secret_set_at: string | null;
+            /**
+             * Format: date-time
+             * @description Last successful discovery test of the current settings.
+             */
+            validated_at: string | null;
+            /**
+             * Format: date-time
+             * @description Last successful test sign-in of the current settings.
+             */
+            sign_in_tested_at: string | null;
+            /** @description Active identities bound through it. */
+            linked_identities: number;
+            /** @description Register this callback URI at the provider. */
+            redirect_uri: string;
+            /** Format: date-time */
+            updated_at: string | null;
+            updated_by: string;
+        };
+        AuthProviderChange: {
+            readonly id: number;
+            /** Format: date-time */
+            timestamp?: string;
+            actor_username?: string;
+            action: string;
+            changes: {
+                [key: string]: unknown;
+            };
+        };
+        AuthProviderCheck: {
+            readonly id: number;
+            kind: components["schemas"]["AuthProviderCheckKindEnum"];
+            ok: boolean;
+            results: components["schemas"]["AuthCheckResult"][];
+            /** Format: date-time */
+            readonly run_at: string;
+            readonly run_by: string;
+        };
+        /**
+         * @description * `discovery` - Discovery and connectivity test
+         *     * `sign_in` - Test sign-in
+         * @enum {string}
+         */
+        AuthProviderCheckKindEnum: "discovery" | "sign_in";
+        /** @description Fields to set; omitted fields keep their value. Validation happens in the service. */
+        AuthProviderInputRequest: {
+            /** @description Only when creating; fixed afterwards. */
+            code?: string;
+            name?: string;
+            issuer?: string;
+            discovery_url?: string;
+            client_id?: string;
+            /** @description Write-only. Empty or omitted keeps the stored secret. */
+            client_secret?: string;
+            token_auth_method?: components["schemas"]["TokenAuthMethodEnum"];
+            scopes?: string;
+            audience?: string;
+            allowed_domains?: string[];
+            allow_superuser?: boolean;
+        };
+        AuthProviderTestResult: {
+            ok: boolean;
+            results: components["schemas"]["AuthCheckResult"][];
+        };
+        AuthProviderTestSignIn: {
+            /** Format: uri */
+            redirect_url: string;
+        };
+        /**
+         * @description * `text` - Direct reading of the source text
+         *     * `interpretation` - Institutional interpretation
+         * @enum {string}
+         */
+        BasisEnum: "text" | "interpretation";
         CloseDeliberationRequest: {
             consensus: components["schemas"]["ConsensusKindEnum"];
             conclusion: string;
@@ -6601,9 +6698,6 @@ export interface components {
          * @enum {string}
          */
         ConfiguredInEnum: "environment" | "database";
-        ConfirmRequest: {
-            password: string;
-        };
         /**
          * @description * `unanimous` - Unanimous
          *     * `consensus` - Consensus
@@ -9714,6 +9808,22 @@ export interface components {
             students_achieved?: number | null;
             observations?: string;
         };
+        /** @description Fields to set; omitted fields keep their value. Validation happens in the service. */
+        PatchedAuthProviderInputRequest: {
+            /** @description Only when creating; fixed afterwards. */
+            code?: string;
+            name?: string;
+            issuer?: string;
+            discovery_url?: string;
+            client_id?: string;
+            /** @description Write-only. Empty or omitted keeps the stored secret. */
+            client_secret?: string;
+            token_auth_method?: components["schemas"]["TokenAuthMethodEnum"];
+            scopes?: string;
+            audience?: string;
+            allowed_domains?: string[];
+            allow_superuser?: boolean;
+        };
         PatchedColumnRequest: {
             definition?: number;
             code?: string;
@@ -10090,22 +10200,6 @@ export interface components {
             unit?: number;
             description?: string;
             is_active?: boolean;
-        };
-        /** @description Fields to set; omitted fields keep their value. Validation happens in the service. */
-        PatchedProviderInputRequest: {
-            /** @description Only when creating; fixed afterwards. */
-            code?: string;
-            name?: string;
-            issuer?: string;
-            discovery_url?: string;
-            client_id?: string;
-            /** @description Write-only. Empty or omitted keeps the stored secret. */
-            client_secret?: string;
-            token_auth_method?: components["schemas"]["TokenAuthMethodEnum"];
-            scopes?: string;
-            audience?: string;
-            allowed_domains?: string[];
-            allow_superuser?: boolean;
         };
         PatchedQualityProcessRequest: {
             kind?: components["schemas"]["QualityProcessKindEnum"];
@@ -10599,86 +10693,6 @@ export interface components {
             progress: number;
             /** @default  */
             note: string;
-        };
-        Provider: {
-            code: string;
-            name: string;
-            configured_in: components["schemas"]["ConfiguredInEnum"];
-            enabled: boolean;
-            issuer: string;
-            discovery_url: string;
-            client_id: string;
-            token_auth_method: components["schemas"]["TokenAuthMethodEnum"];
-            scopes: string;
-            audience: string;
-            allowed_domains: string[];
-            allow_superuser: boolean;
-            /** @description Whether a client secret is set (never shown). */
-            secret_set: boolean;
-            /** Format: date-time */
-            secret_set_at: string | null;
-            /**
-             * Format: date-time
-             * @description Last successful discovery test of the current settings.
-             */
-            validated_at: string | null;
-            /**
-             * Format: date-time
-             * @description Last successful test sign-in of the current settings.
-             */
-            sign_in_tested_at: string | null;
-            /** @description Active identities bound through it. */
-            linked_identities: number;
-            /** @description Register this callback URI at the provider. */
-            redirect_uri: string;
-            /** Format: date-time */
-            updated_at: string | null;
-            updated_by: string;
-        };
-        ProviderChange: {
-            readonly id: number;
-            /** Format: date-time */
-            timestamp?: string;
-            actor_username?: string;
-            action: string;
-            changes: {
-                [key: string]: unknown;
-            };
-        };
-        ProviderCheck: {
-            readonly id: number;
-            kind: components["schemas"]["ProviderCheckKindEnum"];
-            ok: boolean;
-            results: components["schemas"]["CheckResult"][];
-            /** Format: date-time */
-            readonly run_at: string;
-            readonly run_by: string;
-        };
-        /**
-         * @description * `discovery` - Discovery and connectivity test
-         *     * `sign_in` - Test sign-in
-         * @enum {string}
-         */
-        ProviderCheckKindEnum: "discovery" | "sign_in";
-        /** @description Fields to set; omitted fields keep their value. Validation happens in the service. */
-        ProviderInputRequest: {
-            /** @description Only when creating; fixed afterwards. */
-            code?: string;
-            name?: string;
-            issuer?: string;
-            discovery_url?: string;
-            client_id?: string;
-            /** @description Write-only. Empty or omitted keeps the stored secret. */
-            client_secret?: string;
-            token_auth_method?: components["schemas"]["TokenAuthMethodEnum"];
-            scopes?: string;
-            audience?: string;
-            allowed_domains?: string[];
-            allow_superuser?: boolean;
-        };
-        ProviderTestSignIn: {
-            /** Format: uri */
-            redirect_url: string;
         };
         Quality: {
             rows: number;
@@ -11380,16 +11394,6 @@ export interface components {
          * @enum {string}
          */
         SourceKindEnum: "official_instrument" | "official_guidance" | "institutional_interpretation";
-        Status: {
-            /**
-             * Format: date-time
-             * @description Until when changes are unlocked by the password confirmation.
-             */
-            confirmed_until: string | null;
-            secrets_key_configured: boolean;
-            /** @description Always true: password sign-in cannot be switched off (break-glass access). */
-            local_sign_in: boolean;
-        };
         StatusChange: {
             readonly id: number;
             from_status: components["schemas"]["QualityProcessStatusEnum"];
@@ -11527,10 +11531,6 @@ export interface components {
             /** @description Filters, derived columns, grouping, aggregates, select, sort and limit (see master_tables/analysis.py). */
             spec?: components["schemas"]["ViewSpecRequest"];
             is_active?: boolean;
-        };
-        TestResult: {
-            ok: boolean;
-            results: components["schemas"]["CheckResult"][];
         };
         /**
          * @description * `client_secret_basic` - Client secret in the Authorization header
@@ -12149,7 +12149,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Status"];
+                    "application/json": components["schemas"]["AuthConfigStatus"];
                 };
             };
         };
@@ -12163,7 +12163,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ConfirmRequest"];
+                "application/json": components["schemas"]["AuthConfigConfirmRequest"];
             };
         };
         responses: {
@@ -12172,7 +12172,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Status"];
+                    "application/json": components["schemas"]["AuthConfigStatus"];
                 };
             };
         };
@@ -12191,7 +12191,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Provider"][];
+                    "application/json": components["schemas"]["AuthProvider"][];
                 };
             };
         };
@@ -12205,7 +12205,7 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["ProviderInputRequest"];
+                "application/json": components["schemas"]["AuthProviderInputRequest"];
             };
         };
         responses: {
@@ -12214,7 +12214,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Provider"];
+                    "application/json": components["schemas"]["AuthProvider"];
                 };
             };
         };
@@ -12235,7 +12235,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Provider"];
+                    "application/json": components["schemas"]["AuthProvider"];
                 };
             };
         };
@@ -12271,7 +12271,7 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedProviderInputRequest"];
+                "application/json": components["schemas"]["PatchedAuthProviderInputRequest"];
             };
         };
         responses: {
@@ -12280,7 +12280,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Provider"];
+                    "application/json": components["schemas"]["AuthProvider"];
                 };
             };
         };
@@ -12301,7 +12301,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ProviderCheck"][];
+                    "application/json": components["schemas"]["AuthProviderCheck"][];
                 };
             };
         };
@@ -12322,7 +12322,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Provider"];
+                    "application/json": components["schemas"]["AuthProvider"];
                 };
             };
         };
@@ -12343,7 +12343,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Provider"];
+                    "application/json": components["schemas"]["AuthProvider"];
                 };
             };
         };
@@ -12364,7 +12364,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ProviderChange"][];
+                    "application/json": components["schemas"]["AuthProviderChange"][];
                 };
             };
         };
@@ -12385,7 +12385,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TestResult"];
+                    "application/json": components["schemas"]["AuthProviderTestResult"];
                 };
             };
         };
@@ -12406,7 +12406,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ProviderTestSignIn"];
+                    "application/json": components["schemas"]["AuthProviderTestSignIn"];
                 };
             };
         };

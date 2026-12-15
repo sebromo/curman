@@ -7,9 +7,10 @@ import {
   TableHeader,
   TableRow,
 } from "@carbon/react";
-import { useEffect, useState } from "react";
+import { ArrowRight } from "@carbon/icons-react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import { useAccess } from "@/app/AccessContext";
 import type { ModuleInfo } from "@/app/AccessContext";
@@ -27,7 +28,9 @@ import {
 } from "@/shared/identity/accounts";
 import type { DeliveryStatus } from "@/shared/identity/accounts";
 
-import { PageHeader } from "@/design-system";
+import { LoadingState, PageHeader, Section } from "@/design-system";
+
+const AuthenticationPage = lazy(() => import("./AuthenticationPage"));
 
 export function ModulesPanel() {
   const { t, i18n } = useTranslation("administration");
@@ -236,12 +239,41 @@ export function UsersPanel() {
 
 export default function AdministrationPage() {
   const { t } = useTranslation("administration");
-  const { can } = useAccess();
+  const { can, isSuperuser } = useAccess();
   const format = useFormatters();
+  // Routed as "administration/*": "authentication" is the operator's own screen.
+  const section = (useParams()["*"] ?? "").split("/")[0] ?? "";
+
+  if (section === "authentication" && isSuperuser) {
+    return (
+      <Suspense fallback={<LoadingState />}>
+        <AuthenticationPage />
+      </Suspense>
+    );
+  }
 
   return (
     <>
       <PageHeader title={t("title")} />
+      {isSuperuser && (
+        <Section
+          title={t("auth.title")}
+          description={t("auth.entry")}
+          actions={
+            <Button
+              as={Link}
+              to="/administration/authentication"
+              size="sm"
+              kind="tertiary"
+              renderIcon={ArrowRight}
+            >
+              {t("auth.open")}
+            </Button>
+          }
+        >
+          {null}
+        </Section>
+      )}
       <ModulesPanel />
       {can("identity.view_user") && <UsersPanel />}
       {can("access_control.view_role") && (

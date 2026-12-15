@@ -292,7 +292,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Status'
+                $ref: '#/components/schemas/AuthConfigStatus'
           description: ''
   /api/v1/auth-config/confirm/:
     post:
@@ -305,7 +305,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConfirmRequest'
+              $ref: '#/components/schemas/AuthConfigConfirmRequest'
         required: true
       security:
       - cookieAuth: []
@@ -314,7 +314,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Status'
+                $ref: '#/components/schemas/AuthConfigStatus'
           description: ''
   /api/v1/auth-config/providers/:
     get:
@@ -330,7 +330,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Provider'
+                  $ref: '#/components/schemas/AuthProvider'
           description: ''
     post:
       operationId: v1_auth_config_providers_create
@@ -340,7 +340,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProviderInputRequest'
+              $ref: '#/components/schemas/AuthProviderInputRequest'
       security:
       - cookieAuth: []
       responses:
@@ -348,7 +348,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Provider'
+                $ref: '#/components/schemas/AuthProvider'
           description: ''
   /api/v1/auth-config/providers/{code}/:
     get:
@@ -368,7 +368,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Provider'
+                $ref: '#/components/schemas/AuthProvider'
           description: ''
     patch:
       operationId: v1_auth_config_providers_partial_update
@@ -384,7 +384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedProviderInputRequest'
+              $ref: '#/components/schemas/PatchedAuthProviderInputRequest'
       security:
       - cookieAuth: []
       responses:
@@ -392,7 +392,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Provider'
+                $ref: '#/components/schemas/AuthProvider'
           description: ''
     delete:
       operationId: v1_auth_config_providers_destroy
@@ -430,7 +430,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/ProviderCheck'
+                  $ref: '#/components/schemas/AuthProviderCheck'
           description: ''
   /api/v1/auth-config/providers/{code}/disable/:
     post:
@@ -450,7 +450,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Provider'
+                $ref: '#/components/schemas/AuthProvider'
           description: ''
   /api/v1/auth-config/providers/{code}/enable/:
     post:
@@ -470,7 +470,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Provider'
+                $ref: '#/components/schemas/AuthProvider'
           description: ''
   /api/v1/auth-config/providers/{code}/history/:
     get:
@@ -494,7 +494,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/ProviderChange'
+                  $ref: '#/components/schemas/AuthProviderChange'
           description: ''
   /api/v1/auth-config/providers/{code}/test/:
     post:
@@ -515,7 +515,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TestResult'
+                $ref: '#/components/schemas/AuthProviderTestResult'
           description: ''
   /api/v1/auth-config/providers/{code}/test-sign-in/:
     post:
@@ -538,7 +538,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ProviderTestSignIn'
+                $ref: '#/components/schemas/AuthProviderTestSignIn'
           description: ''
   /api/v1/auth/email/verify/:
     post:
@@ -17513,6 +17513,55 @@ components:
       - entity_id
       - entity_type
       - id
+    AuthCheckResult:
+      type: object
+      properties:
+        check:
+          type: string
+        outcome:
+          $ref: '#/components/schemas/AuthCheckResultOutcomeEnum'
+        detail:
+          type: string
+      required:
+      - check
+      - detail
+      - outcome
+    AuthCheckResultOutcomeEnum:
+      enum:
+      - ok
+      - warn
+      - fail
+      type: string
+      description: |-
+        * `ok` - ok
+        * `warn` - warn
+        * `fail` - fail
+    AuthConfigConfirmRequest:
+      type: object
+      properties:
+        password:
+          type: string
+          minLength: 1
+      required:
+      - password
+    AuthConfigStatus:
+      type: object
+      properties:
+        confirmed_until:
+          type: string
+          format: date-time
+          nullable: true
+          description: Until when changes are unlocked by the password confirmation.
+        secrets_key_configured:
+          type: boolean
+        local_sign_in:
+          type: boolean
+          description: 'Always true: password sign-in cannot be switched off (break-glass
+            access).'
+      required:
+      - confirmed_until
+      - local_sign_in
+      - secrets_key_configured
     AuthOptions:
       type: object
       properties:
@@ -17526,6 +17575,201 @@ components:
       - password_reset_enabled
       - session_absolute_seconds
       - session_idle_seconds
+    AuthProvider:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        configured_in:
+          $ref: '#/components/schemas/ConfiguredInEnum'
+        enabled:
+          type: boolean
+        issuer:
+          type: string
+        discovery_url:
+          type: string
+        client_id:
+          type: string
+        token_auth_method:
+          $ref: '#/components/schemas/TokenAuthMethodEnum'
+        scopes:
+          type: string
+        audience:
+          type: string
+        allowed_domains:
+          type: array
+          items:
+            type: string
+        allow_superuser:
+          type: boolean
+        secret_set:
+          type: boolean
+          description: Whether a client secret is set (never shown).
+        secret_set_at:
+          type: string
+          format: date-time
+          nullable: true
+        validated_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: Last successful discovery test of the current settings.
+        sign_in_tested_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: Last successful test sign-in of the current settings.
+        linked_identities:
+          type: integer
+          description: Active identities bound through it.
+        redirect_uri:
+          type: string
+          description: Register this callback URI at the provider.
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+        updated_by:
+          type: string
+      required:
+      - allow_superuser
+      - allowed_domains
+      - audience
+      - client_id
+      - code
+      - configured_in
+      - discovery_url
+      - enabled
+      - issuer
+      - linked_identities
+      - name
+      - redirect_uri
+      - scopes
+      - secret_set
+      - secret_set_at
+      - sign_in_tested_at
+      - token_auth_method
+      - updated_at
+      - updated_by
+      - validated_at
+    AuthProviderChange:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        timestamp:
+          type: string
+          format: date-time
+        actor_username:
+          type: string
+          maxLength: 150
+        action:
+          type: string
+          maxLength: 80
+        changes:
+          type: object
+          additionalProperties: {}
+      required:
+      - action
+      - changes
+      - id
+    AuthProviderCheck:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/AuthProviderCheckKindEnum'
+        ok:
+          type: boolean
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthCheckResult'
+        run_at:
+          type: string
+          format: date-time
+          readOnly: true
+        run_by:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - kind
+      - ok
+      - results
+      - run_at
+      - run_by
+    AuthProviderCheckKindEnum:
+      enum:
+      - discovery
+      - sign_in
+      type: string
+      description: |-
+        * `discovery` - Discovery and connectivity test
+        * `sign_in` - Test sign-in
+    AuthProviderInputRequest:
+      type: object
+      description: Fields to set; omitted fields keep their value. Validation happens
+        in the service.
+      properties:
+        code:
+          type: string
+          minLength: 1
+          description: Only when creating; fixed afterwards.
+        name:
+          type: string
+          minLength: 1
+        issuer:
+          type: string
+          minLength: 1
+        discovery_url:
+          type: string
+        client_id:
+          type: string
+          minLength: 1
+        client_secret:
+          type: string
+          writeOnly: true
+          description: Write-only. Empty or omitted keeps the stored secret.
+        token_auth_method:
+          $ref: '#/components/schemas/TokenAuthMethodEnum'
+        scopes:
+          type: string
+          minLength: 1
+        audience:
+          type: string
+        allowed_domains:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        allow_superuser:
+          type: boolean
+    AuthProviderTestResult:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthCheckResult'
+      required:
+      - ok
+      - results
+    AuthProviderTestSignIn:
+      type: object
+      properties:
+        redirect_url:
+          type: string
+          format: uri
+      required:
+      - redirect_url
     BasisEnum:
       enum:
       - text
@@ -17534,29 +17778,6 @@ components:
       description: |-
         * `text` - Direct reading of the source text
         * `interpretation` - Institutional interpretation
-    CheckResult:
-      type: object
-      properties:
-        check:
-          type: string
-        outcome:
-          $ref: '#/components/schemas/CheckResultOutcomeEnum'
-        detail:
-          type: string
-      required:
-      - check
-      - detail
-      - outcome
-    CheckResultOutcomeEnum:
-      enum:
-      - ok
-      - warn
-      - fail
-      type: string
-      description: |-
-        * `ok` - ok
-        * `warn` - warn
-        * `fail` - fail
     CloseDeliberationRequest:
       type: object
       properties:
@@ -17973,14 +18194,6 @@ components:
       description: |-
         * `environment` - environment
         * `database` - database
-    ConfirmRequest:
-      type: object
-      properties:
-        password:
-          type: string
-          minLength: 1
-      required:
-      - password
     ConsensusKindEnum:
       enum:
       - unanimous
@@ -24659,6 +24872,44 @@ components:
           nullable: true
         observations:
           type: string
+    PatchedAuthProviderInputRequest:
+      type: object
+      description: Fields to set; omitted fields keep their value. Validation happens
+        in the service.
+      properties:
+        code:
+          type: string
+          minLength: 1
+          description: Only when creating; fixed afterwards.
+        name:
+          type: string
+          minLength: 1
+        issuer:
+          type: string
+          minLength: 1
+        discovery_url:
+          type: string
+        client_id:
+          type: string
+          minLength: 1
+        client_secret:
+          type: string
+          writeOnly: true
+          description: Write-only. Empty or omitted keeps the stored secret.
+        token_auth_method:
+          $ref: '#/components/schemas/TokenAuthMethodEnum'
+        scopes:
+          type: string
+          minLength: 1
+        audience:
+          type: string
+        allowed_domains:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        allow_superuser:
+          type: boolean
     PatchedColumnRequest:
       type: object
       properties:
@@ -25548,44 +25799,6 @@ components:
         description:
           type: string
         is_active:
-          type: boolean
-    PatchedProviderInputRequest:
-      type: object
-      description: Fields to set; omitted fields keep their value. Validation happens
-        in the service.
-      properties:
-        code:
-          type: string
-          minLength: 1
-          description: Only when creating; fixed afterwards.
-        name:
-          type: string
-          minLength: 1
-        issuer:
-          type: string
-          minLength: 1
-        discovery_url:
-          type: string
-        client_id:
-          type: string
-          minLength: 1
-        client_secret:
-          type: string
-          writeOnly: true
-          description: Write-only. Empty or omitted keeps the stored secret.
-        token_auth_method:
-          $ref: '#/components/schemas/TokenAuthMethodEnum'
-        scopes:
-          type: string
-          minLength: 1
-        audience:
-          type: string
-        allowed_domains:
-          type: array
-          items:
-            type: string
-            minLength: 1
-        allow_superuser:
           type: boolean
     PatchedQualityProcessRequest:
       type: object
@@ -26829,189 +27042,6 @@ components:
           default: ''
       required:
       - progress
-    Provider:
-      type: object
-      properties:
-        code:
-          type: string
-        name:
-          type: string
-        configured_in:
-          $ref: '#/components/schemas/ConfiguredInEnum'
-        enabled:
-          type: boolean
-        issuer:
-          type: string
-        discovery_url:
-          type: string
-        client_id:
-          type: string
-        token_auth_method:
-          $ref: '#/components/schemas/TokenAuthMethodEnum'
-        scopes:
-          type: string
-        audience:
-          type: string
-        allowed_domains:
-          type: array
-          items:
-            type: string
-        allow_superuser:
-          type: boolean
-        secret_set:
-          type: boolean
-          description: Whether a client secret is set (never shown).
-        secret_set_at:
-          type: string
-          format: date-time
-          nullable: true
-        validated_at:
-          type: string
-          format: date-time
-          nullable: true
-          description: Last successful discovery test of the current settings.
-        sign_in_tested_at:
-          type: string
-          format: date-time
-          nullable: true
-          description: Last successful test sign-in of the current settings.
-        linked_identities:
-          type: integer
-          description: Active identities bound through it.
-        redirect_uri:
-          type: string
-          description: Register this callback URI at the provider.
-        updated_at:
-          type: string
-          format: date-time
-          nullable: true
-        updated_by:
-          type: string
-      required:
-      - allow_superuser
-      - allowed_domains
-      - audience
-      - client_id
-      - code
-      - configured_in
-      - discovery_url
-      - enabled
-      - issuer
-      - linked_identities
-      - name
-      - redirect_uri
-      - scopes
-      - secret_set
-      - secret_set_at
-      - sign_in_tested_at
-      - token_auth_method
-      - updated_at
-      - updated_by
-      - validated_at
-    ProviderChange:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        timestamp:
-          type: string
-          format: date-time
-        actor_username:
-          type: string
-          maxLength: 150
-        action:
-          type: string
-          maxLength: 80
-        changes:
-          type: object
-          additionalProperties: {}
-      required:
-      - action
-      - changes
-      - id
-    ProviderCheck:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        kind:
-          $ref: '#/components/schemas/ProviderCheckKindEnum'
-        ok:
-          type: boolean
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/CheckResult'
-        run_at:
-          type: string
-          format: date-time
-          readOnly: true
-        run_by:
-          type: string
-          readOnly: true
-      required:
-      - id
-      - kind
-      - ok
-      - results
-      - run_at
-      - run_by
-    ProviderCheckKindEnum:
-      enum:
-      - discovery
-      - sign_in
-      type: string
-      description: |-
-        * `discovery` - Discovery and connectivity test
-        * `sign_in` - Test sign-in
-    ProviderInputRequest:
-      type: object
-      description: Fields to set; omitted fields keep their value. Validation happens
-        in the service.
-      properties:
-        code:
-          type: string
-          minLength: 1
-          description: Only when creating; fixed afterwards.
-        name:
-          type: string
-          minLength: 1
-        issuer:
-          type: string
-          minLength: 1
-        discovery_url:
-          type: string
-        client_id:
-          type: string
-          minLength: 1
-        client_secret:
-          type: string
-          writeOnly: true
-          description: Write-only. Empty or omitted keeps the stored secret.
-        token_auth_method:
-          $ref: '#/components/schemas/TokenAuthMethodEnum'
-        scopes:
-          type: string
-          minLength: 1
-        audience:
-          type: string
-        allowed_domains:
-          type: array
-          items:
-            type: string
-            minLength: 1
-        allow_superuser:
-          type: boolean
-    ProviderTestSignIn:
-      type: object
-      properties:
-        redirect_url:
-          type: string
-          format: uri
-      required:
-      - redirect_url
     Quality:
       type: object
       properties:
@@ -28791,24 +28821,6 @@ components:
         * `official_instrument` - Official regulatory instrument
         * `official_guidance` - Official interpretation or guidance
         * `institutional_interpretation` - Institutional interpretation
-    Status:
-      type: object
-      properties:
-        confirmed_until:
-          type: string
-          format: date-time
-          nullable: true
-          description: Until when changes are unlocked by the password confirmation.
-        secrets_key_configured:
-          type: boolean
-        local_sign_in:
-          type: boolean
-          description: 'Always true: password sign-in cannot be switched off (break-glass
-            access).'
-      required:
-      - confirmed_until
-      - local_sign_in
-      - secrets_key_configured
     StatusChange:
       type: object
       properties:
@@ -29164,18 +29176,6 @@ components:
       required:
       - definition
       - name
-    TestResult:
-      type: object
-      properties:
-        ok:
-          type: boolean
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/CheckResult'
-      required:
-      - ok
-      - results
     TokenAuthMethodEnum:
       enum:
       - client_secret_basic
