@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
 
 from apps.evaluation_engine import selectors, services
 from apps.evaluation_engine.models import (
@@ -60,18 +61,38 @@ def score(evaluation: Any, model: EvaluationModel, code: str, value: Any, actor:
 
 
 class TestScale:
-    def test_publish_rejects_levels_or_bands_outside_scale_and_overlaps(
+    def test_publish_rejects_levels_or_bands_outside_scale(
         self, admin: User, model: EvaluationModel
     ) -> None:
         ScaleLevel.objects.create(model=model, value=7, label="Fuera")
         ResultBand.objects.create(
-            model=model, code="medio", label="Medio", min_value=2, max_value=3
+            model=model, code="sobre", label="Sobre", min_value=6, max_value=8
         )
         with pytest.raises(ValidationError) as err:
             services.publish_model(model_id=model.pk, actor=admin)
         text = " ".join(err.value.messages)
         assert "7" in text
-        assert "medio" in text
+        assert "sobre" in text
+
+    def test_overlapping_bands_are_refused_when_saved(self, model: EvaluationModel) -> None:
+        # 3 is both the top of the new band and the bottom of "alto": ends are inclusive.
+        with pytest.raises(ValidationError) as err:
+            ResultBand.objects.create(
+                model=model, code="medio", label="Medio", min_value=2, max_value=3
+            )
+        assert "overlaps" in " ".join(err.value.messages)
+        # The gap between "bajo" (to 2.99) and "alto" (from 3) is free.
+        ResultBand.objects.create(
+            model=model, code="medio", label="Medio", min_value="2.995", max_value="2.999"
+        )
+
+    def test_database_refuses_overlapping_bands_without_validation(
+        self, model: EvaluationModel
+    ) -> None:
+        with pytest.raises(IntegrityError), transaction.atomic():
+            ResultBand.objects.bulk_create(
+                [ResultBand(model=model, code="medio", label="Medio", min_value=2, max_value=3)]
+            )
 
     def test_levels_and_bands_are_frozen_after_publish(
         self, admin: User, model: EvaluationModel

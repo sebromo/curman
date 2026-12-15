@@ -28,7 +28,8 @@ A model can be published only when all of the following hold:
 1. It has criteria.
 2. Sibling weights sum to 100 at every level, within `weight_tolerance`.
 3. Every scale level lies inside the scale.
-4. Every result band lies inside the scale, and no two bands overlap.
+4. Every result band lies inside the scale. (Overlapping bands cannot exist at all: the database
+   refuses them when they are saved, constraint `eval_band_no_overlap`.)
 
 ## Calculation (`calculation.py`, `CALCULATION_VERSION = 1`)
 

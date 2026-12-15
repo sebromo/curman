@@ -55,18 +55,13 @@ def validate_scale(model: EvaluationModel) -> list[str]:
                 _("Scale level %(value)s is outside the scale %(min)s to %(max)s.")
                 % {"value": level.value, "min": model.scale_min, "max": model.scale_max}
             )
-    previous: ResultBand | None = None
+    # Overlapping bands cannot exist: the `eval_band_no_overlap` constraint refuses them.
     for band in model.bands.order_by("min_value"):
         if band.min_value < model.scale_min or band.max_value > model.scale_max:
             problems.append(
                 _("Result band %(code)s is outside the scale %(min)s to %(max)s.")
                 % {"code": band.code, "min": model.scale_min, "max": model.scale_max}
             )
-        if previous is not None and band.min_value <= previous.max_value:
-            problems.append(
-                _("Result bands %(a)s and %(b)s overlap.") % {"a": previous.code, "b": band.code}
-            )
-        previous = band
     return problems
 
 

@@ -2,6 +2,8 @@ from decimal import Decimal
 from typing import Any
 
 from django.conf import settings
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import DecimalRangeField, RangeOperators
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.utils.translation import gettext_lazy as _
@@ -186,6 +188,24 @@ class ResultBand(models.Model):
                 condition=models.Q(max_value__gte=models.F("min_value")),
                 name="eval_band_ordered",
             ),
+            # Bands of one model never overlap; both ends are inclusive.
+            ExclusionConstraint(
+                name="eval_band_no_overlap",
+                expressions=[
+                    ("model", RangeOperators.EQUAL),
+                    (
+                        models.Func(
+                            "min_value",
+                            "max_value",
+                            models.Value("[]"),
+                            function="numrange",
+                            output_field=DecimalRangeField(),
+                        ),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                violation_error_message=_("This band overlaps another band of the same model."),
+            ),
         ]
 
     def __str__(self) -> str:
@@ -193,6 +213,8 @@ class ResultBand(models.Model):
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         ensure_parent_editable(EvaluationModel, self.model_id)
+        # Reports an overlap as a validation error before the database refuses the row.
+        self.validate_constraints()
         super().save(*args, **kwargs)
 
     def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:

@@ -134,8 +134,6 @@ def assign_role(
     target = User.objects.select_for_update().get(pk=user_id)
     if not target.is_active:
         raise ValidationError(_("Roles cannot be assigned to an inactive account."))
-    if RoleAssignment.objects.active().filter(user=target, role=role, scope_unit=unit).exists():
-        raise ValidationError(_("The user already holds this role in this scope."))
     assignment = RoleAssignment(
         user=target,
         role=role,
@@ -148,6 +146,9 @@ def assign_role(
     assignment.end_date = end_date
     if end_date and end_date < assignment.start_date:
         raise ValidationError(_("The end date cannot precede the start date."))
+    # Overlapping periods are refused by the `access_assignment_no_overlap` constraint; checking
+    # it first turns that into a readable error (the user row lock above serializes the race).
+    assignment.validate_constraints()
     assignment.save()
     audit.record(
         actor=actor,

@@ -43,8 +43,9 @@ target unit when creating or moving a row → audit of create/update.
 - The assigner must hold **every permission of the role** over the same scope.
 - Editing roles requires institution scope, and the editor can only include permissions they hold
   institution-wide. System roles: superusers only.
-- Duplicate active assignments (same user, role, scope) and assignments to inactive accounts are
-  refused. Every assignment and revocation is audited.
+- Overlapping active assignments (same user, role and scope, with periods that share at least one
+  day) are refused by the database constraint `access_assignment_no_overlap`, and assignments to
+  inactive accounts by the service. Every assignment and revocation is audited.
 
 ## People and accounts
 

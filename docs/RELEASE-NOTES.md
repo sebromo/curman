@@ -14,6 +14,18 @@
   rotates it. Migration `access_control.0003_identity_providers` adds two tables only.
 - Requests to identity providers no longer follow redirects and are size-capped.
 
+### Changed
+- **Search ignores accents**: `?search=` on every list matches "educacion" to "Educación" (and the
+  reverse), using PostgreSQL's `unaccent` through `django.contrib.postgres`.
+- **No-overlap rules are enforced by the database**: a person cannot hold the same role in the
+  same scope twice for overlapping dates (also future-dated ones), and the result bands of an
+  evaluation model cannot overlap; an overlapping band is now refused when saved, not only at
+  publication. Migrations `access_control.0004_unaccent`, `access_control.0005_no_overlap` and
+  `evaluation_engine.0003_no_overlap` add the trusted `unaccent` and `btree_gist` extensions
+  (no superuser needed) and the two constraints; they stop if overlapping rows already exist.
+- **The messages framework and the Django admin are installed only in development**; production
+  no longer loads either.
+
 ### Removed
 - **Surveys**: the survey engine (versioned questionnaires, invitation links, public answer page,
   results) is gone. CurMan does not run surveys; their results will be entered in the module their
