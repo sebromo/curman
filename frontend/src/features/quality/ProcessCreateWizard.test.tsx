@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -66,5 +66,20 @@ describe("Quality process creation prerequisites", () => {
     expect(subject).toHaveValue("institution");
     expect(screen.getByRole("option", { name: "Programa académico" })).toBeDisabled();
     expect(screen.getByRole("option", { name: "FAC — Facultad" })).toBeInTheDocument();
+  });
+
+  it("shows the three steps with Carbon's progress indicator, starting on the first", async () => {
+    renderWizard({
+      programs: () => page([]),
+      units: () => page([{ id: 4, code: "FAC", name: "Facultad", is_active: true }]),
+    });
+    const steps = await screen.findByRole("list", { name: "Pasos para crear el proceso" });
+    const items = within(steps).getAllByRole("listitem");
+    expect(items.map((item) => item.textContent)).toEqual([
+      expect.stringContaining("Proceso y sujeto"),
+      expect.stringContaining("Periodo y alcance temporal"),
+      expect.stringContaining("Continuidad histórica"),
+    ]);
+    expect(within(items[0] as HTMLElement).getByText("Paso actual")).toBeInTheDocument();
   });
 });

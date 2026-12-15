@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
+import { queryClient } from "@/shared/api/query";
 import i18n, { isSupportedLanguage } from "@/shared/i18n";
 import type { Language } from "@/shared/i18n";
 
@@ -50,11 +51,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(async (username: string, password: string) => {
     const session = await api.login(username, password);
     await adoptStoredPreference(session.user);
+    // Cached data belonged to whoever was signed in before.
+    queryClient.clear();
     setUser(session.user);
   }, []);
 
   const signOut = useCallback(async () => {
     await api.logout();
+    queryClient.clear();
     setUser(null);
   }, []);
 

@@ -42,11 +42,22 @@ export async function rowAction(
   }
 }
 
-/** Selects an option by its visible text, waiting for options loaded from the API. */
+/**
+ * Selects an option by its visible text, waiting for options loaded from the API. Works with a
+ * Carbon `Select` and with a Carbon `ComboBox` (relation fields), whose label also names its
+ * list of choices.
+ */
 export async function choose(field: Locator, text: string | RegExp): Promise<void> {
-  const option = field.locator("option").filter({ hasText: text }).first();
+  const control = field.and(field.page().locator("select, input[role='combobox']"));
+  if ((await control.evaluate((element) => element.tagName)) === "INPUT") {
+    await expect(control).toBeEnabled();
+    await control.click();
+    await field.page().getByRole("option", { name: text }).first().click();
+    return;
+  }
+  const option = control.locator("option").filter({ hasText: text }).first();
   await expect(option).toBeAttached();
   const value = await option.getAttribute("value");
   if (value === null) throw new Error(`Option without value: ${String(text)}`);
-  await field.selectOption(value);
+  await control.selectOption(value);
 }

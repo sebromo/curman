@@ -41,10 +41,11 @@ This is a distinct product: do not merge it with, or modify, any other project i
 - Backend: Python 3.14, Django 6.1, Django REST Framework, drf-spectacular (OpenAPI), PostgreSQL 18.
 - Frontend: React 19, TypeScript (strict), Vite, React Router, i18next, IBM Carbon
   (`@carbon/react`, `@carbon/icons-react`) as the only design system, Carbon Charts
-  (`@carbon/charts-react`) as the only chart library, `openapi-fetch` over the generated types.
+  (`@carbon/charts-react`) as the only chart library, `openapi-fetch` over the generated types,
+  TanStack Query (`@tanstack/react-query`, ADR 0006) as the only cache of server data.
 - Keep the stack lean: prefer Django, DRF and Carbon built-ins over new packages. Do not add
   another UI kit, CSS framework, chart library (Recharts, ECharts, Chart.js), diagram editor
-  (React Flow), data-fetching cache (TanStack Query) or dataframe library (pandas, polars) without
+  (React Flow), second data-fetching cache (SWR) or dataframe library (pandas, polars) without
   an ADR that shows Carbon or the standard library cannot do the job.
 - Deployment: Docker Compose with PostgreSQL, the Django app (gunicorn) and Nginx.
 - Tooling: uv (`pyproject.toml` + `uv.lock`), ruff, mypy (django-stubs), pytest-django, ESLint,
@@ -129,7 +130,8 @@ under `backend/apps/<module>/` and feature folders under `frontend/src/features/
 - Call the API through the typed client (`api` and `unwrap` in `shared/api/typed.ts`,
   `openapi-fetch` over `schema.d.ts`), so paths, parameters and bodies are compiler-checked.
   `apiRequest` remains only for paths chosen at run time (the generic `ResourceList`, dynamic
-  actions); move other calls to `api` when you touch them. Detail actions that return a plain
+  actions); move other calls to `api` when you touch them. Load data with `useQuery` and the
+  shared `queryClient` (`shared/api/query.ts`) or `useApiData`, not hand-written effects. Detail actions that return a plain
   list set `pagination_class=None` so the schema matches the response.
 - Use Carbon components for every control, table, tag and tile; do not add native `<button>`,
   `<input>`, `<select>`, `<textarea>` or `<table>` elements or new custom class aliases in SCSS.

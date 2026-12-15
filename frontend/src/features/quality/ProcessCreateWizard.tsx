@@ -1,4 +1,13 @@
-import { Button, Checkbox, Select, SelectItem, TextArea, TextInput } from "@carbon/react";
+import {
+  Button,
+  Checkbox,
+  ProgressIndicator,
+  ProgressStep,
+  Select,
+  SelectItem,
+  TextArea,
+  TextInput,
+} from "@carbon/react";
 import { useEffect, useMemo, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -304,13 +313,16 @@ export default function ProcessCreateWizard({
           {t("actions.cancel")}
         </Button>
       </div>
-      <ol className="cm-steps" aria-label={t("wizard.steps")}>
-        {(["scope", "timeframe", "history"] as const).map((key, index) => (
-          <li key={key} aria-current={step === index ? "step" : undefined}>
-            {t(`wizard.${key}`)}
-          </li>
+      <ProgressIndicator currentIndex={step} spaceEqually aria-label={t("wizard.steps")}>
+        {(["scope", "timeframe", "history"] as const).map((key) => (
+          <ProgressStep
+            key={key}
+            label={t(`wizard.${key}`)}
+            // Carbon's ids look like "carbon.progress-step.complete"; the last part names the state.
+            translateWithId={(id) => t(`wizard.stepState.${id.split(".").pop() ?? id}`)}
+          />
         ))}
-      </ol>
+      </ProgressIndicator>
       <form className="cm-form" onSubmit={move}>
         {step === 0 && (
           <fieldset>
