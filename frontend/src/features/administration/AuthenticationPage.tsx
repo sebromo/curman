@@ -435,7 +435,7 @@ function ProviderDetail({
     ],
     [t("auth.fields.tokenAuthMethod"), t(`auth.tokenMethods.${provider.token_auth_method}`)],
     [t("auth.fields.scopes"), provider.scopes],
-    [t("auth.fields.audience"), provider.audience || t("auth.derived")],
+    [t("auth.fields.audience"), provider.audience || t("auth.clientIdDefault")],
     [t("auth.fields.allowedDomains"), provider.allowed_domains.join(", ") || t("auth.anyDomain")],
     [t("auth.fields.allowSuperuser"), provider.allow_superuser ? t("auth.yes") : t("auth.no")],
     [

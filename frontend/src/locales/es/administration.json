@@ -190,6 +190,7 @@
       "allowedDomains": "Opcional, separados por comas. Solo se aceptan correos verificados de estos dominios.",
       "allowSuperuser": "Desactivado por defecto: el operador sigue usando el inicio con contraseña.",
       "retest": "Cambiar el emisor, la URL de descubrimiento, el ID de cliente, el secreto, el método o los alcances exige una nueva prueba. Si el proveedor está habilitado, la nueva configuración se prueba antes de guardarse."
-    }
+    },
+    "clientIdDefault": "El ID de cliente"
   }
 }

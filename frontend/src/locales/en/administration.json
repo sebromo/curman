@@ -189,6 +189,7 @@
       "allowedDomains": "Optional, separated by commas. Only verified e-mails in these domains are accepted.",
       "allowSuperuser": "Off by default: the operator keeps using password sign-in.",
       "retest": "Changing the issuer, discovery URL, client ID, secret, method or scopes needs a new test. If the provider is enabled, the new settings are tested before they are saved."
-    }
+    },
+    "clientIdDefault": "The client ID"
   }
 }
