@@ -99,27 +99,33 @@ class TestLearningOutcomes:
     def outcomes(self, draft: CurriculumVersion) -> dict[str, LearningOutcome]:
         mat1 = draft.courses.get(code="MAT1")
         return {
-            "RAP1": LearningOutcome.objects.create(
-                curriculum_version=draft, kind="rap", code="RAP1", description="a"
+            "PO1": LearningOutcome.objects.create(
+                curriculum_version=draft, scope="program", code="PO1", description="a"
             ),
-            "RAP2": LearningOutcome.objects.create(
-                curriculum_version=draft, kind="rap", code="RAP2", description="b"
+            "PO2": LearningOutcome.objects.create(
+                curriculum_version=draft, scope="program", code="PO2", description="b"
             ),
-            "RAA1": LearningOutcome.objects.create(
-                curriculum_version=draft, kind="raa", code="RAA1", description="c", course=mat1
+            "CO1": LearningOutcome.objects.create(
+                curriculum_version=draft, scope="course", code="CO1", description="c", course=mat1
             ),
-            "RAA2": LearningOutcome.objects.create(
-                curriculum_version=draft, kind="raa", code="RAA2", description="d", course=mat1
+            "CO2": LearningOutcome.objects.create(
+                curriculum_version=draft, scope="course", code="CO2", description="d", course=mat1
             ),
         }
 
     def test_mapping_rules(self, outcomes: dict[str, LearningOutcome]) -> None:
         level = ContributionLevel.objects.create(code="high", name="Alto", value=3)
-        OutcomeMapping.objects.create(raa=outcomes["RAA1"], rap=outcomes["RAP1"], level=level)
+        OutcomeMapping.objects.create(
+            course_outcome=outcomes["CO1"], program_outcome=outcomes["PO1"], level=level
+        )
         with pytest.raises(ValidationError):
-            OutcomeMapping.objects.create(raa=outcomes["RAP2"], rap=outcomes["RAP1"], level=level)
+            OutcomeMapping.objects.create(
+                course_outcome=outcomes["PO2"], program_outcome=outcomes["PO1"], level=level
+            )
         with pytest.raises(ValidationError):
-            OutcomeMapping.objects.create(raa=outcomes["RAA1"], rap=outcomes["RAA2"], level=level)
+            OutcomeMapping.objects.create(
+                course_outcome=outcomes["CO1"], program_outcome=outcomes["CO2"], level=level
+            )
 
     def test_outcome_course_consistency(
         self, draft: CurriculumVersion, program: AcademicProgram, admin: User
@@ -128,26 +134,37 @@ class TestLearningOutcomes:
 
         with pytest.raises(IntegrityError), transaction.atomic():
             LearningOutcome.objects.create(
-                curriculum_version=draft, kind="raa", code="BAD", description="x"
+                curriculum_version=draft, scope="course", code="BAD", description="x"
             )
         other = CurriculumVersion.objects.create(program=program, label="other")
         foreign = Course.objects.create(version=other, code="X", name="X")
         with pytest.raises(ValidationError):
             LearningOutcome.objects.create(
-                curriculum_version=draft, kind="raa", code="F", description="x", course=foreign
+                curriculum_version=draft, scope="course", code="F", description="x", course=foreign
             )
 
     def test_coverage_reports_gaps(
         self, draft: CurriculumVersion, outcomes: dict[str, LearningOutcome]
     ) -> None:
         level = ContributionLevel.objects.create(code="high", name="Alto", value=3)
-        OutcomeMapping.objects.create(raa=outcomes["RAA1"], rap=outcomes["RAP1"], level=level)
+        OutcomeMapping.objects.create(
+            course_outcome=outcomes["CO1"], program_outcome=outcomes["PO1"], level=level
+        )
         report = selectors.coverage(draft.pk)
-        assert report["matrix"] == {"RAP1": {"RAA1": "high"}}
-        assert report["unmapped_raps"] == ["RAP2"] and report["unmapped_raas"] == ["RAA2"]
-        assert report["courses_without_raa"] == ["MAT2"]
-        assert report["single_support_raps"] == ["RAP1"]
-        assert report["totals"] == {"raps": 2, "raas": 2, "mappings": 1}
+        assert report["matrix"] == {"PO1": {"CO1": "high"}}
+        assert report["unmapped_program_outcomes"] == ["PO2"] and report[
+            "unmapped_course_outcomes"
+        ] == ["CO2"]
+        assert report["courses_without_outcomes"] == ["MAT2"]
+        assert report["single_support_program_outcomes"] == ["PO1"]
+        assert report["totals"] == {
+            "program_outcomes": 2,
+            "course_outcomes": 2,
+            "mappings": 1,
+            "units": 0,
+            "indicators": 0,
+            "contents": 0,
+        }
 
     def test_coverage_api_is_scoped(
         self,

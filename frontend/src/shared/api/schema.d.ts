@@ -2450,6 +2450,43 @@ export interface paths {
         patch: operations["v1_learning_outcomes_alignments_partial_update"];
         trace?: never;
     };
+    "/api/v1/learning-outcomes/assessment-methods/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        get: operations["v1_learning_outcomes_assessment_methods_list"];
+        put?: never;
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        post: operations["v1_learning_outcomes_assessment_methods_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/assessment-methods/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        get: operations["v1_learning_outcomes_assessment_methods_retrieve"];
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        put: operations["v1_learning_outcomes_assessment_methods_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        patch: operations["v1_learning_outcomes_assessment_methods_partial_update"];
+        trace?: never;
+    };
     "/api/v1/learning-outcomes/assessments/": {
         parameters: {
             query?: never;
@@ -2485,6 +2522,230 @@ export interface paths {
         head?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         patch: operations["v1_learning_outcomes_assessments_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/content/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_content_list"];
+        put?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        post: operations["v1_learning_outcomes_content_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/content/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_content_retrieve"];
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        put: operations["v1_learning_outcomes_content_update"];
+        post?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        delete: operations["v1_learning_outcomes_content_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        patch: operations["v1_learning_outcomes_content_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/criteria/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_criteria_list"];
+        put?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        post: operations["v1_learning_outcomes_criteria_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/criteria/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_criteria_retrieve"];
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        put: operations["v1_learning_outcomes_criteria_update"];
+        post?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        delete: operations["v1_learning_outcomes_criteria_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        patch: operations["v1_learning_outcomes_criteria_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/descriptors/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_descriptors_list"];
+        put?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        post: operations["v1_learning_outcomes_descriptors_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/descriptors/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_descriptors_retrieve"];
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        put: operations["v1_learning_outcomes_descriptors_update"];
+        post?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        delete: operations["v1_learning_outcomes_descriptors_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        patch: operations["v1_learning_outcomes_descriptors_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/instruments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_instruments_list"];
+        put?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        post: operations["v1_learning_outcomes_instruments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/instruments/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_instruments_retrieve"];
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        put: operations["v1_learning_outcomes_instruments_update"];
+        post?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        delete: operations["v1_learning_outcomes_instruments_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        patch: operations["v1_learning_outcomes_instruments_partial_update"];
         trace?: never;
     };
     "/api/v1/learning-outcomes/levels/": {
@@ -2559,6 +2820,80 @@ export interface paths {
         head?: never;
         /** @description Create/read/update with audit. Deletion is not exposed: records are deactivated. */
         patch: operations["v1_learning_outcomes_mappings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/mastery-levels/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        get: operations["v1_learning_outcomes_mastery_levels_list"];
+        put?: never;
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        post: operations["v1_learning_outcomes_mastery_levels_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/mastery-levels/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        get: operations["v1_learning_outcomes_mastery_levels_retrieve"];
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        put: operations["v1_learning_outcomes_mastery_levels_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        patch: operations["v1_learning_outcomes_mastery_levels_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/mastery-scales/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        get: operations["v1_learning_outcomes_mastery_scales_list"];
+        put?: never;
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        post: operations["v1_learning_outcomes_mastery_scales_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/mastery-scales/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        get: operations["v1_learning_outcomes_mastery_scales_retrieve"];
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        put: operations["v1_learning_outcomes_mastery_scales_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Institution-wide catalogs: no organizational scope, deactivated instead of deleted. */
+        patch: operations["v1_learning_outcomes_mastery_scales_partial_update"];
         trace?: never;
     };
     "/api/v1/learning-outcomes/outcomes/": {
@@ -2664,6 +2999,118 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/performance-indicators/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_performance_indicators_list"];
+        put?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        post: operations["v1_learning_outcomes_performance_indicators_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/performance-indicators/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_performance_indicators_retrieve"];
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        put: operations["v1_learning_outcomes_performance_indicators_update"];
+        post?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        delete: operations["v1_learning_outcomes_performance_indicators_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        patch: operations["v1_learning_outcomes_performance_indicators_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/units/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_units_list"];
+        put?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        post: operations["v1_learning_outcomes_units_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learning-outcomes/units/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        get: operations["v1_learning_outcomes_units_retrieve"];
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        put: operations["v1_learning_outcomes_units_update"];
+        post?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        delete: operations["v1_learning_outcomes_units_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description Course design records. Editable (and removable) only while the curriculum is a draft;
+         *     removing one needs the same permission as changing it, because both edit the design.
+         */
+        patch: operations["v1_learning_outcomes_units_partial_update"];
         trace?: never;
     };
     "/api/v1/master-tables/charts/": {
@@ -6011,13 +6458,13 @@ export interface components {
         AchievementRow: {
             id: number;
             code: string;
-            kind: string;
+            scope: string;
             course: string | null;
             target: string | null;
             history: components["schemas"]["AssessmentRow"][];
             latest: components["schemas"]["AssessmentRow"] | null;
             met: boolean | null;
-            indicative_from_raa: string | null;
+            indicative_from_courses: string | null;
         };
         AchievementSummary: {
             assessed: number;
@@ -6318,6 +6765,61 @@ export interface components {
             due_date?: string | null;
             instructions?: string;
         };
+        AssessmentCriterion: {
+            readonly id: number;
+            instrument: number;
+            readonly instrument_name: string;
+            statement: string;
+            statement_en?: string;
+            position?: number;
+            /** @description Indicadores de desempeño que examina este criterio. */
+            indicators?: number[];
+            readonly display_name: string;
+        };
+        AssessmentCriterionRequest: {
+            instrument: number;
+            statement: string;
+            statement_en?: string;
+            position?: number;
+            /** @description Indicadores de desempeño que examina este criterio. */
+            indicators?: number[];
+        };
+        AssessmentInstrument: {
+            readonly id: number;
+            course: number;
+            name: string;
+            name_en?: string;
+            instrument_type: components["schemas"]["InstrumentTypeEnum"];
+            method?: number | null;
+            scale?: number | null;
+            description?: string;
+            position?: number;
+        };
+        AssessmentInstrumentRequest: {
+            course: number;
+            name: string;
+            name_en?: string;
+            instrument_type: components["schemas"]["InstrumentTypeEnum"];
+            method?: number | null;
+            scale?: number | null;
+            description?: string;
+            position?: number;
+        };
+        AssessmentMethod: {
+            readonly id: number;
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
+        };
+        AssessmentMethodRequest: {
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
+        };
         AssessmentRequest: {
             outcome: number;
             period: string;
@@ -6547,6 +7049,8 @@ export interface components {
          * @enum {string}
          */
         BasisEnum: "text" | "interpretation";
+        /** @enum {unknown} */
+        BlankEnum: "";
         CloseDeliberationRequest: {
             consensus: components["schemas"]["ConsensusKindEnum"];
             conclusion: string;
@@ -6744,6 +7248,10 @@ export interface components {
             outcomes: number;
             mappings: number;
             alignments: number;
+            units: number;
+            indicators: number;
+            contents: number;
+            instruments: number;
             skipped: string[];
         };
         CorrectionReasonRequest: {
@@ -6764,6 +7272,9 @@ export interface components {
             credits?: number;
             hours?: number;
             prerequisites?: number[];
+            /** @description Cursos que deben cursarse en el mismo periodo o antes. */
+            corequisites?: number[];
+            readonly display_name: string;
         };
         CourseRequest: {
             version: number;
@@ -6775,6 +7286,8 @@ export interface components {
             credits?: number;
             hours?: number;
             prerequisites?: number[];
+            /** @description Cursos que deben cursarse en el mismo periodo o antes. */
+            corequisites?: number[];
         };
         Coverage: {
             matrix: {
@@ -6782,19 +7295,26 @@ export interface components {
                     [key: string]: string;
                 };
             };
-            unmapped_raps: string[];
-            unmapped_raas: string[];
-            courses_without_raa: string[];
-            rap_support: {
+            unmapped_program_outcomes: string[];
+            unmapped_course_outcomes: string[];
+            courses_without_outcomes: string[];
+            program_outcome_support: {
                 [key: string]: number;
             };
-            single_support_raps: string[];
+            single_support_program_outcomes: string[];
+            course_outcomes_without_units: string[];
+            units_without_indicators: string[];
+            indicators_without_content: string[];
+            indicators_without_criteria: string[];
             totals: components["schemas"]["CoverageTotals"];
         };
         CoverageTotals: {
-            raps: number;
-            raas: number;
+            program_outcomes: number;
+            course_outcomes: number;
             mappings: number;
+            units: number;
+            indicators: number;
+            contents: number;
         };
         CreatedId: {
             id: number;
@@ -6810,6 +7330,21 @@ export interface components {
             weight: string;
             position?: number;
             framework_node?: number | null;
+        };
+        CriterionDescriptor: {
+            readonly id: number;
+            criterion: number;
+            level: number;
+            readonly level_name: string;
+            readonly level_order: number;
+            description: string;
+            description_en?: string;
+        };
+        CriterionDescriptorRequest: {
+            criterion: number;
+            level: number;
+            description: string;
+            description_en?: string;
         };
         CriterionRequest: {
             model: number;
@@ -7015,6 +7550,15 @@ export interface components {
          * @enum {string}
          */
         DeliveryStatusEnum: "sent" | "failed" | "not_configured" | "manual";
+        /**
+         * @description * `knowledge` - Conocimientos
+         *     * `skills` - Habilidades
+         *     * `attitudes` - Actitudes
+         *     * `responsibility` - Responsabilidad
+         *     * `autonomy` - Autonomía
+         * @enum {string}
+         */
+        DimensionEnum: "knowledge" | "skills" | "attitudes" | "responsibility" | "autonomy";
         /**
          * @description * `law` - Ley
          *     * `decree` - Decreto
@@ -8023,6 +8567,15 @@ export interface components {
             accessed_on?: string | null;
             notes?: string;
         };
+        /**
+         * @description * `rubric` - Rúbrica
+         *     * `test` - Prueba
+         *     * `checklist` - Lista de chequeo
+         *     * `observation_guide` - Guía de observación
+         *     * `other` - Otro
+         * @enum {string}
+         */
+        InstrumentTypeEnum: "rubric" | "test" | "checklist" | "observation_guide" | "other";
         IssueRequestRequest: {
             /** @default  */
             note: string;
@@ -8077,6 +8630,46 @@ export interface components {
         LanguageRequest: {
             preferred_language: components["schemas"]["PreferredLanguageEnum"];
         };
+        LearningContent: {
+            readonly id: number;
+            course: number;
+            title: string;
+            title_en?: string;
+            description?: string;
+            dimension?: components["schemas"]["DimensionEnum"] | components["schemas"]["BlankEnum"];
+            position?: number;
+        };
+        LearningContentRequest: {
+            course: number;
+            title: string;
+            title_en?: string;
+            description?: string;
+            dimension?: components["schemas"]["DimensionEnum"] | components["schemas"]["BlankEnum"];
+            position?: number;
+        };
+        LearningUnit: {
+            readonly id: number;
+            course: number;
+            readonly course_code: string;
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            position?: number;
+            /** @description Resultados de aprendizaje del curso que desarrolla esta unidad. */
+            outcomes?: number[];
+            readonly display_name: string;
+        };
+        LearningUnitRequest: {
+            course: number;
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            position?: number;
+            /** @description Resultados de aprendizaje del curso que desarrolla esta unidad. */
+            outcomes?: number[];
+        };
         /**
          * @description * `unverified` - Sin verificar
          *     * `in_force` - Vigente
@@ -8129,13 +8722,13 @@ export interface components {
         };
         Mapping: {
             readonly id: number;
-            raa: number;
-            rap: number;
+            course_outcome: number;
+            program_outcome: number;
             level: number;
         };
         MappingRequest: {
-            raa: number;
-            rap: number;
+            course_outcome: number;
+            program_outcome: number;
             level: number;
         };
         MarkReadRequest: {
@@ -8163,6 +8756,44 @@ export interface components {
          * @enum {string}
          */
         MasterTableSnapshotStatusEnum: "draft" | "submitted" | "approved";
+        MasteryLevel: {
+            readonly id: number;
+            scale: number;
+            readonly scale_name: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            order: number;
+            /** Format: decimal */
+            value?: string | null;
+            is_active?: boolean;
+            readonly display_name: string;
+        };
+        MasteryLevelRequest: {
+            scale: number;
+            name: string;
+            name_en?: string;
+            description?: string;
+            order: number;
+            /** Format: decimal */
+            value?: string | null;
+            is_active?: boolean;
+        };
+        MasteryScale: {
+            readonly id: number;
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
+        };
+        MasteryScaleRequest: {
+            code: string;
+            name: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
+        };
         Measurement: {
             readonly id: number;
             objective: number;
@@ -8474,7 +9105,7 @@ export interface components {
          *     * `accreditation` - Acreditación de alta calidad
          *     * `qualified_registration` - Registro calificado
          *     * `curricular` - Vigilancia curricular
-         *     * `learning_outcomes` - Evaluación de RAP/RAA
+         *     * `learning_outcomes` - Valoración de resultados de aprendizaje
          *     * `indicator` - Indicador institucional
          *     * `other` - Otro
          * @enum {string}
@@ -8483,7 +9114,7 @@ export interface components {
         Outcome: {
             readonly id: number;
             curriculum_version: number;
-            kind: components["schemas"]["OutcomeKindEnum"];
+            scope: components["schemas"]["ScopeEnum"];
             code: string;
             description: string;
             description_en?: string;
@@ -8495,15 +9126,9 @@ export interface components {
              */
             target?: string | null;
         };
-        /**
-         * @description * `rap` - Resultado de aprendizaje del programa (RAP)
-         *     * `raa` - Resultado de aprendizaje de la asignatura (RAA)
-         * @enum {string}
-         */
-        OutcomeKindEnum: "rap" | "raa";
         OutcomeRequest: {
             curriculum_version: number;
-            kind: components["schemas"]["OutcomeKindEnum"];
+            scope: components["schemas"]["ScopeEnum"];
             code: string;
             description: string;
             description_en?: string;
@@ -8650,6 +9275,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["AssessmentAssignment"][];
         };
+        PaginatedAssessmentCriterionList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["AssessmentCriterion"][];
+        };
+        PaginatedAssessmentInstrumentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["AssessmentInstrument"][];
+        };
         PaginatedAssessmentList: {
             /** @example 123 */
             count: number;
@@ -8664,6 +9319,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Assessment"][];
+        };
+        PaginatedAssessmentMethodList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["AssessmentMethod"][];
         };
         PaginatedAssignmentList: {
             /** @example 123 */
@@ -8769,6 +9439,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Course"][];
+        };
+        PaginatedCriterionDescriptorList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["CriterionDescriptor"][];
         };
         PaginatedCriterionList: {
             /** @example 123 */
@@ -9130,6 +9815,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["IssuedReportList"][];
         };
+        PaginatedLearningContentList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["LearningContent"][];
+        };
+        PaginatedLearningUnitList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["LearningUnit"][];
+        };
         PaginatedLevelList: {
             /** @example 123 */
             count: number;
@@ -9159,6 +9874,36 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Mapping"][];
+        };
+        PaginatedMasteryLevelList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["MasteryLevel"][];
+        };
+        PaginatedMasteryScaleList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["MasteryScale"][];
         };
         PaginatedMeasurementList: {
             /** @example 123 */
@@ -9264,6 +10009,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Participant"][];
+        };
+        PaginatedPerformanceIndicatorList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=400&limit=100
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?offset=200&limit=100
+             */
+            previous?: string | null;
+            results: components["schemas"]["PerformanceIndicator"][];
         };
         PaginatedPersonList: {
             /** @example 123 */
@@ -9871,6 +10631,31 @@ export interface components {
             /** Format: date */
             end_date?: string | null;
         };
+        PatchedAssessmentCriterionRequest: {
+            instrument?: number;
+            statement?: string;
+            statement_en?: string;
+            position?: number;
+            /** @description Indicadores de desempeño que examina este criterio. */
+            indicators?: number[];
+        };
+        PatchedAssessmentInstrumentRequest: {
+            course?: number;
+            name?: string;
+            name_en?: string;
+            instrument_type?: components["schemas"]["InstrumentTypeEnum"];
+            method?: number | null;
+            scale?: number | null;
+            description?: string;
+            position?: number;
+        };
+        PatchedAssessmentMethodRequest: {
+            code?: string;
+            name?: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
+        };
         PatchedAssessmentRequest: {
             outcome?: number;
             period?: string;
@@ -9946,6 +10731,14 @@ export interface components {
             credits?: number;
             hours?: number;
             prerequisites?: number[];
+            /** @description Cursos que deben cursarse en el mismo periodo o antes. */
+            corequisites?: number[];
+        };
+        PatchedCriterionDescriptorRequest: {
+            criterion?: number;
+            level?: number;
+            description?: string;
+            description_en?: string;
         };
         PatchedCriterionRequest: {
             model?: number;
@@ -10120,6 +10913,24 @@ export interface components {
             evidence_gaps?: string;
             improvement_proposals?: string;
         };
+        PatchedLearningContentRequest: {
+            course?: number;
+            title?: string;
+            title_en?: string;
+            description?: string;
+            dimension?: components["schemas"]["DimensionEnum"] | components["schemas"]["BlankEnum"];
+            position?: number;
+        };
+        PatchedLearningUnitRequest: {
+            course?: number;
+            code?: string;
+            name?: string;
+            name_en?: string;
+            description?: string;
+            position?: number;
+            /** @description Resultados de aprendizaje del curso que desarrolla esta unidad. */
+            outcomes?: number[];
+        };
         PatchedLevelRequest: {
             code?: string;
             name?: string;
@@ -10129,9 +10940,26 @@ export interface components {
             is_active?: boolean;
         };
         PatchedMappingRequest: {
-            raa?: number;
-            rap?: number;
+            course_outcome?: number;
+            program_outcome?: number;
             level?: number;
+        };
+        PatchedMasteryLevelRequest: {
+            scale?: number;
+            name?: string;
+            name_en?: string;
+            description?: string;
+            order?: number;
+            /** Format: decimal */
+            value?: string | null;
+            is_active?: boolean;
+        };
+        PatchedMasteryScaleRequest: {
+            code?: string;
+            name?: string;
+            name_en?: string;
+            description?: string;
+            is_active?: boolean;
         };
         PatchedMeetingRequest: {
             committee?: number;
@@ -10178,7 +11006,7 @@ export interface components {
         };
         PatchedOutcomeRequest: {
             curriculum_version?: number;
-            kind?: components["schemas"]["OutcomeKindEnum"];
+            scope?: components["schemas"]["ScopeEnum"];
             code?: string;
             description?: string;
             description_en?: string;
@@ -10199,6 +11027,15 @@ export interface components {
             start_date?: string | null;
             /** Format: date */
             end_date?: string | null;
+        };
+        PatchedPerformanceIndicatorRequest: {
+            unit?: number;
+            code?: string;
+            statement?: string;
+            statement_en?: string;
+            position?: number;
+            /** @description Contenidos de aprendizaje que soportan este indicador. */
+            contents?: number[];
         };
         PatchedPersonRequest: {
             person_type?: components["schemas"]["PersonTypeEnum"];
@@ -10506,6 +11343,27 @@ export interface components {
             /** Format: date */
             effective_from?: string | null;
             supersedes?: number | null;
+        };
+        PerformanceIndicator: {
+            readonly id: number;
+            unit: number;
+            readonly unit_code: string;
+            code: string;
+            statement: string;
+            statement_en?: string;
+            position?: number;
+            /** @description Contenidos de aprendizaje que soportan este indicador. */
+            contents?: number[];
+            readonly display_name: string;
+        };
+        PerformanceIndicatorRequest: {
+            unit: number;
+            code: string;
+            statement: string;
+            statement_en?: string;
+            position?: number;
+            /** @description Contenidos de aprendizaje que soportan este indicador. */
+            contents?: number[];
         };
         Person: {
             readonly id: number;
@@ -11487,6 +12345,12 @@ export interface components {
             description?: string;
         };
         /**
+         * @description * `program` - Resultado de aprendizaje del programa
+         *     * `course` - Resultado de aprendizaje del curso
+         * @enum {string}
+         */
+        ScopeEnum: "program" | "course";
+        /**
          * @description * `institution` - Toda la institución
          *     * `unit` - Unidad organizacional y sus dependientes
          * @enum {string}
@@ -11735,6 +12599,11 @@ export interface components {
             framework: string;
             verification_status: string;
         };
+        TraceIndicator: {
+            code: string;
+            statement: string;
+            contents: string[];
+        };
         TraceRow: {
             code: string;
             description: string;
@@ -11751,6 +12620,12 @@ export interface components {
             alignments: components["schemas"]["TraceAlignment"][];
             latest: components["schemas"]["AssessmentRow"] | null;
             evidence: number;
+            units: components["schemas"]["TraceUnit"][];
+        };
+        TraceUnit: {
+            code: string;
+            name: string;
+            indicators: components["schemas"]["TraceIndicator"][];
         };
         TransitionOption: {
             to: string;
@@ -12955,6 +13830,8 @@ export interface operations {
                 term?: string;
                 /** @description Exact match */
                 version?: string;
+                /** @description Exact match */
+                version__status?: string;
             };
             header?: never;
             path?: never;
@@ -17086,6 +17963,133 @@ export interface operations {
             };
         };
     };
+    v1_learning_outcomes_assessment_methods_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "id" | "is_active" | "name" | "name_en" | "-code" | "-description" | "-id" | "-is_active" | "-name" | "-name_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssessmentMethodList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_assessment_methods_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssessmentMethodRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentMethod"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_assessment_methods_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment method. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentMethod"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_assessment_methods_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment method. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssessmentMethodRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentMethod"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_assessment_methods_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment method. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAssessmentMethodRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentMethod"];
+                };
+            };
+        };
+    };
     v1_learning_outcomes_assessments_list: {
         parameters: {
             query?: {
@@ -17213,6 +18217,612 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Assessment"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_content_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                course?: string;
+                /** @description Exact match */
+                course__version?: string;
+                /** @description Exact match */
+                dimension?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "description" | "dimension" | "id" | "position" | "title" | "title_en" | "-description" | "-dimension" | "-id" | "-position" | "-title" | "-title_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningContentList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_content_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearningContentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningContent"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_content_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este learning content. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningContent"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_content_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este learning content. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearningContentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningContent"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_content_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este learning content. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_learning_outcomes_content_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este learning content. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedLearningContentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningContent"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_criteria_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                instrument?: string;
+                /** @description Exact match */
+                instrument__course?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "id" | "instrument_name" | "position" | "statement" | "statement_en" | "-id" | "-instrument_name" | "-position" | "-statement" | "-statement_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssessmentCriterionList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_criteria_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssessmentCriterionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentCriterion"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_criteria_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment criterion. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentCriterion"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_criteria_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment criterion. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssessmentCriterionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentCriterion"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_criteria_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment criterion. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_learning_outcomes_criteria_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment criterion. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAssessmentCriterionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentCriterion"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_descriptors_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                criterion?: string;
+                /** @description Exact match */
+                criterion__instrument?: string;
+                /** @description Exact match */
+                criterion__instrument__course?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "description" | "description_en" | "id" | "level_name" | "level_order" | "-description" | "-description_en" | "-id" | "-level_name" | "-level_order";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCriterionDescriptorList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_descriptors_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriterionDescriptorRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriterionDescriptor"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_descriptors_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este criterion descriptor. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriterionDescriptor"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_descriptors_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este criterion descriptor. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriterionDescriptorRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriterionDescriptor"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_descriptors_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este criterion descriptor. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_learning_outcomes_descriptors_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este criterion descriptor. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCriterionDescriptorRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriterionDescriptor"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_instruments_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                course?: string;
+                /** @description Exact match */
+                course__version?: string;
+                /** @description Exact match */
+                instrument_type?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "description" | "id" | "instrument_type" | "name" | "name_en" | "position" | "-description" | "-id" | "-instrument_type" | "-name" | "-name_en" | "-position";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAssessmentInstrumentList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_instruments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssessmentInstrumentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentInstrument"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_instruments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment instrument. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentInstrument"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_instruments_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment instrument. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssessmentInstrumentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentInstrument"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_instruments_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment instrument. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_learning_outcomes_instruments_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este assessment instrument. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAssessmentInstrumentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentInstrument"];
                 };
             };
         };
@@ -17347,6 +18957,10 @@ export interface operations {
     v1_learning_outcomes_mappings_list: {
         parameters: {
             query?: {
+                /** @description Exact match */
+                course_outcome?: string;
+                /** @description Exact match */
+                course_outcome__curriculum_version?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
@@ -17354,11 +18968,7 @@ export interface operations {
                 /** @description Sort by one of these fields; prefix with '-' for descending order. */
                 ordering?: "id" | "-id";
                 /** @description Exact match */
-                raa?: string;
-                /** @description Exact match */
-                raa__curriculum_version?: string;
-                /** @description Exact match */
-                rap?: string;
+                program_outcome?: string;
                 /** @description Un término de búsqueda. */
                 search?: string;
             };
@@ -17475,6 +19085,262 @@ export interface operations {
             };
         };
     };
+    v1_learning_outcomes_mastery_levels_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "description" | "id" | "is_active" | "name" | "name_en" | "order" | "scale_name" | "value" | "-description" | "-id" | "-is_active" | "-name" | "-name_en" | "-order" | "-scale_name" | "-value";
+                /** @description Exact match */
+                scale?: string;
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMasteryLevelList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_levels_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryLevelRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryLevel"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_levels_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este mastery level. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryLevel"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_levels_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este mastery level. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryLevelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryLevel"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_levels_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este mastery level. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMasteryLevelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryLevel"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_scales_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                is_active?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "description" | "id" | "is_active" | "name" | "name_en" | "-code" | "-description" | "-id" | "-is_active" | "-name" | "-name_en";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMasteryScaleList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_scales_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryScaleRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryScale"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_scales_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este mastery scale. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryScale"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_scales_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este mastery scale. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MasteryScaleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryScale"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_mastery_scales_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este mastery scale. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMasteryScaleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryScale"];
+                };
+            };
+        };
+    };
     v1_learning_outcomes_outcomes_list: {
         parameters: {
             query?: {
@@ -17484,14 +19350,14 @@ export interface operations {
                 curriculum_version?: string;
                 /** @description Exact match */
                 is_active?: string;
-                /** @description Exact match */
-                kind?: string;
                 /** @description Número de resultados a devolver por página. */
                 limit?: number;
                 /** @description El índice inicial a partir del cual devolver los resultados. */
                 offset?: number;
                 /** @description Sort by one of these fields; prefix with '-' for descending order. */
-                ordering?: "code" | "description" | "description_en" | "id" | "is_active" | "kind" | "target" | "-code" | "-description" | "-description_en" | "-id" | "-is_active" | "-kind" | "-target";
+                ordering?: "code" | "description" | "description_en" | "id" | "is_active" | "scope" | "target" | "-code" | "-description" | "-description_en" | "-id" | "-is_active" | "-scope" | "-target";
+                /** @description Exact match */
+                scope?: string;
                 /** @description Un término de búsqueda. */
                 search?: string;
             };
@@ -17690,6 +19556,308 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TraceRow"][];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_performance_indicators_list: {
+        parameters: {
+            query?: {
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "id" | "position" | "statement" | "statement_en" | "unit_code" | "-code" | "-id" | "-position" | "-statement" | "-statement_en" | "-unit_code";
+                /** @description Un término de búsqueda. */
+                search?: string;
+                /** @description Exact match */
+                unit?: string;
+                /** @description Exact match */
+                unit__course?: string;
+                /** @description Exact match */
+                unit__course__version?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPerformanceIndicatorList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_performance_indicators_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PerformanceIndicatorRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerformanceIndicator"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_performance_indicators_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este performance indicator. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerformanceIndicator"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_performance_indicators_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este performance indicator. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PerformanceIndicatorRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerformanceIndicator"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_performance_indicators_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este performance indicator. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_learning_outcomes_performance_indicators_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este performance indicator. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPerformanceIndicatorRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerformanceIndicator"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_units_list: {
+        parameters: {
+            query?: {
+                /** @description Exact match */
+                course?: string;
+                /** @description Exact match */
+                course__version?: string;
+                /** @description Número de resultados a devolver por página. */
+                limit?: number;
+                /** @description El índice inicial a partir del cual devolver los resultados. */
+                offset?: number;
+                /** @description Sort by one of these fields; prefix with '-' for descending order. */
+                ordering?: "code" | "course_code" | "description" | "id" | "name" | "name_en" | "position" | "-code" | "-course_code" | "-description" | "-id" | "-name" | "-name_en" | "-position";
+                /** @description Un término de búsqueda. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLearningUnitList"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_units_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearningUnitRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningUnit"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_units_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este learning unit. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningUnit"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_units_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este learning unit. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LearningUnitRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningUnit"];
+                };
+            };
+        };
+    };
+    v1_learning_outcomes_units_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este learning unit. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_learning_outcomes_units_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un valor de entero único que identifique este learning unit. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedLearningUnitRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningUnit"];
                 };
             };
         };

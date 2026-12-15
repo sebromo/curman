@@ -43,7 +43,8 @@ def publish_version(*, version_id: int, actor: User) -> CurriculumVersion:
 
 @transaction.atomic
 def new_draft_from(*, version_id: int, label: str, actor: User) -> CurriculumVersion:
-    """Copies a published version (courses, prerequisites) into a draft that supersedes it."""
+    """Copies a published version (courses, prerequisites, corequisites) into a draft that
+    supersedes it."""
     source = CurriculumVersion.objects.select_related("program__unit").get(pk=version_id)
     require(actor, "curriculum.add_curriculumversion", source.program.unit)
     if source.status != VersionStatus.PUBLISHED:
@@ -61,8 +62,9 @@ def new_draft_from(*, version_id: int, label: str, actor: User) -> CurriculumVer
             credits=c.credits,
             hours=c.hours,
         )
-    for c in source.courses.prefetch_related("prerequisites"):
+    for c in source.courses.prefetch_related("prerequisites", "corequisites"):
         mapping[c.pk].prerequisites.set([mapping[p.pk] for p in c.prerequisites.all()])
+        mapping[c.pk].corequisites.set([mapping[p.pk] for p in c.corequisites.all()])
     audit.record(actor=actor, action="curriculum.new_draft", entity=draft)
     return draft
 

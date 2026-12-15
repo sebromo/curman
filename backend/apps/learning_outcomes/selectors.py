@@ -2,37 +2,88 @@ from collections import defaultdict
 from decimal import Decimal
 from typing import Any
 
-from .models import Kind, LearningOutcome, OutcomeAlignment, OutcomeAssessment, OutcomeMapping
+from .models import (
+    LearningContent,
+    LearningOutcome,
+    LearningUnit,
+    OutcomeAlignment,
+    OutcomeAssessment,
+    OutcomeMapping,
+    PerformanceIndicator,
+    Scope,
+)
 
 
 def coverage(version_id: int) -> dict[str, Any]:
-    """Coverage and gap analysis of one curriculum version."""
+    """Coverage and gap analysis of one curriculum version, down to units and indicators."""
     from apps.curriculum.models import Course
 
     outcomes = list(
         LearningOutcome.objects.filter(curriculum_version_id=version_id, is_active=True)
     )
-    raps = [o for o in outcomes if o.kind == Kind.RAP]
-    raas = [o for o in outcomes if o.kind == Kind.RAA]
+    program = [o for o in outcomes if o.scope == Scope.PROGRAM]
+    course = [o for o in outcomes if o.scope == Scope.COURSE]
     mappings = list(
-        OutcomeMapping.objects.filter(raa__curriculum_version_id=version_id).select_related("level")
+        OutcomeMapping.objects.filter(
+            course_outcome__curriculum_version_id=version_id
+        ).select_related("level", "course_outcome", "program_outcome")
     )
     matrix: dict[str, dict[str, str]] = defaultdict(dict)
     for m in mappings:
-        matrix[m.rap.code][m.raa.code] = m.level.code
-    mapped_raps = {m.rap_id for m in mappings}
-    mapped_raas = {m.raa_id for m in mappings}
+        matrix[m.program_outcome.code][m.course_outcome.code] = m.level.code
+    mapped_program = {m.program_outcome_id for m in mappings}
+    mapped_course = {m.course_outcome_id for m in mappings}
     courses = Course.objects.filter(version_id=version_id)
-    courses_with_raa = {o.course_id for o in raas}
-    rap_support = {o.code: sum(1 for m in mappings if m.rap_id == o.pk) for o in raps}
+    courses_with_outcomes = {o.course_id for o in course}
+    support = {o.code: sum(1 for m in mappings if m.program_outcome_id == o.pk) for o in program}
+
+    units = list(
+        LearningUnit.objects.filter(course__version_id=version_id)
+        .select_related("course")
+        .prefetch_related("outcomes")
+    )
+    indicators = list(
+        PerformanceIndicator.objects.filter(unit__course__version_id=version_id)
+        .select_related("unit__course")
+        .prefetch_related("contents", "criteria")
+    )
+    contents = LearningContent.objects.filter(course__version_id=version_id).count()
+    units_with_indicators = {i.unit_id for i in indicators}
+    developed = {o.pk for u in units for o in u.outcomes.all()}
+
+    def unit_label(u: LearningUnit) -> str:
+        return f"{u.course.code} · {u.code}"
+
+    def indicator_label(i: PerformanceIndicator) -> str:
+        return f"{i.unit.course.code} · {i.code}"
+
     return {
         "matrix": matrix,
-        "unmapped_raps": sorted(o.code for o in raps if o.pk not in mapped_raps),
-        "unmapped_raas": sorted(o.code for o in raas if o.pk not in mapped_raas),
-        "courses_without_raa": sorted(c.code for c in courses if c.pk not in courses_with_raa),
-        "rap_support": rap_support,
-        "single_support_raps": sorted(code for code, n in rap_support.items() if n == 1),
-        "totals": {"raps": len(raps), "raas": len(raas), "mappings": len(mappings)},
+        "unmapped_program_outcomes": sorted(o.code for o in program if o.pk not in mapped_program),
+        "unmapped_course_outcomes": sorted(o.code for o in course if o.pk not in mapped_course),
+        "courses_without_outcomes": sorted(
+            c.code for c in courses if c.pk not in courses_with_outcomes
+        ),
+        "program_outcome_support": support,
+        "single_support_program_outcomes": sorted(code for code, n in support.items() if n == 1),
+        "course_outcomes_without_units": sorted(o.code for o in course if o.pk not in developed),
+        "units_without_indicators": sorted(
+            unit_label(u) for u in units if u.pk not in units_with_indicators
+        ),
+        "indicators_without_content": sorted(
+            indicator_label(i) for i in indicators if not i.contents.all()
+        ),
+        "indicators_without_criteria": sorted(
+            indicator_label(i) for i in indicators if not i.criteria.all()
+        ),
+        "totals": {
+            "program_outcomes": len(program),
+            "course_outcomes": len(course),
+            "mappings": len(mappings),
+            "units": len(units),
+            "indicators": len(indicators),
+            "contents": contents,
+        },
     }
 
 
@@ -53,9 +104,10 @@ def _assessment_row(a: OutcomeAssessment) -> dict[str, Any]:
 def achievement(version_id: int) -> dict[str, Any]:
     """Recorded achievement per outcome and period, compared with each outcome's target.
 
-    `indicative_from_raa` aggregates the latest results of the RAA supporting a RAP, weighted by
-    the contribution level's value. It is a configurable, *indicative* figure that never replaces
-    a direct RAP assessment; both are shown separately.
+    `indicative_from_courses` aggregates the latest results of the course outcomes supporting a
+    program outcome, weighted by the contribution level's value. It is a configurable,
+    *indicative* figure that never replaces a direct assessment of the program outcome; both are
+    shown separately.
     """
     outcomes = list(
         LearningOutcome.objects.filter(curriculum_version_id=version_id, is_active=True)
@@ -75,26 +127,29 @@ def achievement(version_id: int) -> dict[str, Any]:
         rows[o.pk] = {
             "id": o.pk,
             "code": o.code,
-            "kind": o.kind,
+            "scope": o.scope,
             "course": o.course.code if o.course else None,
             "target": None if o.target is None else str(o.target),
             "history": [_assessment_row(a) for a in history],
             "latest": None if latest is None else _assessment_row(latest),
             "met": met,
-            "indicative_from_raa": None,
+            "indicative_from_courses": None,
         }
-    mappings = OutcomeMapping.objects.filter(raa__curriculum_version_id=version_id).select_related(
-        "level"
-    )
+    mappings = OutcomeMapping.objects.filter(
+        course_outcome__curriculum_version_id=version_id
+    ).select_related("level")
     weighted: dict[int, tuple[Decimal, Decimal]] = {}
     for m in mappings:
-        if m.raa_id in latest_result and m.rap_id in rows:
-            total, weight = weighted.get(m.rap_id, (Decimal(0), Decimal(0)))
+        if m.course_outcome_id in latest_result and m.program_outcome_id in rows:
+            total, weight = weighted.get(m.program_outcome_id, (Decimal(0), Decimal(0)))
             w = Decimal(m.level.value)
-            weighted[m.rap_id] = (total + latest_result[m.raa_id] * w, weight + w)
-    for rap_id, (total, weight) in weighted.items():
+            weighted[m.program_outcome_id] = (
+                total + latest_result[m.course_outcome_id] * w,
+                weight + w,
+            )
+    for program_id, (total, weight) in weighted.items():
         if weight:
-            rows[rap_id]["indicative_from_raa"] = str(round(total / weight, 2))
+            rows[program_id]["indicative_from_courses"] = str(round(total / weight, 2))
     values = list(rows.values())
     return {
         "outcomes": values,
@@ -108,8 +163,9 @@ def achievement(version_id: int) -> dict[str, Any]:
 
 
 def traceability(version_id: int) -> list[dict[str, Any]]:
-    """Chain per program outcome: regulatory alignment → RAP → supporting RAA and courses →
-    latest assessments → linked evidence.
+    """Chain per program outcome: regulatory alignment → program outcome → supporting course
+    outcomes and courses → the learning units that develop them → their performance indicators →
+    the learning content behind each indicator; with latest assessments and linked evidence.
     """
     from apps.evidence.services import links_for_target
 
@@ -134,46 +190,69 @@ def traceability(version_id: int) -> list[dict[str, Any]]:
         )
     support: dict[int, list[OutcomeMapping]] = defaultdict(list)
     for m in OutcomeMapping.objects.filter(
-        raa__curriculum_version_id=version_id,
-        raa_id__in=outcomes,
-        rap_id__in=outcomes,
+        course_outcome__curriculum_version_id=version_id,
+        course_outcome_id__in=outcomes,
+        program_outcome_id__in=outcomes,
     ).select_related("level"):
-        support[m.rap_id].append(m)
+        support[m.program_outcome_id].append(m)
     latest: dict[int, OutcomeAssessment] = {}
     for a in OutcomeAssessment.objects.filter(outcome_id__in=outcomes).order_by(
         "outcome_id", "assessed_at", "pk"
     ):
         latest[a.outcome_id] = a
+    units_of: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for unit in (
+        LearningUnit.objects.filter(course__version_id=version_id)
+        .prefetch_related("outcomes", "indicators__contents")
+        .order_by("position", "code")
+    ):
+        entry = {
+            "code": unit.code,
+            "name": unit.name,
+            "indicators": [
+                {
+                    "code": i.code,
+                    "statement": i.statement,
+                    "contents": [c.title for c in i.contents.all()],
+                }
+                for i in unit.indicators.all()
+            ],
+        }
+        for o in unit.outcomes.all():
+            units_of[o.pk].append(entry)
 
     def evidence_count(o: LearningOutcome) -> int:
         return int(links_for_target(o).count())
 
     chain = []
-    for rap in (o for o in outcomes.values() if o.kind == Kind.RAP):
-        raas = []
-        for m in sorted(support.get(rap.pk, []), key=lambda m: outcomes[m.raa_id].code):
-            raa = outcomes.get(m.raa_id)
-            if raa is None:
+    for program in (o for o in outcomes.values() if o.scope == Scope.PROGRAM):
+        supporting = []
+        for m in sorted(
+            support.get(program.pk, []), key=lambda m: outcomes[m.course_outcome_id].code
+        ):
+            co = outcomes.get(m.course_outcome_id)
+            if co is None:
                 continue
-            raas.append(
+            supporting.append(
                 {
-                    "code": raa.code,
-                    "course": raa.course.code if raa.course else None,
-                    "course_name": raa.course.name if raa.course else None,
+                    "code": co.code,
+                    "course": co.course.code if co.course else None,
+                    "course_name": co.course.name if co.course else None,
                     "level": m.level.name,
-                    "alignments": alignments.get(raa.pk, []),
-                    "latest": _assessment_row(latest[raa.pk]) if raa.pk in latest else None,
-                    "evidence": evidence_count(raa),
+                    "alignments": alignments.get(co.pk, []),
+                    "latest": _assessment_row(latest[co.pk]) if co.pk in latest else None,
+                    "evidence": evidence_count(co),
+                    "units": units_of.get(co.pk, []),
                 }
             )
         chain.append(
             {
-                "code": rap.code,
-                "description": rap.description,
-                "alignments": alignments.get(rap.pk, []),
-                "latest": _assessment_row(latest[rap.pk]) if rap.pk in latest else None,
-                "evidence": evidence_count(rap),
-                "supporting": raas,
+                "code": program.code,
+                "description": program.description,
+                "alignments": alignments.get(program.pk, []),
+                "latest": _assessment_row(latest[program.pk]) if program.pk in latest else None,
+                "evidence": evidence_count(program),
+                "supporting": supporting,
             }
         )
     return sorted(chain, key=lambda r: r["code"])

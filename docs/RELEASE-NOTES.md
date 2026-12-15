@@ -14,7 +14,28 @@
   rotates it. Migration `access_control.0003_identity_providers` adds two tables only.
 - Requests to identity providers no longer follow redirects and are size-capped.
 
+- **Course design in Learning outcomes**: each course has learning units with their performance
+  indicators, learning content (with an optional dimension: knowledge, skills, attitudes,
+  responsibility, autonomy), and an assessment set of instruments, criteria and rubric
+  descriptors per mastery level, with a rubric grid per instrument. Course outcomes link to the
+  units that develop them, indicators to the content that supports them, and criteria to the
+  indicators they examine. Assessment methods and mastery scales are institution-wide catalogs.
+  Everything follows the curriculum version's draft lock and is copied into a new draft with the
+  outcomes. Coverage reports the new gaps; traceability reaches indicators and content.
+  Migration `learning_outcomes.0004_course_design` adds the tables.
+- **Corequisites** on courses (migration `curriculum.0002_course_corequisites`), copied into new
+  drafts like prerequisites; both are now editable on the course form.
+
 ### Changed
+- **Learning outcomes no longer use RAP/RAA**: outcomes have a program or course scope, named
+  "Resultado de aprendizaje del programa / del curso" in Spanish and "Program / Course learning
+  outcome" in English. Migration `learning_outcomes.0003_framework_neutral_scope` converts
+  existing records in place (ids, mappings, alignments and assessments are kept). API changes:
+  `kind` (`rap`/`raa`) becomes `scope` (`program`/`course`); mapping fields `raa`/`rap` become
+  `course_outcome`/`program_outcome`; report keys lose the acronyms (for example
+  `totals.raps` → `totals.program_outcomes`, `indicative_from_raa` →
+  `indicative_from_courses`). The module now declares its dependencies on
+  `regulatory_framework` and `evidence`, so evidence cannot be disabled while it is enabled.
 - **Related-record fields are searchable** (Carbon `ComboBox`): type to filter the choices. They
   used to list only the first 200 records, so a later unit, program or period could not be chosen
   and editing a row whose related record was beyond them cleared it on save; now typing searches

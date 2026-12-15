@@ -91,6 +91,10 @@
         "all": "Quitar los elementos elegidos",
         "selection": "Quitar la selección"
       }
+    },
+    "multi": {
+      "clearHint": "Para quitar la selección, pulse Suprimir o Retroceso",
+      "selected": "Elementos elegidos: "
     }
   },
   "access": {

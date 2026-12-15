@@ -100,8 +100,8 @@ DEFINITIONS: tuple[ModuleDefinition, ...] = (
         "learning_outcomes",
         "Resultados de aprendizaje",
         "Learning outcomes",
-        "RAP/RAA, mapeo y cobertura",
-        requires=("curriculum",),
+        "Resultados de aprendizaje, unidades, indicadores de desempeño, contenidos y evaluación",
+        requires=("curriculum", "regulatory_framework", "evidence"),
         view_permission="learning_outcomes.view_learningoutcome",
     ),
     ModuleDefinition(

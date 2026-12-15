@@ -10,7 +10,7 @@ CurMan is an organization-agnostic academic quality-management platform. It can 
 different institutions; the bundled CNA/MEN baseline is reusable Colombian regulatory reference
 data, not institution-specific configuration. Scope: regulatory framework management,
 self-evaluation, high-quality accreditation, qualified registration (_registro calificado_),
-curriculum and RAP/RAA, evidence, improvement plans, indicators, a configurable scoring engine,
+curriculum and learning outcomes, evidence, improvement plans, indicators, a configurable scoring engine,
 organization/personnel, and central identity/authorization/audit. It is one integrated product,
 not independent apps sharing a login. `docs/MODULES.md` lists what exists today versus what is
 planned. Never present planned capabilities as implemented.

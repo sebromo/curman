@@ -102,6 +102,7 @@ class TestModuleRegistry:
         services.disable_module(code="quality_processes", actor=admin)
         services.disable_module(code="improvement_plans", actor=admin)
         services.disable_module(code="indicators", actor=admin)
+        services.disable_module(code="learning_outcomes", actor=admin)  # reads linked evidence
         services.disable_module(code="evidence", actor=admin)
         with pytest.raises((PermissionDenied, ValidationError)):
             services.enable_module(code="improvement_plans", actor=admin)
@@ -112,6 +113,7 @@ class TestModuleRegistry:
         services.enable_module(code="governance", actor=admin)
         services.enable_module(code="master_tables", actor=admin)
         services.enable_module(code="workspace", actor=admin)
+        services.enable_module(code="learning_outcomes", actor=admin)
 
     def test_foundational_modules_cannot_be_disabled(self, admin: User) -> None:
         with pytest.raises((PermissionDenied, ValidationError)):
@@ -131,6 +133,7 @@ class TestModuleRegistry:
         services.disable_module(code="quality_processes", actor=admin)
         services.disable_module(code="improvement_plans", actor=admin)
         services.disable_module(code="indicators", actor=admin)
+        services.disable_module(code="learning_outcomes", actor=admin)
         assert client.post("/api/v1/modules/evidence/disable/").status_code == 200
         assert client.get("/api/v1/evidence/items/").status_code == 403
         assert EvidenceItem.objects.filter(pk=item.pk).exists()

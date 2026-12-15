@@ -51,6 +51,8 @@ class VersionSerializer(serializers.ModelSerializer[CurriculumVersion]):
 
 
 class CourseSerializer(serializers.ModelSerializer[Course]):
+    display_name = serializers.SerializerMethodField()
+
     class Meta:
         model = Course
         fields = [
@@ -64,7 +66,12 @@ class CourseSerializer(serializers.ModelSerializer[Course]):
             "credits",
             "hours",
             "prerequisites",
+            "corequisites",
+            "display_name",
         ]
+
+    def get_display_name(self, obj: Course) -> str:
+        return f"{obj.code} {obj.name} · {obj.version}"
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         version = attrs.get("version") or (self.instance.version if self.instance else None)
@@ -76,6 +83,15 @@ class CourseSerializer(serializers.ModelSerializer[Course]):
             if self.instance and p.pk == self.instance.pk:
                 raise serializers.ValidationError(
                     {"prerequisites": _("A course cannot require itself.")}
+                )
+        for p in attrs.get("corequisites", []):
+            if version is not None and p.version_id != version.pk:
+                raise serializers.ValidationError(
+                    {"corequisites": _("Corequisites must belong to the same version.")}
+                )
+            if self.instance and p.pk == self.instance.pk:
+                raise serializers.ValidationError(
+                    {"corequisites": _("A course cannot be its own corequisite.")}
                 )
         return attrs
 
@@ -166,11 +182,13 @@ class VersionViewSet(ScopedViewSet):
 
 class CourseViewSet(ScopedViewSet):
     module_code = MODULE
-    queryset = Course.objects.select_related("version__program__unit")
+    queryset = Course.objects.select_related("version__program__unit").prefetch_related(
+        "prerequisites", "corequisites"
+    )
     serializer_class = CourseSerializer
     unit_field = "version__program__unit"
     search_fields = ("code", "name")
-    filter_fields = ("version", "term", "component")
+    filter_fields = ("version", "version__status", "term", "component")
 
 
 class ReviewViewSet(ScopedViewSet):

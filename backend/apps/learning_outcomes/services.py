@@ -12,7 +12,18 @@ from apps.audit import services as audit
 from apps.curriculum.models import CurriculumVersion, VersionStatus
 from apps.identity.models import User
 
-from .models import LearningOutcome, OutcomeAlignment, OutcomeAssessment, OutcomeMapping
+from .models import (
+    AssessmentCriterion,
+    AssessmentInstrument,
+    CriterionDescriptor,
+    LearningContent,
+    LearningOutcome,
+    LearningUnit,
+    OutcomeAlignment,
+    OutcomeAssessment,
+    OutcomeMapping,
+    PerformanceIndicator,
+)
 
 
 @transaction.atomic
@@ -59,9 +70,11 @@ def record_assessment(
 
 @transaction.atomic
 def copy_outcomes(*, source_id: int, target_id: int, actor: User) -> dict[str, Any]:
-    """Copies outcomes, RAA→RAP mappings and regulatory alignments from a version into a draft
-    of the same program (typically one created with "new draft"). Courses are matched by code;
-    course outcomes whose course no longer exists are reported, not invented.
+    """Copies outcomes, course→program mappings, regulatory alignments and the course design
+    (learning units, performance indicators, learning content, assessment instruments, criteria
+    and rubric descriptors, with their associations) from a version into a draft of the same
+    program (typically one created with "new draft"). Courses are matched by code; records of
+    courses that no longer exist are reported, not invented.
     """
     source = CurriculumVersion.objects.select_related("program__unit").get(pk=source_id)
     target = (
@@ -74,8 +87,13 @@ def copy_outcomes(*, source_id: int, target_id: int, actor: User) -> dict[str, A
         raise ValidationError(_("Both versions must belong to the same program."))
     if target.status != VersionStatus.DRAFT:
         raise ValidationError(_("Outcomes can only be copied into a draft version."))
-    if LearningOutcome.objects.filter(curriculum_version=target).exists():
-        raise ValidationError(_("The target version already has outcomes."))
+    if (
+        LearningOutcome.objects.filter(curriculum_version=target).exists()
+        or LearningUnit.objects.filter(course__version=target).exists()
+        or LearningContent.objects.filter(course__version=target).exists()
+        or AssessmentInstrument.objects.filter(course__version=target).exists()
+    ):
+        raise ValidationError(_("The target version already has outcomes or course design."))
     from apps.curriculum.models import Course
 
     courses = {c.code: c for c in Course.objects.filter(version=target)}
@@ -90,7 +108,7 @@ def copy_outcomes(*, source_id: int, target_id: int, actor: User) -> dict[str, A
                 continue
         copied[o.pk] = LearningOutcome.objects.create(
             curriculum_version=target,
-            kind=o.kind,
+            scope=o.scope,
             code=o.code,
             description=o.description,
             description_en=o.description_en,
@@ -99,9 +117,13 @@ def copy_outcomes(*, source_id: int, target_id: int, actor: User) -> dict[str, A
             target=o.target,
         )
     mappings = 0
-    for m in OutcomeMapping.objects.filter(raa__curriculum_version=source):
-        if m.raa_id in copied and m.rap_id in copied:
-            OutcomeMapping.objects.create(raa=copied[m.raa_id], rap=copied[m.rap_id], level=m.level)
+    for m in OutcomeMapping.objects.filter(course_outcome__curriculum_version=source):
+        if m.course_outcome_id in copied and m.program_outcome_id in copied:
+            OutcomeMapping.objects.create(
+                course_outcome=copied[m.course_outcome_id],
+                program_outcome=copied[m.program_outcome_id],
+                level=m.level,
+            )
             mappings += 1
     alignments = 0
     for a in OutcomeAlignment.objects.filter(outcome__curriculum_version=source):
@@ -112,10 +134,12 @@ def copy_outcomes(*, source_id: int, target_id: int, actor: User) -> dict[str, A
                 rationale=a.rationale,
             )
             alignments += 1
+    design = _copy_course_design(source, courses, copied)
     summary = {
         "outcomes": len(copied),
         "mappings": mappings,
         "alignments": alignments,
+        **design,
         "skipped": sorted(skipped),
     }
     audit.record(
@@ -125,3 +149,94 @@ def copy_outcomes(*, source_id: int, target_id: int, actor: User) -> dict[str, A
         changes={"from": str(source), **summary},
     )
     return summary
+
+
+def _copy_course_design(
+    source: CurriculumVersion, courses: dict[str, Any], outcomes: dict[int, LearningOutcome]
+) -> dict[str, int]:
+    """Copies the course-level design of `source` into the matching courses (by code)."""
+    contents: dict[int, LearningContent] = {}
+    for c in LearningContent.objects.filter(course__version=source).select_related("course"):
+        course = courses.get(c.course.code)
+        if course is not None:
+            contents[c.pk] = LearningContent.objects.create(
+                course=course,
+                title=c.title,
+                title_en=c.title_en,
+                description=c.description,
+                dimension=c.dimension,
+                position=c.position,
+            )
+    units = 0
+    indicators: dict[int, PerformanceIndicator] = {}
+    for u in (
+        LearningUnit.objects.filter(course__version=source)
+        .select_related("course")
+        .prefetch_related("outcomes", "indicators__contents")
+    ):
+        course = courses.get(u.course.code)
+        if course is None:
+            continue
+        unit = LearningUnit.objects.create(
+            course=course,
+            code=u.code,
+            name=u.name,
+            name_en=u.name_en,
+            description=u.description,
+            position=u.position,
+        )
+        unit.outcomes.set([outcomes[o.pk] for o in u.outcomes.all() if o.pk in outcomes])
+        units += 1
+        for i in u.indicators.all():
+            indicator = PerformanceIndicator.objects.create(
+                unit=unit,
+                code=i.code,
+                statement=i.statement,
+                statement_en=i.statement_en,
+                position=i.position,
+            )
+            indicator.contents.set([contents[c.pk] for c in i.contents.all() if c.pk in contents])
+            indicators[i.pk] = indicator
+    instruments = 0
+    for ins in (
+        AssessmentInstrument.objects.filter(course__version=source)
+        .select_related("course")
+        .prefetch_related("criteria__indicators", "criteria__descriptors")
+    ):
+        course = courses.get(ins.course.code)
+        if course is None:
+            continue
+        instrument = AssessmentInstrument.objects.create(
+            course=course,
+            name=ins.name,
+            name_en=ins.name_en,
+            instrument_type=ins.instrument_type,
+            method=ins.method,
+            scale=ins.scale,
+            description=ins.description,
+            position=ins.position,
+        )
+        instruments += 1
+        for cr in ins.criteria.all():
+            criterion = AssessmentCriterion.objects.create(
+                instrument=instrument,
+                statement=cr.statement,
+                statement_en=cr.statement_en,
+                position=cr.position,
+            )
+            criterion.indicators.set(
+                [indicators[i.pk] for i in cr.indicators.all() if i.pk in indicators]
+            )
+            for d in cr.descriptors.all():
+                CriterionDescriptor.objects.create(
+                    criterion=criterion,
+                    level_id=d.level_id,
+                    description=d.description,
+                    description_en=d.description_en,
+                )
+    return {
+        "units": units,
+        "indicators": len(indicators),
+        "contents": len(contents),
+        "instruments": instruments,
+    }

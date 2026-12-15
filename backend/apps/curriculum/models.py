@@ -129,6 +129,13 @@ class Course(models.Model):
     prerequisites = models.ManyToManyField(
         "self", symmetrical=False, blank=True, related_name="required_by"
     )
+    corequisites = models.ManyToManyField(
+        "self",
+        symmetrical=False,
+        blank=True,
+        related_name="corequired_by",
+        help_text=_("Courses that must be taken in the same period or earlier."),
+    )
 
     class Meta:
         ordering = ["version", "term", "code"]
