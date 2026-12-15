@@ -149,7 +149,10 @@ def test_overlapping_periods_of_the_same_role_and_scope_are_refused(
     # A future period that starts on the last day of the first one overlaps (dates inclusive).
     with pytest.raises(ValidationError) as err:
         assign_period(institution_admin, target, viewer_role, None, d(2030, 6, 30), None)
-    assert "already holds this role" in " ".join(err.value.messages)
+    overlap = next(
+        c for c in RoleAssignment._meta.constraints if c.name == "access_assignment_no_overlap"
+    )
+    assert err.value.messages == [str(overlap.violation_error_message)]
     # The next day, another scope, or after a revocation, the role can be assigned again.
     assign_period(institution_admin, target, viewer_role, None, d(2030, 7, 1), None)
     unit_grant = assign_period(institution_admin, target, viewer_role, faculty, d(2030, 1, 1), None)

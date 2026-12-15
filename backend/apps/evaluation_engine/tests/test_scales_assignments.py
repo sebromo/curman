@@ -60,6 +60,11 @@ def score(evaluation: Any, model: EvaluationModel, code: str, value: Any, actor:
     )
 
 
+def constraint_message(model: Any, name: str) -> str:
+    constraint = next(c for c in model._meta.constraints if c.name == name)
+    return str(constraint.violation_error_message)
+
+
 class TestScale:
     def test_publish_rejects_levels_or_bands_outside_scale(
         self, admin: User, model: EvaluationModel
@@ -80,7 +85,7 @@ class TestScale:
             ResultBand.objects.create(
                 model=model, code="medio", label="Medio", min_value=2, max_value=3
             )
-        assert "overlaps" in " ".join(err.value.messages)
+        assert err.value.messages == [constraint_message(ResultBand, "eval_band_no_overlap")]
         # The gap between "bajo" (to 2.99) and "alto" (from 3) is free.
         ResultBand.objects.create(
             model=model, code="medio", label="Medio", min_value="2.995", max_value="2.999"
