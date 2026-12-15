@@ -177,6 +177,45 @@ timer (no broker or worker service is needed). Run them in the `app` container:
 
 E-mail is optional: without `CURMAN_EMAIL_HOST` notifications stay in the application only.
 
+## Monitoring
+
+CurMan adds no monitoring service; it gives the institution's monitoring three things to use.
+
+- **Health endpoints**: `/api/health/` (the process answers) and `/api/health/ready/` (the
+  database answers), unauthenticated, for a load balancer or an uptime check.
+- **Operations check**: `manage.py ops_check` checks that the database is reachable and every
+  migration applied, that no notification e-mail has been pending for more than an hour (the
+  e-mail job is not running or the mail server refuses it) and none failed in the last day, that
+  private storage is writable with enough free space, and that production settings are in use.
+  It prints one line per check (`--json` for one document) and exits 1 when a check fails, or 2
+  with `--strict` when one only warns. Run it from cron and alert on the exit code, together with
+  the backup-age check (`verify-backup.sh --max-age-hours`):
+
+  ```cron
+  */10 * * * * cd /opt/curman && docker compose exec -T app python manage.py ops_check || <alert command>
+  ```
+
+- **Errors and logs**: with `CURMAN_ADMINS` and outgoing e-mail set, every server error (HTTP 500)
+  is e-mailed to those addresses as plain text: traceback and request path, without local
+  variables, cookies or credentials. `CURMAN_LOG_FORMAT=json` writes one JSON object per log line
+  (time, level, logger, request id, message) for a log collector; every response carries the
+  same `X-Request-ID`.
+
+Metrics dashboards (request rates, latency) are not built in; Nginx access logs carry the timing
+if the institution wants them.
+
+## Load testing
+
+`scripts/load-stack.sh [--scale N]` serves CurMan as production runs it (gunicorn, production
+settings, DEBUG off) on a disposable `curman_load` database filled with synthetic data
+(`backend/tests_load/seed.py`; scale 1 is 10 faculties, 92 accounts, 120 processes, 8 640
+requirements, 3 600 evidence items, 960 indicator results, 50 000 audit records). Then
+`scripts/load-test.py --users N --duration S` signs in N accounts and runs them as virtual users
+over the most used screens with a pause between requests, prints latency percentiles per endpoint,
+and checks that the same new indicator result submitted at once from 20 sessions is created once
+and refused cleanly the other times. It exits non-zero above the p95 or error-rate limits
+(defaults 1 s and 1 %, to be replaced by the institution's agreed targets).
+
 ## Backup and restore
 
 `scripts/backup.sh [DIR]` writes, into `DIR/<project>-<UTC stamp>/` (default `./backups`, ignored
@@ -240,7 +279,7 @@ GitHub Actions and Docker base images (TypeScript is held at 6.0.x, see `AGENTS.
 | `ci.yml` | `scripts/check.sh` against a PostgreSQL 18 service container, with the compiled catalogues from `translations.yml`: the gates every change must pass locally too. A second job, `e2e`, runs the Playwright browser tests in Chromium and uploads the report and traces when they fail. |
 | `quality.yml` | Backend branch coverage (summary in the run page, `coverage.xml` artifact) and the coverage baseline of critical modules (below); on pull requests, that no existing migration was modified, renamed or deleted; `actionlint` and `zizmor` on the workflows. |
 | `security.yml` | CodeQL (`security-extended`) for Python, TypeScript and the workflows; `pip-audit` on `uv.lock`; `npm audit` (high/critical advisories in production dependencies fail, dev dependencies are reported); gitleaks over the full history; dependency review of new dependencies on pull requests. Also weekly. |
-| `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). Also weekly. |
+| `containers.yml` | hadolint on both Dockerfiles; builds the production images with Compose, starts the full stack with throwaway secrets and probes it through Nginx (health, SPA fallback, anonymous API refusal, security headers); re-runs `migrate` to prove it is idempotent; `check --deploy` with HTTPS production settings; Trivy scan of both images (fixable high/critical vulnerabilities fail). A second job rehearses an upgrade: it runs the previous release (the pull request's base, or the commit before a push to `main`) with the regulatory baseline loaded, then upgrades it in place as an operator would (same `.env`, volumes and project; build, `migrate`, start) and checks readiness, that the data is intact and `ops_check`. Also weekly. |
 
 `pip-audit` is a locked dev dependency, so the Python audit also runs locally after `uv sync`:
 

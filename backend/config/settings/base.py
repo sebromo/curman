@@ -271,19 +271,44 @@ SPECTACULAR_SETTINGS = {
     },
 }
 
+# CURMAN_LOG_FORMAT=json writes one JSON object per line (common/logging.py) for log collectors.
+# With CURMAN_ADMINS (comma-separated e-mail addresses) and outgoing e-mail configured, every
+# server error (HTTP 500) is also e-mailed to them, without the request body or credentials.
+ADMINS = [address for address in env.list("CURMAN_ADMINS", default=[]) if address]
+SERVER_EMAIL = env("CURMAN_EMAIL_FROM", default="curman@localhost")
+_LOG_FORMAT = env("CURMAN_LOG_FORMAT", default="text")
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
         "standard": {"format": "%(asctime)s %(levelname)s [%(request_id)s] %(name)s %(message)s"},
+        "json": {"()": "common.logging.JsonFormatter"},
     },
-    "filters": {"request_id": {"()": "common.request_context.RequestIdFilter"}},
+    "filters": {
+        "request_id": {"()": "common.request_context.RequestIdFilter"},
+        "require_debug_false": {"()": "django.utils.log.RequireDebugFalse"},
+    },
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
-            "formatter": "standard",
+            "formatter": "json" if _LOG_FORMAT == "json" else "standard",
             "filters": ["request_id"],
-        }
+        },
+        "mail_admins": {
+            "class": "django.utils.log.AdminEmailHandler",
+            "level": "ERROR",
+            "filters": ["require_debug_false"],
+            # The plain-text report has the traceback and request path but no local variables,
+            # which may hold passwords or personal data; the HTML one would add them.
+            "include_html": False,
+        },
+    },
+    "loggers": {
+        "django.request": {
+            "handlers": ["console", "mail_admins"],
+            "level": "ERROR",
+            "propagate": False,
+        },
     },
     "root": {"handlers": ["console"], "level": env("DJANGO_LOG_LEVEL", default="INFO")},
 }

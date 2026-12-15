@@ -27,6 +27,8 @@ x-app-environment: &app-environment
   CURMAN_EMAIL_USE_TLS: ${CURMAN_EMAIL_USE_TLS:-true}
   CURMAN_EMAIL_FROM: ${CURMAN_EMAIL_FROM:-curman@localhost}
   CURMAN_TIME_ZONE: ${CURMAN_TIME_ZONE:-UTC}
+  CURMAN_ADMINS: ${CURMAN_ADMINS:-}
+  CURMAN_LOG_FORMAT: ${CURMAN_LOG_FORMAT:-text}
 
 services:
   db:

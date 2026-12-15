@@ -1,16 +1,18 @@
 # Production readiness report
 
-Date: 2026-12-12. Scope: the "Master product completion and production readiness" mandate.
-Applies to the working tree on `main` (uncommitted at the time of writing), based on commit `80afe45`.
+Date: 2026-12-12, criteria revised 2026-12-14. Scope: the "Master product completion and
+production readiness" mandate. The go-live criteria below apply to `main` after PR #15; the
+requirements matrix keeps its history.
 
 ## Verdict
 
-**Not yet production-ready.**
+**The software is ready for a pilot; the institution is not yet ready to run it.**
 
-The software quality gates pass. Most mandated capabilities are implemented and tested. The gates
-below that depend on people and institutions are still open: validation of the regulatory content,
-real-user acceptance, and a production deployment rehearsal on the institution's infrastructure.
-Code alone cannot close them.
+The software criteria (S1–S7 below) are met and verified automatically. What stands between
+CurMan and production now are decisions and work that only the institution can do: who operates
+it, how backups and recovery are set, legal approval of the personal-data notices, and a
+deployment on its own servers. Real-user acceptance and validated regulatory content are
+criteria for full rollout; the pilot is how they get done.
 
 ## Verification evidence (all executed, all passing)
 
@@ -79,40 +81,94 @@ Statuses:
 | 20.5 | Usability validation with users | Open | Requires institutional users |
 | 20.6 | Dark mode | Done (decision) | Deliberately not shipped; reasons and path in DESIGN-SYSTEM.md |
 | 21.1–21.3 | Application security, personal data, verification | Partial | See Gate D |
-| 22.1–22.4 | Performance, scalability, reliability, browser support | Partial | N+1 fixes with tests. No load tests. Main JS bundle 552 kB minified (169 kB gzip); lazy-loading the non-default locale is a known optimisation. Browser matrix not tested beyond Chromium (Playwright runs Chromium only) |
+| 22.1–22.4 | Performance, scalability, reliability, browser support | Partial | N+1 fixes with tests. Load and concurrency test on synthetic data (see Load test); not yet on the target host. Main JS bundle 552 kB minified (169 kB gzip); lazy-loading the non-default locale is a known optimisation. Browser matrix not tested beyond Chromium (Playwright runs Chromium only) |
 | 23 | Background jobs | Done | management commands and cron documentation |
-| 24.1 | CI | Partial | Four workflows (gates, coverage, security scanning, container smoke test) pushed; first GitHub results not yet reviewed |
+| 24.1 | CI | Done | Five workflows (gates and browser tests, coverage, security scanning, containers with backup drill and upgrade rehearsal, translations) green on PR #15 |
 | 24.3 | Mandatory end-to-end scenarios | Partial | E2E-SCENARIOS.md: 9 verified, 6 partial, 1 not verified (real users); browser-driven Playwright journeys for scenarios 1–5, 7, 9 and 13 in CI |
 | 25.1–25.2 | Backup and restoration | Done | scripts and drill |
-| 25.3 | Monitoring and diagnostics | Partial | Liveness and readiness endpoints, request-id logs. No metrics or alerting, and logs are not structured |
-| 25.4 | Deployment and upgrade procedures | Partial | DEVELOPMENT.md. The installed stack at `/opt/curman` was not rebuilt (not authorized) |
+| 25.3 | Monitoring and diagnostics | Done (hooks) | Liveness and readiness endpoints, `ops_check` with exit codes for alerting, error e-mails (`CURMAN_ADMINS`), JSON logs with request ids. Wiring them to the institution's alerting is criterion P3; no metrics dashboards |
+| 25.4 | Deployment and upgrade procedures | Partial | DEVELOPMENT.md; upgrade rehearsal from the previous release in `containers.yml`. Deployment on the institution's host is criterion P3 |
 | 27 | Documentation | Partial | Technical, regulatory and operations docs updated. No end-user guide yet |
 
-## Gates
+## Go-live criteria
 
-| Gate | Result | Reason |
+Production readiness is judged in two stages. A **pilot** runs CurMan with real data for a
+limited group (for example one faculty or two programs) on the institution's servers. **Full
+rollout** opens it to every unit. A criterion is a blocker only for the stage it names; the
+owner is who can close it.
+
+These criteria replace the earlier gates A–J (2026-12-12). Those mixed software checks with
+institutional decisions, counted things CurMan deliberately does not do as missing (official
+report templates are institutional content, not a product feature), reported transient status
+("CI still running") as a criterion, and ended with a gate (J) that only restated the others.
+They also left out what most often stops a go-live: a named operator, agreed recovery objectives,
+and the initial data load.
+
+### Software (the product's own obligations)
+
+| # | Criterion | Status | Evidence |
+| --- | --- | --- | --- |
+| S1 | Functional scope agreed for the release is implemented and tested | Met | Requirements matrix above; 604 backend, 177 frontend and 32 browser tests |
+| S2 | Data integrity and history: constraints, append-only records, read-only archive | Met | `PROTECT`, append-only models and DB trigger; `test_archive.py` |
+| S3 | Authorization and scope enforced in the backend | Met | Scope tests in every module; `e2e/access.spec.ts` |
+| S4 | Security hygiene: dependency audits, static analysis, secret scan, image scan, deploy checks | Met | `security.yml`, `containers.yml` green on PR #15 |
+| S5 | Performance at the expected size, and safe concurrent writes | Met (synthetic data) | Load test below. Repeat on the target host with the institution's numbers |
+| S6 | Deployable and upgradable: build, migrate, backup, restore, upgrade in place | Met (CI) | `containers.yml` smoke, backup/restore drill and upgrade rehearsal |
+| S7 | Observable: health endpoints, operations check, error e-mails, structured logs | Met | `ops_check`, `CURMAN_ADMINS`, `CURMAN_LOG_FORMAT=json` (DEVELOPMENT.md "Monitoring") |
+
+### Before the pilot (blockers; owner: the institution)
+
+| # | Criterion | Status |
 | --- | --- | --- |
-| A Functional completeness | **Not passed (pending)** | Threshold alerts and archival with retention periods are implemented. Still open: the institution-wide report catalogue and official templates (§16) and usability validation (§20.5) |
-| B Academic and regulatory correctness | **Not passed** | Mechanisms correct and tested. Regulatory content is pending institutional and legal validation, and recent CNA guidelines are not loaded |
-| C Data integrity | Passed | DB constraints, `PROTECT`, append-only records with tests; improvement effectiveness separate from execution |
-| D Security and privacy | **Not passed (pending)** | No open critical or high finding is known. Python dependency audit passed (2026-12-13). Still pending: independent security review, legal validation of data-protection notices; no MFA or antivirus by design |
-| E UX, accessibility and usability | **Not passed** | Automated accessibility passes; manual assistive-technology testing and user validation not done |
-| F Technical quality | Passed | full gate green; schema validated; migrations checked |
-| G Performance and reliability | **Not passed (pending)** | No representative load or concurrency test yet |
-| H Operational readiness | **Not passed (pending)** | Backup and restore drilled. CI pushed, first results not yet reviewed; no production deployment rehearsal; monitoring limited to health checks |
-| I Institutional acceptance | **Not passed** | Scenario 16 (real users) not done; six scenarios partial |
-| J Final scope closure | **Not passed** | Open items above |
+| P1 | A named operator (team and person) who deploys, patches, restores and answers incidents, with a short runbook | Open |
+| P2 | Recovery point and recovery time objectives agreed; scheduled backups copied off the host; one restore drilled on the target host | Open |
+| P3 | Deployed on the target host with HTTPS, its host name and, if used, institutional sign-in; `ops_check` and backup age wired to the institution's alerting | Open |
+| P4 | Personal-data notices and processing approved by the institution's legal or data-protection office (in Colombia, Ley 1581 of 2012 applies; CurMan does not decide what it requires) | Open |
+| P5 | Initial data loaded for the pilot scope: structure, people, roles; the evaluation framework the pilot uses | Open |
+| P6 | Regulatory content the pilot relies on is at least institutionally validated, or the pilot uses it explicitly as "pending validation" for practice | Open |
+
+### Before full rollout (blockers)
+
+| # | Criterion | Owner | Status |
+| --- | --- | --- | --- |
+| R1 | Pilot users completed the core workflows and their findings are fixed or accepted (scenario 16) | Institution, product | Open |
+| R2 | Independent security review, or penetration test if CurMan is reachable from the internet | Institution | Open |
+| R3 | Load test repeated on the target host with the institution's expected users and data volume, against agreed response-time targets | Institution, operator | Open |
+| R4 | CNA/MEN content used in official processes is legally validated and published | Institution | Open |
+| R5 | Retention periods set for each kind of process, and the records-management team agrees how they receive archive packages | Institution | Open |
+| R6 | Accessibility: manual keyboard and screen-reader check of the core workflows, at the level the institution is bound to | Institution, product | Open |
+
+### Not blockers
+
+- Official CNA/MEN report templates: reports are built from dataset views and issued as frozen
+  copies. An institution that needs a fixed official layout supplies it as content.
+- Dark mode, MFA inside CurMan (use institutional sign-in), antivirus scanning of uploads (do it at
+  the institution's file gateway if required), metrics dashboards.
+
+## Load test (2026-12-14)
+
+Synthetic data at scale 1 (`tests_load/seed.py`: 92 accounts, 120 processes, 8 640 requirements,
+3 600 evidence items, 960 indicator results, 4 600 notifications, 50 000 audit records), production
+settings, gunicorn with 3 workers, PostgreSQL 16, all on one 4-core development container (the load
+generator shared the same CPUs), mean pause of 1 s between a user's requests unless stated.
+
+| Run | Requests | Throughput | p50 | p95 | p99 | Errors |
+| --- | --- | --- | --- | --- | --- | --- |
+| 40 users, 90 s | 3 843 | 42 req/s | 26 ms | 51 ms | 92 ms | 0 |
+| 150 users, 0.5 s pause, 90 s | 11 157 | 122 req/s | 762 ms | 888 ms | 967 ms | 0 |
+| 20 sessions submit the same new indicator result at once | 20 | — | — | — | — | 1 created, 19 refused, no 5xx |
+
+At 40 concurrent users every screen answered in under 100 ms at p95. At 150 users with half the
+pause the three workers were saturated (about 120 req/s): latency rose evenly on every endpoint,
+which is queueing, not a slow query, and nothing failed. More workers or CPUs raise that ceiling.
+These numbers describe this container, not the institution's servers (criterion R3).
 
 ## Next steps to production
 
-1. Institutional and legal validation of the regulatory dataset.
-   Load the validated CNA guidelines.
-2. Review the first CI results on GitHub and fix any failure. Commission an independent security
-   review.
-3. Rehearse deployment on the target host: rebuild, migrate, backup, restore, and an upgrade from
-   the previous version.
-4. Load-test the main list and report endpoints with representative data volumes.
-5. Manual accessibility audit (keyboard, NVDA/VoiceOver) and usability sessions with coordinators,
-   evaluators and committee members (scenario 16).
-6. Set the retention period for each kind of process from the institution's retention schedule,
-   and agree with the records-management team how they receive archive packages.
+1. Institution: name the operator and agree RPO/RTO (P1, P2).
+2. Institution and operator: deploy on the target host with HTTPS, schedule backups with an
+   off-host copy, drill a restore, and wire `ops_check` and the backup-age check to alerting (P2, P3).
+3. Legal or data-protection office: approve the personal-data notices (P4).
+4. Load the pilot's structure, people, roles and framework; decide how the pilot treats
+   regulatory content that is still pending validation (P5, P6).
+5. Run the pilot; then close R1–R6 before full rollout.
