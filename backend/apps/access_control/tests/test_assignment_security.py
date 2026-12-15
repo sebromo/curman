@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import IntegrityError, transaction
 from rest_framework.test import APIClient
 
 from apps.access_control import services
@@ -116,6 +117,56 @@ def test_inactive_users_and_duplicates_are_refused(
     assign(institution_admin, target, viewer_role, None)
     with pytest.raises(ValidationError):
         assign(institution_admin, target, viewer_role, None)
+
+
+def assign_period(
+    actor: User,
+    target: User,
+    role: Role,
+    unit: OrganizationalUnit | None,
+    start: datetime.date,
+    end: datetime.date | None,
+) -> Any:
+    return services.assign_role(
+        user_id=target.pk,
+        role_id=role.pk,
+        scope_unit_id=unit.pk if unit else None,
+        start_date=start,
+        end_date=end,
+        actor=actor,
+    )
+
+
+def test_overlapping_periods_of_the_same_role_and_scope_are_refused(
+    institution_admin: User,
+    viewer_role: Role,
+    make_user: Callable[..., User],
+    faculty: OrganizationalUnit,
+) -> None:
+    target = make_user("target")
+    d = datetime.date
+    assign_period(institution_admin, target, viewer_role, None, d(2030, 1, 1), d(2030, 6, 30))
+    # A future period that starts on the last day of the first one overlaps (dates inclusive).
+    with pytest.raises(ValidationError) as err:
+        assign_period(institution_admin, target, viewer_role, None, d(2030, 6, 30), None)
+    overlap = next(
+        c for c in RoleAssignment._meta.constraints if c.name == "access_assignment_no_overlap"
+    )
+    assert err.value.messages == [str(overlap.violation_error_message)]
+    # The next day, another scope, or after a revocation, the role can be assigned again.
+    assign_period(institution_admin, target, viewer_role, None, d(2030, 7, 1), None)
+    unit_grant = assign_period(institution_admin, target, viewer_role, faculty, d(2030, 1, 1), None)
+    services.revoke_assignment(assignment_id=unit_grant.pk, actor=institution_admin)
+    assign_period(institution_admin, target, viewer_role, faculty, d(2030, 1, 1), None)
+
+
+def test_database_refuses_overlapping_assignments_without_the_service(
+    viewer_role: Role, make_user: Callable[..., User]
+) -> None:
+    target = make_user("target")
+    RoleAssignment.objects.create(user=target, role=viewer_role)
+    with pytest.raises(IntegrityError), transaction.atomic():
+        RoleAssignment.objects.create(user=target, role=viewer_role)
 
 
 def test_expired_and_revoked_assignments_grant_nothing(

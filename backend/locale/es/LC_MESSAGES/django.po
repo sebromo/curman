@@ -238,9 +238,9 @@ msgstr "No puede asignar un rol con permisos que usted no tiene: %(perm)s."
 msgid "Roles cannot be assigned to an inactive account."
 msgstr "No se pueden asignar roles a una cuenta inactiva."
 
-#: apps/access_control/services.py:138
-msgid "The user already holds this role in this scope."
-msgstr "El usuario ya tiene este rol en este ámbito."
+#: apps/access_control/models.py
+msgid "The user already holds this role in this scope for part of that period."
+msgstr "El usuario ya tiene este rol en este ámbito durante parte de ese periodo."
 
 #: apps/access_control/services.py:150
 msgid "The end date cannot precede the start date."
@@ -433,10 +433,9 @@ msgstr "El nivel %(value)s está fuera de la escala de %(min)s a %(max)s."
 msgid "Result band %(code)s is outside the scale %(min)s to %(max)s."
 msgstr "La banda %(code)s está fuera de la escala de %(min)s a %(max)s."
 
-#: apps/evaluation_engine/services.py:67
-#, python-format
-msgid "Result bands %(a)s and %(b)s overlap."
-msgstr "Las bandas %(a)s y %(b)s se superponen."
+#: apps/evaluation_engine/models.py
+msgid "This band overlaps another band of the same model."
+msgstr "Esta banda se superpone con otra banda del mismo modelo."
 
 #: apps/evaluation_engine/services.py:84
 msgid "Only draft models can be published."

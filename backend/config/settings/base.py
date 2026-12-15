@@ -12,12 +12,13 @@ env = environ.Env()
 environ.Env.read_env(REPO_ROOT / ".env")
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
-    "django.contrib.messages",
     "django.contrib.staticfiles",
+    # PostgreSQL lookups and constraints: accent-insensitive search (`unaccent`) and
+    # no-overlap rules (`ExclusionConstraint`).
+    "django.contrib.postgres",
     "rest_framework",
     "drf_spectacular",
     "apps.identity",
@@ -56,7 +57,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "apps.identity.middleware.AbsoluteSessionLifetimeMiddleware",
     "apps.identity.middleware.UserLanguageMiddleware",
-    "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -73,7 +73,6 @@ TEMPLATES = [
             "context_processors": [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
-                "django.contrib.messages.context_processors.messages",
             ],
         },
     },

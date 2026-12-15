@@ -5,7 +5,10 @@ from typing import TYPE_CHECKING
 
 from django.conf import settings
 from django.contrib.auth.models import Permission
+from django.contrib.postgres.constraints import ExclusionConstraint
+from django.contrib.postgres.fields import DateRangeField, RangeOperators
 from django.db import models
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -80,6 +83,31 @@ class RoleAssignment(models.Model):
                 condition=models.Q(end_date__isnull=True)
                 | models.Q(end_date__gte=models.F("start_date")),
                 name="access_assignment_valid_period",
+            ),
+            # A person holds a role in a scope at most once at any date: active assignments of
+            # the same user, role and scope (0 = whole institution) never have overlapping
+            # periods. Both dates are inclusive; no end date means open-ended.
+            ExclusionConstraint(
+                name="access_assignment_no_overlap",
+                expressions=[
+                    ("user", RangeOperators.EQUAL),
+                    ("role", RangeOperators.EQUAL),
+                    (Coalesce("scope_unit", models.Value(0)), RangeOperators.EQUAL),
+                    (
+                        models.Func(
+                            "start_date",
+                            "end_date",
+                            models.Value("[]"),
+                            function="daterange",
+                            output_field=DateRangeField(),
+                        ),
+                        RangeOperators.OVERLAPS,
+                    ),
+                ],
+                condition=models.Q(is_active=True),
+                violation_error_message=_(
+                    "The user already holds this role in this scope for part of that period."
+                ),
             ),
         ]
 
