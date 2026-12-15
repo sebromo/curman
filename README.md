@@ -46,19 +46,24 @@ to English.
 Runs migrations check, ruff, mypy, pytest (PostgreSQL), OpenAPI freshness, TypeScript, ESLint,
 Prettier and Vitest.
 
-## Docker deployment
+## Install (Docker)
+
+Requirements: Docker Engine with the Compose and Buildx plugins. Nothing else on the host.
 
 ```bash
-./scripts/setup-env.sh   # only edit public host/origin when deploying beyond localhost
-docker compose up -d --build
-docker compose run --rm app python manage.py createsuperuser
+git clone https://github.com/sebromo/curman.git && cd curman
+./install.sh            # asks the public address, port and time zone; builds, starts, creates the admin
 ```
 
-The setup script generates the application and PostgreSQL administration passwords. Keep both
-generated database passwords unchanged: `db-init` synchronizes the application role into a fresh
-or existing volume without deleting data. Create the first administrator interactively with Django's
-`createsuperuser` command; there is no public registration flow. Configure the organization's profile
-and unit types after signing in.
+`install.sh` generates `.env` with the secrets, builds the images, runs the database setup and
+migrations, waits for the health checks and creates the first administrator. The build runs on a
+temporary builder that is deleted afterwards with its cache, so only the running images and the
+data volumes stay on disk. Later: `git pull && ./install.sh update`; also `start`, `stop`,
+`status`, `logs` and `admin` (`./install.sh help`).
+
+Keep the generated database passwords in `.env` unchanged: `db-init` synchronizes the application
+role into a fresh or existing volume without deleting data. There is no public registration flow;
+configure the organization's profile and unit types after signing in.
 
 See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for details, including HTTPS expectations.
 

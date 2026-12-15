@@ -10,6 +10,15 @@
   records; evidence requests and meeting decisions that pointed at a survey keep their text but
   lose that target. Back up the database before applying it.
 
+### Installation
+- **`install.sh`**: a guided install (public address, port, time zone, first administrator) that
+  generates `.env` without needing Python on the host, builds, starts and waits for health checks;
+  plus `update`, `start`, `stop`, `restart`, `status`, `logs` and `admin`. It builds on a
+  temporary CurMan-only builder that is deleted with its cache, and removes the images an update
+  replaced, so only the running images and the data volumes stay on disk (a plain
+  `docker compose build` keeps about 2 GB of build cache). Other projects' caches are untouched.
+- `db-init` no longer leaves an anonymous volume behind.
+
 ### Operations and go-live criteria
 - **Go-live criteria** replace gates A–J in PRODUCTION-READINESS.md: software criteria (met),
   pilot blockers and full-rollout blockers, each with its owner.

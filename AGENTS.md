@@ -166,8 +166,9 @@ authorization and historical preservation. Never suppress tests or type errors t
 
 ## Deployment
 
-`compose.yaml` runs `db`, `migrate` (explicit one-shot), `app` and `web` (Nginx). Only `web`
-publishes a port; the database is on an internal network. Production requires HTTPS at the
+`compose.yaml` runs `db`, `migrate` (explicit one-shot), `app` and `web` (Nginx). Operators install
+and update with `install.sh`, which builds on a temporary builder and leaves no build cache or
+replaced images behind; keep it that way. Only `web` publishes a port; the database is on an internal network. Production requires HTTPS at the
 proxy; plain HTTP is only for local trials (`CURMAN_ALLOW_INSECURE_HTTP=true`). See `docs/DEVELOPMENT.md`.
 
 ## Prohibited
