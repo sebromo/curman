@@ -16,6 +16,9 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.staticfiles",
+    # PostgreSQL lookups and constraints: accent-insensitive search (`unaccent`) and
+    # no-overlap rules (`ExclusionConstraint`).
+    "django.contrib.postgres",
     "rest_framework",
     "drf_spectacular",
     "apps.identity",

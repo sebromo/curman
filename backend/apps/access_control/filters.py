@@ -19,8 +19,38 @@ def _is_list(view: Any) -> bool:
     return getattr(view, "action", None) == "list"
 
 
+def _is_text(queryset: QuerySet[Any], path: str) -> bool:
+    """True when `path` (with "__") ends at a text column or text annotation of the queryset."""
+    first, *rest = path.split("__")
+    annotation = queryset.query.annotations.get(first)
+    if annotation is not None:
+        return not rest and isinstance(
+            annotation.output_field, (models.CharField, models.TextField)
+        )
+    model = queryset.model
+    for part in [first, *rest]:
+        try:
+            field = model._meta.get_field(part)
+        except FieldDoesNotExist:
+            return False
+        if field.is_relation:
+            model = field.related_model
+            continue
+        return isinstance(field, (models.CharField, models.TextField))
+    return False
+
+
 class ListSearchFilter(filters.SearchFilter):
-    """`?search=` over the view's `search_fields` (case-insensitive, every word must match)."""
+    """`?search=` over the view's `search_fields`: case- and accent-insensitive ("evaluacion"
+    finds "Evaluación"), every word must match. Accents are folded by PostgreSQL's `unaccent`
+    on both the column and the search term (`django.contrib.postgres`)."""
+
+    def construct_search(self, field_name: str, queryset: QuerySet[Any]) -> str:
+        lookup: str = super().construct_search(field_name, queryset)
+        path, _sep, last = lookup.rpartition("__")
+        if last == "icontains" and _is_text(queryset, path):
+            return f"{path}__unaccent__icontains"
+        return lookup
 
     def get_schema_operation_parameters(self, view: Any) -> list[dict[str, Any]]:
         return super().get_schema_operation_parameters(view) if _is_list(view) else []

@@ -5,7 +5,7 @@ from collections.abc import Callable
 import pytest
 from rest_framework.test import APIClient
 
-from apps.access_control.filters import ListOrderingFilter
+from apps.access_control.filters import ListOrderingFilter, ListSearchFilter
 from apps.identity.models import User
 from apps.indicators.views import IndicatorObservationViewSet
 from apps.organization.models import OrganizationalUnit
@@ -43,6 +43,29 @@ def test_search_matches_every_word(
     assert sorted(_codes(client, "?search=arts")) == ["A", "C"]
     assert _codes(client, "?search=arts lab") == ["C"]
     assert _codes(client, "?search=nothing") == []
+
+
+def test_search_ignores_accents_in_both_directions(
+    admin: User, client_for: Callable[..., APIClient], make_unit: Callable[..., OrganizationalUnit]
+) -> None:
+    unit = make_unit("D")
+    unit.name = "Facultad de Educación"
+    unit.save()
+    client = client_for(admin)
+    assert _codes(client, "?search=educacion") == ["D"]
+    assert _codes(client, "?search=EDUCACIÓN") == ["D"]
+    assert _codes(client, "?search=facultád") == ["D"]
+
+
+def test_search_applies_unaccent_only_to_text_fields() -> None:
+    from apps.organization.models import OrganizationalUnit as Unit
+
+    search = ListSearchFilter()
+    queryset = Unit.objects.all()
+    assert search.construct_search("name", queryset) == "name__unaccent__icontains"
+    assert search.construct_search("parent__code", queryset) == "parent__code__unaccent__icontains"
+    assert search.construct_search("id", queryset) == "id__icontains"
+    assert search.construct_search("=code", queryset) == "code__iexact"
 
 
 def test_ordering_by_a_returned_column_in_both_directions(
