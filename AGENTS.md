@@ -53,8 +53,10 @@ This is a distinct product: do not merge it with, or modify, any other project i
 
 Do not add Redis, Celery, message brokers, Kubernetes, Elasticsearch, microservices, separate
 databases per module, a second ORM or a second backend framework. Institutional single sign-on is
-supported only as an OpenID Connect *client* configured by environment variables (ADR 0003); do
-not add an identity server, user federation or automatic account provisioning.
+supported only as an OpenID Connect *client* (ADR 0003), with providers managed by superusers in
+Administration > Authentication and client secrets encrypted with `CURMAN_SECRETS_KEY` (ADR 0005)
+or set by environment variables; do not add an identity server, user federation or automatic
+account provisioning.
 Background work starts as Django management commands. Introduce more infrastructure only for a
 measured, concrete requirement, and record it as an ADR.
 

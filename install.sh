@@ -87,6 +87,7 @@ write_env() {
     -e "s|^DJANGO_SECRET_KEY=.*|DJANGO_SECRET_KEY=$(random_secret 64)|" \
     -e "s|^CURMAN_DB_PASSWORD=.*|CURMAN_DB_PASSWORD=$(random_secret 32)|" \
     -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(random_secret 32)|" \
+    -e "s|^CURMAN_SECRETS_KEY=.*|CURMAN_SECRETS_KEY=$(random_secret 48)|" \
     -e "s|^CURMAN_HTTP_PORT=.*|CURMAN_HTTP_PORT=$port|" \
     -e "s|^CURMAN_PUBLIC_ORIGIN=.*|CURMAN_PUBLIC_ORIGIN=$origin|" \
     -e "s|^CURMAN_PUBLIC_HOST=.*|CURMAN_PUBLIC_HOST=$host|" \
@@ -179,12 +180,28 @@ report() {
   compose images
 }
 
+ensure_secrets_key() {
+  # Installations from before ADR 0005 have no key for stored secrets. Nothing is encrypted
+  # yet, so a new one is safe to add; an existing key is never replaced.
+  if ! grep -qE '^CURMAN_SECRETS_KEY=.+' "$ENV_FILE"; then
+    local key
+    key="$(random_secret 48)"
+    if grep -qE '^CURMAN_SECRETS_KEY=' "$ENV_FILE"; then
+      sed -i.bak "s|^CURMAN_SECRETS_KEY=.*|CURMAN_SECRETS_KEY=$key|" "$ENV_FILE" && rm -f "$ENV_FILE.bak"
+    else
+      printf '\n# Encrypts secrets stored in the database (ADR 0005). Back it up with the data.\nCURMAN_SECRETS_KEY=%s\n' "$key" >> "$ENV_FILE"
+    fi
+    say "Added CURMAN_SECRETS_KEY to .env (encrypts stored secrets; back it up with the data)."
+  fi
+}
+
 install_or_update() { # install_or_update <install|update>
   require_docker
   if [[ "$1" == install && ! -f "$ENV_FILE" ]]; then
     write_env
   fi
   require_installation
+  ensure_secrets_key
   local before
   before="$(image_ids | tr '\n' ' ')"
   build_images
