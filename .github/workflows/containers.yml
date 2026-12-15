@@ -135,6 +135,58 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
 
+  installer:
+    # The operator path: ./install.sh installs and updates unattended, and afterwards the host keeps
+    # only what runs (no build cache, no builder, no replaced images, no stray volumes).
+    name: Installer leaves only the running stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      COMPOSE_PROJECT_NAME: curman
+      CURMAN_PUBLIC_ORIGIN: http://localhost:8090
+      CURMAN_ADMIN_USERNAME: ops
+      CURMAN_ADMIN_EMAIL: ops@ci.invalid
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Record the host's build cache before installing
+        run: docker system df --format '{{if eq .Type "Build Cache"}}{{.Size}}{{end}}' | grep . > "$RUNNER_TEMP/cache-before"
+      - name: Install unattended
+        run: |
+          set -euo pipefail
+          CURMAN_ADMIN_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')" \
+            ./install.sh install < /dev/null
+          curl --fail --silent --show-error http://localhost:8090/api/health/ready/
+      - name: Update in place
+        run: ./install.sh update < /dev/null
+      - name: Nothing but the running stack is left
+        run: |
+          set -euo pipefail
+          docker system df
+          cache_after=$(docker system df --format '{{if eq .Type "Build Cache"}}{{.Size}}{{end}}' | grep .)
+          echo "build cache before: $(cat "$RUNNER_TEMP/cache-before"), after: $cache_after"
+          [ "$cache_after" = "$(cat "$RUNNER_TEMP/cache-before")" ]
+          if docker buildx inspect curman-install > /dev/null 2>&1; then echo 'builder left behind' >&2; exit 1; fi
+          for repo in curman-app curman-web; do
+            [ "$(docker image ls --quiet "$repo" | sort -u | wc -l)" = 1 ] || { docker image ls -a; exit 1; }
+          done
+          [ -z "$(docker volume ls --quiet --filter dangling=true)" ] || { docker volume ls; exit 1; }
+          {
+            echo "### Disk used after install and update"
+            echo '```'
+            docker compose images
+            echo
+            docker system df
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Service logs
+        if: always()
+        run: docker compose logs --no-color --timestamps
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
+
   upgrade:
     # Deployment rehearsal: run the previous release with data, then upgrade it in place to this
     # version as an operator would (same .env, volumes and project; build, migrate, start), and
