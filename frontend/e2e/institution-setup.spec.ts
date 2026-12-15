@@ -64,8 +64,7 @@ test("a unit type is created from the unit form, which keeps its values", async 
   await expect(form.getByRole("status")).toHaveText(
     "Tipo de unidad: registro creado y seleccionado.",
   );
-  await expect(form.getByLabel(/^Tipo de unidad/)).toHaveValue(/\d+/);
-  await expect(form.getByLabel(/^Tipo de unidad/).locator("option:checked")).toHaveText(TYPE_NAME);
+  await expect(form.getByRole("combobox", { name: /^Tipo de unidad/ })).toHaveValue(TYPE_NAME);
   await expect(form.getByLabel(/^Código/)).toHaveValue(UNIT_CODE);
   await expect(form.getByLabel(/^Nombre/)).toHaveValue(UNIT_NAME);
   await save(form);

@@ -521,6 +521,13 @@ function RelationSelect({
         selectedItem={selected}
         onChange={({ selectedItem }) => setValue(selectedItem?.value ?? "")}
         onInputChange={setTyped}
+        // Carbon's scrolling modal re-centres a field when it receives focus. A click's focus
+        // (on mouse down) would move the field before the mouse comes up, so the click, which
+        // opens the list, would be lost. Focus is taken on the click instead.
+        onMouseDown={(event) => {
+          if (document.activeElement !== event.currentTarget) event.preventDefault();
+        }}
+        inputProps={{ onClick: (event) => event.currentTarget.focus() }}
         // Server results are already filtered; the first page is filtered here.
         shouldFilterItem={({ item, inputValue }) =>
           searchServer || !inputValue || item.label.toLowerCase().includes(inputValue.toLowerCase())
