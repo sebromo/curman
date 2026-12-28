@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PROJECT_ENVIRONMENT=/opt/venv
 RUN apt-get update \
     && apt-get install -y --no-install-recommends gettext \
@@ -18,7 +18,7 @@ RUN DJANGO_SETTINGS_MODULE=config.settings.production \
     DJANGO_ALLOWED_HOSTS=build.invalid DJANGO_CSRF_TRUSTED_ORIGINS=https://build.invalid \
     CURMAN_DB_PASSWORD=build python manage.py collectstatic --noinput
 
-FROM python:3.14-slim AS runtime
+FROM python:3.15-slim AS runtime
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PATH="/opt/venv/bin:$PATH"
 # The application runs from /opt/venv (built by uv), so the runtime needs no pip: removing the
 # base image's pip drops the code it vendors (e.g. pkg_resources from an old setuptools).
